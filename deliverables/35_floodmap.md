@@ -1719,7 +1719,83 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 - 加了这一步之后的图（Francine，提前 6 小时的预报）：`35_floodmap/p2m_level_zero_francine_forecast_map.png`，左边是不加，右边是加 0.35 m，脚本 `scripts/p2m/p2m_level_zero_map_fig.py`。在这次训练有图的 177 个站上，最大水深的平均误差 −0.30 → −0.09 m，RMSE 0.59 → 0.54 m（西 0.61 → 0.49，东 0.57 → 0.57），相关系数 0.30 → 0.34。
 - 已知的不足照旧：东边站与站之间的高低对不上（第七节）；0.35 m 在 Ida 的平常日子略多（上面第 3 条）；河上的控制点也加了同样的量。这一步是文章里没有的，是对文章做法的补充，理由是基准面，不是用湿地站凑出来的。
 
-**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。
+### 十、数值模式在湿地上的散布从哪来：是水位，不是格点的地面（2026-11-30）
+
+模式作者定的方向（11 月 30 日）：先解决三件事，东边站与站对不上、数值模式在湿地上的散布、数值模式少的海平面；并且提醒最终目的是做出能给业务系统出洪水图的产品，用之前开发的 LSTM 驱动。所以每个办法都要问一句：实时出图的时候用得上吗。
+
+起因：数值模式自己在 160 个湿地站上的最大水深，去掉平均偏差以后站与站之间还差 0.35 m（第六节），而在 38 个水位站上最高水位只差 0.14 m。一种可能是"点和格点比"：CRMS 的水深是站上的水位减去实测的湿地面，模式的水深是站周围陆地格点、按 100 m 网格的地面算的。如果是这个原因，直接比水位、或者把模式的水位放到实测的湿地面上，散布应该小很多。
+
+做法：取模式在每个站附近"不是陆地的格点"（水道、水塘、开阔水面）的水位，这是站上的仪器实际量的东西。300 m 以内有这种格点的站只有 34–37 个，所以在 sv7 上又取了一次 1 km 以内的（69–77 个站；新文件 `more_v1/level_at_marsh_gauges/*_within_1km.npz`）。风暴那几天，三种比法（散布 = 模式减实测在各站之间的标准差）。脚本 `scripts/p2m/p2m_run_level_vs_depth_at_marsh_gauges.py`；表 `35_floodmap/marsh_level_vs_depth_gauges.csv`、`_summary.csv`；图 `35_floodmap/marsh_level_vs_depth.png`（1 km 的）。
+
+| | Ida 后报：1 km（69 站）/ 300 m（34 站） | Francine 后报：1 km（77 站）/ 300 m（37 站） |
+|---|---|---|
+| 逐小时水位，去掉平均差以后的 RMSE（各站中位数） | 0.16 / 0.18 m | 0.12 / 0.12 m |
+| 最高水位的散布 | 0.47 / 0.28 m | 0.40 / 0.30 m |
+| 最大水深的散布，模式的陆地格点（原来的比法） | 0.33 / 0.38 m | 0.38 / 0.31 m |
+| 最大水深的散布，模式的水位加上缺的海平面、放到实测的湿地面上 | 0.44 / 0.28 m | 0.40 / 0.30 m |
+
+1. **换成比水位，散布没有变小。** 最高水位本身在站与站之间就差 0.3–0.45 m，和水深的散布一样大。所以主要原因不是 100 m 格点的地面，是模式在这些地方的最高水位。（只有 Ida 在 300 m 那一组里，放到实测湿地面上以后从 0.38 降到 0.28 m；1 km 那一组没有这个改善。）
+2. **逐小时的水位是好的。** 去掉平均差以后 RMSE 0.12–0.18 m，和水位站上差不多。差的是风暴最高的那一下。
+3. **Francine：风暴潮最高的地方，模式低了 0.4–1.1 m。** 按实测最高水位分组（模式已加 0.35 m）：
+
+   | 实测最高水位 | 站数 | 实测中位数 | 模式中位数 | 模式减实测的中位数 |
+   |---|---|---|---|---|
+   | 1.0 m 以下 | 25 | 0.83 m | 0.89 m | +0.01 m |
+   | 1.0–1.5 m | 38 | 1.19 m | 1.18 m | −0.12 m |
+   | 1.5–2.0 m | 3 | 1.66 m | 1.51 m | −0.14 m |
+   | 2.0 m 以上 | 11 | 2.29 m | 1.65 m | **−0.53 m**（−0.38 到 −1.11） |
+
+   2 m 以上的 11 个站全部在 Terrebonne 的海岸（90.3–91.1°W，29.2–29.4°N），登陆点右侧，是这场风暴增水最大的地方；11 个站全部偏低。别处加上 0.35 m 以后模式是对的。第十七轮验证用的 38 个水位站里没有一个在这一片，所以那次验证没有看到这件事；"最高水位平均偏低 0.05 m"只对那 38 个站成立。
+4. **Ida 没有这个问题。** 同样分组，实测 2 m 以上的 12 个站模式减实测的中位数是 +0.06 m。Ida 的散布来自个别站偏高 0.6–0.9 m（东边 Breton 湾和 Pontchartrain 湖边）和西边几个站。
+5. 这对淹没图的意义：Francine 的后报在训练里，它在增水最大的地方本身就低 0.5–1 m，映射学它学得再像，那一片的图也是浅的。原因没有查（可能的方向：HRRR 的风、没有波浪增水、HYCOM 边界带进来的增水、湿地的阻力），这是模式作者的领域。
+6. 要注意的地方：1 km 以内的"开阔水面"不一定和站所在的水道连通，所以 1 km 那一组的散布比 300 m 的大；第 3 条的结论 11 个站方向一致，不受这个影响。
+
+### 十一、东边为什么换一场风暴就不行：映射把水放在 Ida 淹过的地方；Terrebonne 一带没有控制点（2026-11-30）
+
+第七节的结论是"两场风暴在东边要两套系数"，没有说为什么。这里做了两件事，都不跑数值模式。
+
+**第一件：把映射变简单，有没有用。没有。** 一种可能是系数学过头了：每个格点用最近的 8 个控制点，它们在 Ida 里一起涨落，系数可以取一正一负的大值，换一场风暴就不对。检验：只用 Ida 的 11 组训练，改每个格点用几个控制点（`--k`）和假定的输入误差（`--noise`），再去重建没见过的 Francine 后报和 Ida 后报，范围是湿地站周围的格点（6128 个格点，213 个站，东边 118 个；sv7 `more_v1/k_check/`，8 个拟合各 7–11 分钟，`run_k_5.sh`）。表 `35_floodmap/p2m_control_points_per_cell_check.csv`。东边，三个数是逐小时 NSE / 站上最大水深的 RMSE / 站与站之间的相关系数：
+
+| 每个格点用几个控制点，假定的输入误差 | 重建 Francine 后报（没见过的风暴） | 重建 Ida 后报 |
+|---|---|---|
+| 8 个，0.12 m（现在的做法） | 0.61 / 0.43 m / 0.09 | 0.86 / 0.29 m / 0.95 |
+| 4 个，0.12 m | 0.46 / 0.47 m / −0.10 | 0.76 / 0.36 m / 0.92 |
+| 3 个，0.12 m | 0.29 / 0.45 m / −0.03 | 0.60 / 0.53 m / 0.84 |
+| 2 个，0.12 m | 0.22 / 0.43 m / 0.10 | 0.49 / 0.58 m / 0.82 |
+| 1 个，0.12 m | 0.12 / 0.42 m / 0.40 | 0.30 / 0.89 m / 0.54 |
+| 8 个，0.3 m | 0.58 / 0.42 m / 0.08 | 0.83 / 0.42 m / 0.93 |
+| 8 个，0.6 m | 0.58 / 0.40 m / 0.13 | 0.72 / 0.67 m / 0.81 |
+
+怎么调，Francine 在东边的最大水深 RMSE 都在 0.40–0.47 m，没有变好；控制点用得少，连 Ida 自己都重建不好了。所以问题不是系数学过头。
+
+**第二件：逐站看错在哪里。** 把只用 Ida 训练的映射喂 Francine 后报自己的控制点水位，和 Francine 后报在湿地站上比（模式对模式，不含数值模式自己的误差）。脚本 `scripts/p2m/p2m_unseen_storm_error_pattern.py`；表 `35_floodmap/p2m_unseen_storm_error_pattern_gauges.csv`、`_regions.csv`；图 `35_floodmap/p2m_unseen_storm_error_pattern.png`。东边 104 个站，各站的最大水深：
+
+| 相关系数 | 数值 |
+|---|---|
+| 映射给的 和 Francine 后报的 | 0.08 |
+| 映射给的 和 **Ida** 后报的 | 0.80 |
+| Francine 后报的 和 Ida 后报的 | −0.05 |
+| 映射的误差 和 "Francine 后报减 Ida 后报" | −0.84 |
+
+1. **映射把水放在 Ida 淹过的地方，不管喂进去的是哪场风暴。** 东边哪个站深、哪个站浅，两场风暴本来毫不相关；映射给出的格局像 Ida（0.80），不像 Francine（0.08）。Ida 比 Francine 深的地方映射就偏深，反过来就偏浅。把 Francine 加进训练以后是 0.69 和 0.30，略好，还是偏向 Ida。
+2. **错得最多的两片：**
+
+   | 一片 | 站数 | Ida 后报 / Francine 后报的最大水深（中位数） | 映射给的（只用 Ida 训练 / 三种数据一起训练） | 到最近 / 第三近的控制点 |
+   |---|---|---|---|---|
+   | Terrebonne 海岸（90.3–90.8°W，29.5°N 以南） | 16 | 0.44 / 0.72 m | 0.26 / 0.32 m（浅了 0.50 / 0.34 m） | 54 / 67 km |
+   | 89.9–90.3°W，29.5°N 以北 | 19 | 1.66 / 0.33 m | 0.82 / 0.64 m（深了 0.40 / 0.22 m） | 14 / 37 km |
+
+3. **Terrebonne 一带没有控制点。** 30 个控制点沿海岸排开，Morgan City（91.21°W）和 Caminada Pass（90.05°W）之间一个也没有，空了大约 110 km，正好是 Francine 增水最大的地方。映射在这一片只能靠两头的控制点猜，两头的站在两场风暴里涨得差不多，它就分不出增水的中心在哪。文章里是 432 km² 用 8 个控制点，这里是 46,000 km² 用 30 个。
+4. **这一片不是没有站，是当初被筛掉了。** 水位预报模型（LSTM）在这一片有实时站：Caillou Lake（Sister Lake）、Caillou Bay（Cocodrie 西南）、Bayou Grand Caillou（Dulac）、GIWW（Larose）、Lockport 的三个站、Bayou Boeuf（Amelia）、Berwick。第四轮选控制点时要求"数值模式在站的格点上跟得上实测"，这些站没过：Caillou Lake 在 Ida 后报里相关 0.70、模式的起伏只有实测的 0.43 倍；Dulac 0.74、0.46 倍；Lockport 的起伏只有 0.36–0.38 倍；Caillou Bay 在 Ida 那 265 小时里只有 108 小时的数据。Francine 后报里 Caillou Lake 是 0.86、0.72 倍。
+5. **三件事其实是一件事。** 数值模式在 Terrebonne 这一片的增水偏小（Ida 时 Caillou Lake 的起伏不到实测的一半；Francine 时海岸的湿地站低 0.4–1.1 m，第十节）→ 这一片的站过不了控制点的门槛 → 映射在这一片没有输入，分不出风暴潮的中心。
+6. 没有检验的：在这一片加上控制点以后，只用 Ida 训练的映射能不能把 Francine 重建对。这可以不跑数值模式就试（取数值模式在这几个站格点上的水位当控制点，在湿地站周围的小范围里重新拟合，十来分钟）。但它改的是第四轮定下的选控制点的规则，而且实际出图时喂进去的是实测或预报水位，在这几个站上实测的起伏比模式大得多，怎么换算要另外定。需要模式作者定。
+
+### 十二、"加回 0.35 m"在湿地站的水位上再对一次；出图这条链现在有什么（2026-11-30）
+
+- **0.35 m 用另一种量再对了一次，成立。** 第九节是对着湿地的水深定的。第十节直接比水位（不经过地面高程，也不经过映射）：数值模式的最高水位加 0.35 m 以后，Francine 实测 1.5 m 以下的 63 个站，模式减实测的中位数是 +0.01 和 −0.12 m；Ida 三组是 +0.02、+0.11、+0.06 m。只有 Francine 增水最大的 11 个站还低 0.53 m，那不是零点的问题。
+- **从预报到图，各段都有，还没有接成一个实时能跑的程序。** 已有：LSTM 的预报整理成控制点输入（`forecast_inputs.py`）、挪到模式零点再加 0.35 m 进映射（`p2m_paper.py apply --add 0.35`）、出图。这些都是对着 Francine 和 2024–2025 两年事后跑的。"每次 LSTM 出预报就出一张图"的那个程序没有写，输出什么格式、放在哪里、多久出一次都没有定。按约定不动组里的业务系统。
+
+**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
 
@@ -1748,6 +1824,9 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 | `35_floodmap/francine_run_mississippi_river.png`、`_numbers.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_river.py` | 第十七轮：密西西比河沿线五个站，Ida 后报和 Francine 并排 |
 | `35_floodmap/francine_run_error_summary.png`、`_overall.csv`、`_by_group.csv`、`_by_time.csv`、`_by_level.csv`、`_stations.csv`，`scripts/francine_case/run_error_summary.py` | 第十七轮：误差的分布（总的、按水体和位置、按时间、按水位高低、每站的最高水位和它出现的时间） |
 | `35_floodmap/francine_run_hycom_tide_at_gauges.png`、`.csv`，`scripts/francine_case/hycom_tide_at_gauges.py` | 第十七轮第九节：外海岸 8 个站上 HYCOM、数值模式和实测的潮汐大小、最高水位 |
+| `35_floodmap/marsh_level_vs_depth.png`、`_gauges.csv`、`_summary.csv`，`scripts/p2m/p2m_run_level_vs_depth_at_marsh_gauges.py` | 第十八轮第十节：数值模式在湿地站上的散布是在水位里还是在格点的地面里；Francine 增水最大的 11 个站模式偏低 |
+| `35_floodmap/p2m_control_points_per_cell_check.csv` | 第十八轮第十一节：只用 Ida 训练，每个格点用 1–8 个控制点、输入误差 0.12–0.6 m，重建 Francine 后报和 Ida 后报 |
+| `35_floodmap/p2m_unseen_storm_error_pattern.png`、`_gauges.csv`、`_regions.csv`，`scripts/p2m/p2m_unseen_storm_error_pattern.py` | 第十八轮第十一节：只用 Ida 训练的映射在 Francine 里逐站错在哪里，和到控制点的距离 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
