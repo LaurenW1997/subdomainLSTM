@@ -1318,7 +1318,7 @@ Francine，映射喂其他控制点的实测或预报水位（RMSE 的中位数�
 
 - **Francine 的结果不比 Ida 差，沿海更好。** 83 个站里 49 个的 RMSE 比 Ida 小，控制点 29 个里 21 个更小。平静期的 RMSE 中位数 0.119 m，和风暴期差不多。
 - **起伏的大小对了。** Ida 后报的起伏普遍偏小（中位数 0.77，海洋格点里 Grand Isle 只有 0.58），Francine 是 0.95。Grand Isle 的 RMSE 从 0.15 m 降到 0.05 m。Ida 的边界是 6 小时一次，潮汐被削平；这次边界是逐小时的。这是换边界带来的好处，不是坏处。
-- **西边潮差偏大。** Calcasieu Pass 和 Texas Point 的起伏之比是 1.20 和 1.21（Ida 是 0.78），图上能看到模式的潮差比实测大。这是 HYCOM 边界的问题，范围限于最西边。
+- **西边潮差偏大。** Calcasieu Pass 和 Texas Point 的起伏之比是 1.20 和 1.21（Ida 是 0.78），图上能看到模式的潮差比实测大。这是 HYCOM 边界的问题，范围限于最西边。（写这句话时没有验证过；2026-11-30 核对，见本轮第九节：HYCOM 自己在这两个站附近的潮汐就是实测的 1.5 倍。）
 - **水位的零点保住了。** 基准已知的 24 个控制点上，模式减实测的平均差：Ida −0.40 m，Francine −0.35 m；逐站看 Francine 比 Ida 高 0.06 m（中位数，四分位 0.03–0.09 m）。边界上加的 0.045 m 的做法成立，剩下约 0.05 m 的差。
 - **风暴的最高水位**（比平静期平均高出多少）：控制点的中位数，实测 0.74 m，模式 0.69 m；逐站差的均方根 0.19 m，平均偏低 0.07 m。
 - **没对上的地方。** Baton Rouge 的密西西比河水位比实测低 1.15 m（Ida 低 0.69 m），河里的潮汐起伏是实测的 1.8 倍，头几天还在往下掉；相关 0.87（Ida 0.99）。Wax Lake Outlet 的格点两场都没有潮汐（模式在那里是一条平线）。Amerada Pass 和 Atchafalaya 河口的平均差从 Ida 的 −0.3 m 变成 −1.1 到 −1.3 m，RMSE 没有变，像是实测基准在两个年份之间变了，没有查。四个控制点的相关掉到 0.8 以下：Port Arthur（0.72）、Atchafalaya 河口（0.78）、Morgan City（0.78）、Bayou Manchac（0.33）。
@@ -1346,7 +1346,7 @@ Francine，映射喂其他控制点的实测或预报水位（RMSE 的中位数�
 - 还对不上的：
   1. 模式在那个格点是一条平线或只会慢慢变：CRMS0651、Bayou Manchac（唯一 RMSE 超过 0.15 m 的站，0.31 m）、Davis Pond。模式作者的解释：河道要很精确的水深才算得对，做网格的时候拿不到每一条河道的精确水深，只有密西西比河是专门优化过的；所以小的河道和水道常见"水进不去"或"进去了出不来"。这是网格的已知局限，不是这次运行的问题，Wax Lake Outlet 也是这一类。它也解释了第十六轮补充七里"198 个站有 34 个落在图上几乎没有水的格点"。映射模型学的是数值模式，所以小河道一带的淹没图会带着同样的局限，多训练几场风暴改不了这一点。
   2. 密西西比河新奥尔良段 9 月 12 日的峰偏小：Carrollton 和 Belle Chasse 实测最高 1.2 m，模式 1.05 m（见下一节，按误差的绝对大小河上并不差）。
-  3. 最西边增水偏小：Port Arthur 和 Cameron 实测最高 0.85 m 左右，模式 0.63 m；Calcasieu Pass 和 Sabine Pass 潮差偏大（起伏之比 1.2）。
+  3. 最西边增水偏小：Port Arthur 和 Cameron 实测最高 0.85 m 左右，模式 0.63 m；Calcasieu Pass 和 Sabine Pass 潮差偏大（起伏之比 1.2）。（2026-11-30 更正，见第九节：这是两件事。增水偏小的两个站在河道里面，口门上的最高水位是对的；潮差偏大在口门上，来自 HYCOM。）
   4. Baton Rouge 的起伏之比 1.9（见下一节：信号小，主要不是潮汐的问题）。
 
 脚本 `scripts/francine_case/run_fig_batch.py`。
@@ -1432,6 +1432,30 @@ Francine，映射喂其他控制点的实测或预报水位（RMSE 的中位数�
 - 比的时候对我们有利的三点：我们每个站去掉了平均差，别人的 RMSE 一般含偏差；38 个站是模式能代表的站（小河道上的站不在内）；Francine 的增水不大（各站最高 0.7–2.3 m），误差通常随增水变大。
 - 对我们不利的一点：NOAA 那几个数是平常日子，我们是飓风期间。
 - 要做到同一场风暴、同一批站的对比，可以去取 NOAA 存档的 STOFS 在 Francine 期间的输出，在这 38 个站上算同样的量。没有做。
+
+### 九、核对：最西边潮差偏大是不是 HYCOM 带来的（2026-11-30）
+
+起因：第四、五节把"最西边增水偏小、潮差偏大"一起归给了 HYCOM 边界，没有验证过。回头看四个站的数，这是两件事，分开说。
+
+**做法**（不跑模式，不新下数据）：HYCOM 逐小时水位（做开边界用的同一批文件，sv7 `francine_case/hycom/ssh_*.nc`，拷了三个到本机，校验码相同）在离每个站最近的海上格点取序列，和实测、和数值模式在站上的序列放在一起。只取"外海岸和通道口"的 8 个站（HYCOM 约 8 km 一个格点，分辨不了河道和湖）。登陆前后各 5 天，三条序列各减自己这 10 天的平均值。"潮汐的大小" = 序列减去 25 小时滑动平均以后的标准差，去掉登陆前后各一天。脚本 `scripts/francine_case/hycom_tide_at_gauges.py`；表 `35_floodmap/francine_run_hycom_tide_at_gauges.csv`；图 `35_floodmap/francine_run_hycom_tide_at_gauges.png`。
+
+| 站（从西到东） | 实测的潮汐大小 | HYCOM / 实测 | 数值模式 / 实测 | 最高水位（比 10 天平均高多少）：实测 / HYCOM / 模式 |
+|---|---|---|---|---|
+| Texas Point | 0.19 m | **1.50** | **1.40** | 0.54 / 0.57 / 0.53 m |
+| Calcasieu Pass | 0.18 m | **1.55** | **1.37** | 0.56 / 0.59 / 0.45 m |
+| Freshwater Canal Locks | 0.22 m | 1.05 | 1.01 | 0.63 / 0.58 / 0.56 m |
+| Eugene Island | 0.21 m | 1.00 | 1.02 | 0.64 / 0.46 / 0.50 m |
+| Amerada Pass | 0.19 m | 1.11 | 0.96 | 0.53 / 0.49 / 0.48 m |
+| Caminada Pass | 0.14 m | 1.35 | 1.01 | 0.36 / 0.48 / 0.33 m |
+| Grand Isle | 0.15 m | 1.21 | 1.03 | 0.38 / 0.65 / 0.33 m |
+| Pilots Station East | 0.16 m | 1.08 | 1.01 | 0.41 / 0.37 / 0.39 m |
+
+1. **潮差偏大已经在 HYCOM 里了，不是数值模式放大的。** 最西边两个站，HYCOM 自己在站外 5–6 km 的潮汐就是实测的 1.5 倍；数值模式在站上是 1.4 倍，比 HYCOM 还小一点。潮汐的时间是对的（和实测的相关 0.94–0.95），只是幅度大。
+2. **只在最西边。** 92.3°W 以东的六个站，数值模式的潮汐是实测的 0.96–1.03 倍。Caminada Pass 和 Grand Isle 外面 HYCOM 是 1.2–1.35 倍，但站在通道里面，模式经过通道以后和实测一致。
+3. **之前说的"偏大 20%"说小了。** 那是整个 10 天的起伏之比（含风暴的涨落）；单看潮汐是偏大 40%。
+4. **增水偏小不是 HYCOM 的问题。** 口门上的最高水位，Texas Point 模式和实测一样（0.53 / 0.54 m），HYCOM 自己也对（0.57 m）；Calcasieu Pass 模式低 0.11 m。偏小的是河道里面的两个站：Port Arthur（实测 0.84，模式 0.63 m；起伏之比 0.79）和 Cameron（0.87 / 0.63 m；0.56）。水到了海岸，沿河道往里传的时候被削弱了，和第五节小河道的局限是同一类。
+5. 要注意的地方：HYCOM 的点在站外几公里的开阔海面，站在口门上，两者之间本来可以有差别；这里的判断靠的是"模式在站上的值跟着 HYCOM 走，而且别处通道里模式是对的"。HYCOM 在这一带的潮汐为什么偏大没有查。只有一场风暴的 10 天。
+6. 对淹没图的影响：Port Arthur、Texas Point、Calcasieu Pass 都是控制点。Francine 的后报在训练里只占 241 小时，而且这几个站在登陆点以西约 200–250 km，影响估计不大，没有量过。以后如果再用 HYCOM 做边界跑别的风暴，西边的潮汐要先处理。
 
 ### 这一轮动过的服务器文件
 
@@ -1723,6 +1747,7 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 | `scripts/francine_case/run_at_gauges.py`、`run_score.py`、`run_fig.py` | 同上，脚本 |
 | `35_floodmap/francine_run_mississippi_river.png`、`_numbers.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_river.py` | 第十七轮：密西西比河沿线五个站，Ida 后报和 Francine 并排 |
 | `35_floodmap/francine_run_error_summary.png`、`_overall.csv`、`_by_group.csv`、`_by_time.csv`、`_by_level.csv`、`_stations.csv`，`scripts/francine_case/run_error_summary.py` | 第十七轮：误差的分布（总的、按水体和位置、按时间、按水位高低、每站的最高水位和它出现的时间） |
+| `35_floodmap/francine_run_hycom_tide_at_gauges.png`、`.csv`，`scripts/francine_case/hycom_tide_at_gauges.py` | 第十七轮第九节：外海岸 8 个站上 HYCOM、数值模式和实测的潮汐大小、最高水位 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
