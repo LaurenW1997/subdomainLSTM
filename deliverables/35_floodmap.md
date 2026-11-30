@@ -1958,7 +1958,19 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 
 **占的磁盘：** 每次约 40 MB（预报 26 MB，图 12–18 MB），两周约 2.5 GB。脚本不删任何东西。
 
-**还没有验证的：** 定时是 11 月 30 日 16:06 UTC 加上的，第一次由定时自己触发的运行是 18:31 UTC，写这一节的时候还没有到。
+**自动打分（同一天加的，模式作者同意）。** 淹没图的水深现在没法打分：CRMS 的数据不是实时的，8 个带实时传输的 CRMS 站这一次都没有返回数据。能打分的是喂给淹没图的水位预报。脚本 `scripts/p2m/floodmap_score.sh`、`floodmap_score_summary.py`：每个预报时刻过 7 小时 20 分（6 个预报小时的实测到齐以后），用水位预报已有的 `verify_cycle.py` 和实测比，结果写到 `floodmap_trial/verify/<预报时刻>/`，并在 `verify/summary_all_cycles.csv` 里按提前量各加三行：全部有预报的站、文章的映射用的控制点、湿地这一半的输入站。每次约 2 MB。定时任务表里又加了一行（整点过 7 小时 20 分），之前的 7 行没有动（加之前的内容在 `crontab_before_scoring_20261130.txt`）。2026-12-15 08:00 UTC 以后什么都不做。
+
+第一次运行（预报时刻 11 月 30 日 12:00 UTC）已经到齐的两个小时，RMSE：
+
+| | 提前 1 小时 | 提前 2 小时 |
+|---|---|---|
+| 全部 416 个站 | 1.8 cm | 5.2 cm |
+| 30 个控制点（29 个有预报） | 2.5 cm | 3.8 cm |
+| 湿地这一半的 146 个输入站 | 1.6 cm | 3.5 cm |
+
+控制点上预报略偏低（提前 2 小时平均 −2.7 cm，最多的是 Morgan City −8.7 cm）。这是手动试的，写在 `verify_test/` 和 `verify/20261130T12_scored_1608utc/`；这个时刻完整的 6 个提前量由定时在 19:20 UTC 算。
+
+**还没有验证的：** 定时是 11 月 30 日 16:06 UTC 加上的，第一次由定时自己触发的运行是 18:31 UTC（出图）和 19:20 UTC（打分），写这一节的时候还没有到。
 
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（见第十五到十七节；定时运行以后每 6 小时增加约 40 MB，到 12 月 14 日为止）；模式作者在 sv7 的定时任务表里加了一行（第十七节）；`p2m/marsh_v9/`（13 MB）、`p2m/map_v4/`（20 MB）、`p2m/marsh_v9.log`，`p2m/code_v12/` 里的 `marsh_obs_variants_v8.py`、`marsh_map_v4.py`、`marsh_obs_fit.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
