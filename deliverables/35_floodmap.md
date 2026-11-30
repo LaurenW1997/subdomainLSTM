@@ -1795,7 +1795,46 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 - **0.35 m 用另一种量再对了一次，成立。** 第九节是对着湿地的水深定的。第十节直接比水位（不经过地面高程，也不经过映射）：数值模式的最高水位加 0.35 m 以后，Francine 实测 1.5 m 以下的 63 个站，模式减实测的中位数是 +0.01 和 −0.12 m；Ida 三组是 +0.02、+0.11、+0.06 m。只有 Francine 增水最大的 11 个站还低 0.53 m，那不是零点的问题。
 - **从预报到图，各段都有，还没有接成一个实时能跑的程序。** 已有：LSTM 的预报整理成控制点输入（`forecast_inputs.py`）、挪到模式零点再加 0.35 m 进映射（`p2m_paper.py apply --add 0.35`）、出图。这些都是对着 Francine 和 2024–2025 两年事后跑的。"每次 LSTM 出预报就出一张图"的那个程序没有写，输出什么格式、放在哪里、多久出一次都没有定。按约定不动组里的业务系统。
 
-**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
+### 十三、试验：在 Terrebonne 海岸加控制点。没有用；原因是 Ida 的运行里那一片的水涨得不够高（2026-11-30）
+
+模式作者同意后做的，检验第十一节第 6 条。结果否定了我在第十一节里的判断："缺的是这一片的输入"只对了一半。
+
+**做法。** 取数值模式在三个站格点上的水位当新的控制点：Caillou Lake（陆面模式格点，常年有水）、Caillou Bay（海洋模式格点）、Dulac 的 Bayou Grand Caillou；另一种配置再加上 Lockport 的一个站（旧名单里有，一直没用）。只用 Ida 的 11 组训练，范围是湿地站周围的格点，然后喂 Francine 后报自己的控制点水位（含新加的），和 Francine 后报比。喂的是模式自己的水位，所以这里不涉及"实测的起伏比模式大"的换算。脚本 `scripts/p2m/p2m_extra_control_points.py`（做各场的控制点序列）、`p2m_extra_control_points_score.py`；sv7 `more_v1/gap_check/`（`run_gap_6.sh`、`run_gap_7.sh`）；表 `35_floodmap/p2m_extra_control_points_check.csv`、`_nearest_check.csv`、`_regions.csv`、`_relation.csv`；图 `35_floodmap/p2m_extra_control_points.png`。
+
+| 控制点，每个格点用最近的几个 | 东边：逐小时 NSE / 站上最大水深 RMSE / 相关系数 | Terrebonne 海岸 16 个站：映射给的最大水深（后报 0.72 m） |
+|---|---|---|
+| 现在的 30 个，8 个 | 0.61 / 0.43 m / 0.09 | 0.26 m |
+| 加 3 个，8 个 | 0.63 / 0.41 m / 0.13 | 0.26 m |
+| 加 3 个和 Lockport，8 个 | 0.60 / 0.41 m / 0.14 | 0.26 m |
+| 加 3 个和 Lockport，3 个 | 0.44 / 0.42 m / 0.03 | 0.16 m |
+| 加 3 个和 Lockport，2 个 | 0.43 / 0.41 m / 0.13 | 0.13 m |
+| 加 3 个和 Lockport，1 个 | 0.39 / 0.40 m / 0.43 | 0.11 m |
+| 加 3 个和 Lockport，2 个，不假定输入误差 | 0.49 / 0.39 m / 0.23 | 0.20 m |
+| 加 3 个和 Lockport，1 个，不假定输入误差 | 0.42 / 0.39 m / 0.42 | 0.21 m |
+
+（重建 Ida 后报不受影响：加 3 个和 Lockport、用 8 个时东边 0.87 / 0.31 m / 0.95。）
+
+1. **加控制点没有用。** Terrebonne 海岸的图一样浅（0.26 m，后报 0.72 m），东边的 RMSE 0.41–0.43 m 没有动。
+2. **只靠最近的 1–3 个控制点也没有用**，Terrebonne 海岸反而更浅。
+3. **原因（图）：两场风暴其实是同一条关系，但 Ida 没有走到高的那一段。** 把 Terrebonne 海岸 16 个站的水深（模式，中位数）对 Caillou Lake 格点的水位（相对头 72 小时的中位数）逐小时画出来：
+
+   | Caillou Lake 格点的水位 | Ida 后报：小时数 / 湿地水深 | Francine 后报：小时数 / 湿地水深 |
+   |---|---|---|
+   | −0.1 到 +0.1 m | 181 / 0.10 m | 129 / 0.17 m |
+   | +0.1 到 +0.2 m | 54 / 0.10 m | 21 / 0.18 m |
+   | +0.2 到 +0.3 m | 18 / 0.13 m | 10 / 0.32 m |
+   | +0.3 到 +0.45 m | 8 / 0.41 m | 15 / 0.30 m |
+   | +0.45 到 +0.6 m | 0 | 2 / 0.56 m |
+   | +0.6 m 以上 | 0 | 5 / 0.59 m |
+
+   - 水位涨过 0.2–0.3 m 以后湿地才明显变深，两场风暴在重叠的那一段是接得上的。这是好消息：有了近处的控制点，关系本身不随风暴变。
+   - Ida 的后报里这个格点最高只涨了 0.44 m，265 小时里只有 26 小时超过 0.2 m；Francine 涨到 0.75 m。高的那一段 Ida 的 11 组里没有。
+   - 关系是折线型的（先平后陡），拟合是直线型的，又被大量平常的小时主导：在 Ida 上拟合出来是"水深 = 0.07 + 0.40 × 水位"，用到 Francine 上最大只给 0.38 m，后报是 0.69 m。
+4. **所以真正缺的是"这一片有大水"的训练样本，不只是这一片的控制点。** 在按文章的做法（逐格点回归、从数值模式的运行学）里，这只能靠训练数据补：把 Francine 留在训练里（它是现在唯一在这一片有大水的运行），以及更多场风暴。只有两场风暴的时候，"用一场训练、在另一场上检验"是一定通不过的。
+5. 第十节的那一条仍然在：Francine 的后报自己在这一片就比实测低 0.4–1.1 m，映射把它学得再像，这一片的图对实测也是浅的。
+6. 和第九、十轮放在一起看（那两轮是不靠数值模式、直接从 8 年的实测学湿地水位，后来按"照文章的做法来"放下了）：那个办法在同样没见过的 Francine 上，293 个站最大水深的 RMSE 是 0.35 m、相关系数 0.71；现在这条线（三种数据训练，加回 0.35 m）在 177 个站上是 0.54 m、0.34。它的训练里有 8 场不同路径的风暴，所以没有"只见过 Ida"的问题；它在 Terrebonne 最高处也偏低约 0.5 m，原因同样是那一片的实时站少。这里只是把两个数摆在一起，用哪条线或者怎么合，要模式作者定。
+
+**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
 
@@ -1827,6 +1866,7 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 | `35_floodmap/marsh_level_vs_depth.png`、`_gauges.csv`、`_summary.csv`，`scripts/p2m/p2m_run_level_vs_depth_at_marsh_gauges.py` | 第十八轮第十节：数值模式在湿地站上的散布是在水位里还是在格点的地面里；Francine 增水最大的 11 个站模式偏低 |
 | `35_floodmap/p2m_control_points_per_cell_check.csv` | 第十八轮第十一节：只用 Ida 训练，每个格点用 1–8 个控制点、输入误差 0.12–0.6 m，重建 Francine 后报和 Ida 后报 |
 | `35_floodmap/p2m_unseen_storm_error_pattern.png`、`_gauges.csv`、`_regions.csv`，`scripts/p2m/p2m_unseen_storm_error_pattern.py` | 第十八轮第十一节：只用 Ida 训练的映射在 Francine 里逐站错在哪里，和到控制点的距离 |
+| `35_floodmap/p2m_extra_control_points.png`、`_check.csv`、`_nearest_check.csv`、`_regions.csv`、`_relation.csv`，`scripts/p2m/p2m_extra_control_points.py`、`p2m_extra_control_points_score.py` | 第十八轮第十三节：在 Terrebonne 海岸加控制点的试验；Caillou Lake 格点的水位和湿地水深在两场风暴里的关系 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
