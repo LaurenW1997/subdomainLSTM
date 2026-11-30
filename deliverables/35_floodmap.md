@@ -1834,6 +1834,37 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 5. 第十节的那一条仍然在：Francine 的后报自己在这一片就比实测低 0.4–1.1 m，映射把它学得再像，这一片的图对实测也是浅的。
 6. 和第九、十轮放在一起看（那两轮是不靠数值模式、直接从 8 年的实测学湿地水位，后来按"照文章的做法来"放下了）：那个办法在同样没见过的 Francine 上，293 个站最大水深的 RMSE 是 0.35 m、相关系数 0.71；现在这条线（三种数据训练，加回 0.35 m）在 177 个站上是 0.54 m、0.34。它的训练里有 8 场不同路径的风暴，所以没有"只见过 Ida"的问题；它在 Terrebonne 最高处也偏低约 0.5 m，原因同样是那一片的实时站少。这里只是把两个数摆在一起，用哪条线或者怎么合，要模式作者定。
 
+### 十四、两条线一起用：湿地用"从实测学的"，别处用文章的映射（2026-11-30）
+
+模式作者的意思：把 Francine 留在训练里（文章的映射）和湿地从实测学，两件一起做。这里先把两条线在同一批站上并排比，再拼成一张图。没有新的拟合，也没有跑模式，用的都是已有的结果：文章的映射是三种数据训练、输入加回 0.35 m 的那一版；从实测学的是第十三轮定下的那一版（`map_v3`）。脚本 `scripts/p2m/p2m_with_observation_fit_marsh_fig.py`；表 `35_floodmap/p2m_with_observation_fit_marsh_summary.csv`、`_gauges.csv`；图 `35_floodmap/p2m_with_observation_fit_marsh.png`。
+
+**先更正第十三节第 6 条。** 那里摆的"0.35 m 对 0.54 m"不是同一种比法：0.35 m 是站自己的公式加实测的湿地面（站上能做到的最好情况），而图上没有站的格点拿到的是"别的站推来的水位减网格的地面"。要和文章的映射比，应该用后一种。下面是同样的 173 个站，Francine，喂提前 6 小时的预报：
+
+| | 文章的映射（加回 0.35 m） | 从实测学的，按格点的算法 | 从实测学的，站上最好情况（参照） |
+|---|---|---|---|
+| 逐小时水深的 RMSE（各站中位数） | 0.17 m | 0.15 m | 0.08 m |
+| 平常日子被淹的时间比例（实测 68%） | 70% | 56% | 70% |
+| 最大水深：平均误差 | −0.09 m | −0.17 m | −0.07 m |
+| 最大水深：RMSE（全部 / 西 / 东） | 0.54 / 0.49 / 0.58 m | 0.44 / 0.44 / 0.45 m | 0.35 / 0.34 / 0.36 m |
+| 最大水深：站与站之间的相关系数 | 0.32 | 0.55 | 0.67 |
+| 实测超过 1.2 m 的 22 个站：平均误差 | −1.01 m | −0.82 m | −0.67 m |
+| 其余 151 个站：RMSE / 相关系数 | 0.36 m / 0.66 | 0.30 m / 0.67 | 0.22 m / 0.78 |
+
+1. **从实测学的好一些，但差距没有之前说的那么大。** 最大水深的 RMSE 0.44 对 0.54 m，相关系数 0.55 对 0.32。好处主要在东边（0.45 对 0.58 m）：它不会把水放在 Ida 淹过的地方。
+2. **风暴潮最高的那些站以外，两条线差不多**（0.30 对 0.36 m，相关系数都是 0.67）。
+3. **最高的那些站，两条线都低很多**（−0.82 和 −1.01 m）。
+4. **平常日子，文章的映射加回 0.35 m 以后反而更准**（被淹的时间比例 70%，实测 68%；从实测学的按格点算只有 56%，因为用了网格的地面）。
+5. **两条线错在同样的站上。** 两者在各站的误差相关系数是 0.86；把两者取平均或取较大值都没有更好（RMSE 0.47 和 0.45 m）。也就是说，剩下的误差大部分不是映射方法造成的，是两条线共有的东西：喂进去的水位（那一片的实时站少）和网格的地面。
+6. 从"站上最好情况"到"按格点的算法"掉的那一截（0.35 → 0.44 m，逐小时 0.08 → 0.15 m）是网格的地面和从别的站推水位造成的，第十一轮已经量过。
+
+**拼成一张图**（图的右列）：离 CRMS 站 10 km 以内、不在堤防保护区里的陆地（11,910 km²）用从实测学的；别处用文章的映射（在这以外它给出 0.1 m 以上水深的地方约 7,800 km²，按 400 m 的方块粗算）。在有图的 181 个站上：最大水深 RMSE 0.46 m，相关系数 0.56，平均误差 −0.19 m。
+
+要注意的地方：
+- 拼出来的图在站上的分数基本就是"从实测学的"那一列，因为几乎所有 CRMS 站都落在它管的范围里；文章的映射管的那一部分没有湿地站可以检验。
+- 文章的映射管的那一部分里，北边的淹没在数值模式里是降雨造成的（第七轮），水位站看不到雨；第十四轮当时的做法是只留"没有降雨也会淹"的格点，这里没有加这个条件，全留了。留不留要模式作者定。
+- 两部分交界处会有台阶（第十四轮量过，中位数 0.29 m），这里没有处理。
+- 只有 Francine 一场、提前 6 小时一种输入。
+
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
@@ -1867,6 +1898,7 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 | `35_floodmap/p2m_control_points_per_cell_check.csv` | 第十八轮第十一节：只用 Ida 训练，每个格点用 1–8 个控制点、输入误差 0.12–0.6 m，重建 Francine 后报和 Ida 后报 |
 | `35_floodmap/p2m_unseen_storm_error_pattern.png`、`_gauges.csv`、`_regions.csv`，`scripts/p2m/p2m_unseen_storm_error_pattern.py` | 第十八轮第十一节：只用 Ida 训练的映射在 Francine 里逐站错在哪里，和到控制点的距离 |
 | `35_floodmap/p2m_extra_control_points.png`、`_check.csv`、`_nearest_check.csv`、`_regions.csv`、`_relation.csv`，`scripts/p2m/p2m_extra_control_points.py`、`p2m_extra_control_points_score.py` | 第十八轮第十三节：在 Terrebonne 海岸加控制点的试验；Caillou Lake 格点的水位和湿地水深在两场风暴里的关系 |
+| `35_floodmap/p2m_with_observation_fit_marsh.png`、`_summary.csv`、`_gauges.csv`，`scripts/p2m/p2m_with_observation_fit_marsh_fig.py` | 第十八轮第十四节：文章的映射、从实测学的湿地水位、两者拼在一起，Francine 提前 6 小时，对着湿地站 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
