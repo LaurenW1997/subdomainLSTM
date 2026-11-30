@@ -65,6 +65,7 @@ def main() -> None:
     ap.add_argument("--high-water-factor", type=float, default=1.0, help="share of a 6 h forecast's excess over the 95th percentile of the gauge that is kept (forecast_high_water.py); 1 = no correction")
     ap.add_argument("--forecast-error", help="CSV of forecast_high_water.py --out-gauges: for the 6 h forecast inputs a second fit is made in which the assumed error of every gauge is the error of its 6 h forecasts at high water")
     ap.add_argument("--forecast-variant", default=BEST, choices=list(VARIANTS), help="the variant whose levels are saved for the 6 h forecast inputs (levels.npz)")
+    ap.add_argument("--save-model", help="NPZ: the fitted coefficients of the variant for observed inputs and of --forecast-variant, with all that is needed to apply them to new readings (floodmap_cycle.py)")
     ap.add_argument("--hinge", type=int, default=5); ap.add_argument("--min-coverage", type=float, default=0.8); ap.add_argument("--wet", type=float, default=0.1); ap.add_argument("--high", type=float, default=1.0, help="rise of the observed level that counts as high (m)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); assert not (out / "summary.txt").exists(), f"{out} has results already"
@@ -95,7 +96,7 @@ def main() -> None:
     X6 = fill(R6, mu, cov, lam); HG6 = hinge_of(X6) / hsd[None, :]                     # Francine: forecasts issued 6 h before
     wu = np.asarray(np.load(ds / "wind_u.npy", mmap_mode="r")[rs, i0:i2], np.float64).T; wv = np.asarray(np.load(ds / "wind_v.npy", mmap_mode="r")[rs, i0:i2], np.float64).T
     sp = np.hypot(wu, wv); tx, ty = np.nan_to_num(wu * sp), np.nan_to_num(wv * sp)
-    W = np.stack([trail(tx, 3), trail(ty, 3), trail(tx, 12), trail(ty, 12)], 2); W = W / W[train].std(0, keepdims=True)                   # [T, S, 4]
+    W = np.stack([trail(tx, 3), trail(ty, 3), trail(tx, 12), trail(ty, 12)], 2); Wsd = W[train].std(0); W = W / Wsd[None]                 # [T, S, 4]
     lat, lon = cr.lat.to_numpy(float), cr.lon.to_numpy(float); ilat = np.array([st.lat[r] for r in rin]); ilon = np.array([st.lon[r] for r in rin])
     dist = np.hypot((lon[:, None] - ilon[None, :]) * np.cos(np.deg2rad(29.7)) * 111.2, (lat[:, None] - ilat[None, :]) * 111.2)             # [S, P]
     efac = np.ones(P)                                                    # assumed error of every gauge for forecast inputs, as a multiple of --noise
@@ -110,9 +111,9 @@ def main() -> None:
     win["Ida"] = (np.asarray((tt >= "2021-08-15") & (tt < "2021-09-15")), tt.get_indexer(pd.date_range(IDA[0], IDA[1], freq="h")))
     K = a.hinge; G = np.arange(P); HC = P + np.arange(2 * K); WC = P + 2 * K + np.arange(4)
     hourly = []; recs = []; LF = {v: np.full((len(tF), S), np.nan) for v in VARIANTS}; LF6 = {v: np.full((len(tF), S), np.nan) for v in VARIANTS}; LI = {v: np.full((len(win["Ida"][1]), S), np.nan) for v in VARIANTS}
-    ok = np.isfinite(Y[train]).sum(0) >= 5000
+    ok = np.isfinite(Y[train]).sum(0) >= 5000; CO = {v: np.zeros((S, P + 2 * K + 4)) for v in (BEST, a.forecast_variant)}; CC = {v: np.full(S, np.nan) for v in CO}; CO6 = {a.forecast_variant: np.zeros((S, P + 2 * K + 4))}; CC6 = {a.forecast_variant: np.full(S, np.nan)}; NN = np.zeros((S, K), np.int64)
     for s in np.where(ok)[0]:
-        nn = np.argsort(dist[s])[:K]; nh = np.concatenate([nn, P + nn]); F = np.concatenate([Xf, HG[:, nh], W[:, s]], 1); y = Y[:, s]; m = train & np.isfinite(y)
+        nn = np.argsort(dist[s])[:K]; NN[s] = nn; nh = np.concatenate([nn, P + nn]); F = np.concatenate([Xf, HG[:, nh], W[:, s]], 1); y = Y[:, s]; m = train & np.isfinite(y)
         tot = sums(F[m], y[m]); ws = {k: sums(F[m & w[0]], y[m & w[0]]) for k, w in win.items()}
         F6 = np.concatenate([X6, HG6[:, nh], W[jF, s]], 1)
         for v, (near, hinge, wind) in VARIANTS.items():
@@ -131,10 +132,14 @@ def main() -> None:
                 recs.append({"variant": v, "storm": k, "station": cr.station_id[s], "lon": lon[s], "observed_peak_m": float(o[f_].max()), "predicted_peak_m": float(p[f_].max()), "observed_rise_m": float(o[f_].max() - base),
                              "rmse_m": float(np.sqrt(np.mean((p - o)[f_] ** 2)))})
             b, c0 = solve(tot, cols, sig2); LF[v][:, s] = c0 + F[jF][:, cols] @ b
+            if v in CO:
+                CO[v][s, cols] = b; CC[v][s] = c0
             if a.forecast_error:                                          # forecasts as inputs: gauges whose forecasts are poor at high water get less weight
                 sf = np.concatenate([sig2[:P] * efac ** 2] + ([np.full(2 * K, 0.05 ** 2) * np.concatenate([efac[nn], efac[nn]]) ** 2] if hinge else []) + ([np.full(4, 0.05 ** 2)] if wind else []))
                 b, c0 = solve(tot, cols, sf)
             LF6[v][:, s] = c0 + F6[:, cols] @ b
+            if v in CO6:                                                  # the coefficients the forecast inputs are used with
+                CO6[v][s, cols] = b; CC6[v][s] = c0
     print(f"fits done, {time.time() - t00:.0f} s", flush=True)
 
     # The fit is low at high water in every left-out storm (a least-squares fit with imperfect inputs has less spread than the
@@ -178,6 +183,11 @@ def main() -> None:
     np.savez_compressed(out / "levels.npz", variant=BEST, site=cr.station_id.to_numpy(str), lat=lat, lon=lon, fitted=ok, times_francine=np.array(tF.strftime("%Y-%m-%d %H:%M"), dtype=str),
                         times_ida=np.array(tI.strftime("%Y-%m-%d %H:%M"), dtype=str), level_francine_inputs_observed=LF[BEST], level_francine_inputs_forecast_6h=LF6[a.forecast_variant], variant_forecast_inputs=a.forecast_variant, level_ida_left_out=LI[BEST],
                         observed_to_marsh_francine=omF, observed_level_francine=odF, marsh_surface_francine=gF, observed_to_marsh_ida=omI, observed_level_ida=odI, marsh_surface_ida=gI)      # for marsh_map.py
+    if a.save_model:
+        assert not Path(a.save_model).exists(), f"{a.save_model} exists"; fv = a.forecast_variant
+        np.savez_compressed(a.save_model, input_source=np.array([k[0] for k in keys]), input_station=np.array([k[1] for k in keys]), input_mean=mu, input_cov=cov, fill_lam=lam, hinge_q95=qs[0], hinge_q99=qs[1], hinge_scale=hsd, hinge_nearest=NN,
+                            wind_scale=Wsd, wind_mean=W[train].mean(0), site=cr.station_id.to_numpy(str), lat=lat, lon=lon, fitted=ok, marsh_surface=np.where(np.isfinite(gF), gF, gI), variant_observed_inputs=BEST, coef_observed_inputs=CO[BEST], const_observed_inputs=CC[BEST],
+                            variant_forecast_inputs=fv, coef_forecast_inputs=CO6[fv], const_forecast_inputs=CC6[fv], train=np.array(a.train), high_water_factor=a.high_water_factor)
     rr = []; ser = {"times_francine": np.array(tF.strftime("%Y-%m-%d %H:%M"), dtype=str)}
     for v in list(VARIANTS) + [STRETCHED]:
         for field, L, om, od, g, calm, storm in ((f"Francine, inputs observed | {v}", LF[v], omF, odF, gF, calmF, stormF), (f"Francine, inputs forecast 6 h before | {v}", LF6[v], omF, odF, gF, calmF, stormF),

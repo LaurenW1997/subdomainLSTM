@@ -48,11 +48,11 @@ def expectation(C, xm, lam, x, have, s) -> float:
     w = np.linalg.solve(C[np.ix_(have, have)] + lam * np.eye(int(have.sum())), C[have, s]); return float(xm[s] + (x[have] - xm[have]) @ w)
 
 
-def read_forecast(a, keys):
+def read_forecast(a, keys, replay=None):
     """Level [lead, control point] in the datum of the station, status per control point, cycle time."""
     L = np.full((7, len(keys)), np.nan); status = ["not in the forecast"] * len(keys)
-    if a.replay:
-        z = np.load(a.replay); t0 = pd.DatetimeIndex(z["t0"]); k = t0.get_indexer([pd.Timestamp(a.issue)])[0]; assert k >= 0, f"{a.issue} is not an issue time of {a.replay}"; col = {(s, i): n for n, (s, i) in enumerate(zip(z["source"], z["station_id"]))}
+    if replay:
+        z = np.load(replay); t0 = pd.DatetimeIndex(z["t0"]); k = t0.get_indexer([pd.Timestamp(a.issue)])[0]; assert k >= 0, f"{a.issue} is not an issue time of {replay}"; col = {(s, i): n for n, (s, i) in enumerate(zip(z["source"], z["station_id"]))}
         v0 = pd.DatetimeIndex(z["valid"]).get_indexer([t0[k]])[0]
         for n, key in enumerate(keys):
             if key in col:
@@ -65,13 +65,54 @@ def read_forecast(a, keys):
     return L, status, cycle
 
 
+def marsh_levels(a, cycle, warn):
+    """Water level at the marsh gauges [lead, site] from the coefficients of marsh_obs_variants.py --save-model (NaN where no level could be made), and the model."""
+    m = np.load(a.marsh_model); keys = list(zip(m["input_source"], m["input_station"])); P = len(keys); mu, cov, lam = m["input_mean"], m["input_cov"], float(m["fill_lam"]); S = len(m["site"])
+    lev, status, cyc = read_forecast(a, keys, a.replay_gauges or a.replay); assert cyc == cycle; sd = np.sqrt(np.diag(cov)); ok = np.array([x == "ok" for x in status])
+    x = lev.copy(); x[:, ~ok] = np.nan; odd = np.isfinite(x) & (np.abs(x - mu[None, :]) > np.maximum(8 * sd, 3.0)[None, :]); x[odd] = np.nan
+    warn += [f"marsh half, gauge {keys[g][1]}: level {lev[l, g]:.2f} m is far from anything in the training years at lead {l} h, not used" for l, g in zip(*np.where(odd))]
+    hours = pd.date_range(cycle - pd.Timedelta(hours=11), cycle + pd.Timedelta(hours=6), freq="h"); st = pd.DataFrame({"source": "CRMS", "station_id": m["site"], "lat": m["lat"], "lon": m["lon"]}); u = v = None
+    try:
+        if a.replay_dataset:                                             # a past time: the wind of the dataset, as in the fit
+            ds = Path(a.replay_dataset); sd_ = pd.read_csv(ds / "stations.csv", dtype={"station_id": str}); row = {i: k for k, (s_, i) in enumerate(zip(sd_.source, sd_.station_id)) if s_ == "CRMS"}; ti = pd.DatetimeIndex(np.load(ds / "time.npy")).get_indexer(hours); assert (ti >= 0).all()
+            rs = [row[i] for i in m["site"]]; u = np.asarray(np.load(ds / "wind_u.npy", mmap_mode="r")[rs][:, ti], np.float64); v = np.asarray(np.load(ds / "wind_v.npy", mmap_mode="r")[rs][:, ti], np.float64)
+        else:                                                            # now: HRRR, analyses for the past hours and the newest forecast for the coming ones
+            sys.path.insert(0, str(a.wind_module)); from hrrr_wind import station_wind  # noqa: E402
+            up, vp, uf, vf, _ = station_wind(st, hours[:12], hours[12:], Path(a.wind_cache), now=cycle); u = np.concatenate([up, uf], 1).astype(np.float64); v = np.concatenate([vp, vf], 1).astype(np.float64)
+    except Exception as e:  # noqa: BLE001
+        warn.append(f"marsh half: no wind ({type(e).__name__}: {e}); the wind terms take their mean of the training years")
+    if u is not None and np.isfinite(u).mean() < 0.5:
+        warn.append(f"marsh half: wind for only {100 * np.isfinite(u).mean():.0f}% of the site hours; the wind terms take their mean of the training years"); u = None
+    out = np.full((7, S), np.nan); n_in = np.zeros(7, int)
+    for l in LEADS:
+        have = np.isfinite(x[l]); n_in[l] = int(have.sum())
+        if have.sum() < a.marsh_min_gauges:
+            warn.append(f"lead {l} h: only {int(have.sum())} of {P} gauges for the marsh half, it is left out (the mapping model stands there)"); continue
+        xf = x[l].copy()
+        if not have.all():
+            A, M = np.where(have)[0], np.where(~have)[0]; xf[M] = mu[M] + (x[l][A] - mu[A]) @ np.linalg.solve(cov[np.ix_(A, A)] + lam * np.eye(len(A)), cov[np.ix_(A, M)])
+        hg = np.concatenate([np.maximum(xf - m["hinge_q95"], 0), np.maximum(xf - m["hinge_q99"], 0)]) / m["hinge_scale"]
+        if u is not None:
+            tx, ty = np.nan_to_num(u * np.hypot(u, v)), np.nan_to_num(v * np.hypot(u, v)); e = 11 + l                                    # column of the valid hour
+            W = np.stack([tx[:, e - 2:e + 1].mean(1), ty[:, e - 2:e + 1].mean(1), tx[:, e - 11:e + 1].mean(1), ty[:, e - 11:e + 1].mean(1)], 1) / m["wind_scale"]
+        else:
+            W = m["wind_mean"]
+        B, c0 = (m["coef_observed_inputs"], m["const_observed_inputs"]) if l == 0 else (m["coef_forecast_inputs"], m["const_forecast_inputs"]); nn = m["hinge_nearest"]
+        F = np.concatenate([np.broadcast_to(xf, (S, P)), hg[nn], hg[P + nn], W], 1); out[l] = c0 + (F * B).sum(1); out[l, ~m["fitted"]] = np.nan
+    return out, n_in, P, m
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     for k in ("sums", "offsets", "table", "model", "ida", "land", "out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--marsh-model", help="model.npz of marsh_obs_variants.py --save-model: with it and --marsh-cells the cells near the marsh gauges take the water level fitted on observations minus the ground of the grid")
+    ap.add_argument("--marsh-cells", help="cells.npz of marsh_map.py --save-cells"); ap.add_argument("--marsh-min-gauges", type=int, default=40); ap.add_argument("--wind-cache", help="folder for the HRRR wind at the marsh gauges"); ap.add_argument("--wind-module", help="folder with hrrr_wind.py (scripts/operational)")
+    ap.add_argument("--replay-gauges", help="file of forecast_inputs.py with the gauges of the marsh fit (default: --replay)"); ap.add_argument("--replay-dataset", help="dataset folder (wind_u.npy, wind_v.npy) for the wind of a replay")
     ap.add_argument("--forecast"); ap.add_argument("--replay"); ap.add_argument("--issue"); ap.add_argument("--add", type=float, default=0.35); ap.add_argument("--noise", type=float, default=0.12)
     ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
-    a = ap.parse_args(); assert bool(a.forecast) != bool(a.replay and a.issue), "give --forecast, or --replay with --issue"; t00 = time.time()
+    a = ap.parse_args(); assert bool(a.forecast) != bool(a.replay and a.issue), "give --forecast, or --replay with --issue"; t00 = time.time(); assert bool(a.marsh_model) == bool(a.marsh_cells), "--marsh-model and --marsh-cells go together"
+    assert not a.marsh_model or a.replay_dataset or (a.wind_cache and a.wind_module), "the marsh half needs the wind: --wind-cache and --wind-module, or --replay-dataset"
     sums = Path(a.sums); c = pd.read_csv(sums / "controls_used.csv", dtype={"station_id": str}); P = len(c); used = c.used.to_numpy(bool); xref = np.load(sums / "xref.npy"); keys = [(r.source, r.station_id) for r in c.itertuples()]
     tab = pd.read_csv(a.table, dtype=str, keep_default_na=False); tab = tab[tab.domain == "Louisiana100m_full"]; add = {(r.source, r.station_id): float(r.to_navd88_add_m) for r in tab.itertuples() if r.to_navd88_add_m != ""}
     of = pd.read_csv(a.offsets, dtype={"station_id": str}); off_of = {(r.source, r.station_id): float(r.offset_m) for r in of.itertuples()}; off = np.array([off_of.get(k, np.nan) for k in keys]); assert np.isfinite(off[used]).all()
@@ -80,7 +121,7 @@ def main() -> None:
         s_ = np.load(sums / f"sums_{r}.npz"); n += int(s_["n"]); Sx += s_["Sx"]; Sxx += s_["Sxx"]
     xm = Sx / n; C = Sxx - n * np.outer(xm, xm); lam = n * a.noise ** 2
 
-    lev, status, cycle = read_forecast(a, keys); tag = cycle.strftime("%Y%m%dT%H"); out = Path(a.out) / tag; assert not (out / "floodmap.nc").exists(), f"{out} holds a map already"; out.mkdir(parents=True, exist_ok=True)
+    lev, status, cycle = read_forecast(a, keys, a.replay); tag = cycle.strftime("%Y%m%dT%H"); out = Path(a.out) / tag; assert not (out / "floodmap.nc").exists(), f"{out} holds a map already"; out.mkdir(parents=True, exist_ok=True)
     nav = lev + np.array([add.get(k, 0.0) for k in keys])[None, :]; bad = np.isfinite(nav) & ((nav < a.bounds[0]) | (nav > a.bounds[1])); ok_st = np.array([s == "ok" for s in status])
     x = nav + off[None, :] - xref[None, :]; x[:, ~ok_st] = np.nan; x[bad] = np.nan; x[:, ~used] = np.nan; rows = []; X = np.full((7, P), np.nan); made = np.zeros(7, bool)
     for L in LEADS:
@@ -100,7 +141,17 @@ def main() -> None:
     sel = np.where((model["model"] > 0) & land[jj, ii])[0]; dep = np.full((7, len(sel)), np.nan, np.float32); Xin = np.where(made[:, None], X, 0.0)[:, model["used"]]
     for s0 in range(0, len(sel), a.chunk):
         p = predict(model, Xin, sel[s0:s0 + a.chunk]); dep[:, s0:s0 + a.chunk] = np.where(p > wet, p, 0)
-    dep[~made] = np.nan; cell_km2 = 0.01; areas = {int(L): {f"above_{t}_m_km2": float((dep[L] > t).sum() * cell_km2) if made[L] else None for t in THR} for L in LEADS}
+    dep[~made] = np.nan; cell_km2 = 0.01; warn = []; G = np.full((7, NY, NX), np.nan, np.float32); src = np.zeros((NY, NX), np.int8); src[jj[sel], ii[sel]] = 2; G[:, jj[sel], ii[sel]] = dep; marsh_made = np.zeros(7, bool); n_gauges = None
+    if a.marsh_model:
+        lv, n_gauges, n_all, mm = marsh_levels(a, cycle, warn); cz = np.load(a.marsh_cells); pos = {s_: k for k, s_ in enumerate(mm["site"])}; col = np.array([pos[s_] for s_ in cz["site"]]); cj, ci, nb, wt, gr = cz["jj"], cz["ii"], col[cz["neighbour"]], cz["weight"], cz["ground"]; rows_m = []
+        Gm = G.copy(); src[cj, ci] = 1; need = np.unique(nb)
+        for L in LEADS:
+            if np.isfinite(lv[L][need]).all():
+                G[L, cj, ci] = np.maximum((lv[L][nb] * wt).sum(1) - gr, 0); marsh_made[L] = True
+            for k in np.where(mm["fitted"])[0]:
+                rows_m.append({"lead_h": L, "valid_utc": cycle + pd.Timedelta(hours=L), "site": mm["site"][k], "lat": mm["lat"][k], "lon": mm["lon"][k], "level_m": lv[L, k], "marsh_surface_m": mm["marsh_surface"][k], "depth_on_the_marsh_m": max(lv[L, k] - mm["marsh_surface"][k], 0) if np.isfinite(lv[L, k]) else np.nan})
+        pd.DataFrame(rows_m).to_csv(out / "marsh_sites.csv", index=False); print(f"marsh half: gauges with a value per lead {n_gauges.tolist()} of {n_all}; made for leads {[L for L in LEADS if marsh_made[L]]}; {len(cj) * cell_km2:.0f} km2", flush=True)
+    areas = {int(L): {f"above_{t}_m_km2": float((G[L] > t).sum() * cell_km2) if (made[L] or marsh_made[L]) else None for t in THR} for L in LEADS}
 
     o = netCDF4.Dataset(out / "floodmap.nc", "w", format="NETCDF4"); o.createDimension("lead", 7); o.createDimension("lat", NY); o.createDimension("lon", NX)
     v = o.createVariable("lead", "i4", ("lead",)); v.units = "hours after the forecast time"; v.long_name = "0 = the last observation, 1 to 6 = forecast"; v[:] = LEADS
@@ -108,30 +159,34 @@ def main() -> None:
     for name, arr, u in (("lat", lat, "degrees_north"), ("lon", lon, "degrees_east")):
         v = o.createVariable(name, "f8", (name,)); v.units = u; v[:] = arr
     d = o.createVariable("depth", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); d.units = "m"; d.long_name = "water depth above the ground of the grid, land cells with a mapping model; missing elsewhere and where no map could be made"
+    d[:] = G
+    if a.marsh_model:
+        d.long_name = "water depth above the ground of the grid: near the marsh gauges and outside the leveed areas from the water level fitted on observations, elsewhere from the mapping model (land cells with a model); missing where neither gives a depth"
+        d2 = o.createVariable("depth_mapping_model", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); d2.units = "m"; d2.long_name = "the depth of the mapping model alone, also where the marsh level is used"; d2[:] = Gm
+        sv = o.createVariable("source", "i1", ("lat", "lon"), zlib=True, complevel=4, chunksizes=(335, 551)); sv.long_name = "where the depth comes from"; sv.flag_values = np.array([0, 1, 2], np.int8); sv.flag_meanings = "no_map marsh_level_fitted_on_observations mapping_model"; sv[:] = src
+        o.marsh_model = str(a.marsh_model); o.marsh_half_made_for_leads = json.dumps([int(L) for L in LEADS if marsh_made[L]])
     buf = np.full((NY, NX), np.nan, np.float32)
-    for L in LEADS:
-        buf[:] = np.nan; buf[jj[sel], ii[sel]] = dep[L]; d[L] = buf
     o.title = "Flood map from the water-level forecast, Louisiana100m grid - trial product, not for operational use"; o.forecast_time_utc = str(cycle); o.source = ("replay of " + str(a.replay)) if a.replay else str(a.forecast); o.mapping_model = str(a.model); o.added_to_the_inputs_m = a.add
     o.limits = "checked against observations on the marsh only; too low where the surge is highest; land that floods by rainfall is not checked"; o.control_points_with_a_value = json.dumps({int(k): int(v_) for k, v_ in npts.items()}); o.close()
-    warn = [f"lead {L} h: only {int(npts[L])} of {int(used.sum())} control points have a value" for L in LEADS if npts[L] < a.warn_points] + [f"lead {L} h: no map (fewer than {a.min_points} control points)" for L in LEADS if not made[L]]
+    warn += [f"lead {L} h: only {int(npts[L])} of {int(used.sum())} control points have a value" for L in LEADS if npts[L] < a.warn_points] + [f"lead {L} h: no map (fewer than {a.min_points} control points)" for L in LEADS if not made[L]]
     warn += [f"{r.name}: level outside {a.bounds} m at lead {r.lead_h} h, not used" for r in I[I.outside_bounds].itertuples()]
     S = {"forecast_time_utc": str(cycle), "trial_product": True, "added_to_the_inputs_m": a.add, "control_points_used": int(used.sum()), "control_points_with_a_value_per_lead": {int(k): int(v_) for k, v_ in npts.items()},
-         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
+         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
 
     plt.rcParams.update({"font.family": ["Times New Roman", "Nimbus Roman", "STIXGeneral"], "font.size": 10.5, "mathtext.fontset": "stix"}); st = 4; ny, nx = NY // st, NX // st; blk = lambda q, fn: fn(fn(q[:ny * st, :nx * st].reshape(ny, st, nx, st), 3), 1)
     water = blk((~land).astype(np.float32), np.mean) >= 0.5; ext = [lon[0], lon[nx * st - 1], lat[0], lat[ny * st - 1]]; dcm = ListedColormap(DEPTH); dn = BoundaryNorm(DEPTH_B, dcm.N); bcm = ListedColormap([DRY, WATER]); cols = [1, 3, 6]
     fig, axs = plt.subplots(1, 3, figsize=(17.0, 4.3))
     for ax, L in zip(axs, cols):
         ax.imshow(np.where(water, 1.0, 0.0), extent=ext, origin="lower", cmap=bcm, vmin=0, vmax=1, aspect="auto", interpolation="nearest")
-        if made[L]:
-            buf[:] = 0; buf[jj[sel], ii[sel]] = dep[L]; f = blk(buf, np.max); im = ax.imshow(np.where(~water & (f > DEPTH_B[0]), f, np.nan), extent=ext, origin="lower", cmap=dcm, norm=dn, aspect="auto", interpolation="nearest")
+        if made[L] or marsh_made[L]:
+            buf[:] = np.nan_to_num(G[L]); f = blk(buf, np.max); im = ax.imshow(np.where(~water & (f > DEPTH_B[0]), f, np.nan), extent=ext, origin="lower", cmap=dcm, norm=dn, aspect="auto", interpolation="nearest")
         g = I[I.lead_h == L]; real = ~g.filled_from_the_other_control_points; ax.scatter(g.lon[real], g.lat[real], s=14, color="#111111", marker="^", zorder=5, label="control point with a forecast"); ax.scatter(g.lon[~real], g.lat[~real], s=22, facecolor="none", edgecolor="#c2410c", marker="^", linewidth=1.0, zorder=5, label="control point filled from the others")
         ax.set_xlim(-94.1, -88.4); ax.set_ylim(28.85, 30.75); ax.set_aspect(1 / np.cos(np.deg2rad(29.7))); ax.tick_params(labelsize=8.5, length=2.5); ax.xaxis.set_major_formatter(lambda q, p: f"{-q:.0f}°W"); ax.yaxis.set_major_formatter(lambda q, p: f"{q:.1f}°N")
         a3 = areas[L]["above_0.3_m_km2"]; ax.set_title(f"{L} h ahead, valid {cycle + pd.Timedelta(hours=L):%d %b %Y %H:%M} UTC" + ("" if made[L] else "  -  no map") + (f"\ndeeper than 0.3 m: {a3:,.0f} km$^2$; control points with a forecast: {int(npts[L])} of {int(used.sum())}" if made[L] else ""), loc="left", fontsize=10.5, linespacing=1.25)
     axs[0].legend(frameon=False, fontsize=8.5, loc="lower left", handletextpad=0.2); fig.subplots_adjust(left=0.035, right=0.995, top=0.78, bottom=0.2, wspace=0.12)
     if made[cols].any():
         cax = fig.add_axes([0.37, 0.085, 0.26, 0.025]); cb = fig.colorbar(im, cax=cax, ticks=DEPTH_B[:-1], spacing="uniform", orientation="horizontal"); cb.ax.tick_params(labelsize=8.5, length=2); cb.outline.set_linewidth(0.5); cb.set_label("depth on land (m), largest of each 400 m block", fontsize=9, labelpad=2)
-    fig.suptitle(f"Flood map from the water-level forecast issued {cycle:%d %b %Y %H:%M} UTC - trial product" + "\n" + f"Mapping model after Bao et al. (2025), {a.add} m added back to the inputs. Checked on the marsh only; too low where the surge is highest; rain-flooded land not checked",
+    fig.suptitle(f"Flood map from the water-level forecast issued {cycle:%d %b %Y %H:%M} UTC - trial product" + "\n" + (f"Near the marsh gauges: water level fitted on observations. Elsewhere: mapping model after Bao et al. (2025), {a.add} m added back to the inputs." if a.marsh_model else f"Mapping model after Bao et al. (2025), {a.add} m added back to the inputs.") + " Checked on the marsh only; too low where the surge is highest; rain-flooded land not checked",
                  x=0.012, ha="left", fontsize=11.5, y=0.985, linespacing=1.3); fig.savefig(out / "floodmap.png", dpi=150); plt.close(fig)
     print(json.dumps({k: S[k] for k in ("flooded_area_per_lead", "warnings", "seconds")}, indent=1)); print("->", out)
 

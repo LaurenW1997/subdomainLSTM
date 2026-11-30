@@ -39,6 +39,7 @@ def main() -> None:
     ap.add_argument("--levels", required=True); ap.add_argument("--ida", required=True); ap.add_argument("--eval", required=True); ap.add_argument("--fit"); ap.add_argument("--inputs"); ap.add_argument("--out", required=True)
     ap.add_argument("--train-runs", nargs="+"); ap.add_argument("--holdout", default="Exp1_fully_coupled")
     ap.add_argument("--leveed", help="leveed_area_mask.npz of leveed_mask.py: cells in a leveed area are taken out instead of the two signs"); ap.add_argument("--open-area", nargs="+", default=[], help="names of leveed areas that stay in the map (the marsh gauges inside them flood)")
+    ap.add_argument("--save-cells", help="NPZ: the cells the map covers with their neighbour sites, weights and ground, to apply the map to new levels (floodmap_cycle.py)")
     ap.add_argument("--radius", type=float, default=10.0); ap.add_argument("--neighbours", type=int, default=4); ap.add_argument("--low", type=float, default=-0.2); ap.add_argument("--ida-level", type=float, default=0.5)
     ap.add_argument("--west-limit", type=float, default=-92.5); ap.add_argument("--step", type=int, default=4); ap.add_argument("--chunk", type=int, default=40000); ap.add_argument("--wet", type=float, default=0.1)
     a = ap.parse_args()
@@ -74,6 +75,8 @@ def main() -> None:
         lev_note = (f"leveed areas of the grid ({'all' if not a.open_area else 'without ' + ', '.join(a.open_area)}): {int((near & out_).sum()) / 100:.0f} km2 of the land near the sites. The two signs used before marked {int((near & signs).sum()) / 100:.0f} km2, "
                     f"of which {int((near & signs & out_).sum()) / 100:.0f} km2 lie in a leveed area; they found {100 * (near & signs & out_).sum() / max((near & out_).sum(), 1):.0f}% of the leveed land")
     cover = near & ~out_
+    if a.save_cells:
+        assert not Path(a.save_cells).exists(), f"{a.save_cells} exists"; np.savez_compressed(a.save_cells, jj=jj[cover].astype(np.int32), ii=ii[cover].astype(np.int32), neighbour=nb[cover], weight=w[cover].astype(np.float32), ground=g[cover], site=sid, radius_km=a.radius)
     f = {"from observations, inputs observed": peak(L0, stormF), "from observations, inputs forecast 6 h before": peak(L6, stormF), "from observations, inputs observed, calm hours before the storm": peak(L0, calmF)}
     lines = [f"{S} sites; land cells east of {-a.west_limit} W: {int((land & (lon[None, :] >= a.west_limit)).sum()) / 100:.0f} km2; within {a.radius} km of a site: {near.sum() / 100:.0f} km2",
              f"taken out as behind a levee or bank: ground below {a.low} m yet dry in normal conditions {int((near & below).sum()) / 100:.0f} km2; kept dry by the numerical model in Ida while the sites around stood {a.ida_level} m or more above the ground "
