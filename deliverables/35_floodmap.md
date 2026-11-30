@@ -2065,6 +2065,7 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 | `scripts/p2m/floodmap_auto.sh`，`35_floodmap/floodmap_trial_first_unattended_run_20261130T12.png` | 第十八轮第十七节：定时运行的脚本（跑 LSTM 再出图）；第一次完整运行的快视图 |
 | `scripts/p2m/floodmap_replay_score.py`、`floodmap_backfill.sh`，`35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges.csv` | 第十八轮第十八节：回放 9 个有 CRMS 实测的时刻，图上的水深和实测比；补跑定时开始以前的周期的脚本 |
 | `scripts/p2m/floodmap_control_point_bounds.py`，`35_floodmap/floodmap_trial_backfill_forecast_scores.csv` | 第十八轮第十九节：每个控制点自己的合理范围（改掉 8 m 的界限）；补跑的 4 个周期的水位预报误差 |
+| `38_floodmap_trial.pptx`（9 页），`38_floodmap_trial/` 里的 5 张图，`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py` | 试运行的幻灯片（2026-11-30）：整条链、水位预报模型、两种映射、各用在哪、Francine 的检验、9 次回放的检验、水位预报的误差、试运行的样子、能说和不能说的 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
