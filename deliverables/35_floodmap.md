@@ -1865,7 +1865,39 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 - 两部分交界处会有台阶（第十四轮量过，中位数 0.29 m），这里没有处理。
 - 只有 Francine 一场、提前 6 小时一种输入。
 
-**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
+### 十五、试运行的第一步：从一次 LSTM 预报自动出图的程序（2026-11-30）
+
+模式作者的决定：北边靠下雨淹的地方留在图上，标明没有检验过；先在自己名下试运行。这里写了"拿到一次预报就出图"的程序，先接文章的映射这一半。脚本 `scripts/p2m/floodmap_cycle.py`、`floodmap_latest.sh`；sv7 新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（里面有 `README.txt`）。不接组里的业务系统，不定时，手动启动，什么都不往外发。
+
+**程序做什么**（就是在 Francine 上检验过的那条链，原来是分几步手工跑的）：
+
+1. 读 `forecast.py` 写出的 `forecast.csv`：30 个控制点的最后一次实测和未来 1–6 小时的预报，换到 NAVD88。
+2. 防坏数据：没有预报、状态不是 ok、或者水位超出 −3 到 8 m 的控制点算缺；缺的用其他控制点推（训练运行里的协方差）；能用的控制点不到 5 个就不出图，不到 24 个给警告。
+3. 按各站的差挪到数值模式的零点，再统一加 0.35 m。
+4. 进映射（三种数据训练、加输入误差的那一版），算出每个有模型的陆地格点的水深。
+
+**输出**（每次预报一个目录 `maps/<预报时刻>/`）：`floodmap.nc`（100 m 网格上的水深，7 个时刻：最后一次实测和提前 1–6 小时；7–10 MB）、`floodmap.png`（提前 1、3、6 小时的快视图）、`inputs.csv`（每个控制点每个时刻喂进去的值，是不是推出来的）、`summary.json`（各时刻的淹没面积和警告）。一次用 9 秒。已有图的预报不会重算，也不会覆盖。
+
+**三个检验：**
+
+| 检验 | 结果 |
+|---|---|
+| sv7 上存着的最新一次真实预报（2026-11-14 15:00 UTC） | 30 个控制点都有预报，7 个时刻都出了图；水深超过 0.3 m 的面积 1,131–1,210 km²，超过 1 m 的 66–76 km²（平常日子） |
+| 回放 Francine（2024-09-11 18:00 UTC 发的预报），和之前手工那条链比 | 喂进去的值完全相同（差 0.0000 m）；235 个湿地站上提前 6 小时的水深，中位数都是 0.305 m，最大差 0.04 m（文件里存到厘米、每个格点 0.05 m 以下记零造成的） |
+| 防坏数据：把上面那次真实预报改坏（4 个控制点去掉预报，1 个改成 50 m） | 5 个都被识别出来、用其他控制点推回，推出来的值和原值差 0.01–0.11 m；水深超过 0.3 m 的面积 1,203 → 1,229 km²，0.31% 的格点相差 0.1 m 以上 |
+
+图 `35_floodmap/floodmap_trial_20261114T15.png`（真实预报）、`floodmap_trial_20240911T18.png`（回放 Francine）。
+
+**还没有的：**
+
+- "从实测学的湿地水位"那一半没有接进来。它在 CRMS 站上的系数当初没有存成文件（只存了算好的水位），而且输入里有站点处的风，实时要改用预报的风。要接进来得重新拟合一次并把系数存下（拟合本身约一分钟），再把风接上。
+- 程序不自己去跑 LSTM 的预报，只读已经跑好的那一次。sv7 上现在只有 4 次存着的预报，最新的是 11 月 14 日。
+- 没有定时。
+- 快视图是 400 m 方块里取最大值画的；`floodmap.nc` 里是 100 m 的。
+
+sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件：`code/floodmap_cycle_v3.py` 是现在用的；第一版图上的字体不对、标题重叠，数字是对的；`floodmap_cycle_v2.py` 是我改字体时把一行改坏了的版本，不能用（`README.txt` 里写明了）。现在共 56 MB。
+
+**这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（56 MB，见第十五节）；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
 
@@ -1899,6 +1931,7 @@ Francine 期间有实测的 177 个 CRMS 湿地站里，周围没有模型、出
 | `35_floodmap/p2m_unseen_storm_error_pattern.png`、`_gauges.csv`、`_regions.csv`，`scripts/p2m/p2m_unseen_storm_error_pattern.py` | 第十八轮第十一节：只用 Ida 训练的映射在 Francine 里逐站错在哪里，和到控制点的距离 |
 | `35_floodmap/p2m_extra_control_points.png`、`_check.csv`、`_nearest_check.csv`、`_regions.csv`、`_relation.csv`，`scripts/p2m/p2m_extra_control_points.py`、`p2m_extra_control_points_score.py` | 第十八轮第十三节：在 Terrebonne 海岸加控制点的试验；Caillou Lake 格点的水位和湿地水深在两场风暴里的关系 |
 | `35_floodmap/p2m_with_observation_fit_marsh.png`、`_summary.csv`、`_gauges.csv`，`scripts/p2m/p2m_with_observation_fit_marsh_fig.py` | 第十八轮第十四节：文章的映射、从实测学的湿地水位、两者拼在一起，Francine 提前 6 小时，对着湿地站 |
+| `scripts/p2m/floodmap_cycle.py`、`floodmap_latest.sh`，`35_floodmap/floodmap_trial_20261114T15.png`、`floodmap_trial_20240911T18.png` | 第十八轮第十五节：从一次 LSTM 预报自动出图的程序（试运行，文章的映射这一半），一次真实预报和一次回放 Francine 的快视图 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
