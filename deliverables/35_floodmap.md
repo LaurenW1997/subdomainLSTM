@@ -2026,6 +2026,35 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 - 最差的是 11 月 30 日 0 点那一次：控制点提前 6 小时 16.6 cm。
 - 图：水深超过 0.3 m 的面积 730–1,060 km²；330 个 CRMS 站里算出有水的占 11–20%（提前 6 小时）。这几天都是低水位，图上的水深没有实测可比。
 
+### 二十、堤防边上的深槽（地形文件的问题）：改用周围陆地的水深（2026-11-30）
+
+模式作者指出：图上堤防边上的深水是地形文件里的深槽造成的，问能不能处理。
+
+**是什么。** 网格的地面高程在堤防边上有很窄的深槽：密西西比河新奥尔良段两岸，紧贴堤防的几排陆地格点地面在 −4 m 以下，最低 −11 m，旁边的陆地是 −1 到 +1 m。数值模式里这些槽永远有深水，映射学它，所以图上沿河有一条深蓝的细线，不管是不是风暴天。
+
+**怎么挑出来**（只用地形，`scripts/p2m/floodmap_trench_cells.py`）：一个陆地格点，地面比周围 500 m 内陆地格点地面的中位数低 1.5 m 以上，并且离某个堤防保护区的边界不超过 500 m。第二个条件是必须的：只用第一个条件，整张网格会挑出 393 km²，其中包括北边丘陵里天然的小河谷，那不是地形文件的毛病；在有图的范围里，只满足第一个条件而不在堤防边上的有 9 km²，它们在图上没有深水。两个条件都满足、而且有图的格点是 **120 km²**（有图的陆地共 20,993 km²）。
+
+**怎么处理**（模式作者定的：用周围的水深）：这样的格点取周围 500 m 内其他陆地格点（不含深槽格点）水深的中位数，每个时刻分别取；`depth` 和 `depth_mapping_model` 都这样处理。其余格点一个都不变。文件里多一个变量 `terrain_trench` 标出这些格点。`floodmap_cycle.py` 加了 `--trench-cells`。
+
+**效果**（提前 6 小时那一张）：
+
+| | 回放 Francine（2024-09-11 18:00 UTC） | 今天（2026-11-30 12:00 UTC，低水位） |
+|---|---|---|
+| 图上最大的水深 | 8.29 → 3.49 m | 4.61 → 2.77 m |
+| 水深超过 2 m 的面积 | 18.8 → 7.2 km² | 2.5 → 0.1 km² |
+| 水深超过 1 m 的面积 | 304 → 274 km² | 45.6 → 32.0 km² |
+| 水深超过 0.3 m 的面积 | 6,924 → 6,878 km² | 571 → 535 km² |
+| 深槽格点上的平均水深 | 0.67 → 0.09 m | 0.32 → 0.01 m |
+| 深槽以外的格点 | 不变（差 0） | 不变（差 0） |
+
+- 湿地站上的分数不受影响（回放 Francine 那一次，178 个站，RMSE 仍是 0.42 m，有水的站仍是 72%）。
+- 有 3 km² 的深槽格点周围没有别的有图的陆地格点，现在不出图。
+- 图 `35_floodmap/floodmap_trial_trench_beside_levee_new_orleans.png`：新奥尔良段的地面高程、处理前、处理后。
+
+**没有处理的另一件事。** 低水位那天图上水深超过 1 m 的格点，处理以后还剩 32 km²，几乎全在堤防保护区里成片的洼地上（比如 Morgan City 一带，地面 −1 到 −2 m）。这不是深槽：地是真的低，数值模式在里面存着水，映射照着画，而且那里也加了 0.35 m（那是补海平面的量，对堤防里面的水没有道理）。平常日子这些地方实际上是抽干的。怎么处理没有定。
+
+sv7 上现在用的是 `code/floodmap_cycle_v8.py` 和 `floodmap_auto_v3.sh`，定时任务表里出图那一行改成了指向它（只改这一行）。`floodmap_cycle_v7.py` 是坏的（我在里面把一个变量名用了两次，写完 `floodmap.nc` 以后就停了）；`trench_cells.npz` 是没有"堤防边上"那个条件的第一版，不用（`README_5.txt` 里写明了）。这一步以前出的图（包括回放打分的 9 次和补跑的 4 次）里深槽还在。
+
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（见第十五到十七节；定时运行以后每 6 小时增加约 40 MB，到 12 月 14 日为止）；模式作者在 sv7 的定时任务表里加了一行（第十七节）；`p2m/marsh_v9/`（13 MB）、`p2m/map_v4/`（20 MB）、`p2m/marsh_v9.log`，`p2m/code_v12/` 里的 `marsh_obs_variants_v8.py`、`marsh_map_v4.py`、`marsh_obs_fit.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
@@ -2065,6 +2094,7 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 | `scripts/p2m/floodmap_auto.sh`，`35_floodmap/floodmap_trial_first_unattended_run_20261130T12.png` | 第十八轮第十七节：定时运行的脚本（跑 LSTM 再出图）；第一次完整运行的快视图 |
 | `scripts/p2m/floodmap_replay_score.py`、`floodmap_backfill.sh`，`35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges.csv` | 第十八轮第十八节：回放 9 个有 CRMS 实测的时刻，图上的水深和实测比；补跑定时开始以前的周期的脚本 |
 | `scripts/p2m/floodmap_control_point_bounds.py`，`35_floodmap/floodmap_trial_backfill_forecast_scores.csv` | 第十八轮第十九节：每个控制点自己的合理范围（改掉 8 m 的界限）；补跑的 4 个周期的水位预报误差 |
+| `scripts/p2m/floodmap_trench_cells.py`，`35_floodmap/floodmap_trial_trench_beside_levee_new_orleans.png` | 第十八轮第二十节：堤防边上的深槽格点怎么挑、怎么处理；新奥尔良段处理前后的图 |
 | `38_floodmap_trial.pptx`（9 页），`38_floodmap_trial/` 里的 5 张图，`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py` | 试运行的幻灯片（2026-11-30）：整条链、水位预报模型、两种映射、各用在哪、Francine 的检验、9 次回放的检验、水位预报的误差、试运行的样子、能说和不能说的 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |

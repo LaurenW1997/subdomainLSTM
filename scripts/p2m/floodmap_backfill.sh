@@ -13,9 +13,9 @@ for C in "$@"; do
   fi
   [ -e $B/forecasts/$D/forecast.csv ] || { echo "$D: no forecast"; continue; }
   if [ ! -e $B/floodmaps/$D/floodmap.nc ]; then
-    timeout 900 $PY $T/code/floodmap_cycle_v6.py --forecast $B/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+    timeout 900 $PY $T/code/floodmap_cycle_v8.py --forecast $B/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
       --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-      --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v4/cells.npz --bounds-table $T/control_point_bounds.csv --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $B/floodmaps 2>&1 | grep -v findfont >> $L
+      --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v4/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $B/floodmaps 2>&1 | grep -v findfont >> $L
   fi
   if [ ! -e $B/verify/$D/verification.json ]; then
     mkdir -p $B/verify/$D && cp -n $B/forecasts/$D/forecast.csv $B/verify/$D/

@@ -24,6 +24,7 @@ import argparse
 import json
 import sys
 import time
+import warnings
 from pathlib import Path
 
 import matplotlib
@@ -110,7 +111,7 @@ def main() -> None:
     ap.add_argument("--marsh-cells", help="cells.npz of marsh_map.py --save-cells"); ap.add_argument("--marsh-min-gauges", type=int, default=40); ap.add_argument("--wind-cache", help="folder for the HRRR wind at the marsh gauges"); ap.add_argument("--wind-module", help="folder with hrrr_wind.py (scripts/operational)")
     ap.add_argument("--replay-gauges", help="file of forecast_inputs.py with the gauges of the marsh fit (default: --replay)"); ap.add_argument("--replay-dataset", help="dataset folder (wind_u.npy, wind_v.npy) for the wind of a replay")
     ap.add_argument("--forecast"); ap.add_argument("--replay"); ap.add_argument("--issue"); ap.add_argument("--add", type=float, default=0.35); ap.add_argument("--noise", type=float, default=0.12)
-    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--bounds-table", help="CSV of floodmap_control_point_bounds.py: the range of every control point from its own record; the range used is the wider of this and --bounds (a river gauge may stand above 8 m in a flood)"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
+    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--trench-cells", help="NPZ of floodmap_trench_cells.py: these cells take the median depth of the land cells around them"); ap.add_argument("--bounds-table", help="CSV of floodmap_control_point_bounds.py: the range of every control point from its own record; the range used is the wider of this and --bounds (a river gauge may stand above 8 m in a flood)"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
     a = ap.parse_args(); assert bool(a.forecast) != bool(a.replay and a.issue), "give --forecast, or --replay with --issue"; t00 = time.time(); assert bool(a.marsh_model) == bool(a.marsh_cells), "--marsh-model and --marsh-cells go together"
     assert not a.marsh_model or a.replay_dataset or (a.wind_cache and a.wind_module), "the marsh half needs the wind: --wind-cache and --wind-module, or --replay-dataset"
     sums = Path(a.sums); c = pd.read_csv(sums / "controls_used.csv", dtype={"station_id": str}); P = len(c); used = c.used.to_numpy(bool); xref = np.load(sums / "xref.npy"); keys = [(r.source, r.station_id) for r in c.itertuples()]
@@ -155,6 +156,15 @@ def main() -> None:
             for k in np.where(mm["fitted"])[0]:
                 rows_m.append({"lead_h": L, "valid_utc": cycle + pd.Timedelta(hours=L), "site": mm["site"][k], "lat": mm["lat"][k], "lon": mm["lon"][k], "level_m": lv[L, k], "marsh_surface_m": mm["marsh_surface"][k], "depth_on_the_marsh_m": max(lv[L, k] - mm["marsh_surface"][k], 0) if np.isfinite(lv[L, k]) else np.nan})
         pd.DataFrame(rows_m).to_csv(out / "marsh_sites.csv", index=False); print(f"marsh half: gauges with a value per lead {n_gauges.tolist()} of {n_all}; made for leads {[L for L in LEADS if marsh_made[L]]}; {len(cj) * cell_km2:.0f} km2", flush=True)
+    trench = np.zeros((NY, NX), bool); n_trench = 0
+    if a.trench_cells:                                                    # a cell in a trench of the terrain takes the depth of the land around it
+        tz = np.load(a.trench_cells); tj, ti = tz["jj"], tz["ii"]; R = int(tz["radius_cells"]); trench[tj, ti] = True; keep = np.isfinite(G).any(0)[tj, ti]; tj, ti = tj[keep], ti[keep]; n_trench = int(len(tj))
+        oj, oi = np.meshgrid(np.arange(-R, R + 1), np.arange(-R, R + 1), indexing="ij"); NJ = np.clip(tj[:, None] + oj.ravel()[None, :], 0, NY - 1); NI = np.clip(ti[:, None] + oi.ravel()[None, :], 0, NX - 1); other = ~trench[NJ, NI]
+        for F in [G] + ([Gm] if a.marsh_model else []):
+            for L in LEADS:
+                with np.errstate(all="ignore"), warnings.catch_warnings():
+                    warnings.simplefilter("ignore"); F[L, tj, ti] = np.where(np.isfinite(F[L, tj, ti]), np.nanmedian(np.where(other, F[L][NJ, NI], np.nan), 1), np.nan)
+        trench[:] = False; trench[tj, ti] = True
     areas = {int(L): {f"above_{t}_m_km2": float((G[L] > t).sum() * cell_km2) if (made[L] or marsh_made[L]) else None for t in THR} for L in LEADS}
 
     o = netCDF4.Dataset(out / "floodmap.nc", "w", format="NETCDF4"); o.createDimension("lead", 7); o.createDimension("lat", NY); o.createDimension("lon", NX)
@@ -164,6 +174,8 @@ def main() -> None:
         v = o.createVariable(name, "f8", (name,)); v.units = u; v[:] = arr
     d = o.createVariable("depth", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); d.units = "m"; d.long_name = "water depth above the ground of the grid, land cells with a mapping model; missing elsewhere and where no map could be made"
     d[:] = G
+    if a.trench_cells:
+        tv = o.createVariable("terrain_trench", "i1", ("lat", "lon"), zlib=True, complevel=4, chunksizes=(335, 551)); tv.long_name = "1 = cell in a narrow trench of the terrain file (beside a levee): its depth is the median depth of the land cells around it"; tv[:] = trench.astype(np.int8); o.trench_cells = str(a.trench_cells)
     if a.marsh_model:
         d.long_name = "water depth above the ground of the grid: near the marsh gauges and outside the leveed areas from the water level fitted on observations, elsewhere from the mapping model (land cells with a model); missing where neither gives a depth"
         d2 = o.createVariable("depth_mapping_model", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); d2.units = "m"; d2.long_name = "the depth of the mapping model alone, also where the marsh level is used"; d2[:] = Gm
@@ -175,7 +187,7 @@ def main() -> None:
     warn += [f"lead {L} h: only {int(npts[L])} of {int(used.sum())} control points have a value" for L in LEADS if npts[L] < a.warn_points] + [f"lead {L} h: no map (fewer than {a.min_points} control points)" for L in LEADS if not made[L]]
     warn += [f"{r.name}: level {r.level_navd88_m:.2f} m outside {r.lower_bound_navd88_m:.1f} to {r.upper_bound_navd88_m:.1f} m at lead {r.lead_h} h, not used" for r in I[I.outside_bounds].itertuples()]
     S = {"forecast_time_utc": str(cycle), "trial_product": True, "added_to_the_inputs_m": a.add, "control_points_used": int(used.sum()), "control_points_with_a_value_per_lead": {int(k): int(v_) for k, v_ in npts.items()},
-         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
+         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "cells_in_a_trench_of_the_terrain_given_the_depth_around_km2": float(n_trench * cell_km2), "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
 
     plt.rcParams.update({"font.family": ["Times New Roman", "Nimbus Roman", "STIXGeneral"], "font.size": 10.5, "mathtext.fontset": "stix"}); st = 4; ny, nx = NY // st, NX // st; blk = lambda q, fn: fn(fn(q[:ny * st, :nx * st].reshape(ny, st, nx, st), 3), 1)
     water = blk((~land).astype(np.float32), np.mean) >= 0.5; ext = [lon[0], lon[nx * st - 1], lat[0], lat[ny * st - 1]]; dcm = ListedColormap(DEPTH); dn = BoundaryNorm(DEPTH_B, dcm.N); bcm = ListedColormap([DRY, WATER]); cols = [1, 3, 6]
