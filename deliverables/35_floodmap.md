@@ -1996,7 +1996,35 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 4. **提前量几乎不影响**平常日子的误差（提前 0 到 6 小时都是 0.1–0.2 m）；只有 Francine 登陆前那一次随提前量变大（0.21 → 0.42 m）。
 5. 站自己的拟合放在实测的湿地面上（站上能做到的最好情况）是 0.02–0.12 m，Francine 时 0.21–0.36 m。它和图之间的差是网格的地面和从别的站推水位造成的。
 
-**回放时发现的一个毛病，还没有改：** 防坏数据的界限对所有控制点都是 −3 到 8 m。密西西比河在 Baton Rouge 涨大水时水位会超过 8 m（2024 年 6 月、2025 年 7 月的两次回放里就是），程序把它当成坏数据去掉，改用别的站推。现在是枯水期（Baton Rouge 约 2 m），这两周的试运行不受影响；在下一个汛期之前要改成按每个站自己的历史范围来判断。
+**回放时发现的一个毛病，还没有改：** 防坏数据的界限对所有控制点都是 −3 到 8 m。密西西比河在 Baton Rouge 涨大水时水位会超过 8 m（2024 年 6 月、2025 年 7 月的两次回放里就是），程序把它当成坏数据去掉，改用别的站推。现在是枯水期（Baton Rouge 约 2 m），这两周的试运行不受影响；在下一个汛期之前要改成按每个站自己的历史范围来判断。（当天改了，见第十九节。）
+
+### 十九、改掉"8 m"的毛病；补跑定时开始以前的 4 个周期（2026-11-30）
+
+**改法。** `scripts/p2m/floodmap_control_point_bounds.py` 用数据集里每个控制点自己的逐小时实测（2010 年以来，换到 NAVD88）算出它的范围：最低值减 1 m 到最高值加 2 m，存成 `floodmap_trial/control_point_bounds.csv`。`floodmap_cycle.py` 加了 `--bounds-table`：一个控制点的水位只有落在"−3 到 8 m"和"它自己的范围"两者中较宽的那个之外，才算坏数据。这样只放宽、不收紧：Baton Rouge 的上限从 8 m 变成 15.8 m（历史最高 13.84 m），其余 35 个控制点的范围都在 −3 到 8 m 以内，照旧。
+
+**检验：**
+
+| 检验 | 结果 |
+|---|---|
+| 回放 2024-06-20（Baton Rouge 8.92 m） | 之前被去掉、用别的站推成 5.47（映射的输入值）；现在用它自己的值 6.60，没有警告。图上有 169 km² 的格点变了 0.05 m 以上，水深超过 0.3 m 的面积 7,481 → 7,465 km² |
+| 今天 12:00 UTC 的预报 | 7 个时刻的图和改之前完全相同（差 0） |
+
+定时运行已改用新版：sv7 上是 `code/floodmap_cycle_v6.py` 和 `floodmap_auto_v2.sh`，定时任务表里出图那一行改成了指向 `floodmap_auto_v2.sh`（只改了这一行，改之前的内容在 `crontab_before_auto_v2_20261130.txt`）。`floodmap_cycle_v5.py` 是我改的时候漏了一个分号的版本，启动不了，没有被任何脚本用到（`README_4.txt` 里写明了）。回放打分那 9 次（第十八节）是用改之前的程序做的，其中 2024-06-20 和 2025-07-15 两次 Baton Rouge 被去掉了；影响限于河边的格点，湿地站上的分数不受影响，没有重做。
+
+**补跑的 4 个周期**（定时开始以前的：11 月 29 日 12、18 点，30 日 0、6 点 UTC；脚本 `scripts/p2m/floodmap_backfill.sh`，结果单独放在 `floodmap_trial/backfill/`，165 MB）。这是事后跑的，各站的实测是齐的，实时运行时有的站还没报上来，所以成绩会比实时略好。每个周期 4 分钟左右，都出了 7 个时刻的图，没有警告。
+
+水位预报的 RMSE（4 个周期的平均，括号里是最小到最大；表 `35_floodmap/floodmap_trial_backfill_forecast_scores.csv`）：
+
+| 提前量 | 全部有预报的站（约 416 个） | 30 个控制点 | 湿地这一半的 146 个站 |
+|---|---|---|---|
+| 1 小时 | 1.5 cm（1.2–1.7） | 2.7 cm（1.7–3.4） | 1.8 cm（1.3–2.1） |
+| 2 小时 | 2.5 cm（2.4–2.7） | 4.3 cm（2.2–5.9） | 3.3 cm（3.0–3.6） |
+| 3 小时 | 3.5 cm（3.0–3.9） | 5.4 cm（2.7–9.4） | 4.7 cm（3.8–5.4） |
+| 6 小时 | 7.6 cm（4.9–9.1） | 9.8 cm（6.1–16.6） | 8.9 cm（5.9–12.9） |
+
+- 控制点上预报偏低，随提前量变大：提前 1 小时平均 −0.5 cm，6 小时 −3.9 cm。湿地这一半的输入站没有偏（±0.2 cm 以内）。
+- 最差的是 11 月 30 日 0 点那一次：控制点提前 6 小时 16.6 cm。
+- 图：水深超过 0.3 m 的面积 730–1,060 km²；330 个 CRMS 站里算出有水的占 11–20%（提前 6 小时）。这几天都是低水位，图上的水深没有实测可比。
 
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（见第十五到十七节；定时运行以后每 6 小时增加约 40 MB，到 12 月 14 日为止）；模式作者在 sv7 的定时任务表里加了一行（第十七节）；`p2m/marsh_v9/`（13 MB）、`p2m/map_v4/`（20 MB）、`p2m/marsh_v9.log`，`p2m/code_v12/` 里的 `marsh_obs_variants_v8.py`、`marsh_map_v4.py`、`marsh_obs_fit.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
@@ -2036,6 +2064,7 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 | `35_floodmap/floodmap_trial_with_marsh_20261114T15.png`、`floodmap_trial_with_marsh_20240911T18.png`；`scripts/p2m/marsh_obs_variants.py`（`--save-model`）、`marsh_map.py`（`--save-cells`） | 第十八轮第十六节：湿地这一半接进出图程序以后的快视图；存系数和存格点的选项 |
 | `scripts/p2m/floodmap_auto.sh`，`35_floodmap/floodmap_trial_first_unattended_run_20261130T12.png` | 第十八轮第十七节：定时运行的脚本（跑 LSTM 再出图）；第一次完整运行的快视图 |
 | `scripts/p2m/floodmap_replay_score.py`、`floodmap_backfill.sh`，`35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges.csv` | 第十八轮第十八节：回放 9 个有 CRMS 实测的时刻，图上的水深和实测比；补跑定时开始以前的周期的脚本 |
+| `scripts/p2m/floodmap_control_point_bounds.py`，`35_floodmap/floodmap_trial_backfill_forecast_scores.csv` | 第十八轮第十九节：每个控制点自己的合理范围（改掉 8 m 的界限）；补跑的 4 个周期的水位预报误差 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |

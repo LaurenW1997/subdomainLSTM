@@ -110,7 +110,7 @@ def main() -> None:
     ap.add_argument("--marsh-cells", help="cells.npz of marsh_map.py --save-cells"); ap.add_argument("--marsh-min-gauges", type=int, default=40); ap.add_argument("--wind-cache", help="folder for the HRRR wind at the marsh gauges"); ap.add_argument("--wind-module", help="folder with hrrr_wind.py (scripts/operational)")
     ap.add_argument("--replay-gauges", help="file of forecast_inputs.py with the gauges of the marsh fit (default: --replay)"); ap.add_argument("--replay-dataset", help="dataset folder (wind_u.npy, wind_v.npy) for the wind of a replay")
     ap.add_argument("--forecast"); ap.add_argument("--replay"); ap.add_argument("--issue"); ap.add_argument("--add", type=float, default=0.35); ap.add_argument("--noise", type=float, default=0.12)
-    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
+    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--bounds-table", help="CSV of floodmap_control_point_bounds.py: the range of every control point from its own record; the range used is the wider of this and --bounds (a river gauge may stand above 8 m in a flood)"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
     a = ap.parse_args(); assert bool(a.forecast) != bool(a.replay and a.issue), "give --forecast, or --replay with --issue"; t00 = time.time(); assert bool(a.marsh_model) == bool(a.marsh_cells), "--marsh-model and --marsh-cells go together"
     assert not a.marsh_model or a.replay_dataset or (a.wind_cache and a.wind_module), "the marsh half needs the wind: --wind-cache and --wind-module, or --replay-dataset"
     sums = Path(a.sums); c = pd.read_csv(sums / "controls_used.csv", dtype={"station_id": str}); P = len(c); used = c.used.to_numpy(bool); xref = np.load(sums / "xref.npy"); keys = [(r.source, r.station_id) for r in c.itertuples()]
@@ -122,7 +122,11 @@ def main() -> None:
     xm = Sx / n; C = Sxx - n * np.outer(xm, xm); lam = n * a.noise ** 2
 
     lev, status, cycle = read_forecast(a, keys, a.replay); tag = cycle.strftime("%Y%m%dT%H"); out = Path(a.out) / tag; assert not (out / "floodmap.nc").exists(), f"{out} holds a map already"; out.mkdir(parents=True, exist_ok=True)
-    nav = lev + np.array([add.get(k, 0.0) for k in keys])[None, :]; bad = np.isfinite(nav) & ((nav < a.bounds[0]) | (nav > a.bounds[1])); ok_st = np.array([s == "ok" for s in status])
+    lo, hi = np.full(P, a.bounds[0]), np.full(P, a.bounds[1])
+    if a.bounds_table:
+        bt = pd.read_csv(a.bounds_table, dtype={"station_id": str}); bl = {(r.source, r.station_id): (r.lower_bound_navd88_m, r.upper_bound_navd88_m) for r in bt.itertuples()}
+        lo = np.array([min(lo[n_], bl[k][0]) if k in bl else lo[n_] for n_, k in enumerate(keys)]); hi = np.array([max(hi[n_], bl[k][1]) if k in bl else hi[n_] for n_, k in enumerate(keys)])
+    nav = lev + np.array([add.get(k, 0.0) for k in keys])[None, :]; bad = np.isfinite(nav) & ((nav < lo[None, :]) | (nav > hi[None, :])); ok_st = np.array([s == "ok" for s in status])
     x = nav + off[None, :] - xref[None, :]; x[:, ~ok_st] = np.nan; x[bad] = np.nan; x[:, ~used] = np.nan; rows = []; X = np.full((7, P), np.nan); made = np.zeros(7, bool)
     for L in LEADS:
         have = np.isfinite(x[L]) & used; xf = x[L].copy()
@@ -132,7 +136,7 @@ def main() -> None:
             xf[~used] = xm[~used]; X[L] = xf; X[L, used] += a.add; made[L] = True
         for s in np.where(used)[0]:
             rows.append({"lead_h": L, "valid_utc": cycle + pd.Timedelta(hours=L), "source": keys[s][0], "station_id": keys[s][1], "name": c.name[s], "lat": c.lat[s], "lon": c.lon[s], "status_in_the_forecast": status[s],
-                         "level_station_datum_m": lev[L, s], "level_navd88_m": nav[L, s], "outside_bounds": bool(bad[L, s]), "filled_from_the_other_control_points": bool(made[L] and not have[s]),
+                         "level_station_datum_m": lev[L, s], "level_navd88_m": nav[L, s], "lower_bound_navd88_m": lo[s], "upper_bound_navd88_m": hi[s], "outside_bounds": bool(bad[L, s]), "filled_from_the_other_control_points": bool(made[L] and not have[s]),
                          "input_of_the_mapping_model_m": X[L, s] if made[L] else np.nan, "input_minus_training_mean_m": (X[L, s] - a.add - xm[s]) if made[L] else np.nan})
     I = pd.DataFrame(rows); I.to_csv(out / "inputs.csv", index=False); npts = I.groupby("lead_h").apply(lambda g: int((~g.filled_from_the_other_control_points & g.level_navd88_m.notna() & ~g.outside_bounds & (g.status_in_the_forecast == "ok")).sum()))
     print(f"cycle {cycle}: control points with a value per lead {npts.to_dict()} of {int(used.sum())}; maps made for leads {[L for L in LEADS if made[L]]}", flush=True)
@@ -169,7 +173,7 @@ def main() -> None:
     o.title = "Flood map from the water-level forecast, Louisiana100m grid - trial product, not for operational use"; o.forecast_time_utc = str(cycle); o.source = ("replay of " + str(a.replay)) if a.replay else str(a.forecast); o.mapping_model = str(a.model); o.added_to_the_inputs_m = a.add
     o.limits = "checked against observations on the marsh only; too low where the surge is highest; land that floods by rainfall is not checked"; o.control_points_with_a_value = json.dumps({int(k): int(v_) for k, v_ in npts.items()}); o.close()
     warn += [f"lead {L} h: only {int(npts[L])} of {int(used.sum())} control points have a value" for L in LEADS if npts[L] < a.warn_points] + [f"lead {L} h: no map (fewer than {a.min_points} control points)" for L in LEADS if not made[L]]
-    warn += [f"{r.name}: level outside {a.bounds} m at lead {r.lead_h} h, not used" for r in I[I.outside_bounds].itertuples()]
+    warn += [f"{r.name}: level {r.level_navd88_m:.2f} m outside {r.lower_bound_navd88_m:.1f} to {r.upper_bound_navd88_m:.1f} m at lead {r.lead_h} h, not used" for r in I[I.outside_bounds].itertuples()]
     S = {"forecast_time_utc": str(cycle), "trial_product": True, "added_to_the_inputs_m": a.add, "control_points_used": int(used.sum()), "control_points_with_a_value_per_lead": {int(k): int(v_) for k, v_ in npts.items()},
          "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
 
