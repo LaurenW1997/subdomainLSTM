@@ -2296,6 +2296,33 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 
 **前面 9 个周期用新地面重出图（2026-12-01，模式作者问修了地形以后前面的周期是什么样）。** 11 月 29 日 12 UTC 到 12 月 1 日 12 UTC 的 9 个预报时刻（4 个补跑的、5 个定时或手动的），水位预报用存下的，只把出图那一步用新地面重跑（`scripts/p2m/floodmap_remap.sh`，输出 sv7 `floodmap_trial/earlier_cycles_ground_from_survey/`，约 115 MB；原来的图没有动）。9 个都正常结束，警告和原来一样（只有 12 月 1 日 06 UTC 那一条）；湿地站的水位和原来相同（最大差 0.02 m）；湿地那一半以外的图不变（差别不到 1 km²，来自较早几次用的是旧版程序）。这几天都是低水位，提前 6 小时，湿地那一半 11,910 km² 里：深于 0.1 m 的面积原来 12–523 km²，现在 348–692 km²（占 3–6%）；深于 0.3 m 的原来 0–5 km²，现在 17–39 km²；深于 0.5 m 的两者都不到 1 km²。也就是低水位时湿地上多出几百平方公里 0.1–0.3 m 的浅水，更深的没有。**这几天的水深没法验证**（湿地站不是实时的）；能验证的低水位回放里，实测有水的站占 10–20%，新地面的图 8–14%，原来 0–13%，方向是对的。新地面下不同提前量给出的面积也更一致。表 `35_floodmap/floodmap_trial_earlier_cycles_ground_from_survey.csv`（提前 1、3、6 小时），图 `floodmap_trial_earlier_cycles_marsh_area.png`、`floodmap_trial_earlier_cycles_map_20261201T00.png`（`scripts/p2m/floodmap_earlier_cycles_fig.py`）。服务器上新加：`floodmap_trial/floodmap_remap.sh`、`earlier_cycles_ground_from_survey/` 和它的 `.log`。
 
+**再加 13 个能验证的时刻（2026-12-01，模式作者说再找几个能验证的周期看看）。** 为了不是我挑的，按规则选（`scripts/p2m/floodmap_replay_times.py`）：2024–2025 年里每天取湿地站平均实测水深最高的那个小时（至少 150 个站有读数，共 719 天；中位数 0.10 m，第 85 百分位 0.21 m，最高 0.57 m），避开已回放过的时刻前后 5 天，选水位最高的 5 天、最接近第 85 百分位的 4 天（每半年一个）、最接近中位数的 4 天（每半年一个）；发预报的时刻取那个小时之前 6 小时。用现在的产品跑（`scripts/p2m/floodmap_replays_at.sh`，输出 sv7 `floodmap_trial/replay_verified_more_times/`，约 170 MB），13 个都正常结束、没有警告。提前 6 小时，图上的水深对实测水深：
+
+| 发预报的时刻（UTC） | 哪一类 | 湿地站 | 实测有水的站 | 网格地面：RMSE / 图上有水 | 新地面，站与站之间：RMSE / 图上有水 | 新地面，站上（现在的产品）：RMSE |
+|---|---|---|---|---|---|---|
+| 2024-04-10 12:00 | 水位最高 | 187 | 97% | 0.29 m / 69% | 0.29 m / 78% | 0.28 m |
+| 2024-11-05 03:00 | 水位最高 | 177 | 98% | 0.22 m / 84% | 0.18 m / 94% | 0.16 m |
+| 2024-11-19 04:00 | 水位最高 | 173 | 98% | 0.20 m / 87% | 0.15 m / 95% | 0.12 m |
+| 2025-04-05 21:00 | 水位最高 | 176 | 97% | 0.21 m / 85% | 0.17 m / 93% | 0.15 m |
+| 2025-10-06 03:00 | 水位最高 | 174 | 91% | 0.18 m / 77% | 0.16 m / 90% | 0.13 m |
+| 2024-05-17 11:00 | 偏高 | 185 | 91% | 0.17 m / 74% | 0.14 m / 87% | 0.10 m |
+| 2024-10-05 03:00 | 偏高 | 177 | 77% | 0.18 m / 64% | 0.15 m / 77% | 0.11 m |
+| 2025-06-13 11:00 | 偏高 | 171 | 80% | 0.16 m / 60% | 0.14 m / 80% | 0.11 m |
+| 2025-10-25 03:00 | 偏高 | 177 | 86% | 0.17 m / 57% | 0.15 m / 73% | 0.12 m |
+| 2024-01-28 09:00 | 平常 | 157 | 31% | 0.13 m / 23% | 0.11 m / 28% | 0.08 m |
+| 2024-08-28 05:00 | 平常 | 173 | 47% | 0.13 m / 42% | 0.11 m / 52% | 0.08 m |
+| 2025-06-07 05:00 | 平常 | 173 | 53% | 0.13 m / 35% | 0.11 m / 41% | 0.09 m |
+| 2025-09-22 17:00 | 平常 | 175 | 60% | 0.14 m / 53% | 0.12 m / 64% | 0.09 m |
+
+"站与站之间"仍然是每个站只用别的站校正地面（`marsh_ground_correction.py` 对这批回放再算一遍）。读出来的：
+
+1. **新地面在 13 个里 12 个更好，1 个持平，没有变差的。** 平均 RMSE 0.18 → 0.15 m（站上 0.12 m）。平常的日子 0.13–0.14 → 0.11–0.12 m，偏高的 0.16–0.18 → 0.14–0.15 m，最高的 0.18–0.29 → 0.15–0.29 m。
+2. **偏干基本没了。** 图上有水的站，网格地面比实测低 5–29 个百分点，新地面多数在几个百分点以内。
+3. **持平的那一个（2024-04-10 12 UTC）是水位预报的问题，不是地面。** 那 6 小时里湿地实测水深的中位数从 0.21 m 涨到 0.39 m，预报只从 0.14 m 到 0.19 m；误差随提前量变大（当时 0.14 m，提前 1、3、6 小时 0.16、0.20、0.28 m），和 Francine 登陆前那一次是同一种情况：水涨得快时 6 小时的水位预报跟不上。
+4. 加上前面 9 个，能验证的回放一共 22 个，图 `35_floodmap/floodmap_trial_all_replays_ground.png`（`scripts/p2m/floodmap_replays_ground_fig.py`）。
+
+表 `35_floodmap/floodmap_trial_more_replay_times.csv`（选出的时刻）、`floodmap_trial_more_replays_depth_against_marsh_gauges.csv`（产品在站上的分数，提前 0、1、3、6 小时）、`floodmap_trial_more_replays_ground_between_the_gauges.csv`（各种地面）。服务器上新加：`floodmap_trial/code/floodmap_replay_times.py`、`floodmap_replays_at.sh`、`more_replay_times.csv`、`replay_verified_more_times/` 和它的 `.log`。
+
 **这一节动过的服务器文件**：sv7 新目录 `p2m/map_v5/`，`p2m/code_v13/marsh_ground_cells.py`，`floodmap_trial/` 里的新文件 `floodmap_auto_v6.sh`、`floodmap_replays.sh`、`README_7.txt`、`crontab_before_auto_v6_20261201.txt`，新目录 `replay_verified_v10_ground_from_survey/`（约 120 MB）和它的 `.log`、`check_ground_from_survey/`（约 13 MB）；模式作者的定时任务表改了一行（`crontab` 命令自己把旧表另存到了 `~/.cache/crontab/crontab.bak`，会盖掉它上一次存的那份）。另外：sv7 `p2m/code_v13/` 里加了 `marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_v2.py`，新目录 `p2m/marsh_ground_v1/`、`p2m/marsh_ground_correction_v1/`、`p2m/marsh_ground_correction_v2/`（各不到 1 MB）和它们的 `.log`。没有删除或覆盖任何文件；试运行的程序和定时任务没有动。
 
 
