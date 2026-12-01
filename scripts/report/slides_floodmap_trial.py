@@ -151,7 +151,7 @@ def main() -> None:
     yb = table(sl, 1.75, cols, head, rows, size=13, step=0.34)
     text(sl, 0.5, yb + 0.2, 12.3, 1.9, [
         "-  At the gauges the map now stands on the gauge's own surveyed surface, which flatters it. Between the gauges (every gauge corrected from the others): 0.05 to 0.18 m on ordinary and high-water days, 0.40 m four hours before the landfall of Francine.",
-        "-  The map is no longer too dry: at high water 92 to 97% of the gauges have water on the map (96 to 98% observed); 82 to 85% with the ground of the grid.",
+        "-  The map is no longer too dry: at high water 94 to 97% of the gauges have water on the map (96 to 98% observed); 82 to 85% with the ground of the grid.",
         "-  On low-water days the marsh is mostly dry, in the observations and on the map; the mapping model alone puts water on 22 to 72% of the gauges.",
     ], size=BODY)
 
@@ -165,7 +165,7 @@ def main() -> None:
     yb = table(sl, 1.75, cols, head, rows, size=12.5, step=0.3)
     text(sl, 0.5, yb + 0.15, 12.3, 1.4, [
         f"-  Between the gauges the corrected ground is better than the ground of the grid in {int((mb < mo - 0.005).sum())} of the 13, equal in {int(((mb - mo).abs() <= 0.005).sum())}, worse in {int((mb > mo + 0.005).sum())}: mean RMSE {mo.mean():.2f} to {mb.mean():.2f} m.",
-        "-  The one that does not improve (10 April 2024) is the water-level forecast: in those six hours the depth on the marsh rose from 0.21 to 0.39 m, the forecast from 0.14 to 0.19 m.",
+        "-  The largest of the 13 (10 April 2024, 0.24 m) is the water-level forecast: in those six hours the depth on the marsh rose from 0.21 to 0.39 m (median of the gauges), on the map from 0.20 to 0.24 m. The map of the forecast time itself is right to 0.09 m.",
     ], size=BODY)
 
     # ---- all replays in one figure
@@ -173,7 +173,7 @@ def main() -> None:
     yb = picture(sl, S / "floodmap_trial_all_replays_ground.png", 0.5, 0.95, 12.3, 4.6)
     text(sl, 0.5, yb + 0.15, 12.3, 1.6, [
         "-  On 19 of the 22 the RMSE of the depth between the gauges is 0.05 to 0.18 m.",
-        "-  The three above are times when the water rose fast: Francine before and after landfall (0.40 and 0.25 m) and 10 April 2024 (0.29 m). There the 6 h water-level forecast lags, and the ground makes little difference.",
+        "-  The three above are times when the water rose fast: Francine before and after landfall (0.40 and 0.25 m) and 10 April 2024 (0.24 m). There the 6 h water-level forecast lags, and the ground makes little difference.",
     ], size=BODY)
 
     # ---- storms of the training years, each left out of the fit
@@ -245,7 +245,7 @@ def main() -> None:
     text(sl, 6.95, 1.6, 5.9, 5.3, [
         "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.6 m in six of the seven storms left out of the fit. More inputs and a second, upper map remove a part of it only.",
         "",
-        "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.3 to 0.4 m.",
+        "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.24 to 0.40 m.",
         "",
         "-  Only the marsh has observations. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
         "",

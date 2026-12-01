@@ -10,6 +10,12 @@ grid and the surveyed marsh surface at those gauges (weighted means):
   surface between the surveyed gauges             M                       (the grid not used)
   surveyed surface where the grid is marsh-like   M where |g - M| <= --marsh-like m, g elsewhere (ridges, banks and other ground
                                                   that is clearly not marsh keep the ground of the grid)
+  the same without a step at the limit            g + k (M - g), k = 1 where |g - M| <= LO, falling to 0 at HI: between LO and HI
+                                                  the ground passes from the surface to the grid, so two cells that are alike in
+                                                  the grid stay alike. Optionally k also falls to 0 from D0 to D1 km from the
+                                                  nearest gauge, so the ground is the grid's at the outer edge of the marsh half.
+For these and the ground of the grid, on all cells as the product would make them (a gauge corrects its own cells too): the
+steps of the ground between neighbouring cells, and how much the ground changes at the outer edge of the marsh half (steps.csv).
 The test never lets a gauge correct itself: the cells around a gauge are corrected from the other gauges only, and scored at
 that gauge. So the scores say what the correction does between the gauges, which is where the map is used. For comparison the
 depth on the gauge's own surveyed surface (what a perfect ground would give). Gauges whose grid ground is more than --wall m
@@ -17,9 +23,10 @@ off the survey (a levee crest in the grid) are not used as a source.
 Scored: the ten storms (nine left out of the fit in turn and Francine, observed inputs; levels of marsh_left_out_storms.py
 --save-levels), the most likely depth and the depth that could be reached (marsh_upper_estimate.py, margin from the other
 storms); and the replayed forecast times of the product (forecast inputs), 6 h ahead.
-Input : --levels NPZ, --cells cells.npz, --grid a floodmap.nc of the product, --replays DIR, --dataset DIR
-Output: --out DIR: storms.csv, replays.csv, summary.txt
-Usage : python marsh_ground_correction.py --levels FILE --cells FILE --grid FILE --replays DIR --dataset DIR --out DIR
+Input : --levels NPZ, --cells cells.npz (with the ground of the grid), --grid a floodmap.nc of the product, --replays DIR [DIR ...], --dataset DIR,
+        --in-use cells.npz of marsh_ground_cells.py (optional: checks that the ground made here for all cells is the one in use)
+Output: --out DIR: storms.csv, replays.csv, steps.csv, summary.txt
+Usage : python marsh_ground_correction.py --levels FILE --cells FILE --grid FILE --replays DIR [DIR ...] --dataset DIR --out DIR
 """
 from __future__ import annotations
 
@@ -35,13 +42,25 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from marsh_upper_estimate import margin_table  # noqa: E402
 
-WAYS = {"ground of the grid (as in use)": None, "shifted by the difference at the gauges around": 1.0, "half of the detail of the grid": 0.5, "surface between the surveyed gauges around": 0.0, "surveyed surface where the grid is within reach of it, the grid elsewhere": "cap", "the gauge's own surveyed surface (perfect ground)": "own"}
+WAYS = {"ground of the grid (as in use)": None, "shifted by the difference at the gauges around": 1.0, "half of the detail of the grid": 0.5, "surface between the surveyed gauges around": 0.0, "surveyed surface where the grid is within reach of it, the grid elsewhere": "cap",
+        "surveyed surface within 0.4 m of it, passing to the grid by 0.6 m": ("pass", 0.4, 0.6, None), "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m": ("pass", 0.3, 0.7, None),
+        "surveyed surface within 0.2 m of it, passing to the grid by 0.8 m": ("pass", 0.2, 0.8, None), "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m and from 8 to 10 km from the nearest gauge": ("pass", 0.3, 0.7, (8.0, 10.0)),
+        "the gauge's own surveyed surface (perfect ground)": "own"}
+
+
+def passing(g, M, has, lo, hi, far=None, d=None):
+    """Ground that is the surface M where the grid g is within lo of it and the grid from hi on; optionally the grid from far[1] km from the nearest gauge on."""
+    k = np.clip((hi - np.abs(g - M)) / (hi - lo), 0, 1)
+    if far is not None:
+        k = k * np.clip((far[1] - d) / (far[1] - far[0]), 0, 1)
+    return np.where(has, g + k * (M - g), g)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    for k in ("levels", "cells", "grid", "replays", "dataset", "out"):
+    for k in ("levels", "cells", "grid", "dataset", "out"):
         ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--replays", nargs="+", required=True); ap.add_argument("--in-use", default=None)
     ap.add_argument("--radius", type=int, default=3); ap.add_argument("--wall", type=float, default=1.0); ap.add_argument("--wet", type=float, default=0.05); ap.add_argument("--core", type=float, default=1.2); ap.add_argument("--min-hours", type=float, default=0.6)
     ap.add_argument("--quantile", type=float, default=0.9); ap.add_argument("--marsh-like", type=float, default=0.5, help="a cell counts as marsh if the ground of the grid is within this of the surface between the surveyed gauges (m)"); a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); assert not (out / "summary.txt").exists(), f"{out} has results already"; t00 = time.time()
     z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"].astype(np.float64); norm = z["normal_level"]; lat, lon = z["lat"], z["lon"]
@@ -53,6 +72,7 @@ def main() -> None:
     G = np.array([np.median(gr[c]) if len(c) else np.nan for c in cells]); src = ok & np.isfinite(G) & np.isfinite(surf) & (np.abs(G - surf) <= a.wall)                    # gauges that may correct others
     lines = [f"{int(np.isfinite(G).sum())} gauges with map cells; {int(src.sum())} of them a source of the correction (grid ground within {a.wall} m of the survey)"]
 
+    dkm = lambda c: np.hypot((glat[cj[c]][:, None] - lat[nb[c]]) * 111.19, (glon[ci[c]][:, None] - lon[nb[c]]) * 111.19 * np.cos(np.radians(glat[cj[c]]))[:, None])      # [cells, neighbours] km from the cell to its nearest gauges
     ground = {}                                                           # per way and gauge: the ground of its cells, corrected from the other gauges
     for way, beta in WAYS.items():
         for s, c in enumerate(cells):
@@ -62,13 +82,41 @@ def main() -> None:
                 ground[(way, s)] = gr[c]; continue
             if beta == "own":
                 ground[(way, s)] = np.full(len(c), surf[s]); continue
-            w = wt[c] * (src[nb[c]] & (nb[c] != s)); tot = w.sum(1); has = tot > 0; w = w / np.where(has, tot, 1)[:, None]
+            oth = src[nb[c]] & (nb[c] != s); w = wt[c] * oth; tot = w.sum(1); has = tot > 0; w = w / np.where(has, tot, 1)[:, None]
             Gn = (w * np.nan_to_num(G[nb[c]])).sum(1); Mn = (w * np.nan_to_num(surf[nb[c]])).sum(1)
-            ground[(way, s)] = np.where(has & (np.abs(gr[c] - Mn) <= a.marsh_like), Mn, gr[c]) if beta == "cap" else np.where(has, Mn + beta * (gr[c] - Gn), gr[c])
+            if isinstance(beta, tuple):
+                ground[(way, s)] = passing(gr[c], Mn, has, beta[1], beta[2], beta[3], np.where(oth, dkm(c), np.inf).min(1)); continue
+            ground[(way, s)] =np.where(has & (np.abs(gr[c] - Mn) <= a.marsh_like), Mn, gr[c]) if beta == "cap" else np.where(has, Mn + beta * (gr[c] - Gn), gr[c])
 
     w = wt * src[nb]; tot = w.sum(1); has = tot > 0; Mc = (w * np.nan_to_num(surf[nb])).sum(1) / np.where(has, tot, 1); dg = (gr - Mc)[has]          # every cell of the marsh half: the grid against the surface between the surveyed gauges
     lines += [f"all {len(gr):,} cells of the marsh half ({len(gr) * 0.01:,.0f} km2): ground of the grid minus the surface between the surveyed gauges around (m), 5/25/50/75/95th percentile {np.round(np.percentile(dg, [5, 25, 50, 75, 95]), 2)}; "
               f"within 0.25 m {100 * (np.abs(dg) <= 0.25).mean():.0f}%, within 0.5 m {100 * (np.abs(dg) <= 0.5).mean():.0f}%, more than 0.5 m higher {100 * (dg > 0.5).mean():.0f}%, more than 1 m higher {100 * (dg > 1).mean():.0f}%, more than 0.5 m lower {100 * (dg < -0.5).mean():.0f}%"]
+
+    # all cells, as the product would make the ground (every gauge with a surveyed surface, its own cells too): steps between neighbouring cells
+    w = wt * np.isfinite(surf)[nb]; tot = w.sum(1); hasp = tot > 0; Mp = (w * np.nan_to_num(surf[nb])).sum(1) / np.where(hasp, tot, 1); every = np.arange(len(gr)); dnear = np.concatenate([dkm(every[k:k + 200000]).min(1) for k in range(0, len(gr), 200000)])
+    pa, pb = [], []; edge = np.zeros(len(gr), bool)
+    for dj_, di_ in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+        n_ = idx[np.clip(cj + dj_, 0, NY - 1), np.clip(ci + di_, 0, NX - 1)]; edge |= n_ < 0
+        if dj_ + di_ > 0:
+            pa.append(every[(n_ >= 0) & (n_ != every)]); pb.append(n_[(n_ >= 0) & (n_ != every)])
+    pa, pb = np.concatenate(pa), np.concatenate(pb); s0 = np.abs(gr[pa] - gr[pb]); sm = []
+    lines += [f"all cells: farthest from its nearest gauge {dnear.max():.2f} km (radius of the marsh half {float(cz['radius_km']):.0f} km); {len(pa):,} pairs of neighbouring cells; {int(edge.sum()):,} cells on the outer edge"]
+    for way, beta in WAYS.items():
+        if beta is None:
+            g_ = gr
+        elif isinstance(beta, tuple):
+            g_ = passing(gr, Mp, hasp, beta[1], beta[2], beta[3], dnear)
+        elif beta == "cap":
+            g_ = np.where(hasp & (np.abs(gr - Mp) <= a.marsh_like), Mp, gr)
+            if a.in_use:
+                lines += [f"check: the ground made here for '{way}' against the one in use ({a.in_use}): largest difference {np.abs(g_ - np.load(a.in_use)['ground']).max():.5f} m"]
+        else:
+            continue
+        s1 = np.abs(g_[pa] - g_[pb]); ch = g_ - gr
+        sm.append({"ground": way, "changed_km2": float((np.abs(ch) > 0.005).sum() * 0.01), "mean_change_m": float(ch.mean()), "lowered_by_more_than_0.3m_km2": float((ch < -0.3).sum() * 0.01), "step_median_m": float(np.median(s1)), "step_99th_percentile_m": float(np.quantile(s1, 0.99)),
+                   "edges_with_step_above_0.3m_km": float((s1 > 0.3).sum() * 0.1), "edges_with_step_0.2m_larger_than_in_grid_km": float((s1 > s0 + 0.2).sum() * 0.1), "largest_growth_of_a_step_m": float((s1 - s0).max()),
+                   "outer_edge_change_median_abs_m": float(np.median(np.abs(ch[edge]))), "outer_edge_change_95th_abs_m": float(np.quantile(np.abs(ch[edge]), 0.95))})
+    st = pd.DataFrame(sm); st.to_csv(out / "steps.csv", index=False); pd.set_option("display.width", 280); pd.set_option("display.max_colwidth", 110); lines += ["", "steps of the ground between neighbouring cells, all cells of the marsh half", st.round(3).to_string(index=False)]
 
     def at_gauges(L, way):
         o = np.full(L.shape, np.nan)
@@ -103,7 +151,7 @@ def main() -> None:
             r, f, e, pe, hi = score({"storm": k, "ground": way}, obs[:, use], d[:, use], u[:, use]); rows.append(r)
             if j != FRJ:
                 p = pool.setdefault(way, {"sse": 0.0, "n": 0, "pe": [], "hi": []}); p["sse"] += float((e[f] ** 2).sum()); p["n"] += int(f.sum()); p["pe"].append(pe); p["hi"].append(hi)
-    t = pd.DataFrame(rows); t.to_csv(out / "storms.csv", index=False); pd.set_option("display.width", 280); pd.set_option("display.max_colwidth", 52); w9 = t[~t.storm.str.startswith("Francine")]
+    t = pd.DataFrame(rows); t.to_csv(out / "storms.csv", index=False); pd.set_option("display.width", 400); pd.set_option("display.max_colwidth", 110); w9 = t[~t.storm.str.startswith("Francine")]
     pr = []
     for way, p in pool.items():
         pe = np.concatenate(p["pe"]); hi = np.concatenate(p["hi"]); g = w9[w9.ground == way]; wsum = lambda c: float((g[c] * g.marsh_gauges).sum() / g.marsh_gauges.sum())
@@ -114,7 +162,7 @@ def main() -> None:
     print(chr(10).join(lines), flush=True); n0 = len(lines)
 
     ds = Path(a.dataset); sd = pd.read_csv(ds / "stations.csv", dtype={"station_id": str}); row = {i: k for k, (s_, i) in enumerate(zip(sd.source, sd.station_id)) if s_ == "CRMS"}; tm = pd.DatetimeIndex(np.load(ds / "time.npy")); vals = np.load(ds / "values.npy", mmap_mode="r"); rs = np.array([row[i] for i in site]); rr = []
-    for d_ in sorted(p for p in Path(a.replays).iterdir() if (p / "marsh_sites.csv").exists()):
+    for d_ in sorted((p for r_ in a.replays for p in Path(r_).iterdir() if (p / "marsh_sites.csv").exists()), key=lambda p: p.name):
         ms = pd.read_csv(d_ / "marsh_sites.csv"); ms = ms[ms.lead_h == 6]; cycle = pd.Timestamp(ms.valid_utc.iloc[0]) - pd.Timedelta(hours=6); g = ms.set_index("site").level_m; L = np.array([g.get(s_, np.nan) for s_ in site])[None, :]; U = up(L, Mall)
         obs = np.maximum(np.asarray(vals[rs, tm.get_indexer([cycle + pd.Timedelta(hours=6)])[0]], np.float64) - surf, 0)[None, :]; use = None
         for way in WAYS:
