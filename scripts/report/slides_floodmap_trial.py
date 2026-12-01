@@ -137,7 +137,7 @@ def main() -> None:
     text(sl, 0.5, yb + 0.2, 12.3, 1.0, [
         "-  The level fitted on observations does not put the water where Ida put it; the mapping model, trained mostly on Ida, does.",
         "-  Where the surge was highest (dark dots on the coast) every map is 0.8 to 1 m too low.",
-        "-  Maps and table were made with the ground of the grid, before the leveed areas were left out.",
+        "-  The leveed areas are left blank in all three maps (no map there). Maps and table were made with the ground of the grid, the table before the leveed areas were left out.",
     ], size=BODY)
 
     # ---- 6 replays

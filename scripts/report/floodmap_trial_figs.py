@@ -90,8 +90,8 @@ def maps(panels, name, dots=None, width=13.2, xlim=(-92.5, -88.4), ylim=(28.85, 
 
 def francine() -> None:
     zp = np.load(S / "p2m_level_zero_plus_0.35_ida11_operational_francine_with_input_error_coarse_francine_leads.npz"); zo = np.load(DATA / "map_v3_map_coarse.npz"); fp = zp["peak | francine_lead6"]; fo = zo["peak | from observations, inputs forecast 6 h before"]; cover = zo["cover_frac"] > 0
-    a = pd.read_csv(S / "marsh_map_sites.csv"); a = a[a.field.str.startswith("the site's own fit") & a.field.str.endswith("6 h before")].dropna(subset=["storm_observed_largest_depth_m"]); lev = np.load(DATA / "fields_for_slides_program_in_use.npz")["source_leveed"] >= 0.5
-    maps([("Mapping model after Bao et al. (2025)", fp), ("Marsh water level fitted on observations", np.where(cover, fo, np.nan)), ("Both on one map, none inside the leveed areas", np.where(lev, np.nan, np.where(cover, fo, fp)))], "trial_francine_three_maps.png", dots=(a.lon.to_numpy(), a.lat.to_numpy(), a.storm_observed_largest_depth_m.to_numpy()))
+    a = pd.read_csv(S / "marsh_map_sites.csv"); a = a[a.field.str.startswith("the site's own fit") & a.field.str.endswith("6 h before")].dropna(subset=["storm_observed_largest_depth_m"]); lev = np.load(DATA / "fields_for_slides_program_in_use.npz")["source_leveed"] > 0      # every 400 m block that touches a leveed area is left blank, in all three maps
+    maps([("Mapping model after Bao et al. (2025)", np.where(lev, np.nan, fp)), ("Marsh water level fitted on observations", np.where(lev | ~cover, np.nan, fo)), ("Both on one map", np.where(lev, np.nan, np.where(cover, fo, fp)))], "trial_francine_three_maps.png", dots=(a.lon.to_numpy(), a.lat.to_numpy(), a.storm_observed_largest_depth_m.to_numpy()))
 
 
 def two_days() -> None:
