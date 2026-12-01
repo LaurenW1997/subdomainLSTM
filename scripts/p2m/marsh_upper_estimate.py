@@ -15,7 +15,9 @@ observed depth as in floodmap_replay_score.py. The part of the map from the mapp
 there to take a margin from).
 Input : --levels NPZ, --cells cells.npz, --grid a floodmap.nc of the product, --replays DIR with <forecast time>/floodmap.nc and marsh_sites.csv, --dataset DIR
 Output: --out DIR: margin.csv, storms.csv, replays.csv, fields.npz (most likely and upper depth of --show replays in 400 m blocks, for figures), summary.txt
-Usage : python marsh_upper_estimate.py --levels FILE --cells FILE --grid FILE --replays DIR --dataset DIR --out DIR
+Usage : python marsh_upper_estimate.py --levels FILE --cells FILE --grid FILE --replays DIR --dataset DIR --out DIR [--ground-label TEXT]
+With a cells file whose ground was corrected from the surveyed gauges (marsh_ground_cells.py) a gauge corrects its own cells, so the
+scores at the gauges are flattered; the scores between the gauges are those of marsh_ground_correction.py (upper columns).
 """
 from __future__ import annotations
 
@@ -47,7 +49,8 @@ def main() -> None:
     for k in ("levels", "cells", "grid", "replays", "dataset", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--quantile", type=float, default=0.9); ap.add_argument("--radius", type=int, default=3); ap.add_argument("--wet", type=float, default=0.05); ap.add_argument("--core", type=float, default=1.2); ap.add_argument("--min-hours", type=float, default=0.6)
-    ap.add_argument("--leads", type=int, nargs="+", default=[0, 1, 3, 6]); ap.add_argument("--show", nargs="*", default=["20240911T18", "20241130T12"], help="replays whose 6 h maps are saved in 400 m blocks"); a = ap.parse_args()
+    ap.add_argument("--leads", type=int, nargs="+", default=[0, 1, 3, 6]); ap.add_argument("--show", nargs="*", default=["20240911T18", "20241130T12"], help="replays whose 6 h maps are saved in 400 m blocks"); ap.add_argument("--ground-label", default="the ground of the grid", help="what the ground of --cells is, for the tables"); a = ap.parse_args()
+    KINDS["map"] = f"map: level of the 4 nearest marsh gauges minus {a.ground_label}"
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); assert not (out / "summary.txt").exists(), f"{out} has results already"; t00 = time.time()
     z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"]; norm = z["normal_level"]; lat, lon = z["lat"], z["lon"]
     left = [j for j, k in enumerate(storms) if "Francine" not in k]; FRJ = [j for j, k in enumerate(storms) if "Francine" in k][0]; q = a.quantile; lines = []

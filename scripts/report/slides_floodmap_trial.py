@@ -197,8 +197,9 @@ def main() -> None:
     text(sl, 0.5, yb + 0.1, 12.3, 2.6, [
         "-  More inputs for the marsh level (wind field over the whole coast, longer wind memory, rainfall): the shortfall goes from 0.46 to 0.39 m over nine storms, 0.78 to 0.72 m in Francine. Not adopted.",
         "-  The shortfall is scatter, not a uniform lack. Where the map says more than 1.2 m it is right on average; but it has only 43% of the gauges that really went above 1.2 m. It does not go with the distance to a real-time gauge.",
-        "-  A second map, the depth that could be reached (level plus the 90th percentile of the error in storms left out), halves the shortfall (Francine 0.78 to 0.40 m), with 20 to 70% more marsh deeper than 0.3 m at high water. Not in the product.",
-        "-  Figure and numbers of this slide: with the ground of the grid.",
+        "-  A second map, the depth that could be reached (level plus the 90th percentile of the error in storms left out), halves the shortfall (Francine 0.76 to 0.38 m with the corrected ground). Not in the product.",
+        "-  That map is built to hold nine times in ten. On the map it holds in 69 to 78% of the gauge-hours with water (54 to 65% with the ground of the grid; 83 to 96% for the level alone). Its cost: marsh deeper than 0.3 m grows by a third to double in storms, and several times over on ordinary days.",
+        "-  Figure and first two points: with the ground of the grid.",
     ], size=BODY)
 
     # ---- 7 the forecast behind the maps

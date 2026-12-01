@@ -2263,7 +2263,45 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 3. **潮最高的地方，偏低去掉了大约一半到大半**（9 场 −0.46 → −0.06 m，Francine −0.78 → −0.40 m），但仍有两成的站实测比它高出 0.5 m 以上；Francine 登陆前那一次用预报出图，还差 0.68 m。
 4. **代价**：高水位的日子湿地上深于 0.3 m 的面积多出 20–70%；低水位的日子几乎不变。
 
-**这一节动过的服务器文件**：sv7 `p2m/code_v13/` 里加了 `marsh_left_out_storms_v2.py`、`marsh_upper_estimate.py`，新目录 `p2m/marsh_left_out_v2/`（内容和 v1 相同）、`p2m/marsh_upper_v1/`（约 1 MB），新文件 `p2m/marsh_left_out_v2_levels.npz`、`marsh_left_out_v2.log`、`marsh_upper_v1.log`。没有删除或覆盖任何文件。
+**修正地面以后重新检验（2026-12-01 晚；模式作者说"重新检验"）。没有放进产品。**
+
+上面的检验是在网格地面上做的。地面修正并进了产品以后（第二十五节），同样的检验重做了一遍。余量表没有变（它是水位的误差，和地面无关）。"站与站之间"的数来自 `marsh_ground_correction.py`（加了"可能达到的水深"的几列；每个站周围的格点只用别的站校正；sv7 `p2m/code_v13/marsh_ground_correction_v5.py`，输出 `p2m/marsh_ground_correction_v5/`）；产品自己的图和面积来自 `marsh_upper_estimate.py`（加了 `--ground-label`；sv7 `marsh_upper_estimate_v2.py`，用 `map_v6` 的格点文件和 22 个回放，输出 `p2m/marsh_upper_v2/`）。
+
+**检验一：10 场风暴，喂实测水位。** 图 `35_floodmap/marsh_upper_estimate_coverage_by_ground.png`（`scripts/p2m/marsh_upper_coverage_fig.py`）。
+
+| | 网格地面 | 修正后的地面（站与站之间） | 站自己的实测面（只看水位） |
+|---|---|---|---|
+| 有水的小时里，实测不超过"可能达到"的比例：9 场的范围（合计） | 54–65%（59%） | 69–78%（73%） | 83–96%（89%） |
+| 同上，Francine | 63% | 77% | 88% |
+| 同上，"最可能的水深"（9 场的范围） | 27–33% | 29–38% | 23–44% |
+| 实测超过 1.2 m 的 225 个站·风暴：平均误差，最可能 → 可能达到 | −0.47 → −0.06 m | −0.43 → −0.03 m | −0.39 → +0.02 m |
+| 同上：实测不超过"可能达到"的比例 | 52% | 52% | 57% |
+| 同上：实测比"可能达到"高出 0.5 m 以上的比例 | 20% | 16% | 13% |
+| Francine 实测超过 1.2 m 的 24 个站：平均误差，最可能 → 可能达到 | −0.78 → −0.40 m | −0.76 → −0.38 m | −0.74 → −0.37 m |
+| 同上：实测比"可能达到"高出 0.5 m 以上的比例 | 33% | 38% | 38% |
+| 代价：实测没水的小时图上有水的比例，最可能 → 可能达到（9 场合计） | 26% → 51% | 25% → 58% | 15% → 56% |
+
+产品自己的图在站上（站校正自己周围的格点，偏乐观）：76–86%，Francine 81%。
+
+**检验二：22 个回放（喂 LSTM 的预报），提前 6 小时，站与站之间。** 有水的站占七成以上的 14 个回放里，实测不超过"可能达到"的站：网格地面 33–74%（平均 62%），修正后 51–84%（平均 76%），站自己的实测面 57–97%（平均 87%）。最低的两个是 2024-04-10（51%，站自己的实测面也只有 57%）和 Francine 登陆前 4 小时（55%，64%），都是水涨得快、6 小时水位预报跟不上的时刻；其余 12 个在 70–84%。Francine 登陆前 4 小时实测超过 1.2 m 的 17 个站：−0.95 → −0.67 m，和网格地面时一样。
+
+**面积上的代价（产品的地面，湿地那一半深于 0.3 m 的面积，最可能 → 可能达到）**：表 `35_floodmap/marsh_upper_estimate_ground_from_survey_replays.csv`。
+
+| 情况 | 例子 |
+|---|---|
+| 飓风和水位最高的日子：多三成到一倍 | 2024-06-20：6,713 → 9,308 km²；Francine 登陆前 4 小时：5,293 → 6,866 km²（深于 1 m 的 0.2 → 441 km²）；2024-04-10：3,334 → 6,756 km² |
+| 偏高的日子：3–7 倍 | 2024-05-17：1,488 → 4,735 km²；2025-10-25：492 → 3,640 km² |
+| 平常的日子：2–26 倍 | 2024-08-28：69 → 1,712 km²；2025-09-22：63 → 1,654 km² |
+| 低水位的日子：仍然很小 | 2024-11-30：8 → 144 km²；2025-11-28：2 → 28 km² |
+
+**读出来的：**
+
+1. **修地面补上了差距的一半左右。** "十次里九次不超过"在图上从 5–6 成变成 7–8 成（59% → 73%）；只看水位是 89%。
+2. **剩下的一截还是地面，但这次是站与站之间的。** 站之间插出来的面不是每个格点真实的地面，这一部分用站修不了。要让图上也做到九成，余量就得按"站与站之间图上水深的误差"来取，而不是按水位的误差，余量会更大。没有试，这是对现有做法的扩展。
+3. **潮最高的地方没有变**（Francine −0.76 → −0.38 m，仍有近四成的站实测高出 0.5 m 以上）。这是水位的问题，和地面无关，和前面的结论一致。
+4. **代价比原来看到的大。** 地面修正以后湿地上平常就有 0.15–0.3 m 的水，再加 0.12–0.18 m 的余量，深于 0.3 m 的面积在平常和偏高的日子成倍增加。这张图在平常日子没有信息量，用处只在风暴的时候。
+
+**这一节动过的服务器文件**：sv7 `p2m/code_v13/` 里加了 `marsh_left_out_storms_v2.py`、`marsh_upper_estimate.py`，新目录 `p2m/marsh_left_out_v2/`（内容和 v1 相同）、`p2m/marsh_upper_v1/`（约 1 MB），新文件 `p2m/marsh_left_out_v2_levels.npz`、`marsh_left_out_v2.log`、`marsh_upper_v1.log`。没有删除或覆盖任何文件。 重新检验时新加：`p2m/code_v13/marsh_ground_correction_v5.py`、`marsh_upper_estimate_v2.py`，新目录 `p2m/marsh_ground_correction_v5/`、`p2m/marsh_upper_v2/`（各约 1 MB）和它们的 `.log`；同样没有删除或覆盖任何文件，产品和定时任务没有动。
 
 ### 二十五、修地面：湿地上网格地面和实测湿地面的差，和怎么校正（2026-12-01）
 
@@ -2435,6 +2473,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 | `35_floodmap/marsh_ground_transition_steps.csv`、`marsh_ground_transition_storms.csv`、`marsh_ground_transition_replays.csv`、`marsh_ground_transition_summary.txt`、`floodmap_trial_replays_area_grid_ground_against_ground_from_survey.csv`，`scripts/p2m/marsh_ground_correction.py`（加了渐变的地面和台阶的统计）、`floodmap_replays_at.sh`（= sv7 的 `floodmap_replays_at_v2.sh`） | 第二十五节末尾：分界线上的台阶和改成渐变的检验（没有进产品）；回放读错预报文件的更正，22 个回放用完整输入重跑 |
 | `35_floodmap/floodmap_trial_replays_ground_with_step_against_ground_passing.csv`，`scripts/p2m/marsh_ground_cells.py`（加了 `--pass-to`，= sv7 的 `marsh_ground_cells_v2.py`）、`marsh_ground_correction.py`（= sv7 的 `marsh_ground_correction_v4.py`）、`floodmap_replays_at.sh`（= sv7 的 `floodmap_replays_at_v3.sh`）、`floodmap_auto.sh`（= sv7 的 `floodmap_auto_v7.sh`，现用） | 第二十五节末尾“渐变的地面进产品”：22 个回放在硬界线和渐变两种地面下的面积和图上的台阶；现用的格点文件和定时脚本怎么做的。`floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv`、`floodmap_trial_more_replays_depth_against_marsh_gauges.csv` 和三幅图现在是渐变地面的 |
 | `35_floodmap/marsh_ground_at_gauges_gauges.csv`、`marsh_ground_at_gauges_summary.txt`、`marsh_ground_correction_storms.csv`、`marsh_ground_correction_replays.csv`、`marsh_ground_correction_summary.txt`、`marsh_ground_correction.png`，`scripts/p2m/marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_fig.py` | 第二十五节：湿地站上网格地面和实测湿地面的差（每站一行）；五种校正地面的办法在 10 场风暴和 9 次回放上的分数，一张图 |
+| `35_floodmap/marsh_upper_estimate_coverage_by_ground.png`、`marsh_upper_estimate_francine_ground_from_survey.png`、`marsh_upper_estimate_20240620T12_ground_from_survey.png`、`marsh_upper_estimate_ground_from_survey_storms.csv`、`_replays.csv`、`_summary.txt`，`scripts/p2m/marsh_upper_coverage_fig.py`；`marsh_ground_transition_storms.csv`、`_replays.csv`、`_summary.txt` 换成带“可能达到的水深”几列的那一版（原有的数不变） | 第二十四节末尾：“可能达到的水深”在修正后的地面上重新检验 |
 | `35_floodmap/marsh_core_gauge_storms_features.csv`，`scripts/p2m/marsh_core_features.py`、`marsh_core_missed_look.py` | 第二十三节末尾：实测超过 1.2 m 的 249 个站·风暴，每个的峰值、涨水快慢、持续时间、是否破纪录、图上和拟合的水深；漏掉的 143 个有什么共同点 |
 | `35_floodmap/marsh_upper_estimate_margin.csv`、`marsh_upper_estimate_storms.csv`、`marsh_upper_estimate_replays.csv`、`marsh_upper_estimate_summary.txt`、`marsh_upper_estimate_francine.png`，`scripts/p2m/marsh_upper_estimate.py`、`marsh_upper_estimate_fig.py` | 第二十四节："可能达到的水深"的试做（余量表、10 场风暴的检验、9 次回放的检验、汇总、Francine 的两张图） |
 | `35_floodmap/marsh_more_inputs_storms_storms.csv`、`marsh_more_inputs_storms_pooled.csv`、`marsh_more_inputs_storms_summary.txt`、`marsh_more_inputs_storms.png`、`marsh_largest_depth_map_against_observed_groups.csv`，`scripts/p2m/marsh_more_inputs_storms.py`、`marsh_more_inputs_fig.py` | 第二十三节：给湿地水位加风场、更长时间的风、雨的试验（每场一行、合起来的表、汇总、一张图）；图上的最大水深和实测的最大水深按组对照的表 |

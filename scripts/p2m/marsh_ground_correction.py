@@ -137,9 +137,10 @@ def main() -> None:
     def score(name, o, d, u):                                             # o, d, u: [hours, gauges] observed, most likely and upper depth
         f = np.isfinite(o); wet = f & (o > a.wet); dry = f & (o <= a.wet); e = (d - o)[f]; om = np.nanmax(o, 0); pl = np.nanmax(np.where(f, d, np.nan), 0); pu = np.nanmax(np.where(f, u, np.nan), 0); hi = om > a.core
         return {**name, "marsh_gauges": o.shape[1], "hourly_rmse_m": float(np.sqrt((e ** 2).mean())), "hourly_mean_error_m": float(e.mean()), "observed_share_with_water": float(wet.sum() / f.sum()), "map_share_with_water": float((d > a.wet)[f].mean()),
-                "dry_shown_wet": float((d > a.wet)[dry].mean()) if dry.any() else np.nan, "with_water_observed_under_upper": float((o <= u)[wet].mean()) if wet.any() else np.nan, "dry_shown_wet_upper": float((u > a.wet)[dry].mean()) if dry.any() else np.nan,
+                "dry_shown_wet": float((d > a.wet)[dry].mean()) if dry.any() else np.nan, "with_water_observed_under_most_likely": float((o <= d)[wet].mean()) if wet.any() else np.nan, "with_water_observed_under_upper": float((o <= u)[wet].mean()) if wet.any() else np.nan, "dry_shown_wet_upper": float((u > a.wet)[dry].mean()) if dry.any() else np.nan,
                 "largest_depth_rmse_m": float(np.sqrt(((pl - om) ** 2).mean())), "largest_depth_mean_error_m": float((pl - om).mean()), "core_gauges": int(hi.sum()), "core_mean_error_m": float((pl - om)[hi].mean()) if hi.any() else np.nan,
-                "core_mean_error_upper_m": float((pu - om)[hi].mean()) if hi.any() else np.nan, "core_under_upper": float((om <= pu)[hi].mean()) if hi.any() else np.nan}, f, (d - o), (pl - om), hi
+                "core_mean_error_upper_m": float((pu - om)[hi].mean()) if hi.any() else np.nan, "core_under_most_likely": float((om <= pl)[hi].mean()) if hi.any() else np.nan, "core_under_upper": float((om <= pu)[hi].mean()) if hi.any() else np.nan,
+                "core_more_than_0.5m_over_most_likely": float((om - pl > 0.5)[hi].mean()) if hi.any() else np.nan, "core_more_than_0.5m_over_upper": float((om - pu > 0.5)[hi].mean()) if hi.any() else np.nan}, f, (d - o), (pl - om), hi, (pu - om)
 
     rows, pool = [], {}
     for j, k in enumerate(storms):
@@ -149,15 +150,16 @@ def main() -> None:
                 d, u = at_gauges(L, way), at_gauges(U, way)
             if use is None:
                 use = ok & (np.isfinite(obs).mean(0) >= a.min_hours) & np.isfinite(d).all(0)
-            r, f, e, pe, hi = score({"storm": k, "ground": way}, obs[:, use], d[:, use], u[:, use]); rows.append(r)
+            r, f, e, pe, hi, pue = score({"storm": k, "ground": way}, obs[:, use], d[:, use], u[:, use]); rows.append(r)
             if j != FRJ:
-                p = pool.setdefault(way, {"sse": 0.0, "n": 0, "pe": [], "hi": []}); p["sse"] += float((e[f] ** 2).sum()); p["n"] += int(f.sum()); p["pe"].append(pe); p["hi"].append(hi)
+                p = pool.setdefault(way, {"sse": 0.0, "n": 0, "pe": [], "hi": [], "pue": []}); p["sse"] += float((e[f] ** 2).sum()); p["n"] += int(f.sum()); p["pe"].append(pe); p["hi"].append(hi); p["pue"].append(pue)
     t = pd.DataFrame(rows); t.to_csv(out / "storms.csv", index=False); pd.set_option("display.width", 400); pd.set_option("display.max_colwidth", 110); w9 = t[~t.storm.str.startswith("Francine")]
     pr = []
     for way, p in pool.items():
-        pe = np.concatenate(p["pe"]); hi = np.concatenate(p["hi"]); g = w9[w9.ground == way]; wsum = lambda c: float((g[c] * g.marsh_gauges).sum() / g.marsh_gauges.sum())
+        pe = np.concatenate(p["pe"]); hi = np.concatenate(p["hi"]); pue = np.concatenate(p["pue"]); g = w9[w9.ground == way]; wsum = lambda c: float((g[c] * g.marsh_gauges).sum() / g.marsh_gauges.sum())
         pr.append({"ground": way, "gauge_storms": len(pe), "hourly_rmse_m": np.sqrt(p["sse"] / p["n"]), "observed_share_with_water": wsum("observed_share_with_water"), "map_share_with_water": wsum("map_share_with_water"), "dry_shown_wet": wsum("dry_shown_wet"),
-                   "with_water_observed_under_upper": wsum("with_water_observed_under_upper"), "dry_shown_wet_upper": wsum("dry_shown_wet_upper"), "largest_depth_rmse_m": np.sqrt((pe ** 2).mean()), "largest_depth_mean_error_m": pe.mean(), "core_gauge_storms": int(hi.sum()), "core_mean_error_m": pe[hi].mean()})
+                   "with_water_observed_under_most_likely": wsum("with_water_observed_under_most_likely"), "with_water_observed_under_upper": wsum("with_water_observed_under_upper"), "dry_shown_wet_upper": wsum("dry_shown_wet_upper"), "largest_depth_rmse_m": np.sqrt((pe ** 2).mean()), "largest_depth_mean_error_m": pe.mean(),
+                   "core_gauge_storms": int(hi.sum()), "core_mean_error_m": pe[hi].mean(), "core_mean_error_upper_m": pue[hi].mean(), "core_under_most_likely": (pe[hi] >= 0).mean(), "core_under_upper": (pue[hi] >= 0).mean(), "core_more_than_0.5m_over_most_likely": (pe[hi] < -0.5).mean(), "core_more_than_0.5m_over_upper": (pue[hi] < -0.5).mean()})
     lines += ["", "nine storms left out of the fit in turn, together (observed inputs; coefficients used with the forecasts)", pd.DataFrame(pr).round(3).to_string(index=False), "", "Francine (after the training years)",
               t[t.storm.str.startswith("Francine")].drop(columns=["storm"]).round(3).to_string(index=False)]
     print(chr(10).join(lines), flush=True); n0 = len(lines)
@@ -171,7 +173,7 @@ def main() -> None:
                 d, u = at_gauges(L, way), at_gauges(U, way)
             if use is None:
                 use = ok & np.isfinite(obs[0]) & np.isfinite(d[0])
-            r = score({"forecast_time_utc": cycle, "ground": way}, obs[:, use], d[:, use], u[:, use])[0]; rr.append({k: v for k, v in r.items() if not k.startswith(("largest", "core"))})
+            r = score({"forecast_time_utc": cycle, "ground": way}, obs[:, use], d[:, use], u[:, use])[0]; rr.append({k: v for k, v in r.items() if not k.startswith("largest")})
     rp = pd.DataFrame(rr); rp.to_csv(out / "replays.csv", index=False); lines += ["", "replayed forecast times of the product (forecast inputs), 6 h ahead, marsh half at the gauges"]
     for way in WAYS:
         lines += ["", way, rp[rp.ground == way].drop(columns=["ground"]).round(2).to_string(index=False)]
