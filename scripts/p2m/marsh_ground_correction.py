@@ -24,7 +24,8 @@ Scored: the ten storms (nine left out of the fit in turn and Francine, observed 
 --save-levels), the most likely depth and the depth that could be reached (marsh_upper_estimate.py, margin from the other
 storms); and the replayed forecast times of the product (forecast inputs), 6 h ahead.
 Input : --levels NPZ, --cells cells.npz (with the ground of the grid), --grid a floodmap.nc of the product, --replays DIR [DIR ...], --dataset DIR,
-        --in-use cells.npz of marsh_ground_cells.py (optional: checks that the ground made here for all cells is the one in use)
+        --in-use cells.npz of marsh_ground_cells.py (optional: the largest difference between its ground and each ground made here
+        for all cells, which shows which of them it is)
 Output: --out DIR: storms.csv, replays.csv, steps.csv, summary.txt
 Usage : python marsh_ground_correction.py --levels FILE --cells FILE --grid FILE --replays DIR [DIR ...] --dataset DIR --out DIR
 """
@@ -108,10 +109,10 @@ def main() -> None:
             g_ = passing(gr, Mp, hasp, beta[1], beta[2], beta[3], dnear)
         elif beta == "cap":
             g_ = np.where(hasp & (np.abs(gr - Mp) <= a.marsh_like), Mp, gr)
-            if a.in_use:
-                lines += [f"check: the ground made here for '{way}' against the one in use ({a.in_use}): largest difference {np.abs(g_ - np.load(a.in_use)['ground']).max():.5f} m"]
         else:
             continue
+        if a.in_use:
+            lines += [f"check: the ground of {a.in_use} against the one made here for '{way}': largest difference {np.abs(g_ - np.load(a.in_use)['ground']).max():.5f} m"]
         s1 = np.abs(g_[pa] - g_[pb]); ch = g_ - gr
         sm.append({"ground": way, "changed_km2": float((np.abs(ch) > 0.005).sum() * 0.01), "mean_change_m": float(ch.mean()), "lowered_by_more_than_0.3m_km2": float((ch < -0.3).sum() * 0.01), "step_median_m": float(np.median(s1)), "step_99th_percentile_m": float(np.quantile(s1, 0.99)),
                    "edges_with_step_above_0.3m_km": float((s1 > 0.3).sum() * 0.1), "edges_with_step_0.2m_larger_than_in_grid_km": float((s1 > s0 + 0.2).sum() * 0.1), "largest_growth_of_a_step_m": float((s1 - s0).max()),

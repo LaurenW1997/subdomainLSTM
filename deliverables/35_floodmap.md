@@ -2323,7 +2323,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 
 表 `35_floodmap/floodmap_trial_more_replay_times.csv`（选出的时刻）、`floodmap_trial_more_replays_depth_against_marsh_gauges.csv`（产品在站上的分数，提前 0、1、3、6 小时）、`floodmap_trial_more_replays_ground_between_the_gauges.csv`（各种地面）。服务器上新加：`floodmap_trial/code/floodmap_replay_times.py`、`floodmap_replays_at.sh`、`more_replay_times.csv`、`replay_verified_more_times/` 和它的 `.log`。
 
-**分界线上的台阶，和改成渐变的检验（2026-12-01；模式作者问修正后的地面怎么保证和网格其余的地形对得上，听了结果以后说"改成渐变，先检验"）。没有进产品。**
+**分界线上的台阶，和改成渐变的检验（2026-12-01；模式作者问修正后的地面怎么保证和网格其余的地形对得上，听了结果以后说"改成渐变，先检验"）。检验时没有进产品；当天晚些时候进了，见本节末尾“渐变的地面进产品”。**
 
 先量了产品现在用的地面（`map_v5/cells.npz`）和网格地面的衔接：
 
@@ -2351,7 +2351,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 4. **外缘退回网格这一项没有好处**：误差略差（9 场风暴 0.188 m，Francine 0.186 m，回放 0.155 m），台阶上只少几十公里。不建议加。
 5. 0.3 和 0.7 m 和原来的 0.5 m 一样是取的，站上检验不了（站都在湿地上）；检验能说的只是站与站之间的分数没有变差。
 
-表 `35_floodmap/marsh_ground_transition_steps.csv`（台阶）、`marsh_ground_transition_storms.csv`、`marsh_ground_transition_replays.csv`（22 个回放，完整的输入）、`marsh_ground_transition_summary.txt`。**进不进产品由模式作者定；产品现在用的仍是硬界线 0.5 m。**
+表 `35_floodmap/marsh_ground_transition_steps.csv`（台阶）、`marsh_ground_transition_storms.csv`、`marsh_ground_transition_replays.csv`（22 个回放，完整的输入）、`marsh_ground_transition_summary.txt`。进不进产品由模式作者定（写这一段时产品用的还是硬界线 0.5 m）。
 
 **更正（2026-12-01）：上午的回放读错了预报文件。** 做上面的检验时发现 9 个旧回放时刻的分数和记录里的差 0.01–0.02 m，查下来是我上午写的两个回放脚本（`floodmap_replays.sh`、`floodmap_replays_at.sh`）给湿地那一半指了错的预报文件：`fc_v3/test_years_other_gauges_hourly.npz` 是 11 月 23 日为别的用途做的，湿地水位要用的 146 个实时站里它只有 43 个，其余 103 个由程序用补缺补出来，程序没有警告。11 月 30 日最早那 9 个回放（`replay_verified_v10/`）用的是对的文件（`fc_v2/test_years_forecasts_every_3h.npz`，146 个站，每 3 小时一个预报时刻）。
 
@@ -2362,7 +2362,22 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 - **数字变了多少**：9 个旧时刻"站与站之间"的分数不变（当时就是用对的输入算的）；"站上"的分数差 0.00–0.03 m。13 个新时刻平均 RMSE 从 0.18 → 0.15 m 变成 0.17 → 0.15 m，新地面从"12 个更好、1 个持平"变成 13 个都更好；2024-04-10 从 0.29 m 变成 0.24 m。结论没有变，一处解释作废（Francine 登陆后深于 1 m 的面积"下降"）。
 - 旧的两个目录留在服务器上没有动（不删文件），说明写在 `floodmap_trial/README_8.txt`。程序读到的站数远少于 146 时不报警，这一点没有改（要改就是产品程序的新版本，没有做）。
 
-**这一节动过的服务器文件**：sv7 新目录 `p2m/map_v5/`，`p2m/code_v13/marsh_ground_cells.py`，`floodmap_trial/` 里的新文件 `floodmap_auto_v6.sh`、`floodmap_replays.sh`、`README_7.txt`、`crontab_before_auto_v6_20261201.txt`，新目录 `replay_verified_v10_ground_from_survey/`（约 120 MB）和它的 `.log`、`check_ground_from_survey/`（约 13 MB）；模式作者的定时任务表改了一行（`crontab` 命令自己把旧表另存到了 `~/.cache/crontab/crontab.bak`，会盖掉它上一次存的那份）。另外：sv7 `p2m/code_v13/` 里加了 `marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_v2.py`，新目录 `p2m/marsh_ground_v1/`、`p2m/marsh_ground_correction_v1/`、`p2m/marsh_ground_correction_v2/`（各不到 1 MB）和它们的 `.log`。没有删除或覆盖任何文件；试运行的程序和定时任务没有动。 后来（更正和渐变的检验）新加：`p2m/code_v13/marsh_ground_correction_v3.py`，`p2m/marsh_ground_correction_v3/` 和它的 `.log`，`p2m/fc_v4/`（69 MB），`floodmap_trial/floodmap_replays_at_v2.sh`、`README_8.txt`，`floodmap_trial/replay_verified_22_times/`（257 MB）和它的 `.log`；同样没有删除或覆盖任何文件，产品和定时任务没有动。
+**渐变的地面进产品（2026-12-01 20:16 UTC；模式作者看了上面的检验说"放进去"）。**
+
+- **做了什么**：`scripts/p2m/marsh_ground_cells.py` 加了 `--pass-to`（sv7 `p2m/code_v13/marsh_ground_cells_v2.py`），用 `--marsh-like 0.3 --pass-to 0.7` 做了新的格点文件 `p2m/map_v6/cells.npz`：网格地面离实测面 0.3 m 以内的 8,139 km² 用实测面，0.7 m 以外的 1,848 km² 保持网格，中间的 1,924 km² 按比例过渡。文件里另存了每个格点实测面占的比例。新的定时脚本 `floodmap_trial/floodmap_auto_v7.sh` 和 `floodmap_auto_v6.sh` 只差 `--marsh-cells` 指的文件；定时任务表改了一行（旧表存为 `crontab_before_auto_v7_20261201.txt`）。出图程序没有动（`floodmap_cycle_v10.py`）。**第一次用它的自动运行是 2026-12-02 00 UTC。** 所以 12 月 1 日 18 UTC 那一次是唯一用硬界线地面的自动运行。
+- **新文件就是检验过的那一份**：检验程序（`marsh_ground_correction_v4.py --in-use`，现在对每一种地面都比）在全部 1,191,027 个格点上做出的"0.3 → 0.7 m"地面和 `map_v6` 的逐点相同（最大差 0.00000 m）；和硬界线的差最大 0.25 m。台阶的统计也相同：格边台阶超过 0.3 m 的 2,481 km（硬界线 3,791 km，网格 2,382 km）。
+- **两个真实周期按新脚本的命令试跑**（`check_ground_passing/20261201T18`、`20261201T12`）：正常结束、没有警告，站数和当时的自动运行相同。18 UTC 那一张图和自动运行出的（硬界线）相比：湿地那一半以外只有 2 个格点不同（堤边的深槽格点，取的是周围的水深）；湿地那一半提前 6 小时深于 0.1 m 的面积 689 → 536 km²，深于 0.3 m 的 32 → 8 km²，没有深于 0.5 m 的；整张图深于 0.1 / 0.3 m 的 1,783 / 285 → 1,633 / 260 km²。图上水深在相邻格点之间差超过 0.3 m 的格边 31 → 3 km。堤防区内没有水深。低水位日图更干一点，是因为硬界线把高出实测面 0.3–0.5 m 的格点整个压到了实测面上，渐变只压一部分。
+- **22 个回放用新文件重跑**（`floodmap_trial/replay_verified_22_times_ground_passing/`，275 MB，`floodmap_replays_at_v3.sh`）：都正常结束、没有警告，每次 138–145 个站有值，湿地站的水位和硬界线那一次逐站相同。
+  - 站与站之间（每个站只用别的站校正，公平的那个数）：和检验时的表一样，22 个里和硬界线逐个相比差 −0.004 到 +0.002 m；13 个新时刻的平均 0.145 → 0.144 m（幻灯片上四舍五入成 0.14）；2024-04-10 是 0.234 m（原来写 0.24，现在写 0.23）。19 个在 0.05–0.18 m，另外三个 0.40、0.25、0.23 m 不变。
+  - 站上（产品自己的图在站上的分数，站校正自己周围的格点，本来就偏乐观）：22 个平均 0.122 → 0.124 m，逐个 −0.009 到 +0.020 m。**变差的是三个低水位日**：2024-11-30 从 0.053 到 0.069 m，2025-01-24 从 0.061 到 0.080 m，2025-11-28 从 0.032 到 0.041 m。原因是硬界线下，网格比实测面低 0.3–0.5 m 的格点被整个抬到站自己的实测面上（站上当然准），渐变只抬一部分，干的时候图上就多出一点水。这三个时刻站与站之间的分数没有变（0.090 → 0.089、0.092 → 0.091、0.054 → 0.054 m），所以这是"站校正自己"那一部分好处变小，不是站与站之间的图变差。
+  - 图上有水的站的比例低 0 到 3 个百分点（高水位日 95–97% → 92–96%，实测 96–98%）。
+  - 面积：提前 6 小时深于 0.1 m 的面积比硬界线少 0–12%（平均 3%），深于 0.3 m 的少 2–17%（平均 6%）；Francine 登陆后深于 1 m 的 2,153 → 2,104 km²。
+  - 图上的台阶：湿地那一半里相邻格点水深差超过 0.3 m 的格边，22 个加起来 18,197 → 6,284 km（2024-06-20：1,932 → 737 km）。
+- **没有变的**：0.3 和 0.7 m 是取的，站上检验不了；潮最高处偏低、水涨得快时 6 小时水位预报跟不上，这两条和地面无关。
+- 幻灯片 `38_floodmap_trial.pptx` 的第 6、8、9、10、11、14、15 页按产品现用的地面重做（两幅回放图、低水位日的图、三张表）。表 `35_floodmap/floodmap_trial_replays_ground_with_step_against_ground_passing.csv`（22 个回放两种地面的面积和台阶）。
+- 我这一步出的岔子：第一次启动回放时把 13 个时刻写成了程序读不了的格式、日志也没有留，启动后几秒就停掉重来；服务器上留下一个只有一个 `inputs.csv` 的目录 `replay_verified_22_times_ground_without_step/`（不删文件），`README_9.txt` 里写了不要用。
+
+**这一节动过的服务器文件**：sv7 新目录 `p2m/map_v5/`，`p2m/code_v13/marsh_ground_cells.py`，`floodmap_trial/` 里的新文件 `floodmap_auto_v6.sh`、`floodmap_replays.sh`、`README_7.txt`、`crontab_before_auto_v6_20261201.txt`，新目录 `replay_verified_v10_ground_from_survey/`（约 120 MB）和它的 `.log`、`check_ground_from_survey/`（约 13 MB）；模式作者的定时任务表改了一行（`crontab` 命令自己把旧表另存到了 `~/.cache/crontab/crontab.bak`，会盖掉它上一次存的那份）。另外：sv7 `p2m/code_v13/` 里加了 `marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_v2.py`，新目录 `p2m/marsh_ground_v1/`、`p2m/marsh_ground_correction_v1/`、`p2m/marsh_ground_correction_v2/`（各不到 1 MB）和它们的 `.log`。没有删除或覆盖任何文件；试运行的程序和定时任务没有动。 后来（更正和渐变的检验）新加：`p2m/code_v13/marsh_ground_correction_v3.py`，`p2m/marsh_ground_correction_v3/` 和它的 `.log`，`p2m/fc_v4/`（69 MB），`floodmap_trial/floodmap_replays_at_v2.sh`、`README_8.txt`，`floodmap_trial/replay_verified_22_times/`（257 MB）和它的 `.log`；同样没有删除或覆盖任何文件，产品和定时任务没有动。 再后来（渐变的地面进产品）新加：`p2m/code_v13/marsh_ground_cells_v2.py`、`marsh_ground_correction_v4.py`，`p2m/map_v6/`（24 MB）和 `p2m/map_v6.log`，`floodmap_trial/` 里的 `floodmap_auto_v7.sh`、`floodmap_replays_at_v3.sh`、`README_9.txt`、`crontab_before_auto_v7_20261201.txt`，新目录 `check_ground_passing/`（约 26 MB）、`replay_verified_22_times_ground_passing/`（275 MB）和它的 `.log`、`replay_verified_22_times_ground_without_step/`（几 KB，停掉的那一次）；`/tmp` 里留了一个改定时任务表时用的临时文件。模式作者的定时任务表改了一行（`floodmap_auto_v6.sh` → `floodmap_auto_v7.sh`）。没有删除或覆盖任何文件。
 
 
 ## 文件
@@ -2406,6 +2421,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 | `35_floodmap/floodmap_trial_no_map_inside_leveed_areas_20240911T18.png`、`_20261201T00.png`，`floodmap_trial_scheduled_forecast_scores.csv` | 第十八轮第二十一节：堤防保护区里不出图以后的快视图；定时运行头两次的水位预报误差 |
 | `35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv`、`floodmap_trial_ground_from_survey_20240620T12.png`，`scripts/p2m/marsh_ground_cells.py`、`floodmap_replays.sh`、`marsh_ground_before_after_fig.py`，`scripts/p2m/floodmap_auto.sh`（= sv7 的 `floodmap_auto_v6.sh`） | 第二十五节末：新地面的格点文件怎么做、9 次回放用新地面重跑的分数、一个高水位日前后对比的图、现用的定时脚本 |
 | `35_floodmap/marsh_ground_transition_steps.csv`、`marsh_ground_transition_storms.csv`、`marsh_ground_transition_replays.csv`、`marsh_ground_transition_summary.txt`、`floodmap_trial_replays_area_grid_ground_against_ground_from_survey.csv`，`scripts/p2m/marsh_ground_correction.py`（加了渐变的地面和台阶的统计）、`floodmap_replays_at.sh`（= sv7 的 `floodmap_replays_at_v2.sh`） | 第二十五节末尾：分界线上的台阶和改成渐变的检验（没有进产品）；回放读错预报文件的更正，22 个回放用完整输入重跑 |
+| `35_floodmap/floodmap_trial_replays_ground_with_step_against_ground_passing.csv`，`scripts/p2m/marsh_ground_cells.py`（加了 `--pass-to`，= sv7 的 `marsh_ground_cells_v2.py`）、`marsh_ground_correction.py`（= sv7 的 `marsh_ground_correction_v4.py`）、`floodmap_replays_at.sh`（= sv7 的 `floodmap_replays_at_v3.sh`）、`floodmap_auto.sh`（= sv7 的 `floodmap_auto_v7.sh`，现用） | 第二十五节末尾“渐变的地面进产品”：22 个回放在硬界线和渐变两种地面下的面积和图上的台阶；现用的格点文件和定时脚本怎么做的。`floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv`、`floodmap_trial_more_replays_depth_against_marsh_gauges.csv` 和三幅图现在是渐变地面的 |
 | `35_floodmap/marsh_ground_at_gauges_gauges.csv`、`marsh_ground_at_gauges_summary.txt`、`marsh_ground_correction_storms.csv`、`marsh_ground_correction_replays.csv`、`marsh_ground_correction_summary.txt`、`marsh_ground_correction.png`，`scripts/p2m/marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_fig.py` | 第二十五节：湿地站上网格地面和实测湿地面的差（每站一行）；五种校正地面的办法在 10 场风暴和 9 次回放上的分数，一张图 |
 | `35_floodmap/marsh_upper_estimate_margin.csv`、`marsh_upper_estimate_storms.csv`、`marsh_upper_estimate_replays.csv`、`marsh_upper_estimate_summary.txt`、`marsh_upper_estimate_francine.png`，`scripts/p2m/marsh_upper_estimate.py`、`marsh_upper_estimate_fig.py` | 第二十四节："可能达到的水深"的试做（余量表、10 场风暴的检验、9 次回放的检验、汇总、Francine 的两张图） |
 | `35_floodmap/marsh_more_inputs_storms_storms.csv`、`marsh_more_inputs_storms_pooled.csv`、`marsh_more_inputs_storms_summary.txt`、`marsh_more_inputs_storms.png`、`marsh_largest_depth_map_against_observed_groups.csv`，`scripts/p2m/marsh_more_inputs_storms.py`、`marsh_more_inputs_fig.py` | 第二十三节：给湿地水位加风场、更长时间的风、雨的试验（每场一行、合起来的表、汇总、一张图）；图上的最大水深和实测的最大水深按组对照的表 |

@@ -43,7 +43,7 @@ def main() -> None:
 
     n = json.loads((A / "agu_numbers.json").read_text()); ty = n["test_2024_2025"]; f2 = lambda v: f"{v:.2f}"; pc = lambda v: f"{100 * v:.0f}%"; r1 = lambda v: f"{v + 1e-9:.1f}"; sg = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}"
     fr = pd.read_csv(S / "p2m_with_observation_fit_marsh_summary.csv"); rp = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv"); rp = rp[rp.lead_h == 6]; rp0 = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_program_in_use.csv"); rp0 = rp0[rp0.lead_h == 6]
-    CAP = "surveyed surface where the grid is within reach of it, the grid elsewhere"; gb = pd.read_csv(S / "marsh_ground_correction_replays.csv"); gb = gb[gb.ground == CAP].assign(t=lambda d: d.forecast_time_utc.astype(str)).set_index("t")      # between the gauges: every gauge corrected from the others
+    CAP = "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m"; gb = pd.read_csv(S / "marsh_ground_transition_replays.csv"); gb = gb[gb.ground == CAP].assign(t=lambda d: d.forecast_time_utc.astype(str)).set_index("t")      # between the gauges: every gauge corrected from the others
     bf = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); nt = bf.forecast_time_utc.nunique(); bm = bf.groupby(["stations", "lead_h"])[["rmse_cm", "mean_error_cm"]].mean()
     cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
     sch = bf[(bf.forecast_time_utc >= "2026-11-30 18:00:00") & (bf.stations == cp) & (bf.lead_h == 6)]; NUM.update({3: "Three", 9: "Nine", 10: "Ten"})
@@ -120,9 +120,9 @@ def main() -> None:
     yb = picture(sl, S / "floodmap_trial_ground_from_survey_20240620T12.png", 0.5, 0.9, 12.3, 3.9)
     text(sl, 0.5, yb + 0.1, 12.3, 2.6, [
         "-  At 195 marsh gauges the ground of the grid is more than 0.1 m off the surveyed marsh surface at 55% of them (too high at 37%), and neighbouring gauges differ in it. The map was too dry.",
-        "-  Now a cell whose grid ground lies within 0.5 m of the surface between the surveyed gauges takes that surface (9,564 km\u00b2 of 11,910 km\u00b2). Ridges, banks and high ground (2,347 km\u00b2) keep the ground of the grid.",
-        "-  Test with every gauge corrected from the other gauges only, nine storms: hourly depth RMSE 0.22 to 0.19 m; gauge-hours with water 62 to 72% (observed 76%); dry hours shown wet unchanged (26%).",
-        "-  In the scheduled runs since 1 December 2026 18 UTC. The limit of 0.5 m is a choice the gauges cannot test.",
+        "-  Now a cell whose grid ground lies within 0.3 m of the surface between the surveyed gauges takes that surface (8,139 km\u00b2 of 11,910 km\u00b2); 0.7 m or more off it (ridges, banks, high ground: 1,848 km\u00b2) it keeps the ground of the grid; in between (1,924 km\u00b2) the ground passes from one to the other, so no step is added to the terrain.",
+        "-  Test with every gauge corrected from the other gauges only, nine storms: hourly depth RMSE 0.22 to 0.19 m; gauge-hours with water 62 to 72% (observed 76%); dry hours shown wet 26 to 25%.",
+        "-  In the scheduled runs since 2 December 2026 00 UTC (the run of 1 December 18 UTC had one hard limit at 0.5 m, which put a step of 0.5 m into the ground along 1,400 km of cell edges). The limits of 0.3 and 0.7 m are a choice the gauges cannot test.",
     ], size=BODY)
 
     # ---- 5 Francine
@@ -151,7 +151,7 @@ def main() -> None:
     yb = table(sl, 1.75, cols, head, rows, size=13, step=0.34)
     text(sl, 0.5, yb + 0.2, 12.3, 1.9, [
         "-  At the gauges the map now stands on the gauge's own surveyed surface, which flatters it. Between the gauges (every gauge corrected from the others): 0.05 to 0.18 m on ordinary and high-water days, 0.40 m four hours before the landfall of Francine.",
-        "-  The map is no longer too dry: at high water 94 to 97% of the gauges have water on the map (96 to 98% observed); 82 to 85% with the ground of the grid.",
+        "-  The map is no longer too dry: at high water 92 to 96% of the gauges have water on the map (96 to 98% observed); 82 to 85% with the ground of the grid.",
         "-  On low-water days the marsh is mostly dry, in the observations and on the map; the mapping model alone puts water on 22 to 72% of the gauges.",
     ], size=BODY)
 
@@ -165,7 +165,7 @@ def main() -> None:
     yb = table(sl, 1.75, cols, head, rows, size=12.5, step=0.3)
     text(sl, 0.5, yb + 0.15, 12.3, 1.4, [
         f"-  Between the gauges the corrected ground is better than the ground of the grid in {int((mb < mo - 0.005).sum())} of the 13, equal in {int(((mb - mo).abs() <= 0.005).sum())}, worse in {int((mb > mo + 0.005).sum())}: mean RMSE {mo.mean():.2f} to {mb.mean():.2f} m.",
-        "-  The largest of the 13 (10 April 2024, 0.24 m) is the water-level forecast: in those six hours the depth on the marsh rose from 0.21 to 0.39 m (median of the gauges), on the map from 0.20 to 0.24 m. The map of the forecast time itself is right to 0.09 m.",
+        "-  The largest of the 13 (10 April 2024, 0.23 m) is the water-level forecast: in those six hours the depth on the marsh rose from 0.21 to 0.39 m (median of the gauges), on the map from 0.19 to 0.23 m. The map of the forecast time itself is right to 0.09 m.",
     ], size=BODY)
 
     # ---- all replays in one figure
@@ -173,13 +173,13 @@ def main() -> None:
     yb = picture(sl, S / "floodmap_trial_all_replays_ground.png", 0.5, 0.95, 12.3, 4.6)
     text(sl, 0.5, yb + 0.15, 12.3, 1.6, [
         "-  On 19 of the 22 the RMSE of the depth between the gauges is 0.05 to 0.18 m.",
-        "-  The three above are times when the water rose fast: Francine before and after landfall (0.40 and 0.25 m) and 10 April 2024 (0.24 m). There the 6 h water-level forecast lags, and the ground makes little difference.",
+        "-  The three above are times when the water rose fast: Francine before and after landfall (0.40 and 0.25 m) and 10 April 2024 (0.23 m). There the 6 h water-level forecast lags, and the ground makes little difference.",
     ], size=BODY)
 
     # ---- storms of the training years, each left out of the fit
     sl = new("More storms: nine of the training years, each left out of the marsh fit in turn")
     text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh level is fitted again without the storm and put through the map; the ground of the cells of a gauge is corrected from the other gauges only. Inputs: the observed levels of the real-time gauges, so the error of the water-level forecast is not in these numbers.", size=BODY)
-    lo = pd.read_csv(S / "marsh_ground_correction_storms.csv"); lo = lo[lo.ground == CAP]; hc, nh = "core_mean_error_m", "core_gauges"
+    lo = pd.read_csv(S / "marsh_ground_transition_storms.csv"); lo = lo[lo.ground == CAP]; hc, nh = "core_mean_error_m", "core_gauges"
     cols = [(0.5, 3.4, L), (4.0, 0.8, R), (4.9, 1.3, R), (6.3, 1.5, R), (7.9, 1.3, R), (9.3, 1.4, R), (10.8, 2.0, R)]
     head = [["Storm", ""], ["Marsh", "gauges"], ["Hourly depth:", "RMSE (m)"], ["With water:", "observed / map"], ["Largest depth:", "RMSE (m)"], ["Largest depth:", "mean error (m)"], ["Observed above 1.2 m:", "mean error (gauges)"]]
     rows = [[r.storm.replace(" (after the training years, nothing left out)", ", after the training years"), f"{int(r.marsh_gauges)}", f2(r.hourly_rmse_m), f"{pc(r.observed_share_with_water)} / {pc(r.map_share_with_water)}", f2(r.largest_depth_rmse_m), sg(r.largest_depth_mean_error_m),
@@ -235,9 +235,9 @@ def main() -> None:
         "",
         "-  On the marsh the RMSE of the depth is 0.05 to 0.18 m between the gauges on 19 of 22 replayed forecast times, and the map is no longer too dry.",
         "",
-        "-  In Hurricane Francine, 6 h ahead, the RMSE of the depth is 0.17 to 0.40 m (three forecast times around landfall).",
+        "-  In Hurricane Francine, 6 h ahead, the RMSE of the depth is 0.16 to 0.40 m (three forecast times around landfall).",
         "",
-        "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.15 to 0.53 m.",
+        "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.15 to 0.54 m.",
         "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
     ], size=BODY)
@@ -245,11 +245,11 @@ def main() -> None:
     text(sl, 6.95, 1.6, 5.9, 5.3, [
         "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.6 m in six of the seven storms left out of the fit. More inputs and a second, upper map remove a part of it only.",
         "",
-        "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.24 to 0.40 m.",
+        "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.23 to 0.40 m.",
         "",
         "-  Only the marsh has observations. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
         "",
-        "-  The corrected ground of the marsh rests on a limit of 0.5 m that the gauges cannot test. On quiet days the mapping-model part shows shallow water that cannot be judged.",
+        "-  The corrected ground of the marsh rests on limits of 0.3 and 0.7 m that the gauges cannot test. On quiet days the mapping-model part shows shallow water that cannot be judged.",
         "",
         "-  The depth of today's map cannot be checked today.",
         "",

@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 plt.rcParams.update({"font.family": "Times New Roman", "mathtext.fontset": "stix", "font.size": 12})
-CAP = "surveyed surface where the grid is within reach of it, the grid elsewhere"; GRID = "ground of the grid (as in use)"
+CAP = "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m"; GRID = "ground of the grid (as in use)"
 
 
 def main() -> None:

@@ -6,8 +6,10 @@
 #   floodmaps/<forecast time>/   floodmap.nc, floodmap.png, inputs.csv, marsh_sites.csv, summary.json (floodmap_cycle.py)
 #   status.csv                   one line per run: when, forecast time, exit codes, stations with a forecast, warnings of the map
 #   log/<forecast time>.log      what the two programs printed
-# The marsh half uses p2m/map_v5/cells.npz: where the ground of the grid is within 0.5 m of the surface between the surveyed marsh
-# gauges the cell takes that surface, elsewhere the ground of the grid (marsh_ground_cells.py; since 2026-12-01).
+# The marsh half uses p2m/map_v6/cells.npz: where the ground of the grid is within 0.3 m of the surface between the surveyed marsh
+# gauges the cell takes that surface, where it is 0.7 m or more off it keeps the ground of the grid, and in between the ground
+# passes from one to the other in proportion, so there is no step at a limit (marsh_ground_cells.py --marsh-like 0.3 --pass-to 0.7;
+# since 2026-12-02 00 UTC. From 2026-12-01 18 UTC p2m/map_v5/cells.npz: the surface within 0.5 m, the grid beyond, with a step).
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
 set -u
@@ -34,7 +36,7 @@ b=-1; w=""
 if [ -e $T/forecasts/$D/forecast.csv ] && [ ! -e $T/floodmaps/$D/floodmap.nc ]; then
   timeout 900 $PY $T/code/floodmap_cycle_v10.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
     --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v5/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
 elif [ -e $T/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi
@@ -45,4 +47,4 @@ echo "=== done: forecast exit $a, $n stations; map exit $b, warnings $w" >> $L
 
 # crontab of the user on sv7 (the server clock is UTC-6; the hours are local, the minutes are the same in UTC):
 #   # subdomainLSTM flood map trial, every 6 h; does nothing after 2026-12-15 00 UTC (set up 2026-11-30)
-#   31 0,6,12,18 * * * /bin/bash /data/ywan245/subdomainLSTM/floodmap_trial/floodmap_auto_v6.sh >> /data/ywan245/subdomainLSTM/floodmap_trial/log/cron.log 2>&1
+#   31 0,6,12,18 * * * /bin/bash /data/ywan245/subdomainLSTM/floodmap_trial/floodmap_auto_v7.sh >> /data/ywan245/subdomainLSTM/floodmap_trial/log/cron.log 2>&1

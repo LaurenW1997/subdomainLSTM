@@ -19,5 +19,6 @@ for t in "$@"; do
   echo "=== $t: exit ${PIPESTATUS[0]}"
 done
 $PY $T/code/floodmap_replay_score.py --maps $O/maps --dataset $R/data/dataset_v6 --marsh-model $P/marsh_v9/model.npz --out $O/depth_against_marsh_gauges.csv 2>&1 | grep -v Warning | tail -3 | cut -c1-120
-$PY $P/code_v13/marsh_ground_correction_v3.py --levels $P/marsh_left_out_v2_levels.npz --cells $P/map_v4/cells.npz --in-use $P/map_v5/cells.npz --grid $T/floodmaps/20261201T00/floodmap.nc --replays $O/maps --dataset $R/data/dataset_v6 --out $O/ground_between_the_gauges 2>&1 | grep -v Warning | tail -1
+$PY $P/code_v13/marsh_ground_correction_v4.py --levels $P/marsh_left_out_v2_levels.npz --cells $P/map_v4/cells.npz --in-use $CELLS --grid $T/floodmaps/20261201T00/floodmap.nc --replays $O/maps --dataset $R/data/dataset_v6 --out $O/ground_between_the_gauges 2>&1 | grep -v Warning | tail -1
+grep "^check: the ground of" $O/ground_between_the_gauges/summary.txt | cut -c1-260
 echo "finished"
