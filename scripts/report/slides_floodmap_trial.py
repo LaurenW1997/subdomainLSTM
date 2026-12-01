@@ -3,7 +3,7 @@ eighteenth round, sections fourteen to twenty-one).
 
 Order: the chain; the water-level model; the two mappings; where each is used; two corrections of the map (trenches of the terrain
 beside the levees, no map inside the leveed areas); the check on Hurricane Francine; the check on nine replayed forecast times
-(program in use); the water-level forecast behind the maps; the trial as it runs; what can and cannot be said.
+(program in use); nine storms of the training years, each left out of the marsh fit; the water-level forecast behind the maps; the trial as it runs; what can and cannot be said.
 Same style as the other decks: white background, black Times New Roman, no title page, no page numbers.
 Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py), deliverables/35_floodmap/ (tables and figures of scripts/p2m),
         deliverables/37_agu/ (diagram of the network and numbers of the water-level model, agu_figs.py)
@@ -143,6 +143,21 @@ def main() -> None:
         "-  Run with the program in use (trenches corrected, no map inside the leveed areas): within 0.01 m of the program before.",
     ], size=BODY)
 
+    # ---- storms of the training years, each left out of the fit
+    sl = new("More storms: nine of the training years, each left out of the marsh fit in turn")
+    text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh level is fitted again without the storm, then put through the map (level minus the ground of the grid). Inputs: the observed levels of the real-time gauges, so the error of the water-level forecast is not in these numbers.", size=BODY)
+    lo = pd.read_csv(S / "marsh_left_out_storms_storms.csv"); lo = lo[lo.coefficients.str.contains("leads 1 to 6") & lo.depth_from.str.startswith("map")]; hc = [c for c in lo.columns if c.startswith("mean_error_where")][0]; nh = [c for c in lo.columns if c.startswith("gauges_observed_above")][0]
+    cols = [(0.5, 3.4, L), (4.0, 0.8, R), (4.9, 1.3, R), (6.3, 1.5, R), (7.9, 1.3, R), (9.3, 1.4, R), (10.8, 2.0, R)]
+    head = [["Storm", ""], ["Marsh", "gauges"], ["Hourly depth:", "RMSE (m)"], ["With water:", "observed / map"], ["Largest depth:", "RMSE (m)"], ["Largest depth:", "mean error (m)"], ["Observed above 1.2 m:", "mean error (gauges)"]]
+    rows = [[r.storm.replace(" (after the training years, nothing left out)", ", after the training years"), f"{int(r.marsh_gauges)}", f2(r.hourly_rmse_m), f"{pc(r.observed_share_with_water)} / {pc(r.map_share_with_water)}", f2(r.largest_depth_rmse_m), sg(r.largest_depth_mean_error_m),
+             f"{sg(r[hc])}  ({int(r[nh])})" if r[nh] > 0 else "none"] for _, r in lo.iterrows()]
+    yb = table(sl, 1.75, cols, head, rows, size=13, step=0.33)
+    text(sl, 0.5, yb + 0.2, 12.3, 1.7, [
+        "-  Francine is not a special case: its RMSE lies inside the range of the nine storms left out.",
+        "-  Where the surge is highest the map is low in six of the seven storms that have such gauges, by 0.2 to 0.65 m (Francine 0.78 m).",
+        "-  The map is too dry in every storm. With the same level on the surveyed marsh surface of the gauge the hourly RMSE is 0.06 to 0.21 m and the wet share matches: the ground of the grid, not the level.",
+    ], size=BODY)
+
     # ---- 7 the forecast behind the maps
     sl = new("The water-level forecast behind the maps")
     picture(sl, T / "trial_forecast_rmse_by_lead.png", 0.5, 1.1, 7.0, 5.6); v = lambda grp, h, k="rmse_cm": bm.loc[(grp, h), k]
@@ -178,19 +193,21 @@ def main() -> None:
         "",
         "-  In Hurricane Francine, 6 h ahead, the RMSE of the depth is 0.21 to 0.43 m (three forecast times around landfall); of the largest depth of the storm, 0.46 m.",
         "",
+        "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.20 to 0.56 m.",
+        "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
     ], size=BODY)
     text(sl, 6.95, 1.05, 5.9, 0.4, "Open", size=16, bold=True)
     text(sl, 6.95, 1.6, 5.9, 5.3, [
-        "-  Where the surge is highest the map is 0.8 to 1 m too low. Few gauges report there in real time, and the numerical model is low there too.",
+        "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.65 m in six of the seven storms left out of the fit.",
         "",
         "-  Only the marsh has observations. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
         "",
-        "-  At high water the map is slightly too dry. On quiet days the mapping-model part shows shallow water that cannot be judged.",
+        "-  The map is too dry on the marsh: the ground of the grid differs from the surveyed marsh surface. On quiet days the mapping-model part shows shallow water that cannot be judged.",
         "",
         "-  The depth of today's map cannot be checked today.",
         "",
-        "-  One storm not seen by the marsh fit (Francine); Louisiana only. The Texas and Galveston grids are not started.",
+        "-  The mapping-model part has one unseen storm (Francine). Louisiana only; the Texas and Galveston grids are not started.",
     ], size=BODY)
 
     prs.save(a.out); print("->", a.out, len(prs.slides), "slides")
