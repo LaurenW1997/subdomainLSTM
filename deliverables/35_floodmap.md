@@ -2099,7 +2099,23 @@ sv7 上现在用的是 `code/floodmap_cycle_v10.py` 和 `floodmap_auto_v5.sh`（
 
 - 12:00 那次"全部站"从 3 小时起跳到 11 cm，是 Texas 的一个站造成的：Caney Creek（Van Vleck 附近）3 小时内实测涨了 1.5 m 然后停在 8.53 m 不动，预报差了 1.9 m。去掉它是 4.7 cm（3 h）和 7.1 cm（6 h）。它不在 Louisiana 的图里。是真的涨水还是仪器跳变没有查。
 - 12:00 那次控制点上预报偏低，6 小时平均 −7.6 cm；18:00 那次只有 −0.7 cm。
-- 图上的水深仍然没有实测可比（第十八节）。
+- 定时出的这些图，水深没有实时的实测可比；能验证水深的是回放（第十八节），下面用现在的程序重做了一遍。
+
+**能验证的 9 次回放，用现在的程序重做**（深槽已处理、堤防里不出图；sv7 `floodmap_trial/replay_verified_v10/`，115 MB；表 `35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges_program_in_use.csv`）。提前 6 小时，图上的水深对 CRMS 实测的水深：
+
+| 发预报的时刻（UTC） | 那时的情况 | 湿地站 | 实测有水的站 | 图上有水的站 | 平均误差 | RMSE | 改之前的 RMSE |
+|---|---|---|---|---|---|---|---|
+| 2024-06-20 12:00 | 非飓风的高水位 | 184 | 98% | 85% | −0.13 m | 0.22 m | 0.22 m |
+| 2024-11-10 12:00 | 非飓风的高水位 | 177 | 96% | 82% | −0.11 m | 0.22 m | 0.21 m |
+| 2024-09-11 12:00 | Francine 登陆前 10 小时 | 176 | 96% | 84% | −0.08 m | 0.21 m | 0.21 m |
+| 2024-09-11 18:00 | Francine 登陆前 4 小时 | 174 | 90% | 72% | −0.23 m | 0.43 m | 0.42 m |
+| 2024-09-12 00:00 | Francine 登陆后 2 小时 | 173 | 85% | 82% | 0.00 m | 0.28 m | 0.28 m |
+| 2024-11-30 12:00 | 低水位 | 164 | 20% | 6% | −0.03 m | 0.10 m | 0.09 m |
+| 2025-11-28 12:00 | 低水位 | 169 | 10% | 2% | −0.01 m | 0.06 m | 0.05 m |
+| 2025-01-24 12:00 | 两年里最低的几天之一 | 138 | 14% | 0% | −0.04 m | 0.11 m | 0.11 m |
+| 2025-07-15 12:00 | 夏天的平常日子 | 166 | 16% | 13% | −0.01 m | 0.10 m | 0.10 m |
+
+改深槽和堤防以后，湿地站上的分数基本没有变（差 0.01 m 以内）；每次少了 2–5 个站，是落在堤防保护区里、现在不出图的站。提前 1 和 3 小时的数在表里，和 6 小时差不多，只有 Francine 登陆前那一次随提前量变大（0.22、0.29、0.43 m）。
 
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（见第十五到十七节；定时运行以后每 6 小时增加约 40 MB，到 12 月 14 日为止）；模式作者在 sv7 的定时任务表里加了一行（第十七节）；`p2m/marsh_v9/`（13 MB）、`p2m/map_v4/`（20 MB）、`p2m/marsh_v9.log`，`p2m/code_v12/` 里的 `marsh_obs_variants_v8.py`、`marsh_map_v4.py`、`marsh_obs_fit.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
