@@ -43,7 +43,8 @@ def main() -> None:
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--until", default="2024-12-31"); ap.add_argument("--noise", type=float, default=0.08); ap.add_argument("--d0", type=float, default=30.0); ap.add_argument("--radius", type=int, default=3)
     ap.add_argument("--wet", type=float, default=0.05, help="a depth above this counts as water on the marsh (m)"); ap.add_argument("--core", type=float, default=1.2, help="observed largest depth that counts as the core of the surge (m)")
-    ap.add_argument("--min-hours", type=float, default=0.6, help="share of the storm hours a gauge must have observed to be scored"); a = ap.parse_args()
+    ap.add_argument("--min-hours", type=float, default=0.6, help="share of the storm hours a gauge must have observed to be scored")
+    ap.add_argument("--save-levels", help="NPZ: the hourly level of every gauge in every storm from both sets of coefficients (the storm left out of the fit), with the observed level, the surveyed marsh surface and the normal level of the gauge"); a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True); assert not (out / "summary.txt").exists(), f"{out} has results already"; t00 = time.time(); ds = Path(a.dataset)
     m = np.load(a.model); keys = list(zip(m["input_source"], m["input_station"])); P = len(keys); site = list(m["site"]); S = len(site); mu, cov, lam = m["input_mean"], m["input_cov"], float(m["fill_lam"]); NN = m["hinge_nearest"]; K = NN.shape[1]
     ok = m["fitted"]; surf = m["marsh_surface"]; lat, lon = m["lat"], m["lon"]; vname = {"observed": str(m["variant_observed_inputs"]), "forecast": str(m["variant_forecast_inputs"])}
@@ -73,6 +74,15 @@ def main() -> None:
             for k, (wm, ev) in win.items():
                 b, c0 = solve(tuple(x - y_ for x, y_ in zip(tot, ws[k])), cols, sig2); LV[(k, v)][:, s] = c0 + F[ev][:, cols] @ b
     assert worst < 1e-6, f"the fit with nothing left out differs from the model in use by {worst}"
+    if a.save_levels:                                                     # the hourly levels of every storm, for marsh_upper_estimate.py
+        assert not Path(a.save_levels).exists(), f"{a.save_levels} exists"; names = list(win) + [FR]; sv = {"storms": np.array(names), "site": np.array(site), "lat": lat, "lon": lon, "fitted": ok, "marsh_surface": surf}
+        with np.errstate(all="ignore"):
+            sv["normal_level"] = np.nanmedian(Y[train], 0)
+        for j, k in enumerate(names):
+            ev = evF if k == FR else win[k][1]; sv[f"hours_{j}"] = np.array(tt[ev].strftime("%Y-%m-%d %H:%M"), dtype=str); sv[f"observed_{j}"] = Y[ev].astype(np.float32)
+            for v in SETS:
+                sv[f"level_{v}_{j}"] = LV[(k, v)].astype(np.float32)
+        np.savez_compressed(a.save_levels, **sv)
     lines = [f"fit with nothing left out against the coefficients of the model in use: largest difference {worst:.1e}", f"fits done, {time.time() - t00:.0f} s"]; print(lines[-1], flush=True)
 
     # grid step of the product, at the cells around every gauge
