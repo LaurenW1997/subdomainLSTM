@@ -2055,6 +2055,52 @@ sv7 上这个目录里的文件名带版本号，是因为不覆盖已有文件�
 
 sv7 上现在用的是 `code/floodmap_cycle_v8.py` 和 `floodmap_auto_v3.sh`，定时任务表里出图那一行改成了指向它（只改这一行）。`floodmap_cycle_v7.py` 是坏的（我在里面把一个变量名用了两次，写完 `floodmap.nc` 以后就停了）；`trench_cells.npz` 是没有"堤防边上"那个条件的第一版，不用（`README_5.txt` 里写明了）。这一步以前出的图（包括回放打分的 9 次和补跑的 4 次）里深槽还在。
 
+### 二十一、堤防保护区里面不出图；定时运行头两次的结果（2026-12-01 UTC）
+
+**洼地里的水是怎么来的。** 第二十节留下的问题：堤防保护区里成片的洼地，平常日子图上也有水。我原来以为是加的 0.35 m 造成的，查下来不是。拿 2026-11-14 15:00 UTC（平常日子；这个小时的数值模式预报就在映射的训练数据里）只看堤防保护区里面有图的 3,764 km²：
+
+| | 水深超过 0.1 m | 超过 0.5 m |
+|---|---|---|
+| 数值模式自己 | 0 km² | 0 |
+| 映射，喂数值模式自己在控制点上的水位 | 550 km² | 201 km² |
+| 映射，喂实测水位（挪到模式零点） | 648 km² | 200 km² |
+| 映射，喂实测水位再加 0.35 m（出图的做法） | 983 km² | 215 km² |
+
+- 把数值模式自己的水位原样喂进去，映射也画出 550 km² 的水，而数值模式那里是干的。毛病在映射本身：堤防里面的水在数值模式里是下雨积的，映射只看水位站，看不到雨（第七、十四轮说过的"底"）。0.35 m 只让浅水多了一些，深的几乎不变。
+- 堤防外面由映射管的那部分（5,291 km²）：喂模式自己的水位是 86 km²，加 0.35 m 以后是 1,162 km²（超过 0.5 m 的 66 km²）。这里平常日子的浅水主要来自 0.35 m，没有实测可以判断对不对，没有处理。
+
+**试过的处理**（Francine 回放那一张和 Francine 后报比，后报在训练数据里，所以只能说明像不像）：保持现状，低水位那天堤防里超过 0.5 m 的 195 km²，对后报 RMSE 0.36 m；不加 0.35 m 并且只画超出"平常状态"的水，1 km²，对后报 0.56 m（风暴时也被减掉一大块）。
+
+**决定（模式作者）：堤防保护区里面不出图。** `floodmap_cycle.py` 加了 `--leveed`：建网格时的堤防保护区（`levee_v1/leveed_area_mask.npz`）里的格点，`depth` 和 `depth_mapping_model` 都留空，`source` 记 3。
+
+| 提前 6 小时那一张 | 回放 Francine（2024-09-11 18:00 UTC） | 2026-12-01 00:00 UTC（低水位） |
+|---|---|---|
+| 有图的陆地 | 20,990 → 17,224 km²（少掉堤防里的 3,767 km²） | 同左 |
+| 水深超过 0.3 m 的面积 | 6,878 → 5,936 km² | 856 → 244 km² |
+| 水深超过 1 m 的面积 | 274 → 125 km² | 94 → 0.9 km² |
+| 图上最大的水深 | 3.49 → 2.23 m | 2.81 → 1.23 m |
+
+现在图由两部分组成：从实测学的湿地水位 11,910 km²，文章的映射 5,316 km²。留下来的格点里，只有紧挨堤防的深槽格点变了（它们取周围水深，周围的堤防里格点不再算在内），其余一个都不变。深槽格点现在是 12.6 km²。图 `35_floodmap/floodmap_trial_no_map_inside_leveed_areas_20240911T18.png`、`_20261201T00.png`。新奥尔良市区等堤防里面的地方从此没有图；要有图，得把降雨放进输入。
+
+sv7 上现在用的是 `code/floodmap_cycle_v10.py` 和 `floodmap_auto_v5.sh`（`v9` 和它数字相同，只是快视图的标题第二行被截断了，`v10` 改成三行）。定时任务表里出图那一行改指向 `floodmap_auto_v5.sh`。
+
+**定时运行已经自己跑起来了。** 2026-11-30 18:31 和 12-01 00:31 UTC 两次都由定时触发，退出码都是 0，没有警告，用时 221 和 193 秒；19:20 和 01:20 UTC 的打分也自己跑了。这两次出图时用的还是堤防里出图的那一版（已含深槽的处理）。
+
+水位预报的 RMSE（表 `35_floodmap/floodmap_trial_scheduled_forecast_scores.csv`，以后每次自动加行，这里是头两次）：
+
+| 发预报的时刻（UTC） | 哪些站 | 1 h | 2 h | 3 h | 4 h | 5 h | 6 h |
+|---|---|---|---|---|---|---|---|
+| 11-30 12:00（手动触发） | 全部有预报的站（416） | 1.8 | 5.1 | 10.6 | 11.3 | 11.6 | 11.8 cm |
+| | 30 个控制点 | 2.5 | 3.8 | 5.8 | 7.9 | 9.2 | 10.3 cm |
+| | 湿地这一半的输入站 | 1.6 | 3.0 | 4.7 | 6.1 | 6.8 | 7.2 cm |
+| 11-30 18:00（定时） | 全部有预报的站 | 1.6 | 2.1 | 2.6 | 2.8 | 2.8 | 3.4 cm |
+| | 30 个控制点 | 3.5 | 3.7 | 4.4 | 5.2 | 5.5 | 6.1 cm |
+| | 湿地这一半的输入站 | 2.1 | 2.3 | 3.3 | 3.7 | 3.5 | 4.3 cm |
+
+- 12:00 那次"全部站"从 3 小时起跳到 11 cm，是 Texas 的一个站造成的：Caney Creek（Van Vleck 附近）3 小时内实测涨了 1.5 m 然后停在 8.53 m 不动，预报差了 1.9 m。去掉它是 4.7 cm（3 h）和 7.1 cm（6 h）。它不在 Louisiana 的图里。是真的涨水还是仪器跳变没有查。
+- 12:00 那次控制点上预报偏低，6 小时平均 −7.6 cm；18:00 那次只有 −0.7 cm。
+- 图上的水深仍然没有实测可比（第十八节）。
+
 **这一轮动过的服务器文件**：全部是 sv7 `p2m/more_v1/` 下的新文件和新目录（加回输入的试验 `level_zero_shift/`（478 MB）、`run_shift_4.sh`，水位零点检查的 `level_at_marsh_gauges/`、第二次拟合、换格点后的模型 `fit_ida11_operational_francine_*_composed`、应用和打分的输出、画图用的场；小检验的 `area_marsh_gauge_cells.npz`、`fit_francine_only_marsh_gauge_cells_*`、`one_storm_fit_check/`、`run_check_3.sh`），`p2m/code_v12/` 里加了 `p2m_paper_common_cells_v2.py`、`p2m_area_around_sites.py`、`p2m_one_storm_fit_check.py`、`p2m_run_level_at_sites.py`、`p2m_paper_v4.py`。没有删除或覆盖任何文件。QBD 没有动。11 月 30 日加的也都是 sv7 `p2m/more_v1/` 下的新文件：`run_k_5.sh`、`run_k_5.out`、`k_check/`（8 个小拟合和 `check.csv`）、`level_at_marsh_gauges/*_within_1km.npz` 和 `.log`、`run_gap_6.sh`、`run_gap_7.sh` 和它们的 `.out`、`gap_check/`（加了控制点的序列、8 个小拟合、应用的输出，共约 6 MB），`code_v12/p2m_extra_control_points.py`；试运行的新目录 `/data/ywan245/subdomainLSTM/floodmap_trial/`（见第十五到十七节；定时运行以后每 6 小时增加约 40 MB，到 12 月 14 日为止）；模式作者在 sv7 的定时任务表里加了一行（第十七节）；`p2m/marsh_v9/`（13 MB）、`p2m/map_v4/`（20 MB）、`p2m/marsh_v9.log`，`p2m/code_v12/` 里的 `marsh_obs_variants_v8.py`、`marsh_map_v4.py`、`marsh_obs_fit.py`；另外只读地把 `francine_case/hycom/` 里三个水位文件拷到了本机。
 
 ## 文件
@@ -2095,6 +2141,7 @@ sv7 上现在用的是 `code/floodmap_cycle_v8.py` 和 `floodmap_auto_v3.sh`，�
 | `scripts/p2m/floodmap_replay_score.py`、`floodmap_backfill.sh`，`35_floodmap/floodmap_trial_replays_depth_against_marsh_gauges.csv` | 第十八轮第十八节：回放 9 个有 CRMS 实测的时刻，图上的水深和实测比；补跑定时开始以前的周期的脚本 |
 | `scripts/p2m/floodmap_control_point_bounds.py`，`35_floodmap/floodmap_trial_backfill_forecast_scores.csv` | 第十八轮第十九节：每个控制点自己的合理范围（改掉 8 m 的界限）；补跑的 4 个周期的水位预报误差 |
 | `scripts/p2m/floodmap_trench_cells.py`，`35_floodmap/floodmap_trial_trench_beside_levee_new_orleans.png` | 第十八轮第二十节：堤防边上的深槽格点怎么挑、怎么处理；新奥尔良段处理前后的图 |
+| `35_floodmap/floodmap_trial_no_map_inside_leveed_areas_20240911T18.png`、`_20261201T00.png`，`floodmap_trial_scheduled_forecast_scores.csv` | 第十八轮第二十一节：堤防保护区里不出图以后的快视图；定时运行头两次的水位预报误差 |
 | `38_floodmap_trial.pptx`（9 页），`38_floodmap_trial/` 里的 5 张图，`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py` | 试运行的幻灯片（2026-11-30）：整条链、水位预报模型、两种映射、各用在哪、Francine 的检验、9 次回放的检验、水位预报的误差、试运行的样子、能说和不能说的 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |

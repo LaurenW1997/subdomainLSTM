@@ -30,9 +30,9 @@ n=0; [ -e $T/forecasts/$D/forecast.csv ] && n=$($PY -c "import pandas as pd, sys
 
 b=-1; w=""
 if [ -e $T/forecasts/$D/forecast.csv ] && [ ! -e $T/floodmaps/$D/floodmap.nc ]; then
-  timeout 900 $PY $T/code/floodmap_cycle_v8.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+  timeout 900 $PY $T/code/floodmap_cycle_v10.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
     --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v4/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v4/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
 elif [ -e $T/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi
@@ -43,4 +43,4 @@ echo "=== done: forecast exit $a, $n stations; map exit $b, warnings $w" >> $L
 
 # crontab of the user on sv7 (the server clock is UTC-6; the hours are local, the minutes are the same in UTC):
 #   # subdomainLSTM flood map trial, every 6 h; does nothing after 2026-12-15 00 UTC (set up 2026-11-30)
-#   31 0,6,12,18 * * * /bin/bash /data/ywan245/subdomainLSTM/floodmap_trial/floodmap_auto_v3.sh >> /data/ywan245/subdomainLSTM/floodmap_trial/log/cron.log 2>&1
+#   31 0,6,12,18 * * * /bin/bash /data/ywan245/subdomainLSTM/floodmap_trial/floodmap_auto_v5.sh >> /data/ywan245/subdomainLSTM/floodmap_trial/log/cron.log 2>&1
