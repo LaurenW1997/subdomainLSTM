@@ -1,0 +1,133 @@
+"""Flood map trial, marsh half: can the ground of the grid near the marsh gauges be corrected with the surveyed marsh surface?
+
+The marsh half of the map is the fitted level minus the ground of the grid; at the gauges that ground differs from the surveyed
+marsh surface gauge by gauge (marsh_ground_at_gauges.py). Ways to correct the ground of a cell from the gauges around it (its
+nearest marsh gauges and their weights, as for the level), with g the ground of the grid at the cell, G and M the ground of the
+grid and the surveyed marsh surface at those gauges (weighted means):
+  ground of the grid                              g                       (as in use)
+  shifted by the difference at the gauges         g - (G - M)             (the detail of the grid on the level of the survey)
+  half of the detail of the grid                  M + 0.5 (g - G)
+  surface between the surveyed gauges             M                       (the grid not used)
+  surveyed surface where the grid is marsh-like   M where |g - M| <= --marsh-like m, g elsewhere (ridges, banks and other ground
+                                                  that is clearly not marsh keep the ground of the grid)
+The test never lets a gauge correct itself: the cells around a gauge are corrected from the other gauges only, and scored at
+that gauge. So the scores say what the correction does between the gauges, which is where the map is used. For comparison the
+depth on the gauge's own surveyed surface (what a perfect ground would give). Gauges whose grid ground is more than --wall m
+off the survey (a levee crest in the grid) are not used as a source.
+Scored: the ten storms (nine left out of the fit in turn and Francine, observed inputs; levels of marsh_left_out_storms.py
+--save-levels), the most likely depth and the depth that could be reached (marsh_upper_estimate.py, margin from the other
+storms); and the replayed forecast times of the product (forecast inputs), 6 h ahead.
+Input : --levels NPZ, --cells cells.npz, --grid a floodmap.nc of the product, --replays DIR, --dataset DIR
+Output: --out DIR: storms.csv, replays.csv, summary.txt
+Usage : python marsh_ground_correction.py --levels FILE --cells FILE --grid FILE --replays DIR --dataset DIR --out DIR
+"""
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+from pathlib import Path
+
+import netCDF4
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from marsh_upper_estimate import margin_table  # noqa: E402
+
+WAYS = {"ground of the grid (as in use)": None, "shifted by the difference at the gauges around": 1.0, "half of the detail of the grid": 0.5, "surface between the surveyed gauges around": 0.0, "surveyed surface where the grid is within reach of it, the grid elsewhere": "cap", "the gauge's own surveyed surface (perfect ground)": "own"}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    for k in ("levels", "cells", "grid", "replays", "dataset", "out"):
+        ap.add_argument(f"--{k}", required=True)
+    ap.add_argument("--radius", type=int, default=3); ap.add_argument("--wall", type=float, default=1.0); ap.add_argument("--wet", type=float, default=0.05); ap.add_argument("--core", type=float, default=1.2); ap.add_argument("--min-hours", type=float, default=0.6)
+    ap.add_argument("--quantile", type=float, default=0.9); ap.add_argument("--marsh-like", type=float, default=0.5, help="a cell counts as marsh if the ground of the grid is within this of the surface between the surveyed gauges (m)"); a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); assert not (out / "summary.txt").exists(), f"{out} has results already"; t00 = time.time()
+    z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"].astype(np.float64); norm = z["normal_level"]; lat, lon = z["lat"], z["lon"]
+    left = [j for j, k in enumerate(storms) if "Francine" not in k]; FRJ = [j for j, k in enumerate(storms) if "Francine" in k][0]
+    cz = np.load(a.cells); pos = {s_: k for k, s_ in enumerate(site)}; col = np.array([pos[s_] for s_ in cz["site"]]); cj, ci, nb, wt, gr = cz["jj"], cz["ii"], col[cz["neighbour"]], cz["weight"].astype(np.float64), cz["ground"].astype(np.float64)
+    nc = netCDF4.Dataset(a.grid); glat, glon = np.array(nc["lat"][:]), np.array(nc["lon"][:]); nc.close(); NY, NX = len(glat), len(glon); idx = np.full((NY, NX), -1, np.int64); idx[cj, ci] = np.arange(len(cj))
+    R = a.radius; oj, oi = np.meshgrid(np.arange(-R, R + 1), np.arange(-R, R + 1), indexing="ij"); kk = np.hypot(oj, oi) <= R + 0.5; oj, oi = oj[kk], oi[kk]
+    cells = [(lambda c: c[c >= 0])(idx[np.clip(int(np.abs(glat - y_).argmin()) + oj, 0, NY - 1), np.clip(int(np.abs(glon - x_).argmin()) + oi, 0, NX - 1)]) for y_, x_ in zip(lat, lon)]
+    G = np.array([np.median(gr[c]) if len(c) else np.nan for c in cells]); src = ok & np.isfinite(G) & np.isfinite(surf) & (np.abs(G - surf) <= a.wall)                    # gauges that may correct others
+    lines = [f"{int(np.isfinite(G).sum())} gauges with map cells; {int(src.sum())} of them a source of the correction (grid ground within {a.wall} m of the survey)"]
+
+    ground = {}                                                           # per way and gauge: the ground of its cells, corrected from the other gauges
+    for way, beta in WAYS.items():
+        for s, c in enumerate(cells):
+            if not len(c):
+                continue
+            if beta is None:
+                ground[(way, s)] = gr[c]; continue
+            if beta == "own":
+                ground[(way, s)] = np.full(len(c), surf[s]); continue
+            w = wt[c] * (src[nb[c]] & (nb[c] != s)); tot = w.sum(1); has = tot > 0; w = w / np.where(has, tot, 1)[:, None]
+            Gn = (w * np.nan_to_num(G[nb[c]])).sum(1); Mn = (w * np.nan_to_num(surf[nb[c]])).sum(1)
+            ground[(way, s)] = np.where(has & (np.abs(gr[c] - Mn) <= a.marsh_like), Mn, gr[c]) if beta == "cap" else np.where(has, Mn + beta * (gr[c] - Gn), gr[c])
+
+    w = wt * src[nb]; tot = w.sum(1); has = tot > 0; Mc = (w * np.nan_to_num(surf[nb])).sum(1) / np.where(has, tot, 1); dg = (gr - Mc)[has]          # every cell of the marsh half: the grid against the surface between the surveyed gauges
+    lines += [f"all {len(gr):,} cells of the marsh half ({len(gr) * 0.01:,.0f} km2): ground of the grid minus the surface between the surveyed gauges around (m), 5/25/50/75/95th percentile {np.round(np.percentile(dg, [5, 25, 50, 75, 95]), 2)}; "
+              f"within 0.25 m {100 * (np.abs(dg) <= 0.25).mean():.0f}%, within 0.5 m {100 * (np.abs(dg) <= 0.5).mean():.0f}%, more than 0.5 m higher {100 * (dg > 0.5).mean():.0f}%, more than 1 m higher {100 * (dg > 1).mean():.0f}%, more than 0.5 m lower {100 * (dg < -0.5).mean():.0f}%"]
+
+    def at_gauges(L, way):
+        o = np.full(L.shape, np.nan)
+        for s, c in enumerate(cells):
+            if len(c):
+                d = np.maximum((L[:, nb[c]] * wt[c][None]).sum(2) - ground[(way, s)][None, :], 0); o[:, s] = np.median(d, 1) if np.isfinite(d).all() else np.nanmedian(np.where(np.isfinite(d).all(0)[None, :], d, np.nan), 1)
+        return o
+
+    def pairs(js):
+        an, res = [], []
+        for j in js:
+            L = z[f"level_forecast_{j}"].astype(np.float64); o = z[f"observed_{j}"].astype(np.float64); f = np.isfinite(L) & np.isfinite(o) & ok[None, :] & np.isfinite(norm)[None, :]; an.append((L - norm[None, :])[f]); res.append((o - L)[f])
+        return np.concatenate(an), np.concatenate(res)
+
+    up = lambda L, t: L + np.interp(L - (norm[None, :] if L.ndim == 2 else norm), t.centre_m.to_numpy(), t.margin_m.to_numpy()); Mall = margin_table(*pairs(left), a.quantile)
+
+    def score(name, o, d, u):                                             # o, d, u: [hours, gauges] observed, most likely and upper depth
+        f = np.isfinite(o); wet = f & (o > a.wet); dry = f & (o <= a.wet); e = (d - o)[f]; om = np.nanmax(o, 0); pl = np.nanmax(np.where(f, d, np.nan), 0); pu = np.nanmax(np.where(f, u, np.nan), 0); hi = om > a.core
+        return {**name, "marsh_gauges": o.shape[1], "hourly_rmse_m": float(np.sqrt((e ** 2).mean())), "hourly_mean_error_m": float(e.mean()), "observed_share_with_water": float(wet.sum() / f.sum()), "map_share_with_water": float((d > a.wet)[f].mean()),
+                "dry_shown_wet": float((d > a.wet)[dry].mean()) if dry.any() else np.nan, "with_water_observed_under_upper": float((o <= u)[wet].mean()) if wet.any() else np.nan, "dry_shown_wet_upper": float((u > a.wet)[dry].mean()) if dry.any() else np.nan,
+                "largest_depth_rmse_m": float(np.sqrt(((pl - om) ** 2).mean())), "largest_depth_mean_error_m": float((pl - om).mean()), "core_gauges": int(hi.sum()), "core_mean_error_m": float((pl - om)[hi].mean()) if hi.any() else np.nan,
+                "core_mean_error_upper_m": float((pu - om)[hi].mean()) if hi.any() else np.nan, "core_under_upper": float((om <= pu)[hi].mean()) if hi.any() else np.nan}, f, (d - o), (pl - om), hi
+
+    rows, pool = [], {}
+    for j, k in enumerate(storms):
+        L = z[f"level_forecast_{j}"].astype(np.float64); U = up(L, Mall if j == FRJ else margin_table(*pairs([x for x in left if x != j]), a.quantile)); obs = np.maximum(z[f"observed_{j}"].astype(np.float64) - surf[None, :], 0); use = None
+        for way in WAYS:
+            with np.errstate(all="ignore"):
+                d, u = at_gauges(L, way), at_gauges(U, way)
+            if use is None:
+                use = ok & (np.isfinite(obs).mean(0) >= a.min_hours) & np.isfinite(d).all(0)
+            r, f, e, pe, hi = score({"storm": k, "ground": way}, obs[:, use], d[:, use], u[:, use]); rows.append(r)
+            if j != FRJ:
+                p = pool.setdefault(way, {"sse": 0.0, "n": 0, "pe": [], "hi": []}); p["sse"] += float((e[f] ** 2).sum()); p["n"] += int(f.sum()); p["pe"].append(pe); p["hi"].append(hi)
+    t = pd.DataFrame(rows); t.to_csv(out / "storms.csv", index=False); pd.set_option("display.width", 280); pd.set_option("display.max_colwidth", 52); w9 = t[~t.storm.str.startswith("Francine")]
+    pr = []
+    for way, p in pool.items():
+        pe = np.concatenate(p["pe"]); hi = np.concatenate(p["hi"]); g = w9[w9.ground == way]; wsum = lambda c: float((g[c] * g.marsh_gauges).sum() / g.marsh_gauges.sum())
+        pr.append({"ground": way, "gauge_storms": len(pe), "hourly_rmse_m": np.sqrt(p["sse"] / p["n"]), "observed_share_with_water": wsum("observed_share_with_water"), "map_share_with_water": wsum("map_share_with_water"), "dry_shown_wet": wsum("dry_shown_wet"),
+                   "with_water_observed_under_upper": wsum("with_water_observed_under_upper"), "dry_shown_wet_upper": wsum("dry_shown_wet_upper"), "largest_depth_rmse_m": np.sqrt((pe ** 2).mean()), "largest_depth_mean_error_m": pe.mean(), "core_gauge_storms": int(hi.sum()), "core_mean_error_m": pe[hi].mean()})
+    lines += ["", "nine storms left out of the fit in turn, together (observed inputs; coefficients used with the forecasts)", pd.DataFrame(pr).round(3).to_string(index=False), "", "Francine (after the training years)",
+              t[t.storm.str.startswith("Francine")].drop(columns=["storm"]).round(3).to_string(index=False)]
+    print(chr(10).join(lines), flush=True); n0 = len(lines)
+
+    ds = Path(a.dataset); sd = pd.read_csv(ds / "stations.csv", dtype={"station_id": str}); row = {i: k for k, (s_, i) in enumerate(zip(sd.source, sd.station_id)) if s_ == "CRMS"}; tm = pd.DatetimeIndex(np.load(ds / "time.npy")); vals = np.load(ds / "values.npy", mmap_mode="r"); rs = np.array([row[i] for i in site]); rr = []
+    for d_ in sorted(p for p in Path(a.replays).iterdir() if (p / "marsh_sites.csv").exists()):
+        ms = pd.read_csv(d_ / "marsh_sites.csv"); ms = ms[ms.lead_h == 6]; cycle = pd.Timestamp(ms.valid_utc.iloc[0]) - pd.Timedelta(hours=6); g = ms.set_index("site").level_m; L = np.array([g.get(s_, np.nan) for s_ in site])[None, :]; U = up(L, Mall)
+        obs = np.maximum(np.asarray(vals[rs, tm.get_indexer([cycle + pd.Timedelta(hours=6)])[0]], np.float64) - surf, 0)[None, :]; use = None
+        for way in WAYS:
+            with np.errstate(all="ignore"):
+                d, u = at_gauges(L, way), at_gauges(U, way)
+            if use is None:
+                use = ok & np.isfinite(obs[0]) & np.isfinite(d[0])
+            r = score({"forecast_time_utc": cycle, "ground": way}, obs[:, use], d[:, use], u[:, use])[0]; rr.append({k: v for k, v in r.items() if not k.startswith(("largest", "core"))})
+    rp = pd.DataFrame(rr); rp.to_csv(out / "replays.csv", index=False); lines += ["", "replayed forecast times of the product (forecast inputs), 6 h ahead, marsh half at the gauges"]
+    for way in WAYS:
+        lines += ["", way, rp[rp.ground == way].drop(columns=["ground"]).round(2).to_string(index=False)]
+    (out / "summary.txt").write_text(chr(10).join(lines), encoding="utf-8"); print(chr(10).join(lines[n0:])); print(f"-> {out}, {time.time() - t00:.0f} s")
+
+
+if __name__ == "__main__":
+    main()

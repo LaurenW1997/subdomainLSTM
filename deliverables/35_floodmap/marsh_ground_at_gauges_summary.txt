@@ -1,0 +1,18 @@
+195 fitted gauges with map cells within 3 cells
+ground of the grid (median of the cells of the gauge) minus surveyed marsh surface (m): mean 0.20, 5/10/25/50/75/90/95th percentile [-0.19 -0.15 -0.07  0.03  0.2   0.35  0.48]
+more than 0.1 m too high at 37%, more than 0.1 m too low at 18%, within 0.1 m at 45%; beyond 1 m at 2 gauges
+gauges beyond 1 m:
+        site  lat    lon  marsh_surface_m  ground_median_m  ground_p10_m  ground_p90_m  difference_m
+CRMS0234-H01 29.8 -90.10             0.08            14.09          0.15         14.13         14.01
+CRMS0489-H01 29.6 -91.54             0.37            13.05          0.15         14.01         12.68
+all gauges (195): difference from the 4 nearest other gauges within 20 km against its own: correlation -0.03; spread of the difference 1.37 m (root mean square), 0.12 m (median size); after taking off the estimate 1.67 m, 0.10 m
+gauges within 1 m (188): difference from the 4 nearest other gauges within 20 km against its own: correlation 0.50; spread of the difference 0.20 m (root mean square), 0.12 m (median size); after taking off the estimate 0.17 m, 0.10 m
+pairs of gauges (both within 1 m), by distance: number, median size of the difference between their two differences (m)
+    0-2   km:    10  0.16
+    2-5   km:   103  0.11
+    5-10  km:   233  0.13
+   10-20  km:   579  0.14
+   20-50  km:  2484  0.16
+   50-400 km: 15119  0.18
+gauges within 1 m: correlation of the difference with the ground of the grid 0.63, with the surveyed marsh surface -0.63, with the spread of the ground among the cells of the gauge (90th - 10th percentile) -0.03, with longitude -0.29, with latitude 0.07
+ground of the grid at the gauges: 10/50/90th percentile [0.14 0.32 0.56] m; surveyed marsh surface [0.11 0.26 0.45] m; spread of the ground among the cells of a gauge, median 0.05 m
