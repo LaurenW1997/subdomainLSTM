@@ -66,7 +66,7 @@ def rmse() -> None:
     for g, col, lab in (("control points of the mapping model", MAPPING, "30 control points of the mapping model"), ("gauges of the marsh half", MARSH, "146 gauges behind the marsh level")):
         x = t[t.stations == g].groupby("lead_h").rmse_cm; m = x.mean(); ax.fill_between(m.index, x.min(), x.max(), color=col, alpha=0.12, lw=0); ax.plot(m.index, m, "-o", color=col, lw=2, ms=5, label=lab)
     ax.set_xlabel("Hours ahead"); ax.set_ylabel("RMSE of the water-level forecast (cm)"); ax.set_xticks(range(1, 7)); ax.set_ylim(0, None); ax.grid(alpha=0.3); ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, fontsize=11, loc="upper left")
-    ax.set_title(f"{n} forecast times of 29 and 30 November 2026 (line: mean; band: lowest to highest)", fontsize=11, loc="left")
+    ax.set_title(f"{n} forecast times, 29 November to 1 December 2026 (line: mean; band: lowest to highest)", fontsize=11, loc="left")
     fig.savefig(O / "trial_forecast_rmse_by_lead.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
@@ -95,8 +95,8 @@ def francine() -> None:
 
 
 def two_days() -> None:
-    z = np.load(DATA / "fields_for_slides_program_in_use.npz")
-    maps([("A low-water day: forecast of 1 December 2026 00 UTC, 6 h ahead", z["low_water_20261201T00"]), ("A hurricane: forecast of 11 September 2024 18 UTC, 6 h ahead\n(replay, 4 h before the landfall of Francine)", z["replay_20240911T18"])], "trial_two_days.png", width=12.6)
+    z = {**np.load(DATA / "low_water_20261201T12_ground_from_survey.npz"), "replay_20240911T18": np.load(DATA / "ground_from_survey_fields_for_figure.npz")["20240911T18_survey"]}      # both with the ground of the marsh from the surveyed gauges
+    maps([("A low-water day: forecast of 1 December 2026 12 UTC, 6 h ahead", z["low_water_20261201T12"]), ("A hurricane: forecast of 11 September 2024 18 UTC, 6 h ahead\n(replay, 4 h before the landfall of Francine)", z["replay_20240911T18"])], "trial_two_days.png", width=12.6)
 
 
 if __name__ == "__main__":

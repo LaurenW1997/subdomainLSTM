@@ -1,9 +1,11 @@
 """Deck on the flood map trial: the chain that runs by itself, the models in it, and the results so far (deliverables/35_floodmap.md,
-eighteenth round, sections fourteen to twenty-one).
+eighteenth round, sections fourteen to twenty-five).
 
 Order: the chain; the water-level model; the two mappings; where each is used; two corrections of the map (trenches of the terrain
-beside the levees, no map inside the leveed areas); the check on Hurricane Francine; the check on nine replayed forecast times
-(program in use); nine storms of the training years, each left out of the marsh fit; the water-level forecast behind the maps; the trial as it runs; what can and cannot be said.
+beside the levees, no map inside the leveed areas); the third correction (ground of the marsh half from the surveyed gauges); the
+check on Hurricane Francine; the check on nine replayed forecast times (product as it runs now); nine storms of the training years,
+each left out of the marsh fit; what was tried where the surge is highest; the water-level forecast behind the maps; the trial as it
+runs; what can and cannot be said.
 Same style as the other decks: white background, black Times New Roman, no title page, no page numbers.
 Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py), deliverables/35_floodmap/ (tables and figures of scripts/p2m),
         deliverables/37_agu/ (diagram of the network and numbers of the water-level model, agu_figs.py)
@@ -40,10 +42,11 @@ def main() -> None:
         sl = prs.slides.add_slide(blank); text(sl, 0.5, 0.3, 12.3, 0.5, title, size=20, bold=True); return sl
 
     n = json.loads((A / "agu_numbers.json").read_text()); ty = n["test_2024_2025"]; f2 = lambda v: f"{v:.2f}"; pc = lambda v: f"{100 * v:.0f}%"; r1 = lambda v: f"{v + 1e-9:.1f}"; sg = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}"
-    fr = pd.read_csv(S / "p2m_with_observation_fit_marsh_summary.csv"); rp = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_program_in_use.csv"); rp = rp[rp.lead_h == 6]
+    fr = pd.read_csv(S / "p2m_with_observation_fit_marsh_summary.csv"); rp = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv"); rp = rp[rp.lead_h == 6]; rp0 = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_program_in_use.csv"); rp0 = rp0[rp0.lead_h == 6]
+    CAP = "surveyed surface where the grid is within reach of it, the grid elsewhere"; gb = pd.read_csv(S / "marsh_ground_correction_replays.csv"); gb = gb[gb.ground == CAP].assign(t=lambda d: d.forecast_time_utc.astype(str)).set_index("t")      # between the gauges: every gauge corrected from the others
     bf = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); nt = bf.forecast_time_utc.nunique(); bm = bf.groupby(["stations", "lead_h"])[["rmse_cm", "mean_error_cm"]].mean()
     cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
-    last = bf[bf.forecast_time_utc == "2026-11-30 18:00:00"].set_index(["stations", "lead_h"])
+    sch = bf[(bf.forecast_time_utc >= "2026-11-30 18:00:00") & (bf.stations == cp) & (bf.lead_h == 6)]; NUM.update({3: "Three", 9: "Nine", 10: "Ten"})
 
     # ---- 1 the chain
     sl = new("From the water-level forecast to a flood map: the chain now runs by itself")
@@ -75,7 +78,7 @@ def main() -> None:
         "",
         "-  Fitted on the hourly observations of 2016 to 2023, which hold several hurricanes (Laura, Delta, Zeta and Ida among them).",
         "",
-        "-  On the grid: a cell takes the level of the 4 nearest marsh gauges; depth = level minus the ground of the grid.",
+        "-  On the grid: a cell takes the level of the 4 nearest marsh gauges; depth = level minus the ground (the surveyed marsh surface between those gauges where the grid is marsh-like, the ground of the grid elsewhere).",
         "",
         "-  No numerical model in it. The marsh gauges are not real-time, so they are targets, never inputs.",
     ], size=BODY)
@@ -112,6 +115,16 @@ def main() -> None:
         "-  Water inside the levees comes from rainfall, which the gauges do not see. These 3,767 km\u00b2 are left without a map.",
     ], size=BODY)
 
+    # ---- the third correction: the ground of the marsh half
+    sl = new("Third correction: the ground of the marsh from the surveyed gauges")
+    yb = picture(sl, S / "floodmap_trial_ground_from_survey_20240620T12.png", 0.5, 0.9, 12.3, 3.9)
+    text(sl, 0.5, yb + 0.1, 12.3, 2.6, [
+        "-  At 195 marsh gauges the ground of the grid is more than 0.1 m off the surveyed marsh surface at 55% of them (too high at 37%), and neighbouring gauges differ in it. The map was too dry.",
+        "-  Now a cell whose grid ground lies within 0.5 m of the surface between the surveyed gauges takes that surface (9,564 km\u00b2 of 11,910 km\u00b2). Ridges, banks and high ground (2,347 km\u00b2) keep the ground of the grid.",
+        "-  Test with every gauge corrected from the other gauges only, nine storms: hourly depth RMSE 0.22 to 0.19 m; gauge-hours with water 62 to 72% (observed 76%); dry hours shown wet unchanged (26%).",
+        "-  In the scheduled runs since 1 December 2026 18 UTC. The limit of 0.5 m is a choice the gauges cannot test.",
+    ], size=BODY)
+
     # ---- 5 Francine
     sl = new("Check on Hurricane Francine: maps from the forecast issued 6 h before, against the marsh gauges")
     yb = picture(sl, T / "trial_francine_three_maps.png", 0.5, 0.9, 12.3, 3.6)
@@ -124,29 +137,28 @@ def main() -> None:
     text(sl, 0.5, yb + 0.2, 12.3, 1.0, [
         "-  The level fitted on observations does not put the water where Ida put it; the mapping model, trained mostly on Ida, does.",
         "-  Where the surge was highest (dark dots on the coast) every map is 0.8 to 1 m too low.",
-        "-  The table was computed before the leveed areas were left out; two to five of these gauges lie inside them.",
+        "-  Maps and table were made with the ground of the grid, before the leveed areas were left out.",
     ], size=BODY)
 
     # ---- 6 replays
     sl = new("Check on nine replayed forecast times of 2024 and 2025, 6 h ahead")
-    text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh gauges are not real-time, so the depth of a map made today cannot be checked today. Past forecast times with observations were run through the same program instead.", size=BODY)
-    cols = [(0.5, 2.0, L), (2.55, 2.8, L), (5.3, 0.9, R), (6.25, 1.25, R), (7.55, 1.2, R), (8.8, 1.25, R), (10.1, 1.1, R), (11.25, 1.55, R)]
-    head = [["Forecast issued", "(UTC)"], ["Situation", ""], ["Marsh", "gauges"], ["Observed:", "with water"], ["Map:", "with water"], ["Map: mean", "error (m)"], ["Map:", "RMSE (m)"], ["Mapping model", "alone: RMSE"]]; rows = []
+    text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh gauges are not real-time, so the depth of a map made today cannot be checked today. Past forecast times with observations were run through the program as it runs now.", size=BODY)
+    cols = [(0.5, 2.0, L), (2.55, 2.6, L), (5.1, 0.9, R), (6.05, 1.25, R), (7.35, 1.15, R), (8.55, 1.35, R), (9.95, 1.45, R), (11.45, 1.35, R)]
+    head = [["Forecast issued", "(UTC)"], ["Situation", ""], ["Marsh", "gauges"], ["Observed:", "with water"], ["Map:", "with water"], ["Map: RMSE", "at the gauges"], ["Map: RMSE", "between gauges"], ["Ground of the", "grid: RMSE"]]; rows = []
     for t0, what in WHAT.items():
-        m = rp[(rp.forecast_time_utc == t0) & (rp.depth_from == MAP)].iloc[0]; o = rp[(rp.forecast_time_utc == t0) & (rp.depth_from == ALONE)].iloc[0]
-        rows.append([t0[:16], what, f"{int(m.marsh_gauges)}", pc(m.observed_share_with_water), pc(m.map_share_with_water), sg(m.mean_error_m), f2(m.rmse_m), f2(o.rmse_m)])
+        m = rp[(rp.forecast_time_utc == t0) & (rp.depth_from == MAP)].iloc[0]; o = rp0[(rp0.forecast_time_utc == t0) & (rp0.depth_from == MAP)].iloc[0]
+        rows.append([t0[:16], what, f"{int(m.marsh_gauges)}", pc(m.observed_share_with_water), pc(m.map_share_with_water), f2(m.rmse_m), f2(gb.loc[t0, "hourly_rmse_m"]), f2(o.rmse_m)])
     yb = table(sl, 1.75, cols, head, rows, size=13, step=0.34)
     text(sl, 0.5, yb + 0.2, 12.3, 1.9, [
-        "-  Ordinary days and high water: RMSE of the depth 0.06 to 0.22 m. The largest, 0.43 m, is the forecast issued 4 h before the landfall of Francine.",
-        "-  The map is on the dry side: at high water 82 to 85% of the gauges have water on the map, 96 to 98% in the observations; the depth is 0.08 to 0.13 m too small.",
+        "-  At the gauges the map now stands on the gauge's own surveyed surface, which flatters it. Between the gauges (every gauge corrected from the others): 0.05 to 0.18 m on ordinary and high-water days, 0.40 m four hours before the landfall of Francine.",
+        "-  The map is no longer too dry: at high water 92 to 97% of the gauges have water on the map (96 to 98% observed); 82 to 85% with the ground of the grid.",
         "-  On low-water days the marsh is mostly dry, in the observations and on the map; the mapping model alone puts water on 22 to 72% of the gauges.",
-        "-  Run with the program in use (trenches corrected, no map inside the leveed areas): within 0.01 m of the program before.",
     ], size=BODY)
 
     # ---- storms of the training years, each left out of the fit
     sl = new("More storms: nine of the training years, each left out of the marsh fit in turn")
-    text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh level is fitted again without the storm, then put through the map (level minus the ground of the grid). Inputs: the observed levels of the real-time gauges, so the error of the water-level forecast is not in these numbers.", size=BODY)
-    lo = pd.read_csv(S / "marsh_left_out_storms_storms.csv"); lo = lo[lo.coefficients.str.contains("leads 1 to 6") & lo.depth_from.str.startswith("map")]; hc = [c for c in lo.columns if c.startswith("mean_error_where")][0]; nh = [c for c in lo.columns if c.startswith("gauges_observed_above")][0]
+    text(sl, 0.5, 0.95, 12.3, 0.6, "The marsh level is fitted again without the storm and put through the map; the ground of the cells of a gauge is corrected from the other gauges only. Inputs: the observed levels of the real-time gauges, so the error of the water-level forecast is not in these numbers.", size=BODY)
+    lo = pd.read_csv(S / "marsh_ground_correction_storms.csv"); lo = lo[lo.ground == CAP]; hc, nh = "core_mean_error_m", "core_gauges"
     cols = [(0.5, 3.4, L), (4.0, 0.8, R), (4.9, 1.3, R), (6.3, 1.5, R), (7.9, 1.3, R), (9.3, 1.4, R), (10.8, 2.0, R)]
     head = [["Storm", ""], ["Marsh", "gauges"], ["Hourly depth:", "RMSE (m)"], ["With water:", "observed / map"], ["Largest depth:", "RMSE (m)"], ["Largest depth:", "mean error (m)"], ["Observed above 1.2 m:", "mean error (gauges)"]]
     rows = [[r.storm.replace(" (after the training years, nothing left out)", ", after the training years"), f"{int(r.marsh_gauges)}", f2(r.hourly_rmse_m), f"{pc(r.observed_share_with_water)} / {pc(r.map_share_with_water)}", f2(r.largest_depth_rmse_m), sg(r.largest_depth_mean_error_m),
@@ -154,8 +166,18 @@ def main() -> None:
     yb = table(sl, 1.75, cols, head, rows, size=13, step=0.33)
     text(sl, 0.5, yb + 0.2, 12.3, 1.7, [
         "-  Francine is not a special case: its RMSE lies inside the range of the nine storms left out.",
-        "-  Where the surge is highest the map is low in six of the seven storms that have such gauges, by 0.2 to 0.65 m (Francine 0.78 m).",
-        "-  The map is too dry in every storm. With the same level on the surveyed marsh surface of the gauge the hourly RMSE is 0.06 to 0.21 m and the wet share matches: the ground of the grid, not the level.",
+        "-  Where the surge is highest the map is low in six of the seven storms that have such gauges, by 0.2 to 0.6 m (Francine 0.76 m). The corrected ground does not change that: it is the level.",
+        "-  With the ground of the grid the hourly RMSE was 0.18 to 0.28 m and the map too dry in every storm (water in 50 to 74% of the gauge-hours, 64 to 89% observed).",
+    ], size=BODY)
+
+    # ---- where the surge is highest: what was tried
+    sl = new("Where the surge is highest: what was tried")
+    yb = picture(sl, S / "marsh_more_inputs_storms.png", 0.5, 0.9, 12.3, 3.9)
+    text(sl, 0.5, yb + 0.1, 12.3, 2.6, [
+        "-  More inputs for the marsh level (wind field over the whole coast, longer wind memory, rainfall): the shortfall goes from 0.46 to 0.39 m over nine storms, 0.78 to 0.72 m in Francine. Not adopted.",
+        "-  The shortfall is scatter, not a uniform lack. Where the map says more than 1.2 m it is right on average; but it has only 43% of the gauges that really went above 1.2 m. It does not go with the distance to a real-time gauge.",
+        "-  A second map, the depth that could be reached (level plus the 90th percentile of the error in storms left out), halves the shortfall (Francine 0.78 to 0.40 m), with 20 to 70% more marsh deeper than 0.3 m at high water. Not in the product.",
+        "-  Figure and numbers of this slide: with the ground of the grid.",
     ], size=BODY)
 
     # ---- 7 the forecast behind the maps
@@ -164,11 +186,11 @@ def main() -> None:
     text(sl, 7.9, 1.3, 5.0, 5.2, [
         "-  What goes into the maps can be checked a few hours later, once the forecast hours have been observed.",
         "",
-        f"-  {NUM[nt]} forecast times of 29 and 30 November 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {v(mg, 1):.1f}, {v(mg, 3):.1f} and {v(mg, 6):.1f} cm.",
+        f"-  {NUM[nt]} forecast times, 29 November to 1 December 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {v(mg, 1):.1f}, {v(mg, 3):.1f} and {v(mg, 6):.1f} cm.",
         "",
         f"-  At the control points the forecast is slightly low, by {-v(cp, 6, 'mean_error_cm'):.1f} cm at 6 h.",
         "",
-        f"-  The last of them (30 November 18 UTC) was issued by the schedule in real time: {last.loc[(cp, 6), 'rmse_cm']:.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete.",
+        f"-  {NUM[len(sch)]} of them were issued by the schedule in real time (30 November 18 UTC to 1 December 06 UTC): {sch.rmse_cm.min():.1f} to {sch.rmse_cm.max():.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete.",
         "",
         "-  Every scheduled forecast is now scored by itself, 7 h 20 min after it is issued.",
     ], size=BODY)
@@ -179,7 +201,8 @@ def main() -> None:
     text(sl, 0.5, yb + 0.1, 12.3, 2.3, [
         "-  At 00, 06, 12 and 18 UTC: the water-level model, then the map (depth on the 100 m grid, 1 to 6 h ahead).",
         "-  A gauge without a forecast or with an implausible level is left out and its value taken from the other gauges; the run says so.",
-        "-  The schedule has started by itself twice so far (30 November 18 UTC, 1 December 00 UTC): no warnings, 3 to 4 minutes each. Left: the second of them.",
+        "-  The schedule has started by itself four times so far (30 November 18 UTC to 1 December 12 UTC), 3 to 4 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
+        "-  Both maps: with the ground of the marsh from the surveyed gauges.",
         "-  Everything is kept (maps, inputs, scores), so the two weeks can be set against the marsh observations once they are published.",
     ], size=BODY)
 
@@ -189,21 +212,21 @@ def main() -> None:
     text(sl, 0.5, 1.6, 5.9, 5.3, [
         "-  The chain from the gauges to a map runs by itself and survives missing and bad readings.",
         "",
-        "-  On the marsh, on ordinary days and at high water, the RMSE of the depth is 0.06 to 0.22 m (nine replayed forecast times).",
+        "-  On the marsh, on ordinary days and at high water, the RMSE of the depth is 0.05 to 0.18 m between the gauges (nine replayed forecast times), and the map is no longer too dry.",
         "",
-        "-  In Hurricane Francine, 6 h ahead, the RMSE of the depth is 0.21 to 0.43 m (three forecast times around landfall); of the largest depth of the storm, 0.46 m.",
+        "-  In Hurricane Francine, 6 h ahead, the RMSE of the depth is 0.17 to 0.40 m (three forecast times around landfall).",
         "",
-        "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.20 to 0.56 m.",
+        "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.15 to 0.53 m.",
         "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
     ], size=BODY)
     text(sl, 6.95, 1.05, 5.9, 0.4, "Open", size=16, bold=True)
     text(sl, 6.95, 1.6, 5.9, 5.3, [
-        "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.65 m in six of the seven storms left out of the fit.",
+        "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.6 m in six of the seven storms left out of the fit. More inputs and a second, upper map remove a part of it only.",
         "",
         "-  Only the marsh has observations. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
         "",
-        "-  The map is too dry on the marsh: the ground of the grid differs from the surveyed marsh surface. On quiet days the mapping-model part shows shallow water that cannot be judged.",
+        "-  The corrected ground of the marsh rests on a limit of 0.5 m that the gauges cannot test. On quiet days the mapping-model part shows shallow water that cannot be judged.",
         "",
         "-  The depth of today's map cannot be checked today.",
         "",
