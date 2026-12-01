@@ -1,10 +1,12 @@
 """Figures for the deck on the flood map trial (slides_floodmap_trial.py): the chain, where each mapping is used, and the error
 of the water-level forecast behind the maps.
 
-Input : data/p2m_combined/source_coarse_400m.npz (where each mapping is used, from a floodmap.nc of floodmap_cycle.py),
-        data/p2m_combined/map_v3_map_coarse.npz (land, water, marsh gauges), deliverables/35_floodmap/p2m_paper_too_dry_level_offsets.csv
-        (control points), deliverables/35_floodmap/floodmap_trial_backfill_forecast_scores.csv (floodmap_score_summary.py)
-Output: deliverables/38_floodmap_trial/ trial_chain.png, trial_where_each_is_used.png, trial_forecast_rmse_by_lead.png
+Input : data/p2m_combined/fields_for_slides_program_in_use.npz (where each mapping is used and two maps, from floodmap.nc of the
+        program in use), data/p2m_combined/map_v3_map_coarse.npz (land, water, marsh gauges), deliverables/35_floodmap/
+        p2m_paper_too_dry_level_offsets.csv (control points), floodmap_trial_backfill_forecast_scores.csv and
+        floodmap_trial_scheduled_forecast_scores.csv (floodmap_score_summary.py)
+Output: deliverables/38_floodmap_trial/ trial_chain.png, trial_where_each_is_used.png, trial_forecast_rmse_by_lead.png,
+        trial_francine_three_maps.png, trial_two_days.png
 Usage : python floodmap_trial_figs.py
 """
 from __future__ import annotations
@@ -23,7 +25,7 @@ from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 REPO = Path(__file__).resolve().parents[2]
 S = REPO / "deliverables" / "35_floodmap"; O = REPO / "deliverables" / "38_floodmap_trial"; DATA = REPO / "data" / "p2m_combined"
 plt.rcParams.update({"font.family": "Times New Roman", "font.size": 13, "mathtext.fontset": "stix"})
-INK, MARSH, MAPPING, DRY, WATER = "#1a1a1a", "#2f6fb5", "#d2691e", "#f5f4f0", "#dfe6ee"
+INK, MARSH, MAPPING, LEVEED, DRY, WATER = "#1a1a1a", "#2f6fb5", "#d2691e", "#8f8f89", "#f5f4f0", "#dfe6ee"
 
 
 def box(ax, x, y, w, h, head, lines, edge=INK, face="white", lw=1.4):
@@ -46,24 +48,25 @@ def chain() -> None:
 
 
 def where() -> None:
-    z = np.load(DATA / "source_coarse_400m.npz"); c = np.load(DATA / "map_v3_map_coarse.npz"); lat, lon = z["lat"], z["lon"]; ext = [lon[0], lon[-1], lat[0], lat[-1]]; water = c["water_frac"] >= 0.5; cp = pd.read_csv(S / "p2m_paper_too_dry_level_offsets.csv")
-    k = np.where(z["marsh"] >= 0.5, 1.0, np.where(z["mapping"] >= 0.5, 2.0, np.nan)); fig, ax = plt.subplots(figsize=(12.6, 5.3))
+    z = np.load(DATA / "fields_for_slides_program_in_use.npz"); c = np.load(DATA / "map_v3_map_coarse.npz"); lat, lon = z["lat"], z["lon"]; ext = [lon[0], lon[-1], lat[0], lat[-1]]; water = c["water_frac"] >= 0.5; cp = pd.read_csv(S / "p2m_paper_too_dry_level_offsets.csv")
+    k = np.where(z["source_marsh"] >= 0.5, 1.0, np.where(z["source_mapping"] >= 0.5, 2.0, np.where(z["source_leveed"] >= 0.5, 3.0, np.nan))); fig, ax = plt.subplots(figsize=(12.6, 5.3)); a2 = lambda q: f"{q.sum() * 0.16:,.0f} km$^2$"
     ax.imshow(np.where(water, 1.0, 0.0), extent=ext, origin="lower", cmap=ListedColormap([DRY, WATER]), vmin=0, vmax=1, aspect="auto", interpolation="nearest")
-    ax.imshow(np.where(water, np.nan, k), extent=ext, origin="lower", cmap=ListedColormap([MARSH, MAPPING]), vmin=1, vmax=2, aspect="auto", interpolation="nearest", alpha=0.85)
+    ax.imshow(np.where(water, np.nan, k), extent=ext, origin="lower", cmap=ListedColormap([MARSH, MAPPING, LEVEED]), vmin=1, vmax=3, aspect="auto", interpolation="nearest", alpha=0.85)
     ax.scatter(c["site_lon"], c["site_lat"], s=7, color="white", edgecolor=INK, linewidth=0.5, zorder=4); ax.scatter(cp.lon, cp.lat, s=46, marker="^", color=INK, zorder=5)
     ax.set_xlim(-94.1, -88.4); ax.set_ylim(28.85, 30.75); ax.set_aspect(1 / np.cos(np.deg2rad(29.7))); ax.xaxis.set_major_formatter(lambda v, p: f"{-v:.0f}°W"); ax.yaxis.set_major_formatter(lambda v, p: f"{v:.1f}°N"); ax.tick_params(labelsize=11, length=3)
-    ax.legend(handles=[Patch(fc=MARSH, alpha=0.85, label="water level fitted on observations (11,910 km$^2$)"), Patch(fc=MAPPING, alpha=0.85, label="mapping model after Bao et al. (2025) (9,083 km$^2$)"), Patch(fc=DRY, ec="0.6", label="no map"),
+    ax.legend(handles=[Patch(fc=MARSH, alpha=0.85, label=f"water level fitted on observations ({a2(z['source_marsh'])})"), Patch(fc=MAPPING, alpha=0.85, label=f"mapping model after Bao et al. (2025) ({a2(z['source_mapping'])})"),
+                       Patch(fc=LEVEED, alpha=0.85, label=f"inside a leveed area: no map ({a2(z['source_leveed'])})"), Patch(fc=DRY, ec="0.6", label="no map"),
                        Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=0.6, ms=4.5, label="marsh gauge (CRMS), 330"), Line2D([], [], marker="^", ls="", color=INK, ms=7, label="control point of the mapping model, 30")],
               loc="lower left", frameon=True, framealpha=0.95, edgecolor="none", fontsize=11, handletextpad=0.5)
     fig.savefig(O / "trial_where_each_is_used.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
 def rmse() -> None:
-    t = pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"); n = t.forecast_time_utc.nunique(); fig, ax = plt.subplots(figsize=(6.2, 4.1))
-    for g, col, lab in (("all stations with a forecast", INK, "all gauges with a forecast (about 416)"), ("control points of the mapping model", MAPPING, "30 control points of the mapping model"), ("gauges of the marsh half", MARSH, "146 gauges behind the marsh level")):
+    t = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); n = t.forecast_time_utc.nunique(); fig, ax = plt.subplots(figsize=(6.2, 4.1))
+    for g, col, lab in (("control points of the mapping model", MAPPING, "30 control points of the mapping model"), ("gauges of the marsh half", MARSH, "146 gauges behind the marsh level")):
         x = t[t.stations == g].groupby("lead_h").rmse_cm; m = x.mean(); ax.fill_between(m.index, x.min(), x.max(), color=col, alpha=0.12, lw=0); ax.plot(m.index, m, "-o", color=col, lw=2, ms=5, label=lab)
     ax.set_xlabel("Hours ahead"); ax.set_ylabel("RMSE of the water-level forecast (cm)"); ax.set_xticks(range(1, 7)); ax.set_ylim(0, None); ax.grid(alpha=0.3); ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, fontsize=11, loc="upper left")
-    ax.set_title(f"{n} forecast times, 29 to 30 November 2026 (line: mean; band: lowest to highest)", fontsize=11.5, loc="left")
+    ax.set_title(f"{n} forecast times of 29 and 30 November 2026 (line: mean; band: lowest to highest)", fontsize=11, loc="left")
     fig.savefig(O / "trial_forecast_rmse_by_lead.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
@@ -87,13 +90,13 @@ def maps(panels, name, dots=None, width=13.2, xlim=(-92.5, -88.4), ylim=(28.85, 
 
 def francine() -> None:
     zp = np.load(S / "p2m_level_zero_plus_0.35_ida11_operational_francine_with_input_error_coarse_francine_leads.npz"); zo = np.load(DATA / "map_v3_map_coarse.npz"); fp = zp["peak | francine_lead6"]; fo = zo["peak | from observations, inputs forecast 6 h before"]; cover = zo["cover_frac"] > 0
-    a = pd.read_csv(S / "marsh_map_sites.csv"); a = a[a.field.str.startswith("the site's own fit") & a.field.str.endswith("6 h before")].dropna(subset=["storm_observed_largest_depth_m"])
-    maps([("Mapping model after Bao et al. (2025)", fp), ("Marsh water level fitted on observations", np.where(cover, fo, np.nan)), ("Both on one map", np.where(cover, fo, fp))], "trial_francine_three_maps.png", dots=(a.lon.to_numpy(), a.lat.to_numpy(), a.storm_observed_largest_depth_m.to_numpy()))
+    a = pd.read_csv(S / "marsh_map_sites.csv"); a = a[a.field.str.startswith("the site's own fit") & a.field.str.endswith("6 h before")].dropna(subset=["storm_observed_largest_depth_m"]); lev = np.load(DATA / "fields_for_slides_program_in_use.npz")["source_leveed"] >= 0.5
+    maps([("Mapping model after Bao et al. (2025)", fp), ("Marsh water level fitted on observations", np.where(cover, fo, np.nan)), ("Both on one map, none inside the leveed areas", np.where(lev, np.nan, np.where(cover, fo, fp)))], "trial_francine_three_maps.png", dots=(a.lon.to_numpy(), a.lat.to_numpy(), a.storm_observed_largest_depth_m.to_numpy()))
 
 
 def two_days() -> None:
-    z = np.load(DATA / "depth_lead6_coarse_400m_for_slides.npz")
-    maps([("A low-water day: forecast of 30 November 2026 12 UTC, 6 h ahead\n(the first unattended run)", z["unattended_20261130T12"]), ("A hurricane: forecast of 11 September 2024 18 UTC, 6 h ahead\n(replay, 4 h before the landfall of Francine)", z["replay_20240911T18"])], "trial_two_days.png", width=12.6)
+    z = np.load(DATA / "fields_for_slides_program_in_use.npz")
+    maps([("A low-water day: forecast of 1 December 2026 00 UTC, 6 h ahead", z["low_water_20261201T00"]), ("A hurricane: forecast of 11 September 2024 18 UTC, 6 h ahead\n(replay, 4 h before the landfall of Francine)", z["replay_20240911T18"])], "trial_two_days.png", width=12.6)
 
 
 if __name__ == "__main__":

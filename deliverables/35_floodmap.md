@@ -2158,7 +2158,7 @@ sv7 上现在用的是 `code/floodmap_cycle_v10.py` 和 `floodmap_auto_v5.sh`（
 | `scripts/p2m/floodmap_control_point_bounds.py`，`35_floodmap/floodmap_trial_backfill_forecast_scores.csv` | 第十八轮第十九节：每个控制点自己的合理范围（改掉 8 m 的界限）；补跑的 4 个周期的水位预报误差 |
 | `scripts/p2m/floodmap_trench_cells.py`，`35_floodmap/floodmap_trial_trench_beside_levee_new_orleans.png` | 第十八轮第二十节：堤防边上的深槽格点怎么挑、怎么处理；新奥尔良段处理前后的图 |
 | `35_floodmap/floodmap_trial_no_map_inside_leveed_areas_20240911T18.png`、`_20261201T00.png`，`floodmap_trial_scheduled_forecast_scores.csv` | 第十八轮第二十一节：堤防保护区里不出图以后的快视图；定时运行头两次的水位预报误差 |
-| `38_floodmap_trial.pptx`（9 页），`38_floodmap_trial/` 里的 5 张图，`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py` | 试运行的幻灯片（2026-11-30）：整条链、水位预报模型、两种映射、各用在哪、Francine 的检验、9 次回放的检验、水位预报的误差、试运行的样子、能说和不能说的 |
+| `38_floodmap_trial.pptx`（10 页），`38_floodmap_trial/` 里的 5 张图，`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py` | 试运行的幻灯片（2026-11-30 做，2026-12-01 更新到现用程序）：整条链、水位预报模型、两种映射、各用在哪（堤内不出图 3,767 km²）、地图的两处修正（堤边深槽、堤内不出图）、Francine 的检验、9 次回放的检验（现用程序重跑的表，加了平均误差一列）、水位预报的误差（6 个预报时刻）、试运行的样子、能说和不能说的 |
 | `scripts/francine_case/pack_run.py`、`pack_run.sbatch` | 第十七轮：把 Francine 的输出打包成 Ida 归档的格式（在 QBD 上跑） |
 | `35_floodmap/francine_run_water_level_whole_grid.gif`、`francine_run_water_level_southeast_louisiana.gif`（各带一张 `_frame.png`），`scripts/francine_case/run_fields.py`、`run_fields.sbatch`、`run_animation.py` | 第十七轮：Francine 运行的两个动图，取场和画图的脚本 |
 | `35_floodmap/francine_run_validation_1.png`–`_3.png`、`_stations.csv`、`_fig_data.npz`，`scripts/francine_case/run_fig_batch.py` | 第十七轮：能验证的 38 个站逐站的图（登陆前后各 5 天，基准差取自这 10 天），每站的基准差、RMSE、最高水位，图上的数据，脚本 |
