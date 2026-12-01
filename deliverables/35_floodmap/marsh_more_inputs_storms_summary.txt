@@ -1,0 +1,94 @@
+146 inputs, 330 gauges (330 fitted), 78888 hours
+wind field: 146 of 146 real-time gauges have wind; the first 8 principal components hold 92% of the variance of the 12 h mean wind stress
+fit with nothing left out and nothing added against the coefficients of the model in use: largest difference 5.3e-11
+fits done, 200 s
+
+coefficients used with the readings of the forecast time (lead 0) | fitted level of the gauge itself on its surveyed marsh surface | nine storms left out in turn
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use        1637.0          0.121                 0.257                      -0.051              225.0             -0.348        0.578          0.153               -0.004
+            + longer wind memory at the site        1637.0          0.120                 0.256                      -0.055              225.0             -0.357        0.582          0.148               -0.007
+                 + wind field over the coast        1637.0          0.115                 0.242                      -0.039              225.0             -0.315        0.537          0.148                0.005
+                      + rainfall at the site        1637.0          0.119                 0.254                      -0.048              225.0             -0.338        0.568          0.152               -0.002
+           + longer wind memory + wind field        1637.0          0.115                 0.244                      -0.041              225.0             -0.324        0.544          0.147                0.004
++ longer wind memory + wind field + rainfall        1637.0          0.114                 0.241                      -0.039              225.0             -0.317        0.537          0.147                0.005
+
+coefficients used with the readings of the forecast time (lead 0) | fitted level of the gauge itself on its surveyed marsh surface | Francine 2024, after the training years
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use         176.0          0.120                 0.295                      -0.074               24.0             -0.564        0.656          0.181                0.003
+            + longer wind memory at the site         176.0          0.119                 0.289                      -0.090               24.0             -0.574        0.663          0.166               -0.013
+                 + wind field over the coast         176.0          0.120                 0.290                      -0.084               24.0             -0.565        0.648          0.176               -0.009
+                      + rainfall at the site         176.0          0.119                 0.288                      -0.065               24.0             -0.549        0.640          0.177                0.011
+           + longer wind memory + wind field         176.0          0.121                 0.288                      -0.085               24.0             -0.563        0.648          0.173               -0.010
++ longer wind memory + wind field + rainfall         176.0          0.120                 0.282                      -0.078               24.0             -0.548        0.634          0.169               -0.004
+
+coefficients used with the readings of the forecast time (lead 0) | map: level of the 4 nearest marsh gauges minus the ground of the grid | nine storms left out in turn
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use        1637.0          0.216                 0.342                      -0.121              225.0             -0.429        0.706          0.237               -0.072
+            + longer wind memory at the site        1637.0          0.215                 0.342                      -0.125              225.0             -0.438        0.710          0.235               -0.075
+                 + wind field over the coast        1637.0          0.212                 0.329                      -0.109              225.0             -0.397        0.673          0.231               -0.063
+                      + rainfall at the site        1637.0          0.215                 0.338                      -0.118              225.0             -0.420        0.698          0.235               -0.070
+           + longer wind memory + wind field        1637.0          0.211                 0.330                      -0.112              225.0             -0.406        0.678          0.229               -0.065
++ longer wind memory + wind field + rainfall        1637.0          0.210                 0.327                      -0.110              225.0             -0.400        0.673          0.228               -0.064
+
+coefficients used with the readings of the forecast time (lead 0) | map: level of the 4 nearest marsh gauges minus the ground of the grid | Francine 2024, after the training years
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use         176.0          0.215                 0.357                      -0.136               24.0             -0.599        0.688          0.270               -0.063
+            + longer wind memory at the site         176.0          0.215                 0.352                      -0.151               24.0             -0.609        0.694          0.259               -0.079
+                 + wind field over the coast         176.0          0.214                 0.353                      -0.145               24.0             -0.600        0.687          0.264               -0.073
+                      + rainfall at the site         176.0          0.214                 0.349                      -0.128               24.0             -0.584        0.670          0.265               -0.056
+           + longer wind memory + wind field         176.0          0.213                 0.350                      -0.146               24.0             -0.598        0.686          0.259               -0.075
++ longer wind memory + wind field + rainfall         176.0          0.212                 0.343                      -0.139               24.0             -0.583        0.671          0.256               -0.069
+
+coefficients used with the readings of the forecast time (lead 0) | 2024 outside Francine (after the training years): water level at the gauge
+                                       added  marsh_gauges  hours  hourly_rmse_m  hourly_rmse_median_of_gauges_m  hourly_mean_error_m
+                                   as in use           323   8328         0.0763                          0.0620              -0.0058
+            + longer wind memory at the site           323   8328         0.0757                          0.0618              -0.0060
+                 + wind field over the coast           323   8328         0.0748                          0.0601              -0.0060
+                      + rainfall at the site           323   8328         0.0762                          0.0621              -0.0053
+           + longer wind memory + wind field           323   8328         0.0747                          0.0602              -0.0059
++ longer wind memory + wind field + rainfall           323   8328         0.0746                          0.0601              -0.0054
+
+coefficients used with the forecasts (leads 1 to 6) | fitted level of the gauge itself on its surveyed marsh surface | nine storms left out in turn
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use        1637.0          0.128                 0.298                      -0.091              225.0             -0.387        0.674          0.176               -0.044
+            + longer wind memory at the site        1637.0          0.127                 0.298                      -0.094              225.0             -0.398        0.678          0.172               -0.045
+                 + wind field over the coast        1637.0          0.120                 0.268                      -0.064              225.0             -0.314        0.595          0.163               -0.024
+                      + rainfall at the site        1637.0          0.125                 0.291                      -0.084              225.0             -0.362        0.653          0.174               -0.039
+           + longer wind memory + wind field        1637.0          0.119                 0.270                      -0.067              225.0             -0.322        0.601          0.164               -0.027
++ longer wind memory + wind field + rainfall        1637.0          0.117                 0.267                      -0.063              225.0             -0.310        0.592          0.164               -0.024
+
+coefficients used with the forecasts (leads 1 to 6) | fitted level of the gauge itself on its surveyed marsh surface | Francine 2024, after the training years
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use         176.0          0.123                 0.353                      -0.147               24.0             -0.743        0.839          0.183               -0.052
+            + longer wind memory at the site         176.0          0.123                 0.345                      -0.159               24.0             -0.737        0.829          0.171               -0.067
+                 + wind field over the coast         176.0          0.123                 0.340                      -0.136               24.0             -0.712        0.800          0.181               -0.045
+                      + rainfall at the site         176.0          0.119                 0.340                      -0.127               24.0             -0.713        0.811          0.172               -0.034
+           + longer wind memory + wind field         176.0          0.123                 0.336                      -0.134               24.0             -0.705        0.794          0.175               -0.044
++ longer wind memory + wind field + rainfall         176.0          0.120                 0.325                      -0.122               24.0             -0.682        0.771          0.168               -0.033
+
+coefficients used with the forecasts (leads 1 to 6) | map: level of the 4 nearest marsh gauges minus the ground of the grid | nine storms left out in turn
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use        1637.0          0.221                 0.378                      -0.160              225.0             -0.465        0.792          0.256               -0.111
+            + longer wind memory at the site        1637.0          0.220                 0.378                      -0.162              225.0             -0.476        0.795          0.254               -0.112
+                 + wind field over the coast        1637.0          0.215                 0.351                      -0.134              225.0             -0.394        0.724          0.244               -0.093
+                      + rainfall at the site        1637.0          0.218                 0.371                      -0.153              225.0             -0.441        0.773          0.253               -0.107
+           + longer wind memory + wind field        1637.0          0.214                 0.352                      -0.137              225.0             -0.402        0.729          0.243               -0.095
++ longer wind memory + wind field + rainfall        1637.0          0.212                 0.349                      -0.133              225.0             -0.390        0.721          0.242               -0.092
+
+coefficients used with the forecasts (leads 1 to 6) | map: level of the 4 nearest marsh gauges minus the ground of the grid | Francine 2024, after the training years
+                                       added  gauge_storms  hourly_rmse_m  largest_depth_rmse_m  largest_depth_mean_error_m  core_gauge_storms  core_mean_error_m  core_rmse_m  others_rmse_m  others_mean_error_m
+                                   as in use         176.0          0.221                 0.415                      -0.208               24.0             -0.778        0.878          0.279               -0.118
+            + longer wind memory at the site         176.0          0.221                 0.406                      -0.219               24.0             -0.772        0.866          0.270               -0.131
+                 + wind field over the coast         176.0          0.220                 0.403                      -0.196               24.0             -0.747        0.848          0.273               -0.109
+                      + rainfall at the site         176.0          0.218                 0.400                      -0.189               24.0             -0.748        0.849          0.268               -0.101
+           + longer wind memory + wind field         176.0          0.218                 0.397                      -0.194               24.0             -0.740        0.841          0.266               -0.108
++ longer wind memory + wind field + rainfall         176.0          0.216                 0.386                      -0.183               24.0             -0.717        0.818          0.259               -0.099
+
+coefficients used with the forecasts (leads 1 to 6) | 2024 outside Francine (after the training years): water level at the gauge
+                                       added  marsh_gauges  hours  hourly_rmse_m  hourly_rmse_median_of_gauges_m  hourly_mean_error_m
+                                   as in use           323   8328         0.0768                          0.0632              -0.0075
+            + longer wind memory at the site           323   8328         0.0763                          0.0625              -0.0077
+                 + wind field over the coast           323   8328         0.0755                          0.0610              -0.0077
+                      + rainfall at the site           323   8328         0.0768                          0.0627              -0.0069
+           + longer wind memory + wind field           323   8328         0.0753                          0.0611              -0.0076
++ longer wind memory + wind field + rainfall           323   8328         0.0753                          0.0608              -0.0070
