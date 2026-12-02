@@ -124,9 +124,12 @@ function drawChart() {
     else { document.getElementById("charttitle").textContent = title; read.textContent = k === 3 ? "No map inside the leveed areas." : (isWater(b) ? "Open water: the map shows depth on land only." : "No flood map at this point."); setLegend("none"); return; } }
   document.getElementById("charttitle").textContent = title; setLegend(mode, obs != null, gl);
   const L = 52, R = 14, T = 14, B = 44, PW = 560 - L - R, PH = 350 - T - B, h0 = obs ? c.observed_hours[0] : 0, h1 = c.leads_h[c.leads_h.length - 1];
-  let all = s.level.filter(v => v != null); if (mode === "level") all = all.concat([s.ground], s.lo, s.hi, s.elo, s.ehi).filter(v => v != null); if (obs) all = all.concat(obs.filter(v => v != null)); if (mode === "depth") all.push(0, 0.5);
+  let all = s.level.filter(v => v != null); if (mode === "level") all = all.concat(s.lo, s.hi, s.elo, s.ehi).filter(v => v != null); if (obs) all = all.concat(obs.filter(v => v != null)); if (mode === "depth") all.push(0, 0.5);
+  const high = mode === "level" && s.ground != null && all.length > 0 && s.ground > Math.max(...all) + 1;          // ground far above any water here (a levee crest of the grid): kept out of the frame
+  if (mode === "level" && s.ground != null && !high) all.push(s.ground);
+  if (high) note.textContent = "High ground of the grid at this point (" + f2(s.ground) + " m, for example a levee crest): it stays dry. The level drawn is that of the marsh gauges around, not of a river or channel beside it.";
   let y0 = Math.min(...all), y1 = Math.max(...all); const pad = Math.max(0.08, 0.07 * (y1 - y0)); y1 += pad; y0 = mode === "depth" ? 0 : y0 - pad;
-  const PX = h => L + (h - h0) / (h1 - h0) * PW, PY = v => T + (y1 - v) / (y1 - y0) * PH, step = [0.1, 0.2, 0.25, 0.5, 1].find(q => (y1 - y0) / q <= 7) || 1;
+  const PX = h => L + (h - h0) / (h1 - h0) * PW, PY = v => T + (y1 - v) / (y1 - y0) * PH, step = [0.1, 0.2, 0.25, 0.5, 1, 2, 5].find(q => (y1 - y0) / q <= 7) || 10;
   for (let v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) { el("line", {x1: L, x2: L + PW, y1: PY(v), y2: PY(v), stroke: "#e8e7e2", "stroke-width": 1}, g); el("text", {x: L - 7, y: PY(v) + 4.5, "text-anchor": "end", "font-size": 13, fill: "#1a1a1a"}, g).textContent = v.toFixed(step === 0.25 ? 2 : 1); }
   for (let h = Math.ceil(h0 / 3) * 3; h <= h1; h += (h1 - h0 > 8 ? 3 : 1)) { el("line", {x1: PX(h), x2: PX(h), y1: T + PH, y2: T + PH + 5, stroke: "#1a1a1a"}, g); el("text", {x: PX(h), y: T + PH + 19, "text-anchor": "middle", "font-size": 13, fill: "#1a1a1a"}, g).textContent = (h > 0 ? "+" : "") + h; }
   el("text", {x: L + PW / 2, y: 346, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a"}, g).textContent = "Hours from the forecast time (" + hh(c.issue_utc, 0) + ")";
@@ -136,7 +139,8 @@ function drawChart() {
     const band = (lo, hi, fill) => { let d = ""; c.leads_h.forEach((h, i) => { d += (i ? "L" : "M") + PX(h) + " " + PY(hi[i]); }); for (let i = c.leads_h.length - 1; i >= 0; i--) d += "L" + PX(c.leads_h[i]) + " " + PY(lo[i]); el("path", {d: d + "Z", fill: fill, stroke: "none"}, g); };
     band(s.elo, s.ehi, "#dbe9f8"); band(s.lo, s.hi, "#9cc3ea");
   }
-  if (mode === "level" && s.ground != null) el("line", {x1: L, x2: L + PW, y1: PY(s.ground), y2: PY(s.ground), stroke: "#8a6d3b", "stroke-width": 1.5, "stroke-dasharray": "6 4"}, g);
+  if (mode === "level" && s.ground != null && !high) el("line", {x1: L, x2: L + PW, y1: PY(s.ground), y2: PY(s.ground), stroke: "#8a6d3b", "stroke-width": 1.5, "stroke-dasharray": "6 4"}, g);
+  if (high) el("text", {x: L + PW - 6, y: T + 14, "text-anchor": "end", "font-size": 12.5, fill: "#8a6d3b"}, g).textContent = "ground " + f2(s.ground) + " m, above this frame: dry";
   if (obs) { el("line", {x1: PX(0), x2: PX(0), y1: T, y2: T + PH, stroke: "#7a7a75", "stroke-width": 1, "stroke-dasharray": "2 3"}, g); el("text", {x: PX(0) - 5, y: T + 12, "text-anchor": "end", "font-size": 12.5, fill: "#5c5c58"}, g).textContent = "observed before"; el("text", {x: PX(0) + 5, y: T + 12, "font-size": 12.5, fill: "#5c5c58"}, g).textContent = "forecast"; }
   el("path", {d: path(s.level), fill: "none", stroke: "#1a56a6", "stroke-width": 2.5, "stroke-linejoin": "round"}, g);
   c.leads_h.forEach((h, i) => { if (s.level[i] != null) el("circle", {cx: PX(h), cy: PY(s.level[i]), r: 3.4, fill: "#1a56a6", stroke: "#fff", "stroke-width": 1.2}, g); });
