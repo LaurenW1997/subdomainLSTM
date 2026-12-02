@@ -7,6 +7,8 @@ What is compared, at every replayed forecast time, --lead hours ahead, level of 
   gauges in the water   the level of the 400 m water block the gauge stands in (mapping model, tied to the gauges with the
                         fixed difference of a gauge from the other replayed times); control points of the mapping model are
                         counted apart as well, since the forecast at these gauges is what drives the mapping model
+A gauge marked other_water in the data (its block holds water of the Atchafalaya floodway while the gauge stands outside the
+floodway, across a levee or a flood gate) is not compared.
 --apart SITE ... adds a row of the type without these gauges (a gauge where the mapping model is far off sets the RMSE of its type).
 Kinds of day: the label of the replayed time (floodmap_trial_more_replay_times.csv), the three times of Francine, and the
 times picked by date across the seasons; --merge gives three kinds (ordinary, high water without a hurricane, Francine).
@@ -45,9 +47,12 @@ def main() -> None:
         base = np.frombuffer(base64.b64decode(c["water"]["base_cm"]), "<i2"); dl = np.frombuffer(base64.b64decode(c["water"]["delta_2cm"]), "i1").reshape(len(base), -1)
         for n, g in enumerate(d["water_gauges"]):
             p = pos[g["block"]]; o = c["water"]["observed"][n][ho]
-            if o is not None and base[p] != -32768:
+            if o is not None and base[p] != -32768 and not g.get("other_water"):
                 v = base[p] / 100 + (dl[p, a.lead - 1] * 0.02 if a.lead else 0.0)
                 rows.append({"time": t, "kind": kind, "type": ty.get(g["id"], "other"), "where": "water of the ocean model" if oc[p] else "water of the land model", "site": g["id"], "name": g["name"], "control": bool(g["control"]), "error": v - o, "observed": o})
+    for g in d["water_gauges"]:
+        if g.get("other_water"):
+            print(f"not compared: {g['id']} {g['name']} (its block of the page holds water of the Atchafalaya floodway, the gauge stands outside the floodway)", file=sys.stderr)
     e = pd.DataFrame(rows); kinds = [k for k in (list(dict.fromkeys(MERGE.values())) if a.merge else ORDER) if (e.kind == k).any()]; types = [x for x in ("marsh", "tide gauge", "estuary / tidal channel", "lake", "river / canal", "urban creek (Houston)", "other") if (e.type == x).any()]; out = []
     for k in kinds:
         ap_t = sorted(set(e[e.site.isin(a.apart)].type)); rows_x = [y for x in types for y in ([x, x + " without " + ", ".join(sorted(set(e[e.site.isin(a.apart) & (e.type == x)].name)))] if x in ap_t else [x])]

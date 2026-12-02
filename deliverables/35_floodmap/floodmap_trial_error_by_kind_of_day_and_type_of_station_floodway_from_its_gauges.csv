@@ -1,0 +1,25 @@
+kind_of_day,forecast_times,type_of_station,gauges,values,rmse_m,mean_error_m,median_rmse_of_a_gauge_m,largest_error_m,largest_at,gauges_not_control_points,rmse_not_control_points_m
+ordinary days,10,marsh,323,2827,0.086,-0.01,0.069,-0.46,CRMS0217-H01 20250124T12,,
+ordinary days,10,tide gauge,5,50,0.144,0.019,0.09,-0.47,Carrollton 20240620T12,2,0.213
+ordinary days,10,estuary / tidal channel,10,92,0.128,0.019,0.092,-0.54,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20251128T12",8,0.14
+ordinary days,10,lake,6,56,0.187,0.079,0.128,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250607T05",4,0.222
+ordinary days,10,river / canal,8,78,0.087,0.017,0.062,0.32,"Company Canal at Salt Barrier near Lockport, LA 20250124T12",4,0.099
+ordinary days,10,"river / canal without Chicot Pass near Myette Point near Charenton, LA",7,69,0.092,0.02,0.068,0.32,"Company Canal at Salt Barrier near Lockport, LA 20250124T12",3,0.111
+ordinary days,10,"gauges in the water, all types",29,276,0.136,0.03,0.087,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250607T05",18,0.164
+ordinary days,10,"gauges in the water, all types, without the same",28,267,0.138,0.032,0.089,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250607T05",17,0.169
+high water without a hurricane,9,marsh,322,2703,0.105,-0.029,0.089,-0.59,CRMS0463-H01 20240410T12,,
+high water without a hurricane,9,tide gauge,5,45,0.146,-0.054,0.105,-0.55,Carrollton 20240517T11,2,0.196
+high water without a hurricane,9,estuary / tidal channel,10,81,0.118,-0.029,0.106,0.49,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA 20251006T03",8,0.13
+high water without a hurricane,9,lake,6,51,0.156,-0.045,0.123,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240517T11",4,0.174
+high water without a hurricane,9,river / canal,8,68,0.095,-0.031,0.087,-0.42,Mouth of Atchafalaya River at Atchafalaya Bay 20240410T12,4,0.081
+high water without a hurricane,9,"river / canal without Chicot Pass near Myette Point near Charenton, LA",7,61,0.099,-0.031,0.093,-0.42,Mouth of Atchafalaya River at Atchafalaya Bay 20240410T12,3,0.087
+high water without a hurricane,9,"gauges in the water, all types",29,245,0.127,-0.037,0.099,-0.55,Carrollton 20240517T11,18,0.142
+high water without a hurricane,9,"gauges in the water, all types, without the same",28,238,0.128,-0.037,0.102,-0.55,Carrollton 20240517T11,17,0.145
+Francine,3,marsh,290,866,0.23,-0.018,0.135,-1.5,CRMS0311-H01 20240911T18,,
+Francine,3,tide gauge,5,15,0.219,0.071,0.203,0.45,Shell Beach 20240912T00,2,0.223
+Francine,3,estuary / tidal channel,9,25,0.187,0.085,0.173,0.47,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20240912T00",7,0.209
+Francine,3,lake,6,17,0.375,-0.062,0.283,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",4,0.43
+Francine,3,river / canal,7,21,0.216,0.038,0.204,-0.52,Mouth of Atchafalaya River at Atchafalaya Bay 20240911T18,3,0.212
+Francine,3,"river / canal without Chicot Pass near Myette Point near Charenton, LA",6,18,0.218,0.014,0.208,-0.52,Mouth of Atchafalaya River at Atchafalaya Bay 20240911T18,2,0.216
+Francine,3,"gauges in the water, all types",27,78,0.252,0.037,0.204,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",16,0.282
+Francine,3,"gauges in the water, all types, without the same",26,75,0.254,0.032,0.206,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",15,0.286

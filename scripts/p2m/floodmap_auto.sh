@@ -3,13 +3,20 @@
 # flood map is made from it. Everything stays in floodmap_trial/ under the user's account on sv7; nothing is written to the
 # operational system of the group and nothing is sent anywhere. Started by cron (lines at the end of this file).
 #   forecasts/<forecast time>/   forecast.csv of forecast.py (the model that is run: mean of five, runs/v15r_mean5)
-#   floodmaps/<forecast time>/   floodmap.nc, floodmap.png, inputs.csv, marsh_sites.csv, summary.json (floodmap_cycle.py)
+#   floodmaps/<forecast time>/   floodmap.nc, floodmap.png, inputs.csv, marsh_sites.csv, floodway_gauges.csv, summary.json (floodmap_cycle.py)
 #   status.csv                   one line per run: when, forecast time, exit codes, stations with a forecast, warnings of the map
 #   log/<forecast time>.log      what the two programs printed
 # The marsh half uses p2m/map_v6/cells.npz: where the ground of the grid is within 0.3 m of the surface between the surveyed marsh
 # gauges the cell takes that surface, where it is 0.7 m or more off it keeps the ground of the grid, and in between the ground
 # passes from one to the other in proportion, so there is no step at a limit (marsh_ground_cells.py --marsh-like 0.3 --pass-to 0.7;
 # since 2026-12-02 00 UTC. From 2026-12-01 18 UTC p2m/map_v5/cells.npz: the surface within 0.5 m, the grid beyond, with a step).
+# Water: the water of the land model (since 2026-12-02 18 UTC) and of the ocean model (since 2026-12-03 00 UTC at the latest) gets a
+# water level in the variable water_level, tied to the gauges by p2m/water_tie_v2 (README_10.txt, README_11.txt).
+# Atchafalaya floodway south of 30.0 N (since 2026-12-03 00 UTC, README_12.txt): the grid has no inflow on the Atchafalaya, so the
+# mapping model carries no river stage there. The cells of p2m/floodway_v1/floodway_south_of_30N.npz take the water level from the
+# forecasts at the 8 gauges of the floodway (mean of the gauges, weight 1 / distance^2): depth on land (source 6), level on the
+# water (source 7). With fewer than 6 of the 8 gauges at a lead the zone keeps the map of the other steps (a warning is written;
+# README_13.txt: in 2024 and 2025 6 or more had a forecast in 98 % of the hours, 7 or more in 92 %).
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
 set -u
@@ -34,9 +41,9 @@ n=0; [ -e $T/forecasts/$D/forecast.csv ] && n=$($PY -c "import pandas as pd, sys
 
 b=-1; w=""
 if [ -e $T/forecasts/$D/forecast.csv ] && [ ! -e $T/floodmaps/$D/floodmap.nc ]; then
-  timeout 900 $PY $T/code/floodmap_cycle_v10.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+  timeout 900 $PY $T/code/floodmap_cycle_v16.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
     --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v2/added_to_the_water_blocks.npz --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
 elif [ -e $T/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi

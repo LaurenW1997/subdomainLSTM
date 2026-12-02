@@ -9,6 +9,7 @@ Runs on the server with the script on standard input; an NPZ comes back on stand
            with the stored forecasts at its control points (level in NAVD88, +0.35 m as in the product, no filling of missing
            control points: an hour counts when the 8 control points of the cell all have a forecast), plus the fixed amount
            of the water block (water_tie_v2)
+  maps DIR TIME ...  the same box cut out of the stored maps DIR/<TIME>/floodmap.nc: depth and water level 6 h ahead, source
 Usage : ssh SERVER "cd /data/ywan245/subdomainLSTM && venv/bin/python - box" < floodway_trial_fetch.py > floodway_box.npz
 """
 import io
@@ -34,6 +35,17 @@ def box() -> dict:
     out = {"lat": lat[j0:j1], "lon": lon[i0:i1], "h": h[sl], "roms": roms[sl], "model": has[sl], "leveed": lv["mask"][sl], "land": land[sl], "j0": j0, "i0": i0}
     for t in ("20250607T05", "20240828T05", "20240911T18"):
         d = netCDF4.Dataset(MAPS / t / "floodmap.nc"); out[f"depth_{t}"] = np.ma.filled(d["depth"][6][sl], np.nan); out[f"source_{t}"] = np.asarray(d["source"][:][sl]); d.close()
+    return out
+
+
+def maps(folder, times) -> dict:
+    h, roms, lat, lon = grid(P / "more_v1/runs"); j0, j1 = np.searchsorted(lat, [29.45, 30.40]); i0, i1 = np.searchsorted(lon, [-91.90, -91.00]); sl = (slice(j0, j1), slice(i0, i1))
+    out = {"lat": lat[j0:j1], "lon": lon[i0:i1], "h": h[sl], "leveed": np.load(P / "levee_v1/leveed_area_mask.npz")["mask"][sl], "land": (np.load(P / "fit_v3/eval_Exp1_fully_coupled.npz")["dmax_no_storm"] <= 0.1)[sl], "j0": j0, "i0": i0}
+    for t in times:
+        d = netCDF4.Dataset(Path(folder) / t / "floodmap.nc"); out[f"depth_{t}"] = np.ma.filled(d["depth"][6][sl], np.nan); out[f"source_{t}"] = np.asarray(d["source"][:][sl])
+        if "water_level" in d.variables:
+            out[f"water_{t}"] = np.ma.filled(d["water_level"][6][sl], np.nan)
+        d.close()
     return out
 
 
@@ -74,4 +86,4 @@ def present() -> dict:
 
 
 if __name__ == "__main__":
-    b = io.BytesIO(); np.savez_compressed(b, **{"box": box, "gauges": gauges, "present": present}[sys.argv[1]]()); sys.stdout.buffer.write(b.getvalue())
+    b = io.BytesIO(); np.savez_compressed(b, **(maps(sys.argv[2], sys.argv[3:]) if sys.argv[1] == "maps" else {"box": box, "gauges": gauges, "present": present}[sys.argv[1]]())); sys.stdout.buffer.write(b.getvalue())

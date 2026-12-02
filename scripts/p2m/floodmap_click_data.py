@@ -25,6 +25,9 @@ model over the other replayed forecast times, those within 3 days of the time sh
 block (the three gauges nearest through the water, weight 1 / (distance + 1 km)^2; straight distance where no gauge is joined
 by water) and added. With --tie-scale the difference of a gauge fades with the distance towards the median of all gauges. --tie-crms takes the marsh gauges standing in a water block as well. The check gives the level against the
 observed before and after, also with the difference of a gauge taken from the other gauges only (what a block between gauges gets).
+Where the replayed maps hold the Atchafalaya floodway from its gauges (floodmap_cycle.py --floodway: source 6 on land, 7 on the
+water) the page takes these cells from the stored map: the depth of a land block is the largest of its cells of source 6, the level
+of a water block the mean of its cells of source 7, in the place of the mapping model and of the tie; no range there.
 With --corrections the observed level of a marsh gauge in the nine storms is corrected before the ranges are taken: inside a period
 marked as not reliable the offset of the sensor (marsh_gauge_offset_correction.py, from the gauges around) is taken off; an hour of
 such a period without an offset is not used.
@@ -108,11 +111,12 @@ def main() -> None:
     NY, NX = src.shape; ny, nx = NY // 4 * 4, NX // 4 * 4; HB, WB = ny // 4, nx // 4; good = (cj < ny) & (ci < nx) & (src[cj, ci] == 1) & ~trench[cj, ci]; gi = np.flatnonzero(good); blk = (cj[gi] // 4).astype(np.int64) * WB + ci[gi] // 4
     o = np.lexsort((gr[gi], blk)); first = np.r_[True, blk[o][1:] != blk[o][:-1]]; rep = gi[o][first]; mblk = blk[o][first]; nb = col[cz["neighbour"][rep]]; wt = cz["weight"][rep].astype(np.float64); w8 = np.clip(np.rint(wt / wt.sum(1, keepdims=True) * 255), 0, 255).astype(np.uint8)
     blocks = lambda m: m[:ny, :nx].reshape(HB, 4, WB, 4)
-    ism = np.zeros(HB * WB, bool); ism[mblk] = True; any2 = blocks(src == 2).any((1, 3)).ravel() & ~ism; any3 = blocks(src == 3).any((1, 3)).ravel() & ~ism & ~any2
+    ism = np.zeros(HB * WB, bool); ism[mblk] = True; fw6, fw7 = src == 6, src == 7; fwb = blocks(fw6).any((1, 3)).ravel() & ~ism; f6 = np.flatnonzero(fwb)                                    # the Atchafalaya floodway from its gauges: land blocks (source 6), water cells (source 7)
+    any2 = blocks(src == 2).any((1, 3)).ravel() & ~ism & ~fwb; any3 = blocks(src == 3).any((1, 3)).ravel() & ~ism & ~any2 & ~fwb
     out = {"grid": {"rows": HB, "cols": WB, "lat0": float(glat[:ny].reshape(-1, 4).mean(1)[0]), "dlat": float(glat[4] - glat[0]), "lon0": float(glon[:nx].reshape(-1, 4).mean(1)[0]), "dlon": float(glon[4] - glon[0])}, "depth_step_m": STEP, "classes_m": [float(x) for x in EDG],
            "gauges": [{"id": site[s], "lat": round(float(z["lat"][s]), 5), "lon": round(float(z["lon"][s]), 5), "surface": None if not np.isfinite(surf[s]) else round(float(surf[s]), 3)} for s in range(NG)],
            "marsh_blocks": {"n": int(len(mblk)), "block": b64(mblk, "<u4"), "gauge": b64(nb, "<u2"), "weight": b64(w8, "u1"), "ground_mm": b64(np.clip(np.rint(gr[rep] * 1000), -32000, 32000), "<i2")},
-           "mapping_blocks": b64(np.flatnonzero(any2), "<u4"), "leveed_blocks": b64(np.flatnonzero(any3), "<u4"), "cases": {}}
+           "mapping_blocks": b64(np.flatnonzero(any2), "<u4"), "floodway_blocks": b64(f6, "<u4"), "leveed_blocks": b64(np.flatnonzero(any3), "<u4"), "cases": {}}
     W = TIE = None
     if a.model:                                                                # the water: cells of the mapping model that are under water without a storm
         sys.path.insert(0, a.code); from mapping_fit import grid; from p2m_paper import predict
@@ -128,7 +132,7 @@ def main() -> None:
                 continue
             near = sorted((abs(dr) + abs(dq), (j_ // 4 + dr) * WB + i_ // 4 + dq) for dr in range(-2, 3) for dq in range(-2, 3) if 0 <= j_ // 4 + dr < HB and 0 <= i_ // 4 + dq < WB and wpos[(j_ // 4 + dr) * WB + i_ // 4 + dq] >= 0)
             if near and (near[0][0] == 0 or r_.cell_is_water == "True"):          # in a water block, or a gauge in the water of the grid whose own block has too few water cells: the nearest water block within two blocks
-                wg.append({"id": r_.station_id, "name": r_.name, "lat": round(float(r_.lat), 5), "lon": round(float(r_.lon), 5), "block": int(near[0][1]), "row": arow[(r_.source, r_.station_id)], "add": float(r_.to_navd88_add_m), "control": (r_.source, r_.station_id.lstrip("0")) in [k for k, u in zip(ckeys, model["used"]) if u]})
+                wg.append({"id": r_.station_id, "name": r_.name, "lat": round(float(r_.lat), 5), "lon": round(float(r_.lon), 5), "block": int(near[0][1]), "cell": (j_, i_), "row": arow[(r_.source, r_.station_id)], "add": float(r_.to_navd88_add_m), "control": (r_.source, r_.station_id.lstrip("0")) in [k for k, u in zip(ckeys, model["used"]) if u]})
         W = {"sel": wsel, "blk": wblk_of, "n": len(wb), "gauges": wg, "bed": hb[mj[wsel], mi[wsel]].astype(np.float64)}
         if a.tie:
             tie = [{"block": g["block"], "row": g["row"], "add": g["add"], "crms": False, "id": g["id"]} for g in wg]
@@ -175,19 +179,27 @@ def main() -> None:
                 print(f"tie saved: {a.save_tie}; {len(wb):,} water blocks, added {np.nanmin(F_all):+.2f} to {np.nanmax(F_all):+.2f} m, median {np.nanmedian(F_all):+.2f} m; gauges used {int(st_all[~crms].sum())} and marsh gauges {int(st_all[crms].sum())}", file=sys.stderr, flush=True)
             TIE = {"ids": [g["id"] for g in tie], "tb": tb, "crms": crms, "VO": VO, "diff": DIFF, "iss": pd.DatetimeIndex(ISS), "carried": carried}; print(f"tie: {int((~crms).sum())} gauges and {int(crms.sum())} marsh gauges in a water block, {len(all_t)} forecast times", file=sys.stderr, flush=True)
         oc = np.bincount(wblk_of, weights=grid(Path(a.ida))[1][mj[wsel], mi[wsel]].astype(np.float64), minlength=len(wb)) >= 0.5 * np.bincount(wblk_of, minlength=len(wb))      # the block is water of the ocean model (half of its water cells or more), else of the land model
-        out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4"), "ocean_model": b64(np.packbits(oc), "u1")}; lines0 = f"water blocks: {int((~oc).sum()):,} of the land model, {int(oc.sum()):,} of the ocean model"; out["water_gauges"] = [{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")} for g in wg]
-    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"] + ([lines0] if W is not None else []) + lines_c
+        out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4"), "ocean_model": b64(np.packbits(oc), "u1")}; lines0 = f"water blocks: {int((~oc).sum()):,} of the land model, {int(oc.sum()):,} of the ocean model"; fwany = blocks(fw7).any((1, 3)).ravel()                           # a gauge outside the floodway whose block holds water of the floodway (it stands across a levee or a flood gate from that water): kept in the list, marked, not compared
+        out["water_gauges"] = [{**{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")}, **({"other_water": True} if fwany[g["block"]] and not (fw6 | fw7)[g["cell"]] else {})} for g in wg]
+        lines0 += "".join(f"; gauge {g['id']} {g['name']}: its block holds water of the floodway, its own cell is outside the floodway; not compared with the level of the block" for g in out["water_gauges"] if g.get("other_water"))
+    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {len(f6):,} of the floodway from its gauges, {int(any3.sum()):,} leveed"] + ([lines0] if W is not None else []) + lines_c
     for t in a.times:
         d = Path(a.replays) / t; ms = pd.read_csv(d / "marsh_sites.csv"); issue = pd.Timestamp(ms[ms.lead_h == 0].valid_utc.iloc[0]); leads = sorted(int(x) for x in ms.lead_h.unique()); L = np.full((len(leads), NG), np.nan)
         for i, ld in enumerate(leads):
             g = ms[ms.lead_h == ld].set_index("site").level_m; L[i] = [g.get(s_, np.nan) for s_ in site]
         B = {key: np.stack([L[i] + TB["observed" if ld == 0 else "forecast"][key][np.digitize(np.nan_to_num(L[i] - norm), EDG), ag] for i, ld in enumerate(leads)]) for key in ("lo", "hi", "elo", "ehi")}
         hours = list(range(-a.before, max(leads) + 1)); ti = tm.get_indexer([issue + pd.Timedelta(hours=h) for h in hours]); obs = np.where((ti >= 0)[None, :], np.asarray(vals[rs][:, np.clip(ti, 0, None)], np.float64), np.nan)
-        nc = netCDF4.Dataset(d / "floodmap.nc"); assert [int(x) for x in nc["lead"][:]] == leads; dm = np.zeros((len(leads), len(m2)))
+        nc = netCDF4.Dataset(d / "floodmap.nc"); assert [int(x) for x in nc["lead"][:]] == leads; dm = np.zeros((len(leads), len(m2))); df = np.zeros((len(leads), len(f6))); wl7 = None
+        if fw6.any() or fw7.any():                                           # the floodway must have been made at every lead of this time, or the blocks would show another map under its name
+            assert json.loads(nc.floodway_made_for_leads) == leads, f"{t}: the floodway was not made at every lead"; fj, fi = np.nonzero(fw7); j0, j1, i0, i1 = fj.min(), fj.max() + 1, fi.min(), fi.max() + 1; wl7 = np.full((len(leads), HB * WB), np.nan); buf = np.full((NY, NX), np.nan, np.float32)
         for i in range(len(leads)):
             D = np.ma.filled(nc["depth"][i], np.nan).astype(np.float32)
             with np.errstate(all="ignore"):
                 dm[i] = np.nan_to_num(np.nanmax(blocks(np.where(src == 2, D, np.nan)), (1, 3)).ravel()[m2])
+                if len(f6):
+                    df[i] = np.nan_to_num(np.nanmax(blocks(np.where(fw6, D, np.nan)), (1, 3)).ravel()[f6])
+                if wl7 is not None:
+                    buf[j0:j1, i0:i1] = np.where(fw7[j0:j1, i0:i1], np.ma.filled(nc["water_level"][i, j0:j1, i0:i1], np.nan), np.nan); wl7[i] = np.nanmean(blocks(buf), (1, 3)).ravel()
             if leads[i] == 6:                                                # check: the depth the page shows for the marsh blocks against the largest of the block in the stored map
                 with np.errstate(all="ignore"):
                     want = np.nanmax(blocks(np.where((src == 1) & ~trench, D, np.nan)), (1, 3)).ravel()[mblk]
@@ -247,6 +259,11 @@ def main() -> None:
                 for nm_ in ("8761955", "07374000", "07374525"):
                     if nm_ in TIE["ids"]:
                         g_ = TIE["ids"].index(nm_); lines.append(f"{t}:   gauge {nm_}: difference {off[g_]:+.2f} m, from the other gauges {lo_off[g_]:+.2f} m; envelope 6 h ahead {es[-1, g_]:+.2f}/{eh[-1, g_]:+.2f} m; observed minus level at this time {np.nanmin(eo[:, g_]):+.2f} to {np.nanmax(eo[:, g_]):+.2f} m")
+            if wl7 is not None:                                               # water blocks of the floodway: the level of the stored map (from the gauges of the floodway), no range
+                fwp = np.isfinite(wl7[:, wb]).all(0); lvw[:, fwp] = wl7[:, wb][:, fwp]; has = has | fwp; out["water_blocks"]["floodway"] = b64(np.packbits(fwp), "u1")
+                if ENV is not None:
+                    ENV[fwp] = 0
+                lines.append(f"{t}: floodway from its gauges: {len(f6):,} land blocks, depth 6 h ahead up to {df[leads.index(6)].max():.2f} m, above 0.3 m {int((df[leads.index(6)] > 0.3).sum()) * 0.16:,.0f} km2; {int(fwp.sum()):,} water blocks, level 6 h ahead {np.nanmin(lvw[leads.index(6), fwp]):.2f} to {np.nanmax(lvw[leads.index(6), fwp]):.2f} m")
             base = np.where(has, np.clip(np.rint(np.nan_to_num(lvw[0]) * 100), -32000, 32000), -32768); dl = np.where(has[None, :], np.clip(np.rint((lvw[1:] - np.rint(lvw[0] * 100) / 100) / 0.02), -127, 127), 0)
             water = {"tied": TIE is not None, "base_cm": b64(base, "<i2"), "delta_2cm": b64(dl.T, "i1"), "observed": []}
             if ENV is not None:
@@ -268,6 +285,8 @@ def main() -> None:
         out["cases"][t] = {"issue_utc": issue.strftime("%Y-%m-%d %H:%M"), "leads_h": leads, "observed_hours": hours, "level": [rnd(L[:, s]) for s in range(NG)], "lo": [rnd(B["lo"][:, s]) for s in range(NG)], "hi": [rnd(B["hi"][:, s]) for s in range(NG)],
                            "elo": [rnd(B["elo"][:, s]) for s in range(NG)], "ehi": [rnd(B["ehi"][:, s]) for s in range(NG)], "observed": [rnd(obs[s]) for s in range(NG)],
                            "mapping_wet": {"n": int(wet.sum()), "block": b64(m2[wet], "<u4"), "depth": b64(np.clip(np.rint(dm[:, wet].T / STEP), 0, 255), "u1")}}
+        if len(f6):
+            out["cases"][t]["floodway"] = {"depth": b64(np.clip(np.rint(df.T / STEP), 0, 255), "u1")}
         if water is not None:
             out["cases"][t]["water"] = water
     out["check"] = lines; json.dump(out, sys.stdout, separators=(",", ":")); print(chr(10).join(lines), file=sys.stderr)
