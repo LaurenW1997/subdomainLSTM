@@ -1,0 +1,188 @@
+"""Page: the flood map as it is, and a time series with its range behind every point (click the map).
+
+One self-contained HTML file (no scripts or data from outside). The map is the most likely depth of a replayed forecast time in
+400 m blocks, for the lead chosen. A click on a marsh gauge or anywhere on the marsh half draws the water level for leads 0 to
+6 h with the range of all gauges (0.1 to 0.9 quantile) and the envelope (largest excess and shortfall of the gauges around in
+nine storms); at a gauge also the level observed afterwards. A click outside the marsh half draws the depth of the mapping
+model without a range. Made from replays; not part of the product.
+Input : --data JSON of floodmap_click_data.py, --coast map_v3_map_coarse.npz (water bodies on the same 400 m blocks)
+Output: --out HTML
+Usage : python floodmap_click_page.py --data FILE --coast FILE --out FILE
+"""
+from __future__ import annotations
+
+import argparse
+import base64
+import json
+from pathlib import Path
+
+import numpy as np
+
+DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6", "#0d3570"]; DEPTH_B = [0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0]; DRY, WATER = "#f5f4f0", "#dfe6ee"
+BOX = (-94.0, -88.6, 28.9, 30.65)                                         # lon0, lon1, lat0, lat1 of the picture
+LABEL = {"20240911T18": "Hurricane: forecast of 11 September 2024 18 UTC (4 h before the landfall of Francine)", "20240620T12": "High water without a hurricane: forecast of 20 June 2024 12 UTC", "20240828T05": "Ordinary day: forecast of 28 August 2024 05 UTC"}
+
+PAGE = r"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood map with a time series behind every point</title>
+<style>
+:root { --ink:#1a1a1a; --muted:#5c5c58; --line:#d9d8d2; --blue:#1a56a6; --inner:#9cc3ea; --outer:#dbe9f8; --ground:#8a6d3b; }
+* { box-sizing:border-box; }
+body { margin:0; padding:18px 16px 28px; background:#ffffff; color:var(--ink); font-family:"Times New Roman", Times, serif; font-size:16px; line-height:1.4; }
+h1 { font-size:21px; font-weight:normal; margin:0 0 4px; } p { margin:4px 0; } .muted { color:var(--muted); font-size:14.5px; }
+.row { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; align-items:center; }
+button { font:inherit; font-size:15px; padding:6px 12px; border:1px solid var(--line); background:#fff; color:var(--ink); border-radius:6px; cursor:pointer; text-align:left; }
+button[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink); } .leads button { padding:3px 9px; font-size:14.5px; }
+.wrap { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:18px; align-items:start; }
+@media (max-width: 900px) { .wrap { grid-template-columns:1fr; } }
+.panel { border:1px solid var(--line); border-radius:8px; padding:10px 12px 12px; } .panel h2 { font-size:16.5px; font-weight:normal; margin:0 0 6px; }
+#mapbox { position:relative; width:100%; border:1px solid var(--ink); cursor:crosshair; } #mapbox canvas, #mapbox svg { position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+#chart { display:block; width:100%; height:auto; }
+.bar { display:flex; align-items:center; margin-top:8px; font-size:13.5px; flex-wrap:wrap; } .bar span.sw { width:34px; height:12px; display:inline-block; border-top:1px solid #9a9a95; border-bottom:1px solid #9a9a95; } .bar span.t { width:34px; margin-left:-17px; margin-right:-17px; text-align:center; position:relative; top:14px; }
+.legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; margin:8px 0 2px; } .legend span { display:inline-flex; align-items:center; gap:6px; } .legend span[hidden] { display:none; }
+.k { display:inline-block; width:26px; height:12px; } .read { font-size:15px; min-height:118px; margin-top:6px; } .read b { font-weight:normal; text-decoration:underline; text-decoration-color:var(--line); }
+table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { padding:2px 10px 2px 0; text-align:left; font-weight:normal; } th { color:var(--muted); }
+</style></head><body>
+<h1>Flood map with a time series behind every point</h1>
+<p class="muted">The map is the most likely depth, as the trial product draws it. Click a marsh gauge (dot) or any point of the map to see the water level there for the next 6 h with its range. Made from three replayed forecast times; not part of the product.</p>
+<div class="row" id="cases"></div>
+<div class="wrap">
+  <div class="panel"><h2 id="maptitle"></h2><div class="row leads" id="leads" style="margin:2px 0 8px"></div>
+    <div id="mapbox"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map: click a gauge or a point"></svg></div>
+    <div class="bar" id="bar"></div><p class="muted" style="margin-top:22px">Water depth on land (m), largest of each 400 m block. Dots: marsh gauges, coloured by the most likely depth at the gauge. No map inside the leveed areas.</p></div>
+  <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
+    <div class="legend">
+      <span><i class="k" style="background:none;border-top:2.5px solid var(--blue);height:0"></i><span id="lg-line">most likely level</span></span>
+      <span class="lv"><i class="k" style="background:var(--inner)"></i>range of all gauges (8 times in 10)</span>
+      <span class="lv"><i class="k" style="background:var(--outer)"></i>envelope (largest excess and shortfall seen in nine storms)</span>
+      <span class="lv"><i class="k" style="background:none;border-top:1.5px dashed var(--ground);height:0"></i><span id="lg-ground">ground</span></span>
+      <span class="ob"><svg width="14" height="14"><circle cx="7" cy="7" r="4" fill="#fff" stroke="#1a1a1a" stroke-width="1.4"/></svg>observed (known afterwards; not in real time)</span>
+    </div>
+    <div class="read" id="read"></div><p class="muted" id="note"></p></div>
+</div>
+<script>
+const D = __DATA__, WATER = __WATER__, LABEL = __LABEL__, BOX = __BOX__, DEPTH = __DEPTH__, DEPTH_B = __DEPTH_B__, DRY = "__DRY__", SEA = "__SEA__";
+const NS = "http://www.w3.org/2000/svg", G = D.grid, STEP = D.depth_step_m;
+const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), u32 = s => new Uint32Array(bytes(s).buffer), u16 = s => new Uint16Array(bytes(s).buffer), i16 = s => new Int16Array(bytes(s).buffer);
+const C0 = Math.max(0, Math.round((BOX[0] - G.lon0) / G.dlon)), C1 = Math.min(G.cols - 1, Math.round((BOX[1] - G.lon0) / G.dlon)), R0 = Math.max(0, Math.round((BOX[2] - G.lat0) / G.dlat)), R1 = Math.min(G.rows - 1, Math.round((BOX[3] - G.lat0) / G.dlat));
+const NCOL = C1 - C0 + 1, NROW = R1 - R0 + 1, LONW = G.lon0 + (C0 - 0.5) * G.dlon, LONE = G.lon0 + (C1 + 0.5) * G.dlon, LATS = G.lat0 + (R0 - 0.5) * G.dlat, LATN = G.lat0 + (R1 + 0.5) * G.dlat;
+const K = 200, W = (LONE - LONW) * Math.cos(29.7 * Math.PI / 180) * K, H = (LATN - LATS) * K;
+const KIND = new Uint8Array(G.rows * G.cols), MPOS = new Int32Array(G.rows * G.cols).fill(-1), M = {block: u32(D.marsh_blocks.block), gauge: u16(D.marsh_blocks.gauge), weight: bytes(D.marsh_blocks.weight), ground: i16(D.marsh_blocks.ground_mm)};
+M.block.forEach((b, p) => { KIND[b] = 1; MPOS[b] = p; }); u32(D.mapping_blocks).forEach(b => { KIND[b] = 2; }); u32(D.leveed_blocks).forEach(b => { KIND[b] = 3; }); const WBITS = bytes(WATER), isWater = b => (WBITS[b >> 3] >> (7 - (b & 7))) & 1;
+const RGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], PAL = DEPTH.map(RGB), cDry = RGB(DRY), cSea = RGB(SEA);
+const cls = d => { if (!(d >= DEPTH_B[0])) return -1; for (let i = DEPTH.length - 1; i >= 0; i--) if (d >= DEPTH_B[i]) return i; return -1; };
+let CASE = Object.keys(D.cases)[0], LEAD = 6, SEL = null, WPOS = null, WDEP = null;
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const f2 = v => (v == null || !isFinite(v)) ? "n/a" : v.toFixed(2), dep = (v, g) => (v == null || !isFinite(v)) ? null : Math.max(v - g, 0);
+const hh = (issue, h) => { const d = new Date(issue.replace(" ", "T") + ":00Z"); d.setUTCHours(d.getUTCHours() + h); return String(d.getUTCDate()).padStart(2, "0") + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + String(d.getUTCHours()).padStart(2, "0") + " UTC"; };
+const X = lon => (lon - LONW) / (LONE - LONW) * W, Y = lat => (LATN - lat) / (LATN - LATS) * H;
+
+function setCase(k) { CASE = k; const c = D.cases[k]; WPOS = new Int32Array(G.rows * G.cols).fill(-1); u32(c.mapping_wet.block).forEach((b, p) => { WPOS[b] = p; }); WDEP = bytes(c.mapping_wet.depth); }
+function blockSeries(p) {                                                  // a block of the marsh half: the series of its nearest gauges with the weights of the product
+  const c = D.cases[CASE], o = {level: [], lo: [], hi: [], elo: [], ehi: [], ground: M.ground[p] / 1000};
+  c.leads_h.forEach((h, i) => { const s = {level: 0, lo: 0, hi: 0, elo: 0, ehi: 0}; let w = 0;
+    for (let q = 0; q < 4; q++) { const g = M.gauge[4 * p + q], x = M.weight[4 * p + q]; if (x > 0 && c.level[g][i] != null) { w += x; for (const k in s) s[k] += x * c[k][g][i]; } }
+    for (const k in s) o[k].push(w > 0 ? s[k] / w : null); });
+  return o;
+}
+function mappingSeries(b) { const c = D.cases[CASE], p = WPOS[b]; return c.leads_h.map((h, i) => p < 0 ? 0 : WDEP[p * c.leads_h.length + i] * STEP); }
+function blockDepth(b, i) {
+  if (KIND[b] === 1) { const c = D.cases[CASE], p = MPOS[b]; let s = 0, w = 0; for (let q = 0; q < 4; q++) { const g = M.gauge[4 * p + q], x = M.weight[4 * p + q], v = c.level[g][i]; if (x > 0 && v != null) { w += x; s += x * v; } } return w > 0 ? Math.max(s / w - M.ground[p] / 1000, 0) : NaN; }
+  if (KIND[b] === 2) { const p = WPOS[b]; return p < 0 ? 0 : WDEP[p * D.cases[CASE].leads_h.length + i] * STEP; }
+  return NaN;
+}
+function drawCases() {
+  const c = document.getElementById("cases"); c.innerHTML = "";
+  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || k; b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); pickDefault(); }; c.appendChild(b); }
+  const l = document.getElementById("leads"); l.innerHTML = "<span class='muted'>Map for:</span>";
+  D.cases[CASE].leads_h.forEach(h => { const b = document.createElement("button"); b.textContent = h === 0 ? "now" : "+" + h + " h"; b.setAttribute("aria-pressed", h === LEAD); b.onclick = () => { LEAD = h; drawCases(); drawMap(); }; l.appendChild(b); });
+}
+function drawMap() {
+  const c = D.cases[CASE], li = c.leads_h.indexOf(LEAD), cv = document.getElementById("map"); cv.width = NCOL; cv.height = NROW; document.getElementById("mapbox").style.aspectRatio = W + " / " + H;
+  const ctx = cv.getContext("2d"), im = ctx.createImageData(NCOL, NROW), px = im.data;
+  for (let r = 0; r < NROW; r++) for (let q = 0; q < NCOL; q++) {
+    const b = (R1 - r) * G.cols + (C0 + q), k = KIND[b]; let col = isWater(b) ? cSea : cDry;
+    if (k === 1 || k === 2) { const d = blockDepth(b, li), i = cls(d); if (i >= 0) col = PAL[i]; }
+    const o = 4 * (r * NCOL + q); px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
+  }
+  ctx.putImageData(im, 0, 0);
+  document.getElementById("maptitle").textContent = "Most likely depth " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " (valid " + hh(c.issue_utc, LEAD) + ")";
+  const s = document.getElementById("over"); s.innerHTML = ""; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("preserveAspectRatio", "none");
+  D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][li] == null) return; const i = cls(Math.max(c.level[n][li] - g.surface, 0)), on = SEL && SEL.type === "gauge" && SEL.n === n;
+    el("circle", {cx: X(g.lon), cy: Y(g.lat), r: on ? 7.5 : 4.4, fill: i < 0 ? "#ffffff" : DEPTH[i], stroke: on ? "#c0392b" : "#1a1a1a", "stroke-width": on ? 2.6 : 0.9}, s); });
+  if (SEL && SEL.type === "block") { const r = Math.floor(SEL.b / G.cols), q = SEL.b % G.cols, x = X(G.lon0 + q * G.dlon), y = Y(G.lat0 + r * G.dlat); el("rect", {x: x - 6, y: y - 6, width: 12, height: 12, fill: "none", stroke: "#c0392b", "stroke-width": 2.6}, s); el("rect", {x: x - 8, y: y - 8, width: 16, height: 16, fill: "none", stroke: "#ffffff", "stroke-width": 1}, s); }
+}
+function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar").innerHTML = h; }
+function select(s) { SEL = s; drawMap(); drawChart(); }
+function pickDefault() { const c = D.cases[CASE]; let best = 0, bv = -9; D.gauges.forEach((g, n) => { const o = c.observed[n][c.observed[n].length - 1]; if (g.surface != null && o != null && c.level[n][0] != null && o - g.surface > bv) { bv = o - g.surface; best = n; } }); select({type: "gauge", n: best}); }
+document.getElementById("over").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, c = D.cases[CASE]; let best = -1, bd = 8;
+  D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][0] == null) return; const d = Math.hypot((X(g.lon) / W - fx) * r.width, (Y(g.lat) / H - fy) * r.height); if (d < bd) { bd = d; best = n; } });
+  if (best >= 0) return select({type: "gauge", n: best});
+  const q = C0 + Math.min(NCOL - 1, Math.floor(fx * NCOL)), row = R1 - Math.min(NROW - 1, Math.floor(fy * NROW)); select({type: "block", b: row * G.cols + q});
+});
+
+function drawChart() {
+  const c = D.cases[CASE], g = document.getElementById("chart"), read = document.getElementById("read"), note = document.getElementById("note"); g.innerHTML = ""; read.innerHTML = ""; note.textContent = ""; if (!SEL) return;
+  let s = null, obs = null, mode = "level", title = "", gl = "";
+  if (SEL.type === "gauge") { const n = SEL.n, a = D.gauges[n]; s = {level: c.level[n], lo: c.lo[n], hi: c.hi[n], elo: c.elo[n], ehi: c.ehi[n], ground: a.surface}; obs = c.observed[n]; title = "Gauge " + a.id + " (" + a.lat.toFixed(3) + "°N, " + (-a.lon).toFixed(3) + "°W)"; gl = "marsh surface at the gauge (surveyed), " + f2(a.surface) + " m"; }
+  else { const b = SEL.b, k = KIND[b], la = G.lat0 + Math.floor(b / G.cols) * G.dlat, lo = G.lon0 + (b % G.cols) * G.dlon; title = "Point " + la.toFixed(3) + "°N, " + (-lo).toFixed(3) + "°W (400 m block)";
+    if (k === 1) { s = blockSeries(MPOS[b]); gl = "ground of the map here (lowest of the block), " + f2(s.ground) + " m"; note.textContent = "Level and range: those of the nearest marsh gauges, weighted as in the product."; }
+    else if (k === 2) { mode = "depth"; s = {level: mappingSeries(b)}; note.textContent = "Outside the marsh half the depth comes from the mapping model after Bao et al. (2025). No range here: there are no observations to take one from."; }
+    else { document.getElementById("charttitle").textContent = title; read.textContent = k === 3 ? "No map inside the leveed areas." : (isWater(b) ? "Open water: the map shows depth on land only." : "No flood map at this point."); setLegend("none"); return; } }
+  document.getElementById("charttitle").textContent = title; setLegend(mode, obs != null, gl);
+  const L = 52, R = 14, T = 14, B = 44, PW = 560 - L - R, PH = 350 - T - B, h0 = obs ? c.observed_hours[0] : 0, h1 = c.leads_h[c.leads_h.length - 1];
+  let all = s.level.filter(v => v != null); if (mode === "level") all = all.concat([s.ground], s.lo, s.hi, s.elo, s.ehi).filter(v => v != null); if (obs) all = all.concat(obs.filter(v => v != null)); if (mode === "depth") all.push(0, 0.5);
+  let y0 = Math.min(...all), y1 = Math.max(...all); const pad = Math.max(0.08, 0.07 * (y1 - y0)); y1 += pad; y0 = mode === "depth" ? 0 : y0 - pad;
+  const PX = h => L + (h - h0) / (h1 - h0) * PW, PY = v => T + (y1 - v) / (y1 - y0) * PH, step = [0.1, 0.2, 0.25, 0.5, 1].find(q => (y1 - y0) / q <= 7) || 1;
+  for (let v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) { el("line", {x1: L, x2: L + PW, y1: PY(v), y2: PY(v), stroke: "#e8e7e2", "stroke-width": 1}, g); el("text", {x: L - 7, y: PY(v) + 4.5, "text-anchor": "end", "font-size": 13, fill: "#1a1a1a"}, g).textContent = v.toFixed(step === 0.25 ? 2 : 1); }
+  for (let h = Math.ceil(h0 / 3) * 3; h <= h1; h += (h1 - h0 > 8 ? 3 : 1)) { el("line", {x1: PX(h), x2: PX(h), y1: T + PH, y2: T + PH + 5, stroke: "#1a1a1a"}, g); el("text", {x: PX(h), y: T + PH + 19, "text-anchor": "middle", "font-size": 13, fill: "#1a1a1a"}, g).textContent = (h > 0 ? "+" : "") + h; }
+  el("text", {x: L + PW / 2, y: 346, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a"}, g).textContent = "Hours from the forecast time (" + hh(c.issue_utc, 0) + ")";
+  el("text", {x: 14, y: T + PH / 2, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a", transform: `rotate(-90 14 ${T + PH / 2})`}, g).textContent = mode === "level" ? "Water level (m NAVD88)" : "Water depth on land (m)";
+  const path = a => { let d = "", open = false; c.leads_h.forEach((h, i) => { if (a[i] == null) { open = false; return; } d += (open ? "L" : "M") + PX(h) + " " + PY(a[i]); open = true; }); return d; };
+  if (mode === "level" && s.lo.every(v => v != null)) {
+    const band = (lo, hi, fill) => { let d = ""; c.leads_h.forEach((h, i) => { d += (i ? "L" : "M") + PX(h) + " " + PY(hi[i]); }); for (let i = c.leads_h.length - 1; i >= 0; i--) d += "L" + PX(c.leads_h[i]) + " " + PY(lo[i]); el("path", {d: d + "Z", fill: fill, stroke: "none"}, g); };
+    band(s.elo, s.ehi, "#dbe9f8"); band(s.lo, s.hi, "#9cc3ea");
+  }
+  if (mode === "level" && s.ground != null) el("line", {x1: L, x2: L + PW, y1: PY(s.ground), y2: PY(s.ground), stroke: "#8a6d3b", "stroke-width": 1.5, "stroke-dasharray": "6 4"}, g);
+  if (obs) { el("line", {x1: PX(0), x2: PX(0), y1: T, y2: T + PH, stroke: "#7a7a75", "stroke-width": 1, "stroke-dasharray": "2 3"}, g); el("text", {x: PX(0) - 5, y: T + 12, "text-anchor": "end", "font-size": 12.5, fill: "#5c5c58"}, g).textContent = "observed before"; el("text", {x: PX(0) + 5, y: T + 12, "font-size": 12.5, fill: "#5c5c58"}, g).textContent = "forecast"; }
+  el("path", {d: path(s.level), fill: "none", stroke: "#1a56a6", "stroke-width": 2.5, "stroke-linejoin": "round"}, g);
+  c.leads_h.forEach((h, i) => { if (s.level[i] != null) el("circle", {cx: PX(h), cy: PY(s.level[i]), r: 3.4, fill: "#1a56a6", stroke: "#fff", "stroke-width": 1.2}, g); });
+  if (obs) c.observed_hours.forEach((h, i) => { if (obs[i] != null) el("circle", {cx: PX(h), cy: PY(obs[i]), r: 4, fill: "#fff", stroke: "#1a1a1a", "stroke-width": 1.4}, g); });
+  el("rect", {x: L, y: T, width: PW, height: PH, fill: "none", stroke: "#1a1a1a", "stroke-width": 1}, g);
+  const guide = el("line", {x1: 0, x2: 0, y1: T, y2: T + PH, stroke: "#1a1a1a", "stroke-width": 1, visibility: "hidden"}, g), hit = el("rect", {x: L, y: T, width: PW, height: PH, fill: "transparent"}, g);
+  const show = h => {
+    const i = c.leads_h.indexOf(h), o = obs ? obs[c.observed_hours.indexOf(h)] : null; let t = `<b>${h === 0 ? "forecast time" : (h > 0 ? "+" : "") + h + " h"} (${hh(c.issue_utc, h)})</b>`;
+    if (mode === "depth") t += `<table><tr><td>most likely depth</td><td>${f2(s.level[i])} m</td></tr></table>`;
+    else if (i >= 0) { t += `<table><tr><th></th><th>level (m)</th><th>depth (m)</th></tr><tr><td>most likely</td><td>${f2(s.level[i])}</td><td>${f2(dep(s.level[i], s.ground))}</td></tr><tr><td>range of all gauges</td><td>${f2(s.lo[i])} to ${f2(s.hi[i])}</td><td>${f2(dep(s.lo[i], s.ground))} to ${f2(dep(s.hi[i], s.ground))}</td></tr>`
+      + `<tr><td>envelope</td><td>${f2(s.elo[i])} to ${f2(s.ehi[i])}</td><td>${f2(dep(s.elo[i], s.ground))} to ${f2(dep(s.ehi[i], s.ground))}</td></tr>` + (obs ? `<tr><td>observed afterwards</td><td>${f2(o)}</td><td>${f2(dep(o, s.ground))}</td></tr>` : "") + "</table>"; }
+    else t += `<table><tr><td>observed</td><td>${f2(o)} m</td><td>depth ${f2(dep(o, s.ground))} m</td></tr></table>`;
+    read.innerHTML = t; guide.setAttribute("x1", PX(h)); guide.setAttribute("x2", PX(h)); guide.setAttribute("visibility", "visible");
+  };
+  hit.onmousemove = e => { const r = g.getBoundingClientRect(), px = (e.clientX - r.left) / r.width * 560; show(Math.max(h0, Math.min(h1, Math.round(h0 + (px - L) / PW * (h1 - h0))))); };
+  show(LEAD);
+}
+function setLegend(mode, withObs, groundLabel) {
+  document.querySelectorAll(".legend > span").forEach(e => { e.hidden = mode === "none"; }); if (mode === "none") { document.getElementById("chart").innerHTML = ""; return; }
+  document.querySelectorAll(".legend .lv").forEach(e => { e.hidden = mode !== "level"; }); document.querySelector(".legend .ob").hidden = !withObs;
+  document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : "most likely depth (mapping model)"; document.getElementById("lg-ground").textContent = groundLabel || "ground";
+}
+setCase(CASE); drawCases(); drawBar(); pickDefault();
+</script></body></html>
+"""
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    for k in ("data", "coast", "out"):
+        ap.add_argument(f"--{k}", required=True)
+    a = ap.parse_args(); text = Path(a.data).read_text(encoding="utf-8"); data = json.loads(text); c = np.load(a.coast); g = data["grid"]
+    assert c["water_frac"].shape == (g["rows"], g["cols"]) and abs(float(c["lat"][0]) - g["lat0"]) < 1e-4 and abs(float(c["lon"][0]) - g["lon0"]) < 1e-4, "the water bodies are not on the blocks of the data"
+    data.pop("check", None); water = base64.b64encode(np.packbits((c["water_frac"] >= 0.5).ravel()).tobytes()).decode(); page = PAGE
+    for k, v in (("__DATA__", json.dumps(data, separators=(",", ":"))), ("__WATER__", json.dumps(water)), ("__LABEL__", json.dumps(LABEL)), ("__BOX__", json.dumps(BOX)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__DRY__", DRY), ("__SEA__", WATER)):
+        assert page.count(k) == 1, k; page = page.replace(k, v)
+    Path(a.out).write_text(page, encoding="utf-8", newline="\n"); print("->", a.out, f"{len(page) / 1e6:.2f} MB")
+
+
+if __name__ == "__main__":
+    main()
