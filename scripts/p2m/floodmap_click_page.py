@@ -4,8 +4,8 @@ One self-contained HTML file (no scripts or data from outside). The map is the m
 400 m blocks, for the lead chosen. A click on a marsh gauge or anywhere on the marsh half draws the water level for leads 0 to
 6 h with the range of all gauges (0.1 to 0.9 quantile) and the envelope (largest excess and shortfall of the gauges around in
 nine storms); at a gauge also the level observed afterwards. A click outside the marsh half draws the depth of the mapping
-model without a range. The water (river, lakes, bays, sea) is drawn too, by its water level from the mapping model (the
-product shows the depth on land only); a click there draws that level, at a gauge standing in the water with the level
+model without a range. The water (river, lakes, bays, sea) is drawn too, by its water level from the mapping model tied to the gauges
+(the product shows the depth on land only); a click there draws that level, at a gauge standing in the water with the level
 observed. Made from replays; not part of the product.
 Input : --data JSON of floodmap_click_data.py, --coast map_v3_map_coarse.npz (water bodies on the same 400 m blocks)
 Output: --out HTML
@@ -56,7 +56,7 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
     <div id="mapbox"><div id="mapinner"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map: click a gauge or a point"></svg></div>
       <div class="zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button><button id="zall" aria-label="Whole map" title="Whole map" style="font-size:13px">all</button></div></div>
     <p class="muted" style="margin:8px 0 0">Land: water depth (m), largest of each 400 m block</p><div class="bar" id="bar" style="margin-top:2px"></div>
-    <p class="muted" style="margin:24px 0 0">Water: water level (m NAVD88, from the mapping model), mean of each 400 m block</p><div class="bar" id="bar2" style="margin-top:2px"></div>
+    <p class="muted" style="margin:24px 0 0">Water: water level (m NAVD88, mapping model tied to the gauges), mean of each 400 m block</p><div class="bar" id="bar2" style="margin-top:2px"></div>
     <p class="muted" style="margin-top:24px">Dots: marsh gauges, coloured by the most likely depth at the gauge. Squares: gauges standing in the water. No map inside the leveed areas. Scroll or use + and &minus; to zoom, drag to move; the map stays in 400 m blocks.</p></div>
   <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
     <div class="legend">
@@ -159,7 +159,7 @@ function drawChart() {
   else { const b = SEL.b, k = KIND[b], la = G.lat0 + Math.floor(b / G.cols) * G.dlat, lo = G.lon0 + (b % G.cols) * G.dlon; title = "Point " + la.toFixed(3) + "°N, " + (-lo).toFixed(3) + "°W (400 m block)";
     if (asWater(b)) { mode = "water"; s = {level: c.leads_h.map((h, i) => { const v = waterLevel(b, i); return isFinite(v) ? v : null; })}; const n = WG.findIndex(g_ => g_.block === b);
       if (n >= 0) { obs = c.water.observed[n].some(v => v != null) ? c.water.observed[n] : null; title = WG[n].name + " (gauge " + WG[n].id + ", " + WG[n].lat.toFixed(3) + "°N, " + (-WG[n].lon).toFixed(3) + "°W)"; }
-      note.textContent = "Water (river, lake, bay or sea): the level of the mapping model after Bao et al. (2025), that is the level of the numerical model with 0.35 m added back; it is not tied to the gauges yet and has no range. At the gauges standing in the water it was mostly 0 to 0.3 m below the observed level at these three times (Mississippi River at Baton Rouge 0.5 m)." + (n >= 0 && WG[n].control ? " This gauge is one of the control points of the mapping model." : ""); }
+      note.textContent = "Water (river, lake, bay or sea): the level of the mapping model after Bao et al. (2025), tied to the gauges: the fixed difference between the observed level and the mapping model at each gauge standing in the water (taken from other replayed times) is carried over the water and added. No range yet. At a gauge the level was within 0.03 to 0.08 m of the observed at these three times (RMSE, median gauge); between gauges it is less sure (0.09 to 0.16 m when the gauge itself is left out), and in the Mississippi at high river it stays too low between Baton Rouge and Belle Chasse (Carrollton 0.5 m on 20 June 2024)." + (n >= 0 && WG[n].control ? " This gauge is one of the control points of the mapping model." : ""); }
     else if (k === 1) { s = blockSeries(MPOS[b]); gl = "ground of the map here (lowest of the block), " + f2(s.ground) + " m"; note.textContent = "Level and range: those of the nearest marsh gauges, weighted as in the product."; }
     else if (k === 2) { mode = "depth"; s = {level: mappingSeries(b)}; note.textContent = "Outside the marsh half the depth comes from the mapping model after Bao et al. (2025). No range here: there are no observations to take one from."; }
     else { document.getElementById("charttitle").textContent = title; read.textContent = k === 3 ? "No map inside the leveed areas." : (isWater(b) ? "Water outside the area of the mapping model: no level here." : "No flood map at this point."); setLegend("none"); return; } }
@@ -191,7 +191,7 @@ function drawChart() {
   const show = h => {
     const i = c.leads_h.indexOf(h), o = obs ? obs[c.observed_hours.indexOf(h)] : null; let t = `<b>${h === 0 ? "forecast time" : (h > 0 ? "+" : "") + h + " h"} (${hh(c.issue_utc, h)})</b>`;
     if (mode === "depth") t += `<table><tr><td>most likely depth</td><td>${f2(s.level[i])} m</td></tr></table>`;
-    else if (mode === "water") t += "<table>" + (i >= 0 ? `<tr><td>level of the mapping model</td><td>${f2(s.level[i])} m</td></tr>` : "") + (obs ? `<tr><td>observed${i >= 0 ? " afterwards" : ""}</td><td>${f2(o)} m</td></tr>` : "") + "</table>";
+    else if (mode === "water") t += "<table>" + (i >= 0 ? `<tr><td>water level</td><td>${f2(s.level[i])} m</td></tr>` : "") + (obs ? `<tr><td>observed${i >= 0 ? " afterwards" : ""}</td><td>${f2(o)} m</td></tr>` : "") + "</table>";
     else if (i >= 0) { t += `<table><tr><th></th><th>level (m)</th><th>depth (m)</th></tr><tr><td>most likely</td><td>${f2(s.level[i])}</td><td>${f2(dep(s.level[i], s.ground))}</td></tr><tr><td>range of all gauges</td><td>${f2(s.lo[i])} to ${f2(s.hi[i])}</td><td>${f2(dep(s.lo[i], s.ground))} to ${f2(dep(s.hi[i], s.ground))}</td></tr>`
       + `<tr><td>envelope</td><td>${f2(s.elo[i])} to ${f2(s.ehi[i])}</td><td>${f2(dep(s.elo[i], s.ground))} to ${f2(dep(s.ehi[i], s.ground))}</td></tr>` + (obs ? `<tr><td>observed afterwards</td><td>${f2(o)}</td><td>${f2(dep(o, s.ground))}</td></tr>` : "") + "</table>"; }
     else t += `<table><tr><td>observed</td><td>${f2(o)} m</td><td>depth ${f2(dep(o, s.ground))} m</td></tr></table>`;
@@ -203,7 +203,7 @@ function drawChart() {
 function setLegend(mode, withObs, groundLabel) {
   document.querySelectorAll(".legend > span").forEach(e => { e.hidden = mode === "none"; }); if (mode === "none") { document.getElementById("chart").innerHTML = ""; return; }
   document.querySelectorAll(".legend .lv").forEach(e => { e.hidden = mode !== "level"; }); document.querySelector(".legend .ob").hidden = !withObs;
-  document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : (mode === "water" ? "water level (mapping model)" : "most likely depth (mapping model)"); document.getElementById("lg-ground").textContent = groundLabel || "ground";
+  document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : (mode === "water" ? "water level (mapping model, tied to the gauges)" : "most likely depth (mapping model)"); document.getElementById("lg-ground").textContent = groundLabel || "ground";
 }
 setCase(CASE); drawCases(); drawBar(); drawMap(); pickDefault();
 </script></body></html>
