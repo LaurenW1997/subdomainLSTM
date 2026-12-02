@@ -25,6 +25,9 @@ model over the other replayed forecast times, those within 3 days of the time sh
 block (the three gauges nearest through the water, weight 1 / (distance + 1 km)^2; straight distance where no gauge is joined
 by water) and added. With --tie-scale the difference of a gauge fades with the distance towards the median of all gauges. --tie-crms takes the marsh gauges standing in a water block as well. The check gives the level against the
 observed before and after, also with the difference of a gauge taken from the other gauges only (what a block between gauges gets).
+With --corrections the observed level of a marsh gauge in the nine storms is corrected before the ranges are taken: inside a period
+marked as not reliable the offset of the sensor (marsh_gauge_offset_correction.py, from the gauges around) is taken off; an hour of
+such a period without an offset is not used.
 Input : --levels NPZ of marsh_left_out_storms.py --save-levels, --cells cells.npz in use, --replays DIR with <forecast time>/floodmap.nc and marsh_sites.csv, --dataset DIR, --times forecast times
         for the water: --model model.npz of p2m_paper.py, --sums DIR (controls_used.csv), --ida DIR (grid), --land eval_<run>.npz, --leveed NPZ, --table station table, --code DIR with mapping_fit.py and p2m_paper.py
 Output: JSON on standard output (arrays as base64 of little-endian numbers)
@@ -50,17 +53,29 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     for k in ("levels", "cells", "replays", "dataset"):
         ap.add_argument(f"--{k}", required=True)
-    for k in ("model", "sums", "ida", "land", "leveed", "table", "code"):
+    for k in ("model", "sums", "ida", "land", "leveed", "table", "code", "corrections"):
         ap.add_argument(f"--{k}")
     ap.add_argument("--tie", action="store_true"); ap.add_argument("--tie-scale", type=float, default=0.0, help="km: with a value above 0 the difference of a gauge fades with the distance through the water towards the median of all gauges (the gauge counts half at this distance); 0 = the three nearest gauges at any distance"); ap.add_argument("--try-scales", type=float, nargs="*", default=[], help="further values of --tie-scale for the check only"); ap.add_argument("--min-cells", type=int, default=4, help="water cells a block needs to be a water block"); ap.add_argument("--save-tie", help="NPZ (must not exist): the amount added to every water block, from all the replayed forecast times; for the product"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
     ap.add_argument("--times", nargs="+", required=True); ap.add_argument("--before", type=int, default=12); a = ap.parse_args()
     z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"].astype(np.float64); norm = z["normal_level"].astype(np.float64); NG = len(site); ag = np.arange(NG)
-    left = [j for j, k in enumerate(storms) if "Francine" not in k]
+    left = [j for j, k in enumerate(storms) if "Francine" not in k]; COR = {}; clines = []
+    if a.corrections:                                                         # hours of a period marked as not reliable: the offset of the sensor to take off the observed level (empty: the hour is not used)
+        cr = pd.read_csv(a.corrections, parse_dates=["time_utc"]); COR = {s_: g_.set_index("time_utc").offset_m for s_, g_ in cr.groupby("site")}
+
+    def observed(j):                                                           # observed level of storm j, corrected where the sensor was off
+        o = z[f"observed_{j}"].astype(np.float64)
+        if COR:
+            hrs = pd.DatetimeIndex(z[f"hours_{j}"]); o = o.copy()
+            for s_, c_ in COR.items():
+                m = hrs.isin(c_.index)
+                if m.any():
+                    g_ = site.index(s_); had = int(np.isfinite(o[m, g_]).sum()); off = c_.reindex(hrs[m]).to_numpy(float); o[m, g_] = o[m, g_] - off; clines.append((storms[j], s_, had, int(np.isfinite(o[m, g_]).sum()), float(np.nanmin(off)) if np.isfinite(off).any() else np.nan, float(np.nanmax(off)) if np.isfinite(off).any() else np.nan))
+        return o
 
     def tables(v):
         c, r = [], []
         for j in left:
-            L = z[f"level_{v}_{j}"].astype(np.float64); o = z[f"observed_{j}"].astype(np.float64); f = np.isfinite(L) & np.isfinite(o) & ok[None, :]; c.append(np.where(f, np.digitize(np.nan_to_num(L - norm[None, :]), EDG), -1)); r.append(np.where(f, o - L, np.nan))
+            L = z[f"level_{v}_{j}"].astype(np.float64); o = observed(j); f = np.isfinite(L) & np.isfinite(o) & ok[None, :]; c.append(np.where(f, np.digitize(np.nan_to_num(L - norm[None, :]), EDG), -1)); r.append(np.where(f, o - L, np.nan))
         c, r = np.concatenate(c), np.concatenate(r); T = {k: np.full((NC, NG), np.nan) for k in ("lo", "hi", "elo", "ehi")}
         for k in range(NC):
             x = np.where(c == k, r, np.nan); has = np.isfinite(x).any(0)
@@ -77,7 +92,14 @@ def main() -> None:
             T[key] = sgn * F
         return T
 
-    TB = {"observed": tables("observed"), "forecast": tables("forecast")}
+    TB = {"observed": tables("observed"), "forecast": tables("forecast")}; lines_c = []
+    if COR:                                                                   # what the correction does to the envelope of the gauges concerned (the tables without it, for the record)
+        keep, COR = COR, {}; T0 = {"observed": tables("observed"), "forecast": tables("forecast")}; COR = keep
+        for st_, s_, had, used, lo_, hi_ in dict.fromkeys(clines):
+            lines_c.append(f"observed level corrected, {st_}, {s_}: {had} hours with a record, {used} used after the correction, offset taken off {lo_:+.2f} to {hi_:+.2f} m")
+        for s_ in sorted({c[1] for c in clines}):
+            g_ = site.index(s_); lines_c.append(f"envelope of {s_} by class of level (forecast inputs), without -> with the correction: top " + ", ".join(f"{x:+.2f}" for x in T0["forecast"]["ehi"][:, g_]) + " -> " + ", ".join(f"{x:+.2f}" for x in TB["forecast"]["ehi"][:, g_]) + "; bottom " + ", ".join(f"{x:+.2f}" for x in T0["forecast"]["elo"][:, g_]) + " -> " + ", ".join(f"{x:+.2f}" for x in TB["forecast"]["elo"][:, g_]))
+        ch = sorted({site[g_] for v_ in TB for key in ("elo", "ehi") for g_ in np.flatnonzero((np.abs(np.nan_to_num(TB[v_][key]) - np.nan_to_num(T0[v_][key])) > 1e-9).any(0))}); lines_c.append(f"gauges whose envelope changes: {', '.join(ch) or 'none'}; range of all gauges (forecast inputs), largest change of a class {max(float(np.nanmax(np.abs(TB['forecast'][key] - T0['forecast'][key]))) for key in ('lo', 'hi')):.3f} m")
     ds = Path(a.dataset); sd = pd.read_csv(ds / "stations.csv", dtype={"station_id": str}); row = {i: k for k, (s_, i) in enumerate(zip(sd.source, sd.station_id)) if s_ == "CRMS"}; tm = pd.DatetimeIndex(np.load(ds / "time.npy")); vals = np.load(ds / "values.npy", mmap_mode="r"); rs = np.array([row[i] for i in site])
 
     # the blocks: which are marsh half (with the cell that stands for them), mapping model, leveed
@@ -154,7 +176,7 @@ def main() -> None:
             TIE = {"ids": [g["id"] for g in tie], "tb": tb, "crms": crms, "VO": VO, "diff": DIFF, "iss": pd.DatetimeIndex(ISS), "carried": carried}; print(f"tie: {int((~crms).sum())} gauges and {int(crms.sum())} marsh gauges in a water block, {len(all_t)} forecast times", file=sys.stderr, flush=True)
         oc = np.bincount(wblk_of, weights=grid(Path(a.ida))[1][mj[wsel], mi[wsel]].astype(np.float64), minlength=len(wb)) >= 0.5 * np.bincount(wblk_of, minlength=len(wb))      # the block is water of the ocean model (half of its water cells or more), else of the land model
         out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4"), "ocean_model": b64(np.packbits(oc), "u1")}; lines0 = f"water blocks: {int((~oc).sum()):,} of the land model, {int(oc.sum()):,} of the ocean model"; out["water_gauges"] = [{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")} for g in wg]
-    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"] + ([lines0] if W is not None else [])
+    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"] + ([lines0] if W is not None else []) + lines_c
     for t in a.times:
         d = Path(a.replays) / t; ms = pd.read_csv(d / "marsh_sites.csv"); issue = pd.Timestamp(ms[ms.lead_h == 0].valid_utc.iloc[0]); leads = sorted(int(x) for x in ms.lead_h.unique()); L = np.full((len(leads), NG), np.nan)
         for i, ld in enumerate(leads):
