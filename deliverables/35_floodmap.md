@@ -2489,6 +2489,37 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 影响多大一片：泄洪道里有记录的站都跟着河涨，泄洪道外面的不跟。Baton Rouge 每高 1 m 的涨幅：Bayou Darby 0.34 m、Chicot Pass 0.27 m、Murphy Lake 0.21 m、Middle Fork Bayou Long 0.20 m、Little Bayou Long 0.19 m、Wax Lake Outlet at Calumet 0.15 m、Morgan City 0.13 m；外面的沼泽站都在 0.09 m 以下，Bayou Teche（闸外）0.01 m。出图范围里 Morgan City 以北、泄洪道一带的方框（29.72–30.10°N，91.60–91.25°W）有模型的格点约 1,110 km²，其中堤内不出图的 208 km²。这是方框的数，不是沿导堤量的，只能当量级看。这几个站里只有 Chicot Pass 基准面已知又站在水格里，所以误差表里只看得到它一个。
   - 有站的地方 LSTM 自己不受影响：Chicot Pass 提前 6 小时的 RMSE 约 0.03 m（`21_stale_train_per_station.csv`）。上面六个站都在 LSTM 的站点表里。
   - 没有改产品，也没有改网页。脚本 `scripts/p2m/mapping_model_atchafalaya_check.py`，输出 `35_floodmap/mapping_model_atchafalaya_check.txt`。
+- **泄洪道试做一版：水位不从映射模型来，从泄洪道里各站的 LSTM 预报来（2026-12-02，模式作者："试做一版"；离线，产品和网页都没有改）。**
+  - 做法照沼泽那一半：水位来自测站，水深 = 水位 − 地面。
+    - 范围：从 Chicot Pass 所在格出发，沿地面低于 6 m、不在堤内的格点连通，南边截到 29.70°N（两个出口站 Wax Lake Outlet at Calumet 和 Morgan City 就在这条线上）。网格里的导堤正好把它围住，东侧的 Belle River、Bayou Sorrel 落在外面。方框内（北到 30.40°N）1,971 km²，其中有映射模型的 1,342 km²；现在的图在这片里：映射模型 1,026 km²，沼泽那一半 153 km²（东边导堤外的沼泽站的圆伸进来的），其余是水面或没有模型。
+    - 锚站：范围内和两个出口上基准面是 NAVD88 的 8 个站（Lake Pelba、Butte La Rose、Bayou Darby、Arm of Grand Lake、Buffalo Cove、Chicot Pass、Wax Lake Outlet、Morgan City）。锚站的水位就是 LSTM 对这个站的预报。8 个站在产品的实时预报里都有（2026-12-02 18 UTC 状态都是 ok）。
+    - 站之间：每一格取所有锚站按 1 / 距离² 加权（至少 0.5 km）。只取最近 3 个或 5 个时检验结果相差在 0.05 m 以内，但图上有台阶，所以取全部。这个取法是我定的。
+  - 检验一，只看"站之间怎么铺"这一步（2016 年以来的记录，把一个锚站留出不用，用其余的推它）：
+
+    | 留出的站 | RMSE（m） | 平均偏差（m） |
+    |---|---|---|
+    | Chicot Pass | 0.15 | +0.07 |
+    | Buffalo Cove | 0.16 | 0.00 |
+    | Bayou Darby | 0.65 | +0.52 |
+    | Arm of Grand Lake | 0.73 | −0.60 |
+    | Butte La Rose | 1.02 | +0.74 |
+    | Lake Pelba | 1.42 | −1.22 |
+
+    - 中段和南段（Buffalo Cove、Chicot Pass）推得准；北边和西北角不行。原因是泄洪道里不是一个平滑的水面：Lake Pelba、Arm of Grand Lake 这类回水湖比旁边的河道高（2026-12-02：Lake Pelba 2.33 m、Arm of Grand Lake 0.76 m，同时 Butte La Rose 0.45 m、Chicot Pass 0.35 m）。
+    - 基准面未知的三个站（都在东侧）只能比涨落：Little Bayou Long 0.23 m、Middle Fork Bayou Long 0.28 m、Murphy Lake 0.49 m。
+  - 检验二，带上 LSTM 的预报（2024–2025 逐小时，Chicot Pass 留出不用，约 15,000 个小时）：提前 1、3、6 小时都是 0.12 m；同样这些小时，现在的图在这个站是 1.45 m（平均低 1.26 m）。按 Baton Rouge 水位分，试做 0.10–0.14 m，现在的图从 0.33 m（河低）到 2.18 m（河高）。Bayou Darby 留出不用：0.29 m（河低时 0.43 m，河高时 0.07 m）。
+    - 说明：Butte La Rose、Arm of Grand Lake、Buffalo Cove 没有存下这两年的预报，这三个站用的是到时刻的实测；LSTM 在这类站提前 6 小时的误差是 0.01–0.03 m。"现在的图"的逐小时值是把映射模型在 Chicot Pass 那一格逐小时算出来的，和 22 个回放时次网页上的值最多差 0.02 m。
+  - 图上的变化（提前 6 小时，范围内地面高于 0 m 的 1,857 km²）：
+
+    | 时次 | 水深超过 0.3 m：现在的图 | 试做 | 超过 1 m：现在的图 | 试做 |
+    |---|---|---|---|---|
+    | 河高（Baton Rouge 10.0 m），2025-06-07 | 161 km² | 1,616 km² | 19 km² | 1,404 km² |
+    | 河低（Baton Rouge 2.2 m），2024-08-28 | 83 km² | 43 km² | 0 | 0 |
+    | Francine，2024-09-11 18 UTC | 265 km² | 89 km² | 56 km² | 0 |
+
+    - 河高时试做的水位从北边的 4–5 m 降到出口的 1.3 m，泄洪道里大部分地面在水下 1–2.5 m；现在的图几乎是干的。河低时两者都基本没有水。
+  - 没有验证的：水深。泄洪道里没有水深的实测，水深取决于网格的地面高程（沼泽林下的地面准不准不知道），而且用的是"水位以下都算淹"的做法，没有判断是否连通。Francine 时现在的图比试做多出的那片水（265 对 89 km²）哪个对，也没有实测可以判断。
+  - 图：`35_floodmap/floodway_trial_map.png`（范围和测站；河高、河低两个时次现在的图和试做的水深；试做的水位）、`35_floodmap/floodway_trial_chicot_pass.png`（Chicot Pass 两个四天窗口，左列现在的图，右列试做、该站留出不用；黑线实测，由浅到深提前 1、3、6 小时）。表 `35_floodmap/floodway_trial_left_out_gauges.csv`，全部输出 `35_floodmap/floodway_trial_output.txt`。脚本 `scripts/p2m/floodway_trial_fetch.py`（在服务器上只读取数，结果回到本地）、`scripts/p2m/floodway_trial.py`。服务器上没有新增、删除或覆盖任何文件。
 - **点沼泽站**（330 个）：水位线、全区一张表的范围（第 10–90 百分位）、该站自己的包络、测量的沼泽面、事后的实测。
 - **点沼泽那一半的任意位置**（81,720 个 400 m 格）：这一格由格内地面最低的那个 100 m 格点代表（不取地形文件的深槽格点）；水位、范围和包络是它最近 4 个站的加权平均，权重和产品相同；地面是产品现用的地面。所以点开看到的水深就是地图上这一格的颜色。没有实测。
 - **点沼泽以外**（映射模型，41,436 格）：只有水深线，没有范围，因为那里没有实测可以定范围；页面上写明了。堤防区内（28,978 格）和水面：说明没有图。

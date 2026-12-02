@@ -1,0 +1,33 @@
+zone: 1971 km2 inside the box (north edge of the box 30.40 N), 1342 km2 with a mapping model; in the present map: marsh half 153 km2, mapping model 1026 km2, no depth (water, or no model) 792 km2; ground of the zone: median 1.22 m, 10th to 90th percentile 0.42 to 3.85 m
+gauges inside the zone: ['Lake Pelba', 'Butte La Rose', 'Bayou Darby', 'Arm of Grand Lake', 'Buffalo Cove', 'Chicot Pass', 'Murphy Lake', 'Middle Fork Bayou Long', 'Little Bayou Long']
+
+(a), (b) records since 2016, the step in space alone:
+                 gauge     datum                                                                                                    nearest_anchors  hours  rmse_m mean_error_m  rmse_baton_rouge_0_3_m  rmse_baton_rouge_3_6_m  rmse_baton_rouge_6_9_m  rmse_baton_rouge_9_14_m
+            Lake Pelba    NAVD88             Butte La Rose, Bayou Darby, Arm of Grand Lake, Buffalo Cove, Chicot Pass, Wax Lake Outlet, Morgan City  92390    1.42        -1.22                    1.91                    1.79                    1.16                     0.60
+         Butte La Rose    NAVD88                Lake Pelba, Bayou Darby, Arm of Grand Lake, Buffalo Cove, Chicot Pass, Wax Lake Outlet, Morgan City  85989    1.02         0.74                    1.42                    1.37                    0.78                     0.39
+           Bayou Darby    NAVD88              Arm of Grand Lake, Buffalo Cove, Butte La Rose, Chicot Pass, Lake Pelba, Wax Lake Outlet, Morgan City  77719    0.65         0.52                    0.56                    0.80                    0.54                     0.60
+     Arm of Grand Lake    NAVD88                    Buffalo Cove, Bayou Darby, Chicot Pass, Butte La Rose, Lake Pelba, Wax Lake Outlet, Morgan City  77382    0.73         -0.6                    0.75                    0.91                    0.59                     0.66
+          Buffalo Cove    NAVD88               Arm of Grand Lake, Chicot Pass, Bayou Darby, Wax Lake Outlet, Butte La Rose, Morgan City, Lake Pelba  38023    0.16          0.0                    0.20                    0.12                    0.16                     0.06
+           Chicot Pass    NAVD88              Buffalo Cove, Arm of Grand Lake, Wax Lake Outlet, Bayou Darby, Morgan City, Butte La Rose, Lake Pelba  61754    0.15         0.07                    0.15                    0.18                    0.12                     0.10
+           Murphy Lake not known Arm of Grand Lake, Buffalo Cove, Bayou Darby, Chicot Pass, Butte La Rose, Lake Pelba, Wax Lake Outlet, Morgan City  83476    0.49                                 0.58                    0.40                    0.33                     0.60
+Middle Fork Bayou Long not known Chicot Pass, Buffalo Cove, Arm of Grand Lake, Wax Lake Outlet, Morgan City, Bayou Darby, Butte La Rose, Lake Pelba  92043    0.28                                 0.35                    0.19                    0.23                     0.34
+     Little Bayou Long not known Chicot Pass, Wax Lake Outlet, Morgan City, Buffalo Cove, Arm of Grand Lake, Bayou Darby, Butte La Rose, Lake Pelba  85814    0.23                                 0.21                    0.13                    0.23                     0.30
+
+(c) Chicot Pass left out, 2024 and 2025: forecasts stored at ['Lake Pelba', 'Bayou Darby', 'Wax Lake Outlet', 'Morgan City'], observed at the valid hour at ['Butte La Rose', 'Arm of Grand Lake', 'Buffalo Cove']
+  1 h ahead: trial RMSE 0.12 m (mean +0.07, 15115 h); the forecast of the LSTM at the gauge itself 0.007 m; present map 1.45 m (mean -1.26); same hours (14595): trial 0.12, present map 1.45
+  3 h ahead: trial RMSE 0.12 m (mean +0.07, 15113 h); the forecast of the LSTM at the gauge itself 0.017 m; present map 1.45 m (mean -1.25); same hours (14593): trial 0.12, present map 1.45
+  6 h ahead: trial RMSE 0.12 m (mean +0.07, 15110 h); the forecast of the LSTM at the gauge itself 0.027 m; present map 1.45 m (mean -1.26); same hours (14590): trial 0.12, present map 1.45
+     by stage at Baton Rouge: 0-3 m: trial 0.12, present map 0.33; 3-6 m: trial 0.14, present map 0.83; 6-9 m: trial 0.12, present map 1.43; 9-14 m: trial 0.10, present map 2.18
+
+(c) Bayou Darby left out, 2024 and 2025: forecasts stored at ['Lake Pelba', 'Chicot Pass', 'Wax Lake Outlet', 'Morgan City'], observed at the valid hour at ['Butte La Rose', 'Arm of Grand Lake', 'Buffalo Cove']
+  1 h ahead: trial RMSE 0.29 m (mean +0.22, 16165 h); the forecast of the LSTM at the gauge itself 0.005 m
+  3 h ahead: trial RMSE 0.29 m (mean +0.22, 16165 h); the forecast of the LSTM at the gauge itself 0.013 m
+  6 h ahead: trial RMSE 0.29 m (mean +0.22, 16165 h); the forecast of the LSTM at the gauge itself 0.022 m
+     by stage at Baton Rouge: 0-3 m: trial 0.43; 3-6 m: trial 0.29; 6-9 m: trial 0.13; 9-14 m: trial 0.07
+
+(d) inside the zone, 6 h ahead (depth above 0.3 m counted; the present map has no depth where it shows water or has no model):
+  river high (Baton Rouge at 10.0 m), 7 June 2025: anchors Lake Pelba 4.87, Butte La Rose 4.36, Bayou Darby 3.30, Arm of Grand Lake 3.19, Buffalo Cove 3.12, Chicot Pass 2.73, Wax Lake Outlet 1.30, Morgan City 1.28 m; land of the zone (ground above 0 m, 1857 km2) deeper than 0.3 m: present map 161 km2, trial 1616 km2; deeper than 1 m: present 19, trial 1404 km2; median depth of the land: present 0.00, trial 1.63 m
+  river low (Baton Rouge at 2.2 m), 28 August 2024: anchors Lake Pelba 1.99, Butte La Rose 0.78, Bayou Darby 0.52, Arm of Grand Lake 1.08, Buffalo Cove 0.71, Chicot Pass 0.66, Wax Lake Outlet 0.42, Morgan City 0.51 m; land of the zone (ground above 0 m, 1857 km2) deeper than 0.3 m: present map 83 km2, trial 43 km2; deeper than 1 m: present 0, trial 0 km2; median depth of the land: present 0.00, trial 0.00 m
+  Hurricane Francine, 11 September 2024: anchors Lake Pelba 1.96, Butte La Rose 0.80, Bayou Darby 0.71, Arm of Grand Lake 1.20, Buffalo Cove 0.79, Chicot Pass 0.67, Wax Lake Outlet 0.29, Morgan City 0.64 m; land of the zone (ground above 0 m, 1857 km2) deeper than 0.3 m: present map 265 km2, trial 89 km2; deeper than 1 m: present 56, trial 0 km2; median depth of the land: present 0.00, trial 0.00 m
+
+figures written; whole two years, 6 h, same hours (cm): {'present': 144.7, 'trial': 11.8}
