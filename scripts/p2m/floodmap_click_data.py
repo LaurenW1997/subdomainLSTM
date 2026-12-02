@@ -23,7 +23,7 @@ against it as a check.
 With --tie the water level is tied to the gauges: the fixed difference of a gauge (median of observed minus level of the mapping
 model over the other replayed forecast times, those within 3 days of the time shown left out) is carried over the water to every
 block (the three gauges nearest through the water, weight 1 / (distance + 1 km)^2; straight distance where no gauge is joined
-by water) and added. --tie-crms takes the marsh gauges standing in a water block as well. The check gives the level against the
+by water) and added. With --tie-scale the difference of a gauge fades with the distance towards the median of all gauges. --tie-crms takes the marsh gauges standing in a water block as well. The check gives the level against the
 observed before and after, also with the difference of a gauge taken from the other gauges only (what a block between gauges gets).
 Input : --levels NPZ of marsh_left_out_storms.py --save-levels, --cells cells.npz in use, --replays DIR with <forecast time>/floodmap.nc and marsh_sites.csv, --dataset DIR, --times forecast times
         for the water: --model model.npz of p2m_paper.py, --sums DIR (controls_used.csv), --ida DIR (grid), --land eval_<run>.npz, --leveed NPZ, --table station table, --code DIR with mapping_fit.py and p2m_paper.py
@@ -52,7 +52,7 @@ def main() -> None:
         ap.add_argument(f"--{k}", required=True)
     for k in ("model", "sums", "ida", "land", "leveed", "table", "code"):
         ap.add_argument(f"--{k}")
-    ap.add_argument("--tie", action="store_true"); ap.add_argument("--min-cells", type=int, default=4, help="water cells a block needs to be a water block"); ap.add_argument("--save-tie", help="NPZ (must not exist): the amount added to every water block, from all the replayed forecast times; for the product"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
+    ap.add_argument("--tie", action="store_true"); ap.add_argument("--tie-scale", type=float, default=0.0, help="km: with a value above 0 the difference of a gauge fades with the distance through the water towards the median of all gauges (the gauge counts half at this distance); 0 = the three nearest gauges at any distance"); ap.add_argument("--try-scales", type=float, nargs="*", default=[], help="further values of --tie-scale for the check only"); ap.add_argument("--min-cells", type=int, default=4, help="water cells a block needs to be a water block"); ap.add_argument("--save-tie", help="NPZ (must not exist): the amount added to every water block, from all the replayed forecast times; for the product"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
     ap.add_argument("--times", nargs="+", required=True); ap.add_argument("--before", type=int, default=12); a = ap.parse_args()
     z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"].astype(np.float64); norm = z["normal_level"].astype(np.float64); NG = len(site); ag = np.arange(NG)
     left = [j for j, k in enumerate(storms) if "Francine" not in k]
@@ -139,7 +139,10 @@ def main() -> None:
 
             def carried(off, use, cols=slice(None)):                           # the differences of the gauges in use carried to the blocks (cols)
                 S = np.flatnonzero(use & np.isfinite(off)); d = DW[S][:, cols].astype(np.float64); none = ~np.isfinite(d).any(0); d[:, none] = DS[S][:, cols][:, none]; kk = min(3, len(S)); ix = np.argpartition(d, kk - 1, 0)[:kk]; dk = np.take_along_axis(d, ix, 0)
-                w = np.where(np.isfinite(dk), 1.0 / (dk + 1.0) ** 2, 0.0); return (w * off[S][ix]).sum(0) / w.sum(0)
+                w = np.where(np.isfinite(dk), 1.0 / (dk + 1.0) ** 2, 0.0)
+                if a.tie_scale > 0:                                            # far from every gauge the amount goes back to the median of all gauges
+                    bg = float(np.nanmedian(off[S])); return bg + (w * (off[S][ix] - bg)).sum(0) / (w.sum(0) + 1.0 / (a.tie_scale + 1.0) ** 2)
+                return (w * off[S][ix]).sum(0) / w.sum(0)
 
             if a.save_tie:                                                    # for the product: all the forecast times, one fixed amount per water block
                 assert not Path(a.save_tie).exists(), a.save_tie; dd = DIFF.reshape(-1, len(tie))
@@ -196,6 +199,10 @@ def main() -> None:
                 var = {"as the mapping model gives it": np.zeros(len(tb)), "with the gauge's own difference from the other times (gauges with a steady difference)": off, "difference from the other gauges": loo(~crms)}
                 if crms.any():
                     var["difference from the other gauges and the marsh gauges"] = loo(every)
+                sc0 = a.tie_scale
+                for sc in a.try_scales:
+                    a.tie_scale = sc; var[f"difference from the other gauges and the marsh gauges, fading with the distance ({sc:g} km)"] = loo(every)
+                a.tie_scale = sc0
                 for grp, gm in (("gauges", ~crms), ("marsh gauges in the water", crms)):
                     for name, o_ in var.items():
                         e = (raw + o_[None, :] - ob)[:, gm]; f_ = np.isfinite(e)
