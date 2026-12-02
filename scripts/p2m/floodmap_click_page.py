@@ -4,7 +4,9 @@ One self-contained HTML file (no scripts or data from outside). The map is the m
 400 m blocks, for the lead chosen. A click on a marsh gauge or anywhere on the marsh half draws the water level for leads 0 to
 6 h with the range of all gauges (0.1 to 0.9 quantile) and the envelope (largest excess and shortfall of the gauges around in
 nine storms); at a gauge also the level observed afterwards. A click outside the marsh half draws the depth of the mapping
-model without a range. Made from replays; not part of the product.
+model without a range. The water (river, lakes, bays, sea) is drawn too, by its water level from the mapping model (the
+product shows the depth on land only); a click there draws that level, at a gauge standing in the water with the level
+observed. Made from replays; not part of the product.
 Input : --data JSON of floodmap_click_data.py, --coast map_v3_map_coarse.npz (water bodies on the same 400 m blocks)
 Output: --out HTML
 Usage : python floodmap_click_page.py --data FILE --coast FILE --out FILE
@@ -19,6 +21,7 @@ from pathlib import Path
 import numpy as np
 
 DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6", "#0d3570"]; DEPTH_B = [0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0]; DRY, WATER = "#f5f4f0", "#dfe6ee"
+LEVEL = ["#eef7f4", "#d3ebe5", "#aedbd1", "#82c6b9", "#55ad9f", "#2f9082", "#177164", "#0b4f47"]; LEVEL_B = [-99, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.5]      # water level on the water (m), lower bound of each class
 BOX = (-94.0, -88.6, 28.9, 30.65)                                         # lon0, lon1, lat0, lat1 of the picture
 LABEL = {"20240911T18": "Hurricane: forecast of 11 September 2024 18 UTC (4 h before the landfall of Francine)", "20240620T12": "High water without a hurricane: forecast of 20 June 2024 12 UTC", "20240828T05": "Ordinary day: forecast of 28 August 2024 05 UTC"}
 
@@ -46,13 +49,15 @@ button[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1p
 table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { padding:2px 10px 2px 0; text-align:left; font-weight:normal; } th { color:var(--muted); }
 </style></head><body>
 <h1>Flood map with a time series behind every point</h1>
-<p class="muted">The map is the most likely depth, as the trial product draws it. Click a marsh gauge (dot) or any point of the map to see the water level there for the next 6 h with its range. Made from three replayed forecast times; not part of the product.</p>
+<p class="muted">On land the map is the most likely depth, as the trial product draws it; on the water (river, lakes, bays, sea) it is the water level. Click a gauge or any point of the map to see the water level there for the next 6 h. Made from three replayed forecast times; not part of the product.</p>
 <div class="row" id="cases"></div>
 <div class="wrap">
   <div class="panel"><h2 id="maptitle"></h2><div class="row leads" id="leads" style="margin:2px 0 8px"></div>
     <div id="mapbox"><div id="mapinner"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map: click a gauge or a point"></svg></div>
       <div class="zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button><button id="zall" aria-label="Whole map" title="Whole map" style="font-size:13px">all</button></div></div>
-    <div class="bar" id="bar"></div><p class="muted" style="margin-top:22px">Water depth on land (m), largest of each 400 m block. Dots: marsh gauges, coloured by the most likely depth at the gauge. No map inside the leveed areas. Scroll or use + and &minus; to zoom, drag to move; the map stays in 400 m blocks.</p></div>
+    <p class="muted" style="margin:8px 0 0">Land: water depth (m), largest of each 400 m block</p><div class="bar" id="bar" style="margin-top:2px"></div>
+    <p class="muted" style="margin:24px 0 0">Water: water level (m NAVD88, from the mapping model), mean of each 400 m block</p><div class="bar" id="bar2" style="margin-top:2px"></div>
+    <p class="muted" style="margin-top:24px">Dots: marsh gauges, coloured by the most likely depth at the gauge. Squares: gauges standing in the water. No map inside the leveed areas. Scroll or use + and &minus; to zoom, drag to move; the map stays in 400 m blocks.</p></div>
   <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
     <div class="legend">
       <span><i class="k" style="background:none;border-top:2.5px solid var(--blue);height:0"></i><span id="lg-line">most likely level</span></span>
@@ -64,7 +69,7 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
     <div class="read" id="read"></div><p class="muted" id="note"></p></div>
 </div>
 <script>
-const D = __DATA__, WATER = __WATER__, LABEL = __LABEL__, BOX = __BOX__, DEPTH = __DEPTH__, DEPTH_B = __DEPTH_B__, DRY = "__DRY__", SEA = "__SEA__";
+const D = __DATA__, WATER = __WATER__, LABEL = __LABEL__, BOX = __BOX__, DEPTH = __DEPTH__, DEPTH_B = __DEPTH_B__, LEVEL = __LEVEL__, LEVEL_B = __LEVEL_B__, DRY = "__DRY__", SEA = "__SEA__";
 const NS = "http://www.w3.org/2000/svg", G = D.grid, STEP = D.depth_step_m;
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), u32 = s => new Uint32Array(bytes(s).buffer), u16 = s => new Uint16Array(bytes(s).buffer), i16 = s => new Int16Array(bytes(s).buffer);
 const C0 = Math.max(0, Math.round((BOX[0] - G.lon0) / G.dlon)), C1 = Math.min(G.cols - 1, Math.round((BOX[1] - G.lon0) / G.dlon)), R0 = Math.max(0, Math.round((BOX[2] - G.lat0) / G.dlat)), R1 = Math.min(G.rows - 1, Math.round((BOX[3] - G.lat0) / G.dlat));
@@ -72,15 +77,19 @@ const NCOL = C1 - C0 + 1, NROW = R1 - R0 + 1, LONW = G.lon0 + (C0 - 0.5) * G.dlo
 const K = 200, W = (LONE - LONW) * Math.cos(29.7 * Math.PI / 180) * K, H = (LATN - LATS) * K;
 const KIND = new Uint8Array(G.rows * G.cols), MPOS = new Int32Array(G.rows * G.cols).fill(-1), M = {block: u32(D.marsh_blocks.block), gauge: u16(D.marsh_blocks.gauge), weight: bytes(D.marsh_blocks.weight), ground: i16(D.marsh_blocks.ground_mm)};
 M.block.forEach((b, p) => { KIND[b] = 1; MPOS[b] = p; }); u32(D.mapping_blocks).forEach(b => { KIND[b] = 2; }); u32(D.leveed_blocks).forEach(b => { KIND[b] = 3; }); const WBITS = bytes(WATER), isWater = b => (WBITS[b >> 3] >> (7 - (b & 7))) & 1;
-const RGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], PAL = DEPTH.map(RGB), cDry = RGB(DRY), cSea = RGB(SEA);
+const WLPOS = new Int32Array(G.rows * G.cols).fill(-1), WG = D.water_gauges || []; if (D.water_blocks) u32(D.water_blocks.block).forEach((b, p) => { WLPOS[b] = p; });
+const RGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], PAL = DEPTH.map(RGB), PALW = LEVEL.map(RGB), cDry = RGB(DRY), cSea = RGB(SEA);
+const clsW = v => { if (!isFinite(v)) return -1; for (let i = LEVEL.length - 1; i >= 0; i--) if (v >= LEVEL_B[i]) return i; return 0; };
 const cls = d => { if (!(d >= DEPTH_B[0])) return -1; for (let i = DEPTH.length - 1; i >= 0; i--) if (d >= DEPTH_B[i]) return i; return -1; };
-let CASE = Object.keys(D.cases)[0], LEAD = 6, SEL = null, WPOS = null, WDEP = null;
+let CASE = Object.keys(D.cases)[0], LEAD = 6, SEL = null, WPOS = null, WDEP = null, WL0 = null, WLD = null;
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const f2 = v => (v == null || !isFinite(v)) ? "n/a" : v.toFixed(2), dep = (v, g) => (v == null || !isFinite(v)) ? null : Math.max(v - g, 0);
 const hh = (issue, h) => { const d = new Date(issue.replace(" ", "T") + ":00Z"); d.setUTCHours(d.getUTCHours() + h); return String(d.getUTCDate()).padStart(2, "0") + " " + ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getUTCMonth()] + " " + String(d.getUTCHours()).padStart(2, "0") + " UTC"; };
 const X = lon => (lon - LONW) / (LONE - LONW) * W, Y = lat => (LATN - lat) / (LATN - LATS) * H;
 
-function setCase(k) { CASE = k; const c = D.cases[k]; WPOS = new Int32Array(G.rows * G.cols).fill(-1); u32(c.mapping_wet.block).forEach((b, p) => { WPOS[b] = p; }); WDEP = bytes(c.mapping_wet.depth); }
+function setCase(k) { CASE = k; const c = D.cases[k]; WPOS = new Int32Array(G.rows * G.cols).fill(-1); u32(c.mapping_wet.block).forEach((b, p) => { WPOS[b] = p; }); WDEP = bytes(c.mapping_wet.depth); WL0 = c.water ? i16(c.water.base_cm) : null; WLD = c.water ? new Int8Array(bytes(c.water.delta_2cm).buffer) : null; }
+function waterLevel(b, i) { const p = WLPOS[b]; if (p < 0 || !WL0 || WL0[p] === -32768) return NaN; return i === 0 ? WL0[p] / 100 : WL0[p] / 100 + WLD[p * 6 + i - 1] * 0.02; }      // level of a water block (m): cm at the forecast time, steps of 2 cm after it
+const asWater = b => isFinite(waterLevel(b, 0)) && (KIND[b] === 0 || KIND[b] === 3 || isWater(b));                 // the block is drawn and read as water: no land map in it, or more water than land
 function blockSeries(p) {                                                  // a block of the marsh half: the series of its nearest gauges with the weights of the product
   const c = D.cases[CASE], o = {level: [], lo: [], hi: [], elo: [], ehi: [], ground: M.ground[p] / 1000};
   c.leads_h.forEach((h, i) => { const s = {level: 0, lo: 0, hi: 0, elo: 0, ehi: 0}; let w = 0;
@@ -105,17 +114,19 @@ function drawMap() {
   const ctx = cv.getContext("2d"), im = ctx.createImageData(NCOL, NROW), px = im.data;
   for (let r = 0; r < NROW; r++) for (let q = 0; q < NCOL; q++) {
     const b = (R1 - r) * G.cols + (C0 + q), k = KIND[b]; let col = isWater(b) ? cSea : cDry;
-    if (k === 1 || k === 2) { const d = blockDepth(b, li), i = cls(d); if (i >= 0) col = PAL[i]; }
+    if (asWater(b)) { const i = clsW(waterLevel(b, li)); if (i >= 0) col = PALW[i]; }
+    else if (k === 1 || k === 2) { const d = blockDepth(b, li), i = cls(d); if (i >= 0) col = PAL[i]; }
     const o = 4 * (r * NCOL + q); px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
   }
   ctx.putImageData(im, 0, 0);
-  document.getElementById("maptitle").textContent = "Most likely depth " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " (valid " + hh(c.issue_utc, LEAD) + ")";
+  document.getElementById("maptitle").textContent = "Most likely depth on land and water level on the water " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " (valid " + hh(c.issue_utc, LEAD) + ")";
   drawOverlay();
 }
 function drawOverlay() {                                                   // gauges and the mark of the point chosen; sizes stay the same on the screen at any zoom
   const c = D.cases[CASE], li = c.leads_h.indexOf(LEAD), s = document.getElementById("over"), u = 1 / Z; s.innerHTML = ""; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("preserveAspectRatio", "none");
   D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][li] == null) return; const i = cls(Math.max(c.level[n][li] - g.surface, 0)), on = SEL && SEL.type === "gauge" && SEL.n === n;
     el("circle", {cx: X(g.lon), cy: Y(g.lat), r: (on ? 7.5 : 4.4) * u, fill: i < 0 ? "#ffffff" : DEPTH[i], stroke: on ? "#c0392b" : "#1a1a1a", "stroke-width": (on ? 2.6 : 0.9) * u}, s); });
+  WG.forEach(g => { const v = waterLevel(g.block, li), i = clsW(v), a = 4.2 * u; el("rect", {x: X(g.lon) - a, y: Y(g.lat) - a, width: 2 * a, height: 2 * a, fill: i < 0 ? "#ffffff" : LEVEL[i], stroke: "#1a1a1a", "stroke-width": 0.9 * u}, s); });
   if (SEL && SEL.type === "block") { const r = Math.floor(SEL.b / G.cols), q = SEL.b % G.cols, x = X(G.lon0 + q * G.dlon), y = Y(G.lat0 + r * G.dlat), a = Math.max(6 * u, 0.5 * W / NCOL), bh = Math.max(6 * u, 0.5 * H / NROW);
     el("rect", {x: x - a - 2 * u, y: y - bh - 2 * u, width: 2 * a + 4 * u, height: 2 * bh + 4 * u, fill: "none", stroke: "#ffffff", "stroke-width": 1 * u}, s); el("rect", {x: x - a, y: y - bh, width: 2 * a, height: 2 * bh, fill: "none", stroke: "#c0392b", "stroke-width": 2.6 * u}, s); }
 }
@@ -127,13 +138,16 @@ box.addEventListener("pointerdown", e => { moved = false; if (!e.target.closest(
 window.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) < 4) return; moved = true; box.style.cursor = "grabbing"; TX = drag.tx + dx; TY = drag.ty + dy; applyView(); });
 window.addEventListener("pointerup", () => { drag = null; box.style.cursor = "crosshair"; }); window.addEventListener("resize", applyView);
 document.getElementById("zin").onclick = () => zoomAt(box.clientWidth / 2, box.clientHeight / 2, 1.6); document.getElementById("zout").onclick = () => zoomAt(box.clientWidth / 2, box.clientHeight / 2, 1 / 1.6); document.getElementById("zall").onclick = () => { Z = 1; TX = 0; TY = 0; applyView(); };
-function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar").innerHTML = h; }
+function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar").innerHTML = h;
+  h = ""; LEVEL.forEach((c, i) => { h += `<span class="t">${i ? LEVEL_B[i] : ""}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar2").innerHTML = h; }
 function select(s) { SEL = s; drawOverlay(); drawChart(); }
 function pickDefault() { const c = D.cases[CASE]; let best = 0, bv = -9; D.gauges.forEach((g, n) => { const o = c.observed[n][c.observed[n].length - 1]; if (g.surface != null && o != null && c.level[n][0] != null && o - g.surface > bv) { bv = o - g.surface; best = n; } }); select({type: "gauge", n: best}); }
 box.addEventListener("click", e => {
   if (e.target.closest(".zoom")) return; if (moved) { moved = false; return; }
   const r = document.getElementById("over").getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, c = D.cases[CASE]; let best = -1, bd = 8;
   D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][0] == null) return; const d = Math.hypot((X(g.lon) / W - fx) * r.width, (Y(g.lat) / H - fy) * r.height); if (d < bd) { bd = d; best = n; } });
+  let bw = -1; WG.forEach((g, n) => { const d = Math.hypot((X(g.lon) / W - fx) * r.width, (Y(g.lat) / H - fy) * r.height); if (d < bd) { bd = d; bw = n; } });
+  if (bw >= 0) return select({type: "block", b: WG[bw].block});
   if (best >= 0) return select({type: "gauge", n: best});
   const q = C0 + Math.min(NCOL - 1, Math.floor(fx * NCOL)), row = R1 - Math.min(NROW - 1, Math.floor(fy * NROW)); select({type: "block", b: row * G.cols + q});
 });
@@ -143,9 +157,12 @@ function drawChart() {
   let s = null, obs = null, mode = "level", title = "", gl = "";
   if (SEL.type === "gauge") { const n = SEL.n, a = D.gauges[n]; s = {level: c.level[n], lo: c.lo[n], hi: c.hi[n], elo: c.elo[n], ehi: c.ehi[n], ground: a.surface}; obs = c.observed[n]; title = "Gauge " + a.id + " (" + a.lat.toFixed(3) + "°N, " + (-a.lon).toFixed(3) + "°W)"; gl = "marsh surface at the gauge (surveyed), " + f2(a.surface) + " m"; }
   else { const b = SEL.b, k = KIND[b], la = G.lat0 + Math.floor(b / G.cols) * G.dlat, lo = G.lon0 + (b % G.cols) * G.dlon; title = "Point " + la.toFixed(3) + "°N, " + (-lo).toFixed(3) + "°W (400 m block)";
-    if (k === 1) { s = blockSeries(MPOS[b]); gl = "ground of the map here (lowest of the block), " + f2(s.ground) + " m"; note.textContent = "Level and range: those of the nearest marsh gauges, weighted as in the product."; }
+    if (asWater(b)) { mode = "water"; s = {level: c.leads_h.map((h, i) => { const v = waterLevel(b, i); return isFinite(v) ? v : null; })}; const n = WG.findIndex(g_ => g_.block === b);
+      if (n >= 0) { obs = c.water.observed[n].some(v => v != null) ? c.water.observed[n] : null; title = WG[n].name + " (gauge " + WG[n].id + ", " + WG[n].lat.toFixed(3) + "°N, " + (-WG[n].lon).toFixed(3) + "°W)"; }
+      note.textContent = "Water (river, lake, bay or sea): the level of the mapping model after Bao et al. (2025), that is the level of the numerical model with 0.35 m added back; it is not tied to the gauges yet and has no range. At the gauges standing in the water it was mostly 0 to 0.3 m below the observed level at these three times (Mississippi River at Baton Rouge 0.5 m)." + (n >= 0 && WG[n].control ? " This gauge is one of the control points of the mapping model." : ""); }
+    else if (k === 1) { s = blockSeries(MPOS[b]); gl = "ground of the map here (lowest of the block), " + f2(s.ground) + " m"; note.textContent = "Level and range: those of the nearest marsh gauges, weighted as in the product."; }
     else if (k === 2) { mode = "depth"; s = {level: mappingSeries(b)}; note.textContent = "Outside the marsh half the depth comes from the mapping model after Bao et al. (2025). No range here: there are no observations to take one from."; }
-    else { document.getElementById("charttitle").textContent = title; read.textContent = k === 3 ? "No map inside the leveed areas." : (isWater(b) ? "Open water: the map shows depth on land only." : "No flood map at this point."); setLegend("none"); return; } }
+    else { document.getElementById("charttitle").textContent = title; read.textContent = k === 3 ? "No map inside the leveed areas." : (isWater(b) ? "Water outside the area of the mapping model: no level here." : "No flood map at this point."); setLegend("none"); return; } }
   document.getElementById("charttitle").textContent = title; setLegend(mode, obs != null, gl);
   const L = 52, R = 14, T = 14, B = 44, PW = 560 - L - R, PH = 350 - T - B, h0 = obs ? c.observed_hours[0] : 0, h1 = c.leads_h[c.leads_h.length - 1];
   let all = s.level.filter(v => v != null); if (mode === "level") all = all.concat(s.lo, s.hi, s.elo, s.ehi).filter(v => v != null); if (obs) all = all.concat(obs.filter(v => v != null)); if (mode === "depth") all.push(0, 0.5);
@@ -157,7 +174,7 @@ function drawChart() {
   for (let v = Math.ceil(y0 / step - 1e-9) * step; v <= y1 + 1e-9; v += step) { el("line", {x1: L, x2: L + PW, y1: PY(v), y2: PY(v), stroke: "#e8e7e2", "stroke-width": 1}, g); el("text", {x: L - 7, y: PY(v) + 4.5, "text-anchor": "end", "font-size": 13, fill: "#1a1a1a"}, g).textContent = v.toFixed(step === 0.25 ? 2 : 1); }
   for (let h = Math.ceil(h0 / 3) * 3; h <= h1; h += (h1 - h0 > 8 ? 3 : 1)) { el("line", {x1: PX(h), x2: PX(h), y1: T + PH, y2: T + PH + 5, stroke: "#1a1a1a"}, g); el("text", {x: PX(h), y: T + PH + 19, "text-anchor": "middle", "font-size": 13, fill: "#1a1a1a"}, g).textContent = (h > 0 ? "+" : "") + h; }
   el("text", {x: L + PW / 2, y: 346, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a"}, g).textContent = "Hours from the forecast time (" + hh(c.issue_utc, 0) + ")";
-  el("text", {x: 14, y: T + PH / 2, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a", transform: `rotate(-90 14 ${T + PH / 2})`}, g).textContent = mode === "level" ? "Water level (m NAVD88)" : "Water depth on land (m)";
+  el("text", {x: 14, y: T + PH / 2, "text-anchor": "middle", "font-size": 13.5, fill: "#1a1a1a", transform: `rotate(-90 14 ${T + PH / 2})`}, g).textContent = mode === "depth" ? "Water depth on land (m)" : "Water level (m NAVD88)";
   const path = a => { let d = "", open = false; c.leads_h.forEach((h, i) => { if (a[i] == null) { open = false; return; } d += (open ? "L" : "M") + PX(h) + " " + PY(a[i]); open = true; }); return d; };
   if (mode === "level" && s.lo.every(v => v != null)) {
     const band = (lo, hi, fill) => { let d = ""; c.leads_h.forEach((h, i) => { d += (i ? "L" : "M") + PX(h) + " " + PY(hi[i]); }); for (let i = c.leads_h.length - 1; i >= 0; i--) d += "L" + PX(c.leads_h[i]) + " " + PY(lo[i]); el("path", {d: d + "Z", fill: fill, stroke: "none"}, g); };
@@ -174,6 +191,7 @@ function drawChart() {
   const show = h => {
     const i = c.leads_h.indexOf(h), o = obs ? obs[c.observed_hours.indexOf(h)] : null; let t = `<b>${h === 0 ? "forecast time" : (h > 0 ? "+" : "") + h + " h"} (${hh(c.issue_utc, h)})</b>`;
     if (mode === "depth") t += `<table><tr><td>most likely depth</td><td>${f2(s.level[i])} m</td></tr></table>`;
+    else if (mode === "water") t += "<table>" + (i >= 0 ? `<tr><td>level of the mapping model</td><td>${f2(s.level[i])} m</td></tr>` : "") + (obs ? `<tr><td>observed${i >= 0 ? " afterwards" : ""}</td><td>${f2(o)} m</td></tr>` : "") + "</table>";
     else if (i >= 0) { t += `<table><tr><th></th><th>level (m)</th><th>depth (m)</th></tr><tr><td>most likely</td><td>${f2(s.level[i])}</td><td>${f2(dep(s.level[i], s.ground))}</td></tr><tr><td>range of all gauges</td><td>${f2(s.lo[i])} to ${f2(s.hi[i])}</td><td>${f2(dep(s.lo[i], s.ground))} to ${f2(dep(s.hi[i], s.ground))}</td></tr>`
       + `<tr><td>envelope</td><td>${f2(s.elo[i])} to ${f2(s.ehi[i])}</td><td>${f2(dep(s.elo[i], s.ground))} to ${f2(dep(s.ehi[i], s.ground))}</td></tr>` + (obs ? `<tr><td>observed afterwards</td><td>${f2(o)}</td><td>${f2(dep(o, s.ground))}</td></tr>` : "") + "</table>"; }
     else t += `<table><tr><td>observed</td><td>${f2(o)} m</td><td>depth ${f2(dep(o, s.ground))} m</td></tr></table>`;
@@ -185,7 +203,7 @@ function drawChart() {
 function setLegend(mode, withObs, groundLabel) {
   document.querySelectorAll(".legend > span").forEach(e => { e.hidden = mode === "none"; }); if (mode === "none") { document.getElementById("chart").innerHTML = ""; return; }
   document.querySelectorAll(".legend .lv").forEach(e => { e.hidden = mode !== "level"; }); document.querySelector(".legend .ob").hidden = !withObs;
-  document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : "most likely depth (mapping model)"; document.getElementById("lg-ground").textContent = groundLabel || "ground";
+  document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : (mode === "water" ? "water level (mapping model)" : "most likely depth (mapping model)"); document.getElementById("lg-ground").textContent = groundLabel || "ground";
 }
 setCase(CASE); drawCases(); drawBar(); drawMap(); pickDefault();
 </script></body></html>
@@ -199,7 +217,7 @@ def main() -> None:
     a = ap.parse_args(); text = Path(a.data).read_text(encoding="utf-8"); data = json.loads(text); c = np.load(a.coast); g = data["grid"]
     assert c["water_frac"].shape == (g["rows"], g["cols"]) and abs(float(c["lat"][0]) - g["lat0"]) < 1e-4 and abs(float(c["lon"][0]) - g["lon0"]) < 1e-4, "the water bodies are not on the blocks of the data"
     data.pop("check", None); water = base64.b64encode(np.packbits((c["water_frac"] >= 0.5).ravel()).tobytes()).decode(); page = PAGE
-    for k, v in (("__DATA__", json.dumps(data, separators=(",", ":"))), ("__WATER__", json.dumps(water)), ("__LABEL__", json.dumps(LABEL)), ("__BOX__", json.dumps(BOX)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__DRY__", DRY), ("__SEA__", WATER)):
+    for k, v in (("__DATA__", json.dumps(data, separators=(",", ":"))), ("__WATER__", json.dumps(water)), ("__LABEL__", json.dumps(LABEL)), ("__BOX__", json.dumps(BOX)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__DRY__", DRY), ("__SEA__", WATER)):
         assert page.count(k) == 1, k; page = page.replace(k, v)
     Path(a.out).write_text(page, encoding="utf-8", newline="\n"); print("->", a.out, f"{len(page) / 1e6:.2f} MB")
 
