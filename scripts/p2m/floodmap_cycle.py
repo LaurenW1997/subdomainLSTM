@@ -9,6 +9,13 @@ Chain (as checked on Hurricane Francine, deliverables/35_floodmap.md):
   3. moved to the level of the numerical model with the offset of each station (observed_inputs.py), then --add m added back at
      every control point (the sea level the numerical model lacks in the training runs; 0.35 m);
   4. the mapping model after Bao et al. (2025) (p2m_paper.py): depth of every land cell that has a model.
+  5. with --water-tie: the water of the land model. The grid has its own division into the ocean model and the land model
+     (domain_mask); the Mississippi River, the lakes and the channels inland are on the side of the land model. Their cells hold
+     water without a storm, so step 4 leaves them out. Here every such cell of the land model that has a mapping model and no
+     map yet gets a water level: the depth of the mapping model minus the depth of the bed, plus the fixed amount of its 400 m
+     block that ties the level to the gauges (floodmap_click_data.py --save-tie). Written as water_level, source 4; the depth
+     stays missing there. A cell whose level falls below --water-floor at any lead gets none (a few cells in deep pits of the
+     bed). The side of the ocean model stays without a map.
 For a test on a past time, --replay takes the forecasts from a file of forecast_inputs.py instead of forecast.csv.
 What the map is and is not: checked against observations on the marsh only (deliverables/35_floodmap.md); where the surge is
 highest it is too low; land that floods by rainfall is mapped from two storms and not checked.
@@ -42,6 +49,7 @@ from p2m_paper import predict  # noqa: E402
 RUNS = ["Exp2_no_wind", "Exp3_no_precipitation", "Exp4_river_only", "Exp5_Ida_base", "Exp6_absolute_base", "Exp7_wind_base", "Exp8_precipitation_base", "drought_river_storm", "drought_river_no_storm", "flood_river_storm", "flood_river_no_storm"]
 LEADS = list(range(7)); THR = (0.1, 0.3, 0.5, 1.0, 2.0)
 DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6", "#0d3570"]; DEPTH_B = [0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0, 20]; DRY, WATER, INK = "#f5f4f0", "#dfe6ee", "#1a1a1a"
+LEVEL = ["#eef7f4", "#d3ebe5", "#aedbd1", "#82c6b9", "#55ad9f", "#2f9082", "#177164", "#0b4f47"]; LEVEL_B = [-20, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.5, 20]
 
 
 def expectation(C, xm, lam, x, have, s) -> float:
@@ -111,7 +119,7 @@ def main() -> None:
     ap.add_argument("--marsh-cells", help="cells.npz of marsh_map.py --save-cells"); ap.add_argument("--marsh-min-gauges", type=int, default=40); ap.add_argument("--wind-cache", help="folder for the HRRR wind at the marsh gauges"); ap.add_argument("--wind-module", help="folder with hrrr_wind.py (scripts/operational)")
     ap.add_argument("--replay-gauges", help="file of forecast_inputs.py with the gauges of the marsh fit (default: --replay)"); ap.add_argument("--replay-dataset", help="dataset folder (wind_u.npy, wind_v.npy) for the wind of a replay")
     ap.add_argument("--forecast"); ap.add_argument("--replay"); ap.add_argument("--issue"); ap.add_argument("--add", type=float, default=0.35); ap.add_argument("--noise", type=float, default=0.12)
-    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--leveed", help="leveed_area_mask.npz of leveed_mask.py: no map inside the leveed areas (the water there comes from rainfall and pumps, which the gauges do not see)"); ap.add_argument("--trench-cells", help="NPZ of floodmap_trench_cells.py: these cells take the median depth of the land cells around them"); ap.add_argument("--bounds-table", help="CSV of floodmap_control_point_bounds.py: the range of every control point from its own record; the range used is the wider of this and --bounds (a river gauge may stand above 8 m in a flood)"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
+    ap.add_argument("--bounds", type=float, nargs=2, default=[-3.0, 8.0], help="a level (m, NAVD88) outside these counts as a bad reading"); ap.add_argument("--water-floor", type=float, default=-2.0, help="a water level below this (m) is taken as a fault of the cell and left out"); ap.add_argument("--water-tie", help="NPZ of floodmap_click_data.py --save-tie: with it the water of the land model (river, lakes, channels) gets a water level tied to the gauges"); ap.add_argument("--leveed", help="leveed_area_mask.npz of leveed_mask.py: no map inside the leveed areas (the water there comes from rainfall and pumps, which the gauges do not see)"); ap.add_argument("--trench-cells", help="NPZ of floodmap_trench_cells.py: these cells take the median depth of the land cells around them"); ap.add_argument("--bounds-table", help="CSV of floodmap_control_point_bounds.py: the range of every control point from its own record; the range used is the wider of this and --bounds (a river gauge may stand above 8 m in a flood)"); ap.add_argument("--min-points", type=int, default=5); ap.add_argument("--warn-points", type=int, default=24); ap.add_argument("--chunk", type=int, default=400000)
     a = ap.parse_args(); assert bool(a.forecast) != bool(a.replay and a.issue), "give --forecast, or --replay with --issue"; t00 = time.time(); assert bool(a.marsh_model) == bool(a.marsh_cells), "--marsh-model and --marsh-cells go together"
     assert not a.marsh_model or a.replay_dataset or (a.wind_cache and a.wind_module), "the marsh half needs the wind: --wind-cache and --wind-module, or --replay-dataset"
     sums = Path(a.sums); c = pd.read_csv(sums / "controls_used.csv", dtype={"station_id": str}); P = len(c); used = c.used.to_numpy(bool); xref = np.load(sums / "xref.npy"); keys = [(r.source, r.station_id) for r in c.itertuples()]
@@ -170,6 +178,23 @@ def main() -> None:
                 with np.errstate(all="ignore"), warnings.catch_warnings():
                     warnings.simplefilter("ignore"); F[L, tj, ti] = np.where(np.isfinite(F[L, tj, ti]), np.nanmedian(np.where(other, F[L][NJ, NI], np.nan), 1), np.nan)
         trench[:] = False; trench[tj, ti] = True
+    WL = None; n_water = 0; wl_range = {}
+    if a.water_tie:                                                       # the water of the land model: cells with water without a storm that have a mapping model and no map yet
+        wz = np.load(a.water_tie); WBc = int(wz["cols"]); fld = np.full(int(wz["rows"]) * WBc, np.nan, np.float32); fld[wz["block"]] = wz["added_m"]
+        selw = np.where((model["model"] > 0) & ~land[jj, ii] & ~roms[jj, ii] & (src[jj, ii] == 0))[0]
+        if a.leveed:
+            selw = selw[~np.load(a.leveed)["mask"].astype(bool)[jj[selw], ii[selw]]]
+        tied = fld[np.minimum(jj[selw] // 4, int(wz["rows"]) - 1) * WBc + np.minimum(ii[selw] // 4, WBc - 1)]; selw, tied = selw[np.isfinite(tied)], tied[np.isfinite(tied)]; WL = np.full((7, NY, NX), np.nan, np.float32)
+        for s0 in range(0, len(selw), a.chunk):
+            q = selw[s0:s0 + a.chunk]; p = predict(model, Xin, q); WL[:, jj[q], ii[q]] = np.where(p > wet, p - h[jj[q], ii[q]][None, :] + tied[s0:s0 + a.chunk][None, :], np.nan)
+        odd = np.isfinite(WL).any(0) & ((np.nan_to_num(WL, nan=0.0) < a.water_floor).any(0)); n_odd = int(odd.sum()); WL[:, odd] = np.nan        # a level far below any the coast has seen (a few cells in deep pits of the bed): no level
+        keepw = np.isfinite(WL[:, jj[selw], ii[selw]]).any(0) | ~made.any(); selw = selw[keepw] if made.any() else selw
+        WL[~made] = np.nan; src[jj[selw], ii[selw]] = 4; n_water = int(len(selw))
+        if n_odd:
+            print(f"water of the land model: {n_odd} cells with a level below {a.water_floor} m left out", flush=True)
+        with np.errstate(all="ignore"), warnings.catch_warnings():
+            warnings.simplefilter("ignore"); wl_range = {int(L): [round(float(np.nanmin(WL[L])), 2), round(float(np.nanmax(WL[L])), 2)] if made[L] and n_water else None for L in LEADS}
+        print(f"water of the land model: {n_water * cell_km2:.0f} km2 with a level; 6 h ahead {wl_range.get(6)} m", flush=True)
     areas = {int(L): {f"above_{t}_m_km2": float((G[L] > t).sum() * cell_km2) if (made[L] or marsh_made[L]) else None for t in THR} for L in LEADS}
 
     o = netCDF4.Dataset(out / "floodmap.nc", "w", format="NETCDF4"); o.createDimension("lead", 7); o.createDimension("lat", NY); o.createDimension("lon", NX)
@@ -184,30 +209,39 @@ def main() -> None:
     if a.marsh_model:
         d.long_name = "water depth above the ground of the grid: near the marsh gauges and outside the leveed areas from the water level fitted on observations, elsewhere from the mapping model (land cells with a model); missing where neither gives a depth"
         d2 = o.createVariable("depth_mapping_model", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); d2.units = "m"; d2.long_name = "the depth of the mapping model alone, also where the marsh level is used"; d2[:] = Gm
-        sv = o.createVariable("source", "i1", ("lat", "lon"), zlib=True, complevel=4, chunksizes=(335, 551)); sv.long_name = "where the depth comes from"; sv.flag_values = np.array([0, 1, 2, 3], np.int8); sv.flag_meanings = "no_map marsh_level_fitted_on_observations mapping_model no_map_inside_a_leveed_area"; sv[:] = src
+        sv = o.createVariable("source", "i1", ("lat", "lon"), zlib=True, complevel=4, chunksizes=(335, 551)); sv.long_name = "where the depth comes from"; sv.flag_values = np.array([0, 1, 2, 3, 4], np.int8) if WL is not None else np.array([0, 1, 2, 3], np.int8); sv.flag_meanings = "no_map marsh_level_fitted_on_observations mapping_model no_map_inside_a_leveed_area" + (" water_of_the_land_model_level_in_water_level" if WL is not None else ""); sv[:] = src
         o.marsh_model = str(a.marsh_model); o.marsh_half_made_for_leads = json.dumps([int(L) for L in LEADS if marsh_made[L]])
+    if WL is not None:
+        wv = o.createVariable("water_level", "f4", ("lead", "lat", "lon"), zlib=True, complevel=4, shuffle=True, chunksizes=(1, 335, 551), least_significant_digit=2, fill_value=np.float32(np.nan)); wv.units = "m"
+        wv.long_name = "water level (NAVD88) of the water of the land model (river, lakes, channels; source 4): mapping model, depth minus the depth of the bed, tied to the gauges by a fixed amount per 400 m block; missing elsewhere"; wv[:] = WL; o.water_tie = str(a.water_tie)
     buf = np.full((NY, NX), np.nan, np.float32)
     o.title = "Flood map from the water-level forecast, Louisiana100m grid - trial product, not for operational use"; o.forecast_time_utc = str(cycle); o.source = ("replay of " + str(a.replay)) if a.replay else str(a.forecast); o.mapping_model = str(a.model); o.added_to_the_inputs_m = a.add
     o.limits = "checked against observations on the marsh only; too low where the surge is highest; land that floods by rainfall is not checked" + ("; no map inside the leveed areas" if a.leveed else ""); o.control_points_with_a_value = json.dumps({int(k): int(v_) for k, v_ in npts.items()}); o.close()
     warn += [f"lead {L} h: only {int(npts[L])} of {int(used.sum())} control points have a value" for L in LEADS if npts[L] < a.warn_points] + [f"lead {L} h: no map (fewer than {a.min_points} control points)" for L in LEADS if not made[L]]
     warn += [f"{r.name}: level {r.level_navd88_m:.2f} m outside {r.lower_bound_navd88_m:.1f} to {r.upper_bound_navd88_m:.1f} m at lead {r.lead_h} h, not used" for r in I[I.outside_bounds].itertuples()]
     S = {"forecast_time_utc": str(cycle), "trial_product": True, "added_to_the_inputs_m": a.add, "control_points_used": int(used.sum()), "control_points_with_a_value_per_lead": {int(k): int(v_) for k, v_ in npts.items()},
-         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "cells_in_a_trench_of_the_terrain_given_the_depth_around_km2": float(n_trench * cell_km2), "inside_a_leveed_area_no_map_km2": float(n_leveed * cell_km2), "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
+         "land_cells_with_a_model_km2": float(len(sel) * cell_km2), "cells_in_a_trench_of_the_terrain_given_the_depth_around_km2": float(n_trench * cell_km2), "inside_a_leveed_area_no_map_km2": float(n_leveed * cell_km2), "water_of_the_land_model_with_a_level_km2": float(n_water * cell_km2), "water_level_lowest_and_highest_per_lead_m": wl_range, "marsh_half": bool(a.marsh_model), "marsh_half_km2": float((src == 1).sum() * cell_km2), "marsh_half_made_for_leads": [int(L) for L in LEADS if marsh_made[L]], "gauges_of_the_marsh_half_with_a_value_per_lead": None if n_gauges is None else [int(q) for q in n_gauges], "flooded_area_per_lead": areas, "warnings": warn, "seconds": round(time.time() - t00, 1)}; (out / "summary.json").write_text(json.dumps(S, indent=1))
 
     plt.rcParams.update({"font.family": ["Times New Roman", "Nimbus Roman", "STIXGeneral"], "font.size": 10.5, "mathtext.fontset": "stix"}); st = 4; ny, nx = NY // st, NX // st; blk = lambda q, fn: fn(fn(q[:ny * st, :nx * st].reshape(ny, st, nx, st), 3), 1)
-    water = blk((~land).astype(np.float32), np.mean) >= 0.5; ext = [lon[0], lon[nx * st - 1], lat[0], lat[ny * st - 1]]; dcm = ListedColormap(DEPTH); dn = BoundaryNorm(DEPTH_B, dcm.N); bcm = ListedColormap([DRY, WATER]); cols = [1, 3, 6]
+    water = blk((~land).astype(np.float32), np.mean) >= 0.5; ext = [lon[0], lon[nx * st - 1], lat[0], lat[ny * st - 1]]; dcm = ListedColormap(DEPTH); dn = BoundaryNorm(DEPTH_B, dcm.N); bcm = ListedColormap([DRY, WATER]); cols = [1, 3, 6]; lcm = ListedColormap(LEVEL); ln = BoundaryNorm(LEVEL_B, lcm.N); imw = None
     fig, axs = plt.subplots(1, 3, figsize=(17.0, 4.6))
     for ax, L in zip(axs, cols):
         ax.imshow(np.where(water, 1.0, 0.0), extent=ext, origin="lower", cmap=bcm, vmin=0, vmax=1, aspect="auto", interpolation="nearest")
         if made[L] or marsh_made[L]:
             buf[:] = np.nan_to_num(G[L]); f = blk(buf, np.max); im = ax.imshow(np.where(~water & (f > DEPTH_B[0]), f, np.nan), extent=ext, origin="lower", cmap=dcm, norm=dn, aspect="auto", interpolation="nearest")
+        if WL is not None and made[L]:                                    # the water of the land model by its level, mean of each block
+            with np.errstate(all="ignore"), warnings.catch_warnings():
+                warnings.simplefilter("ignore"); wl = np.nanmean(WL[L][:ny * st, :nx * st].reshape(ny, st, nx, st), (1, 3))
+            imw = ax.imshow(np.where(water, wl, np.nan), extent=ext, origin="lower", cmap=lcm, norm=ln, aspect="auto", interpolation="nearest")
         g = I[I.lead_h == L]; real = ~g.filled_from_the_other_control_points; ax.scatter(g.lon[real], g.lat[real], s=14, color="#111111", marker="^", zorder=5, label="control point with a forecast"); ax.scatter(g.lon[~real], g.lat[~real], s=22, facecolor="none", edgecolor="#c2410c", marker="^", linewidth=1.0, zorder=5, label="control point filled from the others")
         ax.set_xlim(-94.1, -88.4); ax.set_ylim(28.85, 30.75); ax.set_aspect(1 / np.cos(np.deg2rad(29.7))); ax.tick_params(labelsize=8.5, length=2.5); ax.xaxis.set_major_formatter(lambda q, p: f"{-q:.0f}°W"); ax.yaxis.set_major_formatter(lambda q, p: f"{q:.1f}°N")
         a3 = areas[L]["above_0.3_m_km2"]; ax.set_title(f"{L} h ahead, valid {cycle + pd.Timedelta(hours=L):%d %b %Y %H:%M} UTC" + ("" if made[L] else "  -  no map") + (f"\ndeeper than 0.3 m: {a3:,.0f} km$^2$; control points with a forecast: {int(npts[L])} of {int(used.sum())}" if made[L] else ""), loc="left", fontsize=10.5, linespacing=1.25)
     axs[0].legend(frameon=False, fontsize=8.5, loc="lower left", handletextpad=0.2); fig.subplots_adjust(left=0.035, right=0.995, top=0.74, bottom=0.2, wspace=0.12)
     if made[cols].any():
-        cax = fig.add_axes([0.37, 0.085, 0.26, 0.025]); cb = fig.colorbar(im, cax=cax, ticks=DEPTH_B[:-1], spacing="uniform", orientation="horizontal"); cb.ax.tick_params(labelsize=8.5, length=2); cb.outline.set_linewidth(0.5); cb.set_label("depth on land (m), largest of each 400 m block", fontsize=9, labelpad=2)
-    fig.suptitle(f"Flood map from the water-level forecast issued {cycle:%d %b %Y %H:%M} UTC - trial product" + "\n" + (f"Near the marsh gauges: water level fitted on observations. Elsewhere: mapping model after Bao et al. (2025), {a.add} m added back to the inputs." if a.marsh_model else f"Mapping model after Bao et al. (2025), {a.add} m added back to the inputs.") + "\n" + "Checked on the marsh only; too low where the surge is highest; rain-flooded land not checked" + ("; no map inside the leveed areas" if a.leveed else ""),
+        cax = fig.add_axes([0.2 if imw is not None else 0.37, 0.085, 0.26, 0.025]); cb = fig.colorbar(im, cax=cax, ticks=DEPTH_B[:-1], spacing="uniform", orientation="horizontal"); cb.ax.tick_params(labelsize=8.5, length=2); cb.outline.set_linewidth(0.5); cb.set_label("depth on land (m), largest of each 400 m block", fontsize=9, labelpad=2)
+    if imw is not None:
+        cax = fig.add_axes([0.56, 0.085, 0.26, 0.025]); cb = fig.colorbar(imw, cax=cax, ticks=LEVEL_B[1:-1], spacing="uniform", orientation="horizontal"); cb.ax.tick_params(labelsize=8.5, length=2); cb.outline.set_linewidth(0.5); cb.set_label("water level of the river, lakes and channels of the land model (m NAVD88), mean of each 400 m block", fontsize=9, labelpad=2)
+    fig.suptitle(f"Flood map from the water-level forecast issued {cycle:%d %b %Y %H:%M} UTC - trial product" + "\n" + (f"Near the marsh gauges: water level fitted on observations. Elsewhere: mapping model after Bao et al. (2025), {a.add} m added back to the inputs." if a.marsh_model else f"Mapping model after Bao et al. (2025), {a.add} m added back to the inputs.") + (" River, lakes and channels of the land model: water level, tied to the gauges." if WL is not None else "") + "\n" + "Checked on the marsh only; too low where the surge is highest; rain-flooded land not checked" + ("; no map inside the leveed areas" if a.leveed else ""),
                  x=0.012, ha="left", fontsize=11.5, y=0.985, linespacing=1.3); fig.savefig(out / "floodmap.png", dpi=150); plt.close(fig)
     print(json.dumps({k: S[k] for k in ("flooded_area_per_lead", "warnings", "seconds")}, indent=1)); print("->", out)
 

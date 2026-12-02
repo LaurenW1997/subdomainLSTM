@@ -52,7 +52,7 @@ def main() -> None:
         ap.add_argument(f"--{k}", required=True)
     for k in ("model", "sums", "ida", "land", "leveed", "table", "code"):
         ap.add_argument(f"--{k}")
-    ap.add_argument("--tie", action="store_true"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
+    ap.add_argument("--tie", action="store_true"); ap.add_argument("--min-cells", type=int, default=4, help="water cells a block needs to be a water block"); ap.add_argument("--save-tie", help="NPZ (must not exist): the amount added to every water block, from all the replayed forecast times; for the product"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
     ap.add_argument("--times", nargs="+", required=True); ap.add_argument("--before", type=int, default=12); a = ap.parse_args()
     z = np.load(a.levels); storms = [str(s) for s in z["storms"]]; site = [str(s) for s in z["site"]]; ok = z["fitted"]; surf = z["marsh_surface"].astype(np.float64); norm = z["normal_level"].astype(np.float64); NG = len(site); ag = np.arange(NG)
     left = [j for j, k in enumerate(storms) if "Francine" not in k]
@@ -97,7 +97,7 @@ def main() -> None:
         mz = np.load(a.model); model = {k: mz[k] for k in mz.files}; mj, mi = model["jj"], model["ii"]; hb = grid(Path(a.ida))[0]; wetm = float(model["wet"])
         land = np.load(a.land)["dmax_no_storm"] <= 0.1; lev = np.load(a.leveed)["mask"].astype(bool); inb = (mj < ny) & (mi < nx) & (glon[np.clip(mi, 0, NX - 1)] >= a.box[0]) & (glon[np.clip(mi, 0, NX - 1)] <= a.box[1]) & (glat[np.clip(mj, 0, NY - 1)] >= a.box[2]) & (glat[np.clip(mj, 0, NY - 1)] <= a.box[3])
         wsel = np.flatnonzero((model["model"] > 0) & inb & ~land[np.clip(mj, 0, NY - 1), np.clip(mi, 0, NX - 1)] & ~lev[np.clip(mj, 0, NY - 1), np.clip(mi, 0, NX - 1)]); wblk_of = (mj[wsel] // 4).astype(np.int64) * WB + mi[wsel] // 4
-        cnt = np.bincount(wblk_of, minlength=HB * WB); wb = np.flatnonzero(cnt >= 4); wpos = np.full(HB * WB, -1, np.int64); wpos[wb] = np.arange(len(wb)); keep = wpos[wblk_of] >= 0; wsel, wblk_of = wsel[keep], wpos[wblk_of[keep]]
+        cnt = np.bincount(wblk_of, minlength=HB * WB); wb = np.flatnonzero(cnt >= a.min_cells); wpos = np.full(HB * WB, -1, np.int64); wpos[wb] = np.arange(len(wb)); keep = wpos[wblk_of] >= 0; wsel, wblk_of = wsel[keep], wpos[wblk_of[keep]]
         cc = pd.read_csv(Path(a.sums) / "controls_used.csv", dtype={"station_id": str}); ckeys = [(r.source, str(r.station_id).lstrip("0")) for r in cc.itertuples()]; assert (cc.used.to_numpy(bool) == model["used"]).all()
         tab = pd.read_csv(a.table, dtype=str, keep_default_na=False); tab = tab[(tab.domain == "Louisiana100m_full") & (tab.to_navd88_add_m != "") & (tab.source != "CRMS")]; arow = {(s_, i_): k for k, (s_, i_) in enumerate(zip(sd.source, sd.station_id))}; wg = []
         for r_ in tab.itertuples():                                            # gauges of the forecast with a known datum that stand in a water block
@@ -109,12 +109,12 @@ def main() -> None:
                 wg.append({"id": r_.station_id, "name": r_.name, "lat": round(float(r_.lat), 5), "lon": round(float(r_.lon), 5), "block": int(near[0][1]), "row": arow[(r_.source, r_.station_id)], "add": float(r_.to_navd88_add_m), "control": (r_.source, r_.station_id.lstrip("0")) in [k for k, u in zip(ckeys, model["used"]) if u]})
         W = {"sel": wsel, "blk": wblk_of, "n": len(wb), "gauges": wg, "bed": hb[mj[wsel], mi[wsel]].astype(np.float64)}
         if a.tie:
-            tie = [{"block": g["block"], "row": g["row"], "add": g["add"], "crms": False} for g in wg]
+            tie = [{"block": g["block"], "row": g["row"], "add": g["add"], "crms": False, "id": g["id"]} for g in wg]
             if a.tie_crms:
                 for s_ in range(NG):
                     j_, i_ = int(np.argmin(np.abs(glat - float(z["lat"][s_])))), int(np.argmin(np.abs(glon - float(z["lon"][s_]))))
                     if j_ < ny and i_ < nx and wpos[(j_ // 4) * WB + i_ // 4] >= 0:
-                        tie.append({"block": (j_ // 4) * WB + i_ // 4, "row": int(rs[s_]), "add": 0.0, "crms": True})
+                        tie.append({"block": (j_ // 4) * WB + i_ // 4, "row": int(rs[s_]), "add": 0.0, "crms": True, "id": site[s_]})
             tb = np.array([wpos[g["block"]] for g in tie]); crms = np.array([g["crms"] for g in tie]); VO = np.asarray(vals[np.array([g["row"] for g in tie])], np.float32) + np.array([g["add"] for g in tie], np.float32)[:, None]
             mt_ = np.isin(wblk_of, np.unique(tb)); csel, cblk, cbed = wsel[mt_], wblk_of[mt_], W["bed"][mt_]; all_t = sorted(p.name for p in Path(a.replays).iterdir() if (p / "inputs.csv").exists()); DIFF = np.full((len(all_t), 7, len(tie)), np.nan); ISS = []
             for k, t_ in enumerate(all_t):                                     # observed minus level of the mapping model at the gauges, every replayed forecast time
@@ -126,7 +126,7 @@ def main() -> None:
                 for i in range(7):
                     sm_ = np.bincount(cblk, weights=np.where(okc[i], p[i] - cbed, 0.0), minlength=W["n"])[tb]; nn_ = np.bincount(cblk, weights=okc[i].astype(np.float64), minlength=W["n"])[tb]
                     if tix[i] >= 0:
-                        DIFF[k, i] = VO[:, tix[i]] - np.where(nn_ >= 4, sm_ / np.maximum(nn_, 1), np.nan)
+                        DIFF[k, i] = VO[:, tix[i]] - np.where(nn_ >= a.min_cells, sm_ / np.maximum(nn_, 1), np.nan)
             rr, qq = wb // WB, wb % WB; nbr = np.stack([np.where((rr + dr >= 0) & (rr + dr < HB) & (qq + dq >= 0) & (qq + dq < WB), wpos[np.clip(rr + dr, 0, HB - 1) * WB + np.clip(qq + dq, 0, WB - 1)], -1) for dr, dq in ((1, 0), (-1, 0), (0, 1), (0, -1))], 1)
 
             def through_water(src):                                            # km through the water blocks from one block (steps of 400 m, four neighbours)
@@ -141,7 +141,14 @@ def main() -> None:
                 S = np.flatnonzero(use & np.isfinite(off)); d = DW[S][:, cols].astype(np.float64); none = ~np.isfinite(d).any(0); d[:, none] = DS[S][:, cols][:, none]; kk = min(3, len(S)); ix = np.argpartition(d, kk - 1, 0)[:kk]; dk = np.take_along_axis(d, ix, 0)
                 w = np.where(np.isfinite(dk), 1.0 / (dk + 1.0) ** 2, 0.0); return (w * off[S][ix]).sum(0) / w.sum(0)
 
-            TIE = {"ids": [g["id"] for g in wg] + [""] * int(crms.sum()), "tb": tb, "crms": crms, "VO": VO, "diff": DIFF, "iss": pd.DatetimeIndex(ISS), "carried": carried}; print(f"tie: {int((~crms).sum())} gauges and {int(crms.sum())} marsh gauges in a water block, {len(all_t)} forecast times", file=sys.stderr, flush=True)
+            if a.save_tie:                                                    # for the product: all the forecast times, one fixed amount per water block
+                assert not Path(a.save_tie).exists(), a.save_tie; dd = DIFF.reshape(-1, len(tie))
+                with np.errstate(all="ignore"):
+                    off_all = np.where(np.isfinite(dd).sum(0) >= 7, np.nanmedian(dd, 0), np.nan); sp_all = np.nanquantile(dd, 0.75, 0) - np.nanquantile(dd, 0.25, 0)
+                st_all = np.isfinite(off_all) & (sp_all <= a.steady) & (np.ones(len(tb), bool) if a.tie_crms else ~crms); F_all = carried(np.where(st_all, off_all, np.nan), st_all)
+                np.savez_compressed(a.save_tie, block=wb.astype(np.int64), added_m=F_all.astype(np.float32), rows=HB, cols=WB, gauge_id=np.array([g["id"] for g in tie]), gauge_block=wb[tb], gauge_is_marsh=crms, gauge_difference_m=off_all, gauge_spread_m=sp_all, gauge_used=st_all, forecast_times=np.array(all_t), steady_m=a.steady, min_cells=a.min_cells)
+                print(f"tie saved: {a.save_tie}; {len(wb):,} water blocks, added {np.nanmin(F_all):+.2f} to {np.nanmax(F_all):+.2f} m, median {np.nanmedian(F_all):+.2f} m; gauges used {int(st_all[~crms].sum())} and marsh gauges {int(st_all[crms].sum())}", file=sys.stderr, flush=True)
+            TIE = {"ids": [g["id"] for g in tie], "tb": tb, "crms": crms, "VO": VO, "diff": DIFF, "iss": pd.DatetimeIndex(ISS), "carried": carried}; print(f"tie: {int((~crms).sum())} gauges and {int(crms.sum())} marsh gauges in a water block, {len(all_t)} forecast times", file=sys.stderr, flush=True)
         out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4")}; out["water_gauges"] = [{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")} for g in wg]
     rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"]
     for t in a.times:
@@ -172,7 +179,7 @@ def main() -> None:
                 q = slice(s0, s0 + a.chunk); p = np.asarray(predict(model, X[:, model["used"]], W["sel"][q]), np.float64); okc = p > wetm
                 for i in range(len(leads)):
                     sm[i] += np.bincount(W["blk"][q], weights=np.where(okc[i], p[i] - W["bed"][q], 0.0), minlength=W["n"]); nn[i] += np.bincount(W["blk"][q], weights=okc[i].astype(np.float64), minlength=W["n"])
-            has = (nn >= 4).all(0); lvw = np.where(has[None, :], sm / np.maximum(nn, 1), np.nan)
+            has = (nn >= a.min_cells).all(0); lvw = np.where(has[None, :], sm / np.maximum(nn, 1), np.nan)
             if TIE is not None:
                 tb, crms = TIE["tb"], TIE["crms"]; far = np.abs((TIE["iss"] - issue) / pd.Timedelta(days=1)) > 3; dd = TIE["diff"][np.asarray(far)].reshape(-1, len(tb))
                 with np.errstate(all="ignore"):
