@@ -2485,7 +2485,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
     - Ida 的 11 个试验：−0.16 到 0.21 m。其中两个"河洪水"试验 Baton Rouge 在模式里是 5.3–7.2 m，这一格还是 −0.15 到 0.21 m，和"河枯水"试验一样。也就是模式里密西西比河涨了，Atchafalaya 流域里不涨。
     - 44 个 operational 结果（2026 年 7–11 月）：−0.38 到 0.41 m。同一段日子实测是 0.39–2.03 m（Baton Rouge 实测 1.84–8.32 m）。
     - Francine：0.70–1.04 m，实测 0.45–0.87 m。所以 Francine 那三个时次这个站不差。
-  - 所以和 Carrollton 不是一回事：Carrollton 是河水位超出了训练见过的范围；这里是训练数据里根本没有"河涨这里也涨"这件事，映射模型无从学起。数值模式为什么在这里没有河水位（Atchafalaya 有没有上游来水、河道地形），没有查，要问网格的作者。
+  - 所以和 Carrollton 不是一回事：Carrollton 是河水位超出了训练见过的范围；这里是训练数据里根本没有"河涨这里也涨"这件事，映射模型无从学起。数值模式为什么在这里没有河水位：网格的作者 2026-12-02 确认，Louisiana 网格里 Atchafalaya 上游**没有来水**（没有河流边界）。所以泄洪道里的水只跟着下游 Morgan City 一带的潮和风走，河的流量进不来；这是网格设置决定的，不是映射模型或 LSTM 的问题，要改只能加上来水重跑数值模式。
   - 影响多大一片：泄洪道里有记录的站都跟着河涨，泄洪道外面的不跟。Baton Rouge 每高 1 m 的涨幅：Bayou Darby 0.34 m、Chicot Pass 0.27 m、Murphy Lake 0.21 m、Middle Fork Bayou Long 0.20 m、Little Bayou Long 0.19 m、Wax Lake Outlet at Calumet 0.15 m、Morgan City 0.13 m；外面的沼泽站都在 0.09 m 以下，Bayou Teche（闸外）0.01 m。出图范围里 Morgan City 以北、泄洪道一带的方框（29.72–30.10°N，91.60–91.25°W）有模型的格点约 1,110 km²，其中堤内不出图的 208 km²。这是方框的数，不是沿导堤量的，只能当量级看。这几个站里只有 Chicot Pass 基准面已知又站在水格里，所以误差表里只看得到它一个。
   - 有站的地方 LSTM 自己不受影响：Chicot Pass 提前 6 小时的 RMSE 约 0.03 m（`21_stale_train_per_station.csv`）。上面六个站都在 LSTM 的站点表里。
   - 没有改产品，也没有改网页。脚本 `scripts/p2m/mapping_model_atchafalaya_check.py`，输出 `35_floodmap/mapping_model_atchafalaya_check.txt`。
