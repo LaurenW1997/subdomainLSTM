@@ -1,4 +1,7 @@
 site,start_utc,end_utc,largest_m,what
 CRMS0376-H01,2024-08-10,2024-09-18,0.90,"its record rises away from all eight gauges within 15 km, about 0.03 m a day, while the tide keeps its shape, and is back at once after a gap of 13 to 17 September: drift of the sensor."
 CRMS0307-H01,2024-08-09,2024-09-24,0.62,"its record rises away from all seven gauges around from 10 August, while the tide keeps its shape, and is back at once after a gap of 12 to 23 September: drift of the sensor."
-CRMS6042-H01,2024-07-13,2024-09-26,0.46,"its record rises slowly away from the gauges around from the middle of July and falls back within a few days after 22 September: drift of the sensor."
+CRMS6042-H01,2024-07-13,2024-09-26,0.46,"its record rises slowly away from the gauges around from the middle of July and steps back by 0.45 m within 3 h on 22 September, an hour missing in between: drift of the sensor."
+CRMS0395-H01,2020-08-04,2020-09-12,0.58,"its record steps up by 0.1 m on 4 August against all eight gauges within 7 km, the second sensor of the same site among them, then rises away to 0.58 m while the tide keeps its shape; no record from 27 August, normal when it is back on 13 September: drift of the sensor."
+CRMS0132-H01,2019-07-05,2019-07-24,-0.20,"its record steps down by about 0.17 m against the gauges around within 3 h on 5 July and steps back within 3 h on 24 July, the tide keeping its shape in between: the sensor was shifted."
+CRMS0547-H01,2020-09-23,2020-10-26,0.50,"its record stands 0.3 to 0.5 m above the gauges around from 23 September and steps back by 0.44 m within 3 h on 26 October with nothing happening at the gauges around: most likely the sensor was shifted."

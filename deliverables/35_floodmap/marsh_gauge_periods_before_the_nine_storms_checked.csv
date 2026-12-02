@@ -1,0 +1,30 @@
+site,start,end,days,largest_m,storm,kind,checked_by_hand
+CRMS6042-H01,2017-08-14,2017-09-13,31.0,0.38,Harvey 2017,other,"not settled: rises and falls back slowly over six weeks (+0.3 m), all eight neighbours agree; does not set the envelope of the gauge"
+CRMS0119-H01,2017-10-01,2017-10-07,7.0,0.54,Nate 2017,shifted for a time,water: follows half of the gauges around and not the other half (two water bodies)
+CRMS4094-H01,2017-09-24,2017-10-22,29.0,0.57,Nate 2017,other,no verdict: the gauges around are river gauges
+CRMS4107-H01,2017-10-01,2017-10-23,23.0,-0.75,Nate 2017,shifted for a time,"water: the gauge does not move with the water outside at all (flat record, no tide), in every storm"
+CRMS0039-H01,2018-08-27,2018-09-08,13.0,-0.21,Gordon 2018,other,"water: cut-off marsh, rises in steps with the rain"
+CRMS0385-H01,2018-08-27,2018-09-13,18.0,-0.28,Gordon 2018,other,water: flat record without tide beside tidal gauges (cut-off marsh)
+CRMS0556-H01,2018-07-25,2018-09-13,51.0,-0.44,Gordon 2018,other,"water: cut-off marsh, falls slowly without tide and fills in steps with the rain"
+CRMS0608-H01,2018-08-25,2018-09-06,13.0,-0.31,Gordon 2018,shifted for a time,"water: cut-off marsh, did not follow the rise of the gauges around before Gordon"
+CRMS0665-H01,2018-08-25,2018-09-03,10.0,-0.26,Gordon 2018,shifted for a time,"water: cut-off marsh, did not follow the rise of the gauges around before Gordon"
+CRMS0693-H01,2018-08-27,2018-09-04,9.0,-0.25,Gordon 2018,other,"water: cut-off marsh, did not follow the rise of the gauges around before Gordon"
+CRMS1100-H01,2018-08-26,2018-09-07,13.0,-0.29,Gordon 2018,other,"water: cut-off marsh, did not follow the rise of the gauges around before Gordon"
+CRMS4107-H01,2018-08-23,2018-09-15,24.0,-0.65,Gordon 2018,other,"water: the gauge does not move with the water outside at all (flat record, no tide), in every storm"
+CRMS6302-H02,2018-08-25,2018-09-07,14.0,0.36,Gordon 2018,other,water: another water body than the gauges around (tide five times as large)
+CRMS0132-H01,2019-07-05,2019-07-10,6.0,-0.18,Barry 2019,other,"sensor: shifted by -0.17 m, steps in and out within 3 h"
+CRMS0194-W01,2019-07-02,2019-07-12,11.0,-0.34,Barry 2019,other,"water: a well in the marsh, falls slowly and jumps with the rain"
+CRMS5116-W01,2019-07-05,2019-07-10,6.0,-0.2,Barry 2019,other,"water: a well in the marsh, falls slowly and jumps with the rain"
+CRMS0324-H01,2020-05-31,2020-06-24,25.0,-0.23,Cristobal 2020,other,no verdict: the gauges around are river gauges
+CRMS4107-H01,2020-05-23,2020-06-10,19.0,-0.72,Cristobal 2020,shifted for a time,"water: the gauge does not move with the water outside at all (flat record, no tide), in every storm"
+CRMS5536-H01,2020-05-16,2020-06-06,22.0,0.28,Cristobal 2020,other,water: the gauges around differ among themselves
+CRMS0395-H01,2020-08-15,2020-08-26,12.0,0.6,Laura 2020,"ramp, then back at once","sensor: drift (the second sensor of the same site, 0.1 km away, does not follow)"
+CRMS0556-H01,2020-08-16,2020-08-25,10.0,0.2,Laura 2020,other,"water: cut-off marsh, falls slowly without tide and fills in steps with the rain"
+CRMS0197-W01,2020-09-25,2020-10-23,29.0,-0.38,Delta 2020,other,"water: a well in the marsh, dry at times (record flat at its floor)"
+CRMS0547-H01,2020-09-19,2020-10-26,38.0,0.54,Delta 2020,other,"most likely sensor: +0.3 to +0.5 m, steps back by 0.44 m within 3 h on 26 Oct"
+CRMS0557-H01,2020-08-27,2020-11-01,67.0,-0.33,Delta 2020,other,"water: lower than the gauges around after the surge of Laura, closing slowly over two months"
+CRMS0194-W01,2020-10-11,2020-10-28,18.0,-0.35,Zeta 2020,other,"water: a well in the marsh, falls slowly and jumps with the rain"
+CRMS4094-H01,2020-10-17,2020-10-28,12.0,0.28,Zeta 2020,shifted for a time,no verdict: the gauges around are river gauges
+CRMS4107-H01,2020-10-17,2020-10-29,13.0,-0.49,Zeta 2020,shifted for a time,"water: the gauge does not move with the water outside at all (flat record, no tide), in every storm"
+CRMS5116-W01,2020-10-13,2020-10-28,16.0,-0.32,Zeta 2020,other,"water: a well in the marsh, falls slowly and jumps with the rain"
+CRMS6302-H02,2020-10-06,2020-10-29,24.0,0.35,Zeta 2020,other,water: another water body than the gauges around (tide five times as large)
