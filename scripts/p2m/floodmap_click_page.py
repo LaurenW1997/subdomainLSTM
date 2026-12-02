@@ -36,7 +36,9 @@ button[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1p
 .wrap { display:grid; grid-template-columns:minmax(0, 1.35fr) minmax(0, 1fr); gap:18px; align-items:start; }
 @media (max-width: 900px) { .wrap { grid-template-columns:1fr; } }
 .panel { border:1px solid var(--line); border-radius:8px; padding:10px 12px 12px; } .panel h2 { font-size:16.5px; font-weight:normal; margin:0 0 6px; }
-#mapbox { position:relative; width:100%; border:1px solid var(--ink); cursor:crosshair; } #mapbox canvas, #mapbox svg { position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+#mapbox { position:relative; width:100%; border:1px solid var(--ink); cursor:crosshair; overflow:hidden; touch-action:none; user-select:none; } #mapinner { position:absolute; left:0; top:0; width:100%; height:100%; transform-origin:0 0; }
+#mapinner canvas, #mapinner svg { position:absolute; left:0; top:0; width:100%; height:100%; display:block; }
+.zoom { position:absolute; right:8px; top:8px; display:flex; flex-direction:column; gap:4px; } .zoom button { width:32px; height:30px; padding:0; text-align:center; font-size:18px; line-height:1; background:#fff; border-color:#8a8a86; }
 #chart { display:block; width:100%; height:auto; }
 .bar { display:flex; align-items:center; margin-top:8px; font-size:13.5px; flex-wrap:wrap; } .bar span.sw { width:34px; height:12px; display:inline-block; border-top:1px solid #9a9a95; border-bottom:1px solid #9a9a95; } .bar span.t { width:34px; margin-left:-17px; margin-right:-17px; text-align:center; position:relative; top:14px; }
 .legend { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; margin:8px 0 2px; } .legend span { display:inline-flex; align-items:center; gap:6px; } .legend span[hidden] { display:none; }
@@ -48,8 +50,9 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
 <div class="row" id="cases"></div>
 <div class="wrap">
   <div class="panel"><h2 id="maptitle"></h2><div class="row leads" id="leads" style="margin:2px 0 8px"></div>
-    <div id="mapbox"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map: click a gauge or a point"></svg></div>
-    <div class="bar" id="bar"></div><p class="muted" style="margin-top:22px">Water depth on land (m), largest of each 400 m block. Dots: marsh gauges, coloured by the most likely depth at the gauge. No map inside the leveed areas.</p></div>
+    <div id="mapbox"><div id="mapinner"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map: click a gauge or a point"></svg></div>
+      <div class="zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button><button id="zall" aria-label="Whole map" title="Whole map" style="font-size:13px">all</button></div></div>
+    <div class="bar" id="bar"></div><p class="muted" style="margin-top:22px">Water depth on land (m), largest of each 400 m block. Dots: marsh gauges, coloured by the most likely depth at the gauge. No map inside the leveed areas. Scroll or use + and &minus; to zoom, drag to move; the map stays in 400 m blocks.</p></div>
   <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
     <div class="legend">
       <span><i class="k" style="background:none;border-top:2.5px solid var(--blue);height:0"></i><span id="lg-line">most likely level</span></span>
@@ -93,7 +96,7 @@ function blockDepth(b, i) {
 }
 function drawCases() {
   const c = document.getElementById("cases"); c.innerHTML = "";
-  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || k; b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); pickDefault(); }; c.appendChild(b); }
+  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || k; b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); drawMap(); pickDefault(); }; c.appendChild(b); }
   const l = document.getElementById("leads"); l.innerHTML = "<span class='muted'>Map for:</span>";
   D.cases[CASE].leads_h.forEach(h => { const b = document.createElement("button"); b.textContent = h === 0 ? "now" : "+" + h + " h"; b.setAttribute("aria-pressed", h === LEAD); b.onclick = () => { LEAD = h; drawCases(); drawMap(); }; l.appendChild(b); });
 }
@@ -107,16 +110,29 @@ function drawMap() {
   }
   ctx.putImageData(im, 0, 0);
   document.getElementById("maptitle").textContent = "Most likely depth " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " (valid " + hh(c.issue_utc, LEAD) + ")";
-  const s = document.getElementById("over"); s.innerHTML = ""; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("preserveAspectRatio", "none");
-  D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][li] == null) return; const i = cls(Math.max(c.level[n][li] - g.surface, 0)), on = SEL && SEL.type === "gauge" && SEL.n === n;
-    el("circle", {cx: X(g.lon), cy: Y(g.lat), r: on ? 7.5 : 4.4, fill: i < 0 ? "#ffffff" : DEPTH[i], stroke: on ? "#c0392b" : "#1a1a1a", "stroke-width": on ? 2.6 : 0.9}, s); });
-  if (SEL && SEL.type === "block") { const r = Math.floor(SEL.b / G.cols), q = SEL.b % G.cols, x = X(G.lon0 + q * G.dlon), y = Y(G.lat0 + r * G.dlat); el("rect", {x: x - 6, y: y - 6, width: 12, height: 12, fill: "none", stroke: "#c0392b", "stroke-width": 2.6}, s); el("rect", {x: x - 8, y: y - 8, width: 16, height: 16, fill: "none", stroke: "#ffffff", "stroke-width": 1}, s); }
+  drawOverlay();
 }
+function drawOverlay() {                                                   // gauges and the mark of the point chosen; sizes stay the same on the screen at any zoom
+  const c = D.cases[CASE], li = c.leads_h.indexOf(LEAD), s = document.getElementById("over"), u = 1 / Z; s.innerHTML = ""; s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("preserveAspectRatio", "none");
+  D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][li] == null) return; const i = cls(Math.max(c.level[n][li] - g.surface, 0)), on = SEL && SEL.type === "gauge" && SEL.n === n;
+    el("circle", {cx: X(g.lon), cy: Y(g.lat), r: (on ? 7.5 : 4.4) * u, fill: i < 0 ? "#ffffff" : DEPTH[i], stroke: on ? "#c0392b" : "#1a1a1a", "stroke-width": (on ? 2.6 : 0.9) * u}, s); });
+  if (SEL && SEL.type === "block") { const r = Math.floor(SEL.b / G.cols), q = SEL.b % G.cols, x = X(G.lon0 + q * G.dlon), y = Y(G.lat0 + r * G.dlat), a = Math.max(6 * u, 0.5 * W / NCOL), bh = Math.max(6 * u, 0.5 * H / NROW);
+    el("rect", {x: x - a - 2 * u, y: y - bh - 2 * u, width: 2 * a + 4 * u, height: 2 * bh + 4 * u, fill: "none", stroke: "#ffffff", "stroke-width": 1 * u}, s); el("rect", {x: x - a, y: y - bh, width: 2 * a, height: 2 * bh, fill: "none", stroke: "#c0392b", "stroke-width": 2.6 * u}, s); }
+}
+let Z = 1, TX = 0, TY = 0, drag = null, moved = false; const box = document.getElementById("mapbox"), inner = document.getElementById("mapinner");
+function applyView() { const w = box.clientWidth, h = box.clientHeight; TX = Math.min(0, Math.max(w * (1 - Z), TX)); TY = Math.min(0, Math.max(h * (1 - Z), TY)); inner.style.transform = `translate(${TX}px,${TY}px) scale(${Z})`; document.getElementById("map").style.imageRendering = Z > 1.5 ? "pixelated" : "auto"; drawOverlay(); }
+function zoomAt(px, py, f) { const z = Math.min(12, Math.max(1, Z * f)); TX = px - (px - TX) * z / Z; TY = py - (py - TY) * z / Z; Z = z; applyView(); }
+box.addEventListener("wheel", e => { e.preventDefault(); const r = box.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.3 : 1 / 1.3); }, {passive: false});
+box.addEventListener("pointerdown", e => { moved = false; if (!e.target.closest(".zoom")) drag = {x: e.clientX, y: e.clientY, tx: TX, ty: TY}; });
+window.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (!moved && Math.hypot(dx, dy) < 4) return; moved = true; box.style.cursor = "grabbing"; TX = drag.tx + dx; TY = drag.ty + dy; applyView(); });
+window.addEventListener("pointerup", () => { drag = null; box.style.cursor = "crosshair"; }); window.addEventListener("resize", applyView);
+document.getElementById("zin").onclick = () => zoomAt(box.clientWidth / 2, box.clientHeight / 2, 1.6); document.getElementById("zout").onclick = () => zoomAt(box.clientWidth / 2, box.clientHeight / 2, 1 / 1.6); document.getElementById("zall").onclick = () => { Z = 1; TX = 0; TY = 0; applyView(); };
 function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar").innerHTML = h; }
-function select(s) { SEL = s; drawMap(); drawChart(); }
+function select(s) { SEL = s; drawOverlay(); drawChart(); }
 function pickDefault() { const c = D.cases[CASE]; let best = 0, bv = -9; D.gauges.forEach((g, n) => { const o = c.observed[n][c.observed[n].length - 1]; if (g.surface != null && o != null && c.level[n][0] != null && o - g.surface > bv) { bv = o - g.surface; best = n; } }); select({type: "gauge", n: best}); }
-document.getElementById("over").addEventListener("click", e => {
-  const r = e.currentTarget.getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, c = D.cases[CASE]; let best = -1, bd = 8;
+box.addEventListener("click", e => {
+  if (e.target.closest(".zoom")) return; if (moved) { moved = false; return; }
+  const r = document.getElementById("over").getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, c = D.cases[CASE]; let best = -1, bd = 8;
   D.gauges.forEach((g, n) => { if (g.surface == null || c.level[n][0] == null) return; const d = Math.hypot((X(g.lon) / W - fx) * r.width, (Y(g.lat) / H - fy) * r.height); if (d < bd) { bd = d; best = n; } });
   if (best >= 0) return select({type: "gauge", n: best});
   const q = C0 + Math.min(NCOL - 1, Math.floor(fx * NCOL)), row = R1 - Math.min(NROW - 1, Math.floor(fy * NROW)); select({type: "block", b: row * G.cols + q});
@@ -167,7 +183,7 @@ function setLegend(mode, withObs, groundLabel) {
   document.querySelectorAll(".legend .lv").forEach(e => { e.hidden = mode !== "level"; }); document.querySelector(".legend .ob").hidden = !withObs;
   document.getElementById("lg-line").textContent = mode === "level" ? "most likely level" : "most likely depth (mapping model)"; document.getElementById("lg-ground").textContent = groundLabel || "ground";
 }
-setCase(CASE); drawCases(); drawBar(); pickDefault();
+setCase(CASE); drawCases(); drawBar(); drawMap(); pickDefault();
 </script></body></html>
 """
 
