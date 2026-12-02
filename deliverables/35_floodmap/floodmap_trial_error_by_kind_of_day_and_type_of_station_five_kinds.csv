@@ -1,0 +1,41 @@
+kind_of_day,forecast_times,type_of_station,gauges,values,rmse_m,mean_error_m,median_rmse_of_a_gauge_m,largest_error_m,largest_at,gauges_not_control_points,rmse_not_control_points_m
+ordinary (median of the days),4,marsh,323,1137,0.071,0.003,0.054,0.45,CRMS0552-H02 20250922T17,,
+ordinary (median of the days),4,tide gauge,5,20,0.116,0.024,0.061,-0.33,Carrollton 20250607T05,2,0.173
+ordinary (median of the days),4,estuary / tidal channel,10,38,0.114,0.026,0.063,0.46,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA 20250922T17",8,0.125
+ordinary (median of the days),4,lake,6,21,0.166,0.058,0.112,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250607T05",4,0.196
+ordinary (median of the days),4,river / canal,9,36,0.456,-0.108,0.061,-2.26,"Chicot Pass near Myette Point near Charenton, LA 20250607T05",5,0.609
+ordinary (median of the days),4,"river / canal without Chicot Pass near Myette Point near Charenton, LA",8,32,0.124,0.014,0.055,0.46,"Bayou Teche W of Calumet Flood Gate at Calumet, LA 20240128T09",4,0.159
+ordinary (median of the days),4,"gauges in the water, all types",30,115,0.277,-0.01,0.07,-2.26,"Chicot Pass near Myette Point near Charenton, LA 20250607T05",19,0.347
+ordinary (median of the days),4,"gauges in the water, all types, without the same",29,111,0.129,0.028,0.066,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250607T05",18,0.156
+picked by date across the seasons,6,marsh,322,1690,0.095,-0.019,0.073,-0.46,CRMS0217-H01 20250124T12,,
+picked by date across the seasons,6,tide gauge,5,30,0.16,0.016,0.106,-0.47,Carrollton 20240620T12,2,0.236
+picked by date across the seasons,6,estuary / tidal channel,10,54,0.137,0.014,0.108,-0.54,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20251128T12",8,0.15
+picked by date across the seasons,6,lake,6,35,0.199,0.091,0.135,0.47,"Caillou Lake (Sister Lake) SW of Dulac, LA 20250715T12",4,0.236
+picked by date across the seasons,6,river / canal,9,51,0.394,-0.085,0.077,-1.93,"Chicot Pass near Myette Point near Charenton, LA 20240620T12",5,0.527
+picked by date across the seasons,6,"river / canal without Chicot Pass near Myette Point near Charenton, LA",8,46,0.094,0.021,0.075,0.32,"Company Canal at Salt Barrier near Lockport, LA 20250124T12",4,0.112
+picked by date across the seasons,6,"gauges in the water, all types",30,170,0.255,0.0,0.101,-1.93,"Chicot Pass near Myette Point near Charenton, LA 20240620T12",19,0.319
+picked by date across the seasons,6,"gauges in the water, all types, without the same",29,165,0.147,0.033,0.097,-0.54,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20251128T12",18,0.179
+high water (85th percentile of the days),4,marsh,322,1198,0.085,-0.018,0.067,-0.46,CRMS4107-H01 20241005T03,,
+high water (85th percentile of the days),4,tide gauge,5,20,0.176,-0.059,0.084,-0.55,Carrollton 20240517T11,2,0.265
+high water (85th percentile of the days),4,estuary / tidal channel,10,37,0.112,-0.019,0.099,-0.25,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20251025T03",8,0.125
+high water (85th percentile of the days),4,lake,6,22,0.165,0.023,0.068,0.55,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240517T11",4,0.192
+high water (85th percentile of the days),4,river / canal,9,34,0.525,-0.152,0.087,-2.14,"Chicot Pass near Myette Point near Charenton, LA 20250613T11",5,0.699
+high water (85th percentile of the days),4,"river / canal without Chicot Pass near Myette Point near Charenton, LA",8,31,0.109,-0.018,0.086,0.3,"Bayou Teche W of Calumet Flood Gate at Calumet, LA 20240517T11",4,0.125
+high water (85th percentile of the days),4,"gauges in the water, all types",30,113,0.313,-0.058,0.086,-2.14,"Chicot Pass near Myette Point near Charenton, LA 20250613T11",19,0.391
+high water (85th percentile of the days),4,"gauges in the water, all types, without the same",29,110,0.136,-0.018,0.085,-0.55,Carrollton 20240517T11,18,0.163
+highest water,5,marsh,322,1505,0.119,-0.037,0.096,-0.59,CRMS0463-H01 20240410T12,,
+highest water,5,tide gauge,5,25,0.118,-0.05,0.115,-0.27,New Canal Station 20240410T12,2,0.112
+highest water,5,estuary / tidal channel,10,44,0.122,-0.037,0.093,0.49,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA 20251006T03",8,0.134
+highest water,5,lake,6,29,0.149,-0.096,0.12,-0.39,"L. Cataouatche at Whiskey Canal S of Waggaman, LA 20250405T21",4,0.159
+highest water,5,river / canal,9,43,0.309,-0.112,0.083,-1.28,"Chicot Pass near Myette Point near Charenton, LA 20250405T21",5,0.399
+highest water,5,"river / canal without Chicot Pass near Myette Point near Charenton, LA",8,39,0.101,-0.03,0.081,-0.42,Mouth of Atchafalaya River at Atchafalaya Bay 20240410T12,4,0.078
+highest water,5,"gauges in the water, all types",30,141,0.202,-0.074,0.104,-1.28,"Chicot Pass near Myette Point near Charenton, LA 20250405T21",19,0.241
+highest water,5,"gauges in the water, all types, without the same",29,137,0.122,-0.05,0.104,0.49,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA 20251006T03",18,0.127
+Francine,3,marsh,290,866,0.23,-0.018,0.135,-1.5,CRMS0311-H01 20240911T18,,
+Francine,3,tide gauge,5,15,0.219,0.071,0.203,0.45,Shell Beach 20240912T00,2,0.223
+Francine,3,estuary / tidal channel,9,25,0.187,0.085,0.173,0.47,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20240912T00",7,0.209
+Francine,3,lake,6,17,0.375,-0.062,0.283,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",4,0.43
+Francine,3,river / canal,8,24,0.211,-0.016,0.204,-0.52,Mouth of Atchafalaya River at Atchafalaya Bay 20240911T18,4,0.204
+Francine,3,"river / canal without Chicot Pass near Myette Point near Charenton, LA",7,21,0.212,-0.003,0.198,-0.52,Mouth of Atchafalaya River at Atchafalaya Bay 20240911T18,3,0.202
+Francine,3,"gauges in the water, all types",28,81,0.25,0.021,0.206,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",17,0.276
+Francine,3,"gauges in the water, all types, without the same",27,78,0.251,0.026,0.203,-1.21,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",16,0.28
