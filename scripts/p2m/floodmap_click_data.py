@@ -152,8 +152,9 @@ def main() -> None:
                 np.savez_compressed(a.save_tie, block=wb.astype(np.int64), added_m=F_all.astype(np.float32), rows=HB, cols=WB, gauge_id=np.array([g["id"] for g in tie]), gauge_block=wb[tb], gauge_is_marsh=crms, gauge_difference_m=off_all, gauge_spread_m=sp_all, gauge_used=st_all, forecast_times=np.array(all_t), steady_m=a.steady, min_cells=a.min_cells)
                 print(f"tie saved: {a.save_tie}; {len(wb):,} water blocks, added {np.nanmin(F_all):+.2f} to {np.nanmax(F_all):+.2f} m, median {np.nanmedian(F_all):+.2f} m; gauges used {int(st_all[~crms].sum())} and marsh gauges {int(st_all[crms].sum())}", file=sys.stderr, flush=True)
             TIE = {"ids": [g["id"] for g in tie], "tb": tb, "crms": crms, "VO": VO, "diff": DIFF, "iss": pd.DatetimeIndex(ISS), "carried": carried}; print(f"tie: {int((~crms).sum())} gauges and {int(crms.sum())} marsh gauges in a water block, {len(all_t)} forecast times", file=sys.stderr, flush=True)
-        out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4")}; out["water_gauges"] = [{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")} for g in wg]
-    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"]
+        oc = np.bincount(wblk_of, weights=grid(Path(a.ida))[1][mj[wsel], mi[wsel]].astype(np.float64), minlength=len(wb)) >= 0.5 * np.bincount(wblk_of, minlength=len(wb))      # the block is water of the ocean model (half of its water cells or more), else of the land model
+        out["water_blocks"] = {"n": int(len(wb)), "block": b64(wb, "<u4"), "ocean_model": b64(np.packbits(oc), "u1")}; lines0 = f"water blocks: {int((~oc).sum()):,} of the land model, {int(oc.sum()):,} of the ocean model"; out["water_gauges"] = [{k: g[k] for k in ("id", "name", "lat", "lon", "block", "control")} for g in wg]
+    rnd = lambda x: [None if not np.isfinite(v) else round(float(v), 3) for v in x]; m2 = np.flatnonzero(any2); lines = [f"{len(mblk):,} blocks of the marsh half, {len(m2):,} of the mapping model, {int(any3.sum()):,} leveed"] + ([lines0] if W is not None else [])
     for t in a.times:
         d = Path(a.replays) / t; ms = pd.read_csv(d / "marsh_sites.csv"); issue = pd.Timestamp(ms[ms.lead_h == 0].valid_utc.iloc[0]); leads = sorted(int(x) for x in ms.lead_h.unique()); L = np.full((len(leads), NG), np.nan)
         for i, ld in enumerate(leads):
@@ -182,7 +183,7 @@ def main() -> None:
                 q = slice(s0, s0 + a.chunk); p = np.asarray(predict(model, X[:, model["used"]], W["sel"][q]), np.float64); okc = p > wetm
                 for i in range(len(leads)):
                     sm[i] += np.bincount(W["blk"][q], weights=np.where(okc[i], p[i] - W["bed"][q], 0.0), minlength=W["n"]); nn[i] += np.bincount(W["blk"][q], weights=okc[i].astype(np.float64), minlength=W["n"])
-            has = (nn >= a.min_cells).all(0); lvw = np.where(has[None, :], sm / np.maximum(nn, 1), np.nan)
+            has = (nn >= a.min_cells).all(0); lvw = np.where(has[None, :], sm / np.maximum(nn, 1), np.nan); ENV = None
             if TIE is not None:
                 tb, crms = TIE["tb"], TIE["crms"]; far = np.abs((TIE["iss"] - issue) / pd.Timedelta(days=1)) > 3; dd = TIE["diff"][np.asarray(far)].reshape(-1, len(tb))
                 with np.errstate(all="ignore"):
@@ -211,8 +212,24 @@ def main() -> None:
                                 pr = np.sqrt(np.nanmean(e ** 2, 0)); pb = np.nanmean(e, 0); e = e[:, np.isfinite(o_[gm])] if name.startswith("with") else e
                             lines.append(f"{t}: tie, {grp} ({int(f_.any(0).sum())}), {name}: bias {np.nanmean(e):+.2f} m, RMSE {np.sqrt(np.nanmean(e ** 2)):.2f} m, median RMSE of a gauge {np.nanmedian(pr):.2f} m, gauges within 0.1 m on average {int((np.abs(pb) <= 0.1).sum())}, beyond 0.3 m {int((np.abs(pb) > 0.3).sum())}")
                 lines.append(f"{t}: tie, added to the water blocks: {np.nanmin(F):+.2f} to {np.nanmax(F):+.2f} m, median {np.nanmedian(F):+.2f} m; gauges with a difference {int(np.isfinite(off[use]).sum())}"); lvw = lvw + F[None, :]
+                # the range and the envelope of the water, from the other replayed times (as for the marsh half: observed minus level)
+                lo_off = var["difference from the other gauges and the marsh gauges"] if crms.any() else var["difference from the other gauges"]; dfar = TIE["diff"][np.asarray(far)]; nl = len(leads); Rl = dfar - lo_off[None, None, :]; own = dfar - off[None, None, :]
+                with np.errstate(all="ignore"):
+                    rq = np.array([[np.nanquantile(Rl[:, i], 0.1), np.nanquantile(Rl[:, i], 0.9)] for i in range(nl)]); eh = np.fmax.accumulate(np.nanmax(own, 0), 0); es = np.fmin.accumulate(np.nanmin(own, 0), 0)
+                rlo = np.minimum.accumulate(np.minimum(rq[:, 0], 0)); rhi = np.maximum.accumulate(np.maximum(rq[:, 1], 0))       # range of all gauges, by lead: a place between gauges (the difference of the gauge from the other gauges); not on the wrong side of zero, widening with the lead
+                eh = np.where(np.isfinite(off)[None, :], np.fmax(eh, 0), np.nan); es = np.where(np.isfinite(off)[None, :], np.fmin(es, 0), np.nan)   # envelope of a gauge, by lead: the largest excess and shortfall it has had with its own difference, up to this lead
+                ENV = np.stack([np.fmin(TIE["carried"](es[i], use), rlo[i]) if k_ == 0 else np.fmax(TIE["carried"](eh[i], use), rhi[i]) for i in (0, nl - 1) for k_ in (0, 1)], 1); RNG = (rlo, rhi)   # of a block: that of the gauges around (weights of the tie), at least the range; kept at the forecast time and at the last lead
+                eo = ob - (raw + off[None, :]); e2 = ob - (raw + lo_off[None, :]); f1 = np.isfinite(e2); f3 = np.isfinite(eo) & np.isfinite(eh)
+                lines.append(f"{t}: water, range of all gauges by lead (0.1/0.9 quantile of observed minus level, the difference of a gauge taken from the other gauges; {int(np.isfinite(Rl).sum()):,} values of the other times): " + ", ".join(f"{rlo[i]:+.2f}/{rhi[i]:+.2f}" for i in range(nl)) + f" m; at this time {100 * ((e2 >= rlo[:, None]) & (e2 <= rhi[:, None]))[f1].mean():.0f}% of {int(f1.sum())} values inside")
+                lines.append(f"{t}: water, envelope of a gauge 6 h ahead (largest shortfall/excess with its own difference at the other times): median gauge {np.nanmedian(es[-1]):+.2f}/{np.nanmedian(eh[-1]):+.2f} m, widest {np.nanmin(es[-1]):+.2f}/{np.nanmax(eh[-1]):+.2f} m; at this time {100 * ((eo >= np.fmin(es, rlo[:, None])) & (eo <= np.fmax(eh, rhi[:, None])))[f3].mean():.0f}% of {int(f3.sum())} values at the gauges inside; of a block 6 h ahead: median {np.nanmedian(ENV[:, 2]):+.2f}/{np.nanmedian(ENV[:, 3]):+.2f} m, widest {np.nanmin(ENV[:, 2]):+.2f}/{np.nanmax(ENV[:, 3]):+.2f} m")
+                for nm_ in ("8761955", "07374000", "07374525"):
+                    if nm_ in TIE["ids"]:
+                        g_ = TIE["ids"].index(nm_); lines.append(f"{t}:   gauge {nm_}: difference {off[g_]:+.2f} m, from the other gauges {lo_off[g_]:+.2f} m; envelope 6 h ahead {es[-1, g_]:+.2f}/{eh[-1, g_]:+.2f} m; observed minus level at this time {np.nanmin(eo[:, g_]):+.2f} to {np.nanmax(eo[:, g_]):+.2f} m")
             base = np.where(has, np.clip(np.rint(np.nan_to_num(lvw[0]) * 100), -32000, 32000), -32768); dl = np.where(has[None, :], np.clip(np.rint((lvw[1:] - np.rint(lvw[0] * 100) / 100) / 0.02), -127, 127), 0)
-            water = {"tied": TIE is not None, "base_cm": b64(base, "<i2"), "delta_2cm": b64(dl.T, "i1"), "observed": []}; back = np.where(has[None, :], np.concatenate([base[None, :] / 100, base[None, :] / 100 + dl * 0.02]), np.nan); er = []
+            water = {"tied": TIE is not None, "base_cm": b64(base, "<i2"), "delta_2cm": b64(dl.T, "i1"), "observed": []}
+            if ENV is not None:
+                water.update({"range_lo": rnd(RNG[0]), "range_hi": rnd(RNG[1]), "range_n": int(np.asarray(far).sum()), "envelope_2cm": b64(np.clip(np.rint(np.nan_to_num(ENV) / 0.02), -127, 127), "i1")})
+            back = np.where(has[None, :], np.concatenate([base[None, :] / 100, base[None, :] / 100 + dl * 0.02]), np.nan); er = []
             for g_ in W["gauges"]:
                 og = np.where(ti >= 0, np.asarray(vals[g_["row"]][np.clip(ti, 0, None)], np.float64), np.nan) + g_["add"]; water["observed"].append(rnd(og)); pg = back[:, np.searchsorted(wb, g_["block"])]
                 er += [{"id": g_["id"], "name": g_["name"], "control": g_["control"], "lead": ld, "page": pg[i], "observed": og[hours.index(ld)]} for i, ld in enumerate(leads)]
