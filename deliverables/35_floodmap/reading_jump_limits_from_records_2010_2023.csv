@@ -1,0 +1,154 @@
+source,station_id,name,hours_2010_2023,largest_rise_1h_2010_2023_m,largest_fall_1h_2010_2023_m
+NOAA_COOPS,8741533,Pascagoula NOAA Lab,122709,0.497,0.643
+NOAA_COOPS,8747437,Bay Waveland Yacht Club,121533,0.952,0.542
+NOAA_COOPS,8760721,Pilottown,108167,0.185,0.197
+NOAA_COOPS,8760922,"Pilots Station East, S.W. Pass",122518,0.335,0.259
+NOAA_COOPS,8761305,Shell Beach,122197,0.726,0.485
+NOAA_COOPS,8761724,Grand Isle,122285,0.658,0.627
+NOAA_COOPS,8761927,New Canal Station,122511,0.46,0.608
+NOAA_COOPS,8762482,"West Bank 1, Bayou Gauche",122599,0.232,0.119
+NOAA_COOPS,8764044,"Berwick, Atchafalaya River",122540,0.333,0.155
+NOAA_COOPS,8764227,"LAWMA, Amerada Pass",122311,0.818,0.606
+NOAA_COOPS,8766072,Freshwater Canal Locks,108092,1.298,1.168
+NOAA_COOPS,8767816,Lake Charles,122662,0.832,0.236
+NOAA_COOPS,8767961,Bulk Terminal,122589,0.547,0.226
+NOAA_COOPS,8768094,Calcasieu Pass,122705,0.623,0.963
+NOAA_COOPS,8770475,Port Arthur,81094,0.484,0.341
+NOAA_COOPS,8770520,Rainbow Bridge,83425,0.439,0.504
+NOAA_COOPS,8770822,"Texas Point, Sabine Pass",104932,0.684,0.821
+USGS,02475000,"LEAF RIVER NR MCLAIN, MS",113287,0.472,0.104
+USGS,02479000,"PASCAGOULA RIVER AT MERRILL, MS",121064,0.342,0.12
+USGS,02479130,"BLACK CREEK NR BROOKLYN, MS",121726,1.382,0.162
+USGS,02479155,"CYPRESS CREEK NR JANICE, MS",120316,1.729,0.367
+USGS,02479300,"RED CREEK AT VESTRY, MS",121105,0.531,0.067
+USGS,02479310,"PASCAGOULA RIVER AT GRAHAM FERRY, MS",119559,0.325,0.445
+USGS,0248018020,"ESCATAWPA RIVER AT I-10 NR ORANGE GROVE, MS",102406,0.187,0.176
+USGS,02480590,"TCHOUTACABOUFFA RIVER NR D'IBERVILLE, MS",79338,0.406,0.279
+USGS,02481000,"BILOXI RIVER AT WORTHAM, MS",118374,1.924,0.282
+USGS,02481130,"BILOXI RIVER NR LYMAN, MS",60784,1.085,0.163
+USGS,02481299,"OLD FORT BAYOU AT OCEAN SPRINGS, MS",79487,1.036,0.636
+USGS,02481510,"WOLF RIVER NR LANDON, MS",121136,1.804,0.373
+USGS,02481521,"WOLF RIVER AT BELLE FERRY ROAD NEAR LONG BEACH, MS",61078,0.399,0.233
+USGS,02481660,"JOURDAN RIVER NR BAY ST LOUIS, MS",109730,0.367,0.312
+USGS,02489500,"Pearl River near Bogalusa, LA",121566,0.28,0.075
+USGS,02490193,"Pearl River at Pools Bluff near Bogalusa, LA",113449,0.139,0.091
+USGS,02490200,Pearl River Navigation Canal Lock and Dam No. 3,120029,3.686,3.627
+USGS,02491500,"Bogue Chitto River at Franklinton, LA",122437,0.454,0.184
+USGS,02492000,"Bogue Chitto River near Bush, LA",122033,0.276,0.061
+USGS,02492100,Pearl River Navigation Canal Lock and Dam No. 2,121808,3.655,3.552
+USGS,02492343,"EAST HOBOLOCHITTO CREEK NR CAESAR, MS",118758,1.192,0.181
+USGS,02492360,"WEST HOBOLOCHITTO CREEK NR MCNEILL, MS",121478,0.813,0.207
+USGS,02492511,"East Pearl River at I-59 near Nicholson, MS",77949,0.293,0.076
+USGS,02492600,"Pearl River at Pearl River, LA",120434,0.104,0.062
+USGS,02492700,"Pearl River at I-10 near Slidell, LA",62984,0.094,0.189
+USGS,07374000,"Mississippi River at Baton Rouge, LA",121595,0.31,0.191
+USGS,073745235,"Bayou Dupre Sector Gate near Violet, LA",59740,0.392,0.325
+USGS,073745245,"Caernarvon Canal Sector Gate at Caernarvon, La",61134,0.142,0.314
+USGS,07374525,"Mississippi River at Belle Chasse, LA",121683,0.401,0.268
+USGS,07374581,"Bayou Liberty near Slidell,LA",119793,0.482,0.525
+USGS,07375050,"Tchefuncte River near Covington, LA",116641,0.965,0.139
+USGS,07375105,Bogue Falaya River near Camp Covington,103115,0.959,0.298
+USGS,07375170,"Bogue Falaya at Covington, LA",67862,0.919,0.22
+USGS,07375175,"Bogue Falaya River at Boston St. at Covington, LA",121666,0.567,0.239
+USGS,07375222,"Abita River north of Abita Springs, LA",67619,1.462,0.18
+USGS,07375230,"Tchefuncte River at Madisonville, LA",68931,0.44,0.379
+USGS,07375280,"TANGIPAHOA RIVER AT OSYKA, MS",119759,0.597,0.203
+USGS,07375300,"Tangipahoa River near Kentwood, LA",119278,0.496,0.138
+USGS,07375500,"Tangipahoa River at Robert, LA",122304,0.39,0.085
+USGS,07375650,"Tangipahoa River near Ponchatoula, LA",94169,0.283,0.045
+USGS,07375800,"Tickfaw River at Liverpool, LA",120720,1.089,0.155
+USGS,07375960,"Tickfaw River at Montpelier, LA",121235,0.97,0.164
+USGS,07376000,"Tickfaw River at Holden, LA",121506,0.776,0.149
+USGS,07376500,"Natalbany River at Baptist, LA",122573,1.276,0.354
+USGS,07377000,"Amite River near Darlington, LA",121728,0.888,0.183
+USGS,07377300,"Amite River at Magnolia, LA",119985,0.466,0.143
+USGS,07377600,"Comite R. at Pt. Hudson-Pride Rd near Milldale, LA",118618,0.888,0.401
+USGS,07377760,"Comite River at Comite Dr near Baton Rouge, LA",113276,1.267,0.421
+USGS,07378050,"Comite R. at Greenwell Spg Rd near Baton Rouge, LA",122071,2.653,0.311
+USGS,07378083,"Beaver Bayou at Hooper Road near Baton Rouge, LA",112213,1.688,0.375
+USGS,07378500,"Amite River near Denham Springs, LA",122420,0.912,0.136
+USGS,07378745,"Alligator Bayou near Kleinpeter, LA",101372,0.34,0.31
+USGS,07378746,"Bayou Manchac at Alligator B. near Kleinpeter, LA",119881,0.808,0.19
+USGS,07378748,"Bluff Swamp near Kleinpeter, LA",104240,0.44,0.584
+USGS,07379000,"Ward Creek at Government St at Baton Rouge, LA",60427,2.509,1.332
+USGS,07379050,"Ward Creek at Essen Lane near Baton Rouge, LA",66569,2.449,0.547
+USGS,07379100,"North Branch Ward Creek at Baton Rouge, LA",113518,2.789,1.032
+USGS,07380120,"Amite River at Port Vincent, LA",122064,0.376,0.38
+USGS,07380126,"Henderson Bayou near Port Vincent, LA",117163,0.893,0.168
+USGS,07380127,"Henderson Bayou Pump Station near Port Vincent, LA",76611,0.321,0.353
+USGS,07380200,"Amite River near French Settlement, LA",121181,0.169,0.131
+USGS,07380215,"Amite River at Hwy 22 near Maurepas, LA",115471,0.232,0.251
+USGS,073802220,"Panama Canal at Hwy 44 near Gonzales, LA",120155,0.872,0.067
+USGS,073802225,"Bayou Conway near Sorrento, LA",121883,1.156,1.536
+USGS,0738022295,"Grand Goudine at Babin Rd Near Duplessis, LA",111546,1.372,0.133
+USGS,0738022395,"Black Bayou at Hwy 621 near Prairieville, LA",97336,1.751,0.174
+USGS,073802245,"Black Bayou E of Gonzales, LA",117494,0.605,0.152
+USGS,073802273,"Bayou Francois at Hwy 61 Near Gonzales, LA",121360,0.725,0.259
+USGS,073802282,"New River Canal near Sorrento, LA",121254,0.547,0.547
+USGS,073802284,"New River Canal east of Sorrento, LA",58806,0.434,0.534
+USGS,073802332,Inner Harbor Navigation Canal nr Seabrook bridge,59689,0.306,0.295
+USGS,073802339,"GIWW East Storm Surge Barrier at New Orleans, LA",58778,0.215,0.263
+USGS,07380249,"Caminada Pass NW of Grand Isle, LA",50112,0.413,0.569
+USGS,07380260,"Empire Waterway south of Empire, LA",53647,0.505,0.302
+USGS,07380401,"Bayou Lafourche SW of Donaldsonville, LA",121125,0.278,0.132
+USGS,07380500,"Bayou Lafourche at Napoleonville, LA",82020,0.257,0.085
+USGS,07381000,"Bayou Lafourche at Thibodaux, LA",118590,0.34,0.085
+USGS,07381150,"Bayou Lafourche at Lockport, LA",113306,0.3,0.126
+USGS,07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",117868,0.651,0.604
+USGS,07381350,"Company Canal at Hwy 1 at Lockport, LA",117807,0.309,0.125
+USGS,07381355,"Company Canal at Salt Barrier near Lockport, LA",118218,0.271,0.073
+USGS,07381454,"Belle River at Hwy 70 near Pierre Part, LA",113789,0.06,0.068
+USGS,07381482,Old River Outflow Channel below Hydropower Channel,118238,0.522,0.61
+USGS,07381515,"Atchafalaya River at Butte La Rose, LA",112109,0.232,0.183
+USGS,073815450,"Chicot Pass near Myette Point near Charenton, LA",89583,0.169,0.177
+USGS,07381567,"Buffalo Cove at Round Island near Charenton, LA",47650,0.115,0.074
+USGS,07381590,"Wax Lake Outlet at Calumet, LA",121179,0.303,0.165
+USGS,073815945,"Bayou Teche E of Calumet Flood Gate at Calumet, LA",119028,0.219,0.353
+USGS,073815963,"Murphy Lake near Bayou Sorrel, LA",105671,0.106,0.141
+USGS,07381600,"Lower Atchafalaya River at Morgan City, LA",119846,0.282,0.131
+USGS,073816525,Mouth of Atchafalaya River at Atchafalaya Bay,69376,0.709,0.404
+USGS,07381670,"GIWW at Bayou Sale Ridge near Franklin, LA",114645,0.262,0.173
+USGS,07382000,"Bayou Cocodrie near Clearwater, LA",121370,0.433,0.148
+USGS,07382500,"Bayou Courtableau at Washington, LA",118266,0.341,0.227
+USGS,07383500,"Bayou Des Glaises Diversion Ch. at Moreauville, LA",122191,1.576,0.098
+USGS,07384400,"State Canal near Krotz Springs, LA",118529,0.162,0.049
+USGS,07385700,"Bayou Teche at Keystone L&D nr St. Martinville, LA",121450,0.258,0.056
+USGS,07385702,Bayou Teche below Keystone L&D nr St. Martinville,119247,0.809,0.193
+USGS,07385765,"Bayou Teche at Adeline Bridge near Jeanerette, LA",117488,0.331,0.21
+USGS,07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",115656,0.418,0.331
+USGS,07386600,"Vermilion River (B. Vermilion) near Carencro, LA",117510,1.388,0.169
+USGS,07386850,"Vermilion River near Lafayette, LA",111110,1.064,0.213
+USGS,07386880,"Vermilion River at Surrey St. at Lafayette, LA",121062,0.888,0.181
+USGS,07386940,"Vermilion River at Hwy 733 near Lafayette, LA",117654,1.067,0.143
+USGS,07387040,"Vermilion Bay near Cypremort Point, LA",119160,0.447,0.34
+USGS,07387050,"Vermilion Bay(B. Fearman) nr Intracoastal City, LA",117350,0.326,0.396
+USGS,08010000,"Bayou Des Cannes near Eunice, LA",118602,2.475,0.206
+USGS,08012000,"Bayou Nezpique near Basile, LA",118162,1.815,0.081
+USGS,08012150,"Mermentau River At Mermentau, LA",116394,0.252,0.071
+USGS,08013000,"Calcasieu River nr Glenmora, LA",122699,0.483,0.046
+USGS,08013500,"Calcasieu River near Oberlin, LA",120735,0.646,0.072
+USGS,08014500,"Ouiska Chitto Creek Near Oberlin, LA",120702,0.488,0.32
+USGS,08014800,"Bundick Creek near DeRidder, LA",122681,1.148,0.194
+USGS,08014881,"Bundick Lake at Spillway near DeRidder, LA",110399,0.193,0.128
+USGS,08017044,"Calcasieu River at I-10 at Lake Charles, LA",117299,0.28,0.192
+USGS,08017095,"North Calcasieu Lake near Hackberry, LA",113384,1.375,0.792
+USGS,08017118,"Calcasieu River at Cameron, LA",107988,0.46,0.408
+USGS,08026000,"Sabine Rv nr Burkeville, TX",121896,0.893,0.258
+USGS,08028000,"Bayou Anacoco near Rosepine, LA",121480,1.519,0.182
+USGS,08028500,"Sabine Rv nr Bon Wier, TX",122622,0.413,0.102
+USGS,08029500,"Big Cow Ck nr Newton, TX",122507,0.85,0.198
+USGS,08030500,"Sabine Rv nr Ruliff, TX",121916,0.373,0.052
+USGS,08030540,"Sabine Rv (at Navy Pier) at Orange, TX",122146,0.431,0.225
+USGS,08031000,"Cow Bayou nr Mauriceville, TX",121737,1.894,0.224
+USGS,08041000,"Neches Rv at Evadale, TX",121267,0.213,0.075
+USGS,295011091184300,"Little Bayou Long North of Duck Lake, LA",115864,0.139,0.05
+USGS,295447091191500,Middle Fork Bayou Long at Bayou Long,117984,0.067,0.044
+USGS,295501090190400,"Davis Pond Freshwater Diversion near Boutte, LA",122204,0.337,0.169
+USGS,300312091320000,Arm of Grand Lake near Crook Chene Cove,104312,0.14,0.061
+USGS,300507091355600,Bayou Darby near Lake Fausse Point Cut,88785,0.099,0.087
+USGS,301141089320300,"EAST PEARL RIVER AT CSX RAILROAD NR CLAIBORNE, MS",118342,0.277,0.329
+USGS,301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",66399,0.191,0.15
+USGS,301429089145600,MISSISSIPPI SOUND AT USGS MERRILL SHELL BANK LIGHT,112667,0.563,1.372
+USGS,301849088350000,"MISSISSIPPI SOUND AT USGS ROUND ISLAND LIGHT, MS",114502,1.576,2.082
+USGS,302020091435700,"Lake Pelba at I-10 near Henderson, LA",121067,0.203,0.061
+USGS,302318088512600,"BILOXI BAY AT POINT CADET HARBOR AT BILOXI, MS",103382,0.604,0.281

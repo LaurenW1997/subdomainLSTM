@@ -1,0 +1,16 @@
+gauges 153 (of 153 used by the map); hours with a change over 1 h: 16,667,590 in 2010 to 2023, 3,718,514 from 2024 to 07 November 2026
+fixed 1 m                          limit for a rise: median of the gauges 1.00 m (5th to 95th percentile 1.00 to 1.00), for a fall 1.00 m; found from 2024: 145 hours at 21 gauges, 105 events
+fixed 2 m                          limit for a rise: median of the gauges 2.00 m (5th to 95th percentile 2.00 to 2.00), for a fall 2.00 m; found from 2024: 24 hours at 5 gauges, 17 events
+fixed 3 m                          limit for a rise: median of the gauges 3.00 m (5th to 95th percentile 3.00 to 3.00), for a fall 3.00 m; found from 2024: 13 hours at 2 gauges, 9 events
+own record x 1.0, at least 0.5 m   limit for a rise: median of the gauges 0.50 m (5th to 95th percentile 0.50 to 1.91), for a fall 0.50 m; found from 2024: 23 hours at 15 gauges, 18 events
+own record x 1.5, at least 0.5 m   limit for a rise: median of the gauges 0.71 m (5th to 95th percentile 0.50 to 2.86), for a fall 0.50 m; found from 2024: 3 hours at 3 gauges, 3 events
+own record x 2.0, at least 0.5 m   limit for a rise: median of the gauges 0.94 m (5th to 95th percentile 0.50 to 3.81), for a fall 0.50 m; found from 2024: 1 hours at 1 gauges, 1 events
+own record x 3.0, at least 0.5 m   limit for a rise: median of the gauges 1.42 m (5th to 95th percentile 0.50 to 5.72), for a fall 0.59 m; found from 2024: 1 hours at 1 gauges, 1 events
+
+== own record x 1.5, at least 0.5 m
+  08029500         Big Cow Ck nr Newton, TX                 2024-04-10 06 UTC change +1.29 m (limits +1.27 / -0.50); levels from 3 h before: 42.86 42.86 42.97 43.52 44.82 45.63 45.72 45.78 45.81 45.87 45.95 46.04
+  301141089320300  EAST PEARL RIVER AT CSX RAILROAD NR CLAI 2026-10-15 16 UTC change -0.51 m (limits +0.50 / -0.50); levels from 3 h before: 1.06 0.99 0.91 0.84 0.33 0.08 0.04 0.03 0.04 0.07 0.12 0.18
+  302318088512600  BILOXI BAY AT POINT CADET HARBOR AT BILO 2024-09-12 06 UTC change -1.69 m (limits +0.91 / -0.50); levels from 3 h before: 0.58 0.91 1.29 1.25 -0.43 -0.58 -0.77 -0.80 -0.80 -0.80 -0.80 -0.80
+
+== own record x 2.0, at least 0.5 m
+  302318088512600  BILOXI BAY AT POINT CADET HARBOR AT BILO 2024-09-12 06 UTC change -1.69 m (limits +1.21 / -0.56); levels from 3 h before: 0.58 0.91 1.29 1.25 -0.43 -0.58 -0.77 -0.80 -0.80 -0.80 -0.80 -0.80
