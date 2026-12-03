@@ -17,6 +17,10 @@
 # forecasts at the 8 gauges of the floodway (mean of the gauges, weight 1 / distance^2): depth on land (source 6), level on the
 # water (source 7). With fewer than 6 of the 8 gauges at a lead the zone keeps the map of the other steps (a warning is written;
 # README_13.txt: in 2024 and 2025 6 or more had a forecast in 98 % of the hours, 7 or more in 92 %).
+# Water-level forecast (since 2026-12-03 18 UTC, README_14.txt): forecast.py is taken from repo_despike_20261118 (commit 4fa68ae), which
+# removes single readings that stand more than 0.5 m apart from both neighbours before the hourly values are made; the copy in repo
+# (commit edd85fb), used until the forecast of 2026-12-03 12 UTC, has no such step. Nothing else differs in the forecast. levels.pkl
+# keeps the readings as they came; manifest.json lists the gauges with removed readings under despiked_readings.
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
 set -u
@@ -34,7 +38,7 @@ echo "=== forecast time $C, started $(date -u '+%Y-%m-%d %H:%M:%S') UTC" >> $L
 
 a=skipped
 if [ ! -e $T/forecasts/$D/forecast.csv ]; then
-  cd $R/repo/scripts/operational
+  cd $R/repo_despike_20261118/scripts/operational
   timeout 2400 $PY forecast.py --model $R/runs/v15r_mean5 --cycle $C --out $T/forecasts --wind-cache $T/forecast_cache/wind --rain-cache $T/forecast_cache/rain >> $L 2>&1; a=$?
 fi
 n=0; [ -e $T/forecasts/$D/forecast.csv ] && n=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(sys.argv[1]).status == 'ok').sum()))" $T/forecasts/$D/forecast.csv 2>/dev/null || echo 0)
