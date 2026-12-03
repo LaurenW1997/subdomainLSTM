@@ -1,7 +1,7 @@
 """Flood map: the mapping model against the numerical model as maps at chosen hours of one run.
 
-The mapping model (after Bao et al. 2025) is fed with the water level of the run itself at the control points and gives the depth
-of every land cell that has a model; the numerical model gives the depth of the same cells in the same hours. Nothing is fitted
+The mapping model (after Bao et al. 2025) is fed with the water level at the control points - of the run itself, or observed, or
+forecast (--inputs, with --input-times when its hours are not those of the run) - and gives the depth of every land cell that has a model; the numerical model gives the depth of the same cells in the same hours. Nothing is fitted
 here and no numerical model is run: both are read.
 For every hour of --times and for the largest depth within --window hours of --landfall the fields are stored in blocks of
 --step x --step cells (largest value of the block), as the maps are drawn:
@@ -38,14 +38,18 @@ THR = (0.1, 0.3, 0.5, 1.0)
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--ida", required=True); ap.add_argument("--run", required=True); ap.add_argument("--model", required=True); ap.add_argument("--inputs", required=True)
     ap.add_argument("--land", required=True); ap.add_argument("--landfall", required=True); ap.add_argument("--window", type=int, default=120); ap.add_argument("--times", nargs="+", required=True)
+    ap.add_argument("--input-times", help="NPZ:key with the hours (text) of the rows of --inputs, when they are not the hours of the run; the hours both have are used"); ap.add_argument("--add", type=float, default=0.0, help="one amount (m) added to the inputs")
     ap.add_argument("--step", type=int, default=4); ap.add_argument("--chunk", type=int, default=200000); ap.add_argument("--out", required=True)
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; out.mkdir(parents=True); t00 = time.time()
     z = np.load(a.model); model = {k: z[k] for k in z.files}; wet = float(model["wet"]); ida = Path(a.ida); h, roms, lat, lon = grid(ida); NY, NX = h.shape
-    f, _, key = a.inputs.partition(":"); Xin = np.asarray(np.load(f)[key], np.float64)[:, model["used"]]
-    d = netCDF4.Dataset(ida / f"water_level_{a.run}.nc"); tv = d["time"]; when = pd.to_datetime([str(x) for x in netCDF4.num2date(tv[:], tv.units)]); d.close(); assert len(when) == len(Xin), (len(when), Xin.shape)
+    f, _, key = a.inputs.partition(":"); Xin = np.load(f)[key] if key else np.load(f); Xin = np.asarray(Xin, np.float64)[:, model["used"]] + a.add
+    d = netCDF4.Dataset(ida / f"water_level_{a.run}.nc"); tv = d["time"]; when = pd.to_datetime([str(x) for x in netCDF4.num2date(tv[:], tv.units)]); d.close(); keep = np.ones(len(when), bool)
+    if a.input_times:
+        f, _, key = a.input_times.partition(":"); ti = pd.DatetimeIndex(pd.to_datetime(np.load(f)[key])); pos = ti.get_indexer(when); keep = pos >= 0; Xin = Xin[pos[keep]]; when = when[keep]
+    assert len(when) == len(Xin) and np.isfinite(Xin).all(), (len(when), Xin.shape)
     land = np.load(a.land)["dmax_no_storm"] <= 0.1; sel = np.where(land[model["jj"], model["ii"]])[0]; jj, ii = model["jj"][sel], model["ii"][sel]; has = model["model"][sel] > 0; N = len(sel)
     print(f"{a.run}: {len(when)} hours {when[0]} .. {when[-1]}; land cells of the prediction area {N}, with a model {has.sum()}", flush=True)
-    Y = load_depth(ida, a.run, h, roms, jj, ii); Y[Y <= wet] = 0; print(f"numerical model read, {time.time() - t00:.0f} s", flush=True)
+    Y = load_depth(ida, a.run, h, roms, jj, ii)[keep]; Y[Y <= wet] = 0; print(f"numerical model read, {time.time() - t00:.0f} s", flush=True)
     P = np.full(Y.shape, np.nan, np.float32)
     for s0 in range(0, N, a.chunk):
         P[:, s0:s0 + a.chunk] = predict(model, Xin, sel[s0:s0 + a.chunk])

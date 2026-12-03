@@ -5,7 +5,7 @@ mapping model minus numerical model. Rows: the hours of --times (figure <out>_ho
 five days of the landfall (figure <out>_largest.png). Fields are the largest value of blocks of 4 x 4 cells (400 m), as on the
 page of the trial product. The numbers written into the panels are counted cell by cell (100 m) on the land cells that have a
 mapping model (hourly.csv and summary.csv of p2m_maps_at_times.py).
-Input : --dir DIR with fields.npz, hourly.csv, summary.csv; --storm NAME; --landfall; --times TAG ...; --model TEXT; --note TEXT
+Input : --dir DIR with fields.npz, hourly.csv, summary.csv; --storm NAME; --landfall; --times TAG ...; --fed TEXT (what the mapping model is fed with); --model TEXT
 Output: --out PREFIX -> PREFIX_hours.png, PREFIX_largest.png
 Usage : python p2m_maps_at_times_fig.py --dir DIR --storm "Hurricane Ida" --landfall 2021-08-29T17 --times 20210829T12 20210829T18 --out deliverables/35_floodmap/NAME
 """
@@ -60,13 +60,13 @@ def figure(z, rows, heads, texts, title, out):
 
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--storm", required=True); ap.add_argument("--landfall", required=True); ap.add_argument("--times", nargs="+", required=True)
-    ap.add_argument("--model", default=""); ap.add_argument("--out", required=True)
+    ap.add_argument("--model", default=""); ap.add_argument("--fed", default="the water level of this run at its 30 control points"); ap.add_argument("--out", required=True)
     a = ap.parse_args(); d = Path(a.dir); z = np.load(d / "fields.npz"); H = pd.read_csv(d / "hourly.csv"); S = pd.read_csv(d / "summary.csv"); lf = pd.Timestamp(a.landfall); heads, texts = [], []
     for tag in a.times:
         t = pd.Timestamp(tag); h = H[H.time_utc == t.strftime("%Y-%m-%d %H:%M")].iloc[0]; k = int(round((t - lf) / pd.Timedelta(hours=1)))
         heads.append(f"{t:%d %b %H} UTC\n" + ("at landfall" if k == 0 else f"landfall {'+' if k > 0 else '−'}{abs(k)} h"))
         texts.append(f"RMSE {h.rmse_m:.2f} m.  Deeper than 0.3 m:" + chr(10) + f"numerical model {h['above_0.3m_numerical_model_km2']:,.0f} km², mapping model {h['above_0.3m_mapping_model_km2']:,.0f} km², both {h['above_0.3m_both_km2']:,.0f} km²")
-    tail = chr(10) + "The mapping model is fed with the water level of this run at its 30 control points" + (". " + a.model if a.model else "")
+    tail = chr(10) + "The mapping model is fed with " + a.fed + (". " + a.model if a.model else "")
     figure(z, [t for t in a.times], heads, texts, f"{a.storm}: depth of water on land at four hours, numerical model and mapping model{tail}", a.out + "_hours.png")
     p = S[S.what == "largest depth of the window"].iloc[0]; e = S[S.what == "every hour of the window"].iloc[0]
     txt = (f"RMSE {p.rmse_m:.2f} m\nDeeper than 0.3 m: numerical {p['above_0.3m_numerical_model_km2']:,.0f} km², mapping {p['above_0.3m_mapping_model_km2']:,.0f} km², both {p['above_0.3m_both_km2']:,.0f} km²\n"

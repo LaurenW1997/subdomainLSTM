@@ -2821,9 +2821,33 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 
 图：`35_floodmap/mapping_model_against_numerical_model_ida_hours.png`、`_ida_largest.png`、`_francine_hours.png`、`_francine_largest.png`，`mapping_model_trained_without_francine_against_numerical_model_francine_hours.png`、`_largest.png`。表：同名的 `_summary.csv`、`_hourly.csv`（每个小时的 RMSE 和面积）。sv7 上每场风暴还存了登陆前 23 小时到登陆后 49 小时每 6 小时一个时刻的场（13 个），要换时刻不用再算。
 
-**没有做的**：这些图不含水位预报的误差（不是喂 LSTM 预报的图），也不含和实测的比较；水面上的水位没有画，只画了陆地上的水深。
+**没有做的**：上面这几张图不含水位预报的误差（喂实测和预报的在下面补了），也不含和实测的比较；水面上的水位没有画，只画了陆地上的水深。
 
 **这一节动过的服务器文件**：sv7 新目录 `p2m/code_v14/`（三个脚本）和 `p2m/compare_maps_v1/`（`run_compare_1.sh`、三个结果目录，共 36 MB）。旧文件只读。
+
+
+**同一天补的两件事（模式作者看了上面的图之后说的）**
+
+**一、再出一套：映射喂它实际使用时拿到的水位。** 实测水位（Ida、Francine）和 LSTM 提前 6 小时的预报（Francine；Ida 在 LSTM 的训练年份里，没有做）。输入用的是以前检验时备好的（`obs_v3/x_observed.npy`、`fcmap_v3/inputs.npz`），已经按各站的差挪到数值模式的零点上；**没有加回 0.35 m**，这样两张图的零点相同，差里看到的是映射和输入的误差，不是零点。这一条是我取的：产品出图时是加 0.35 m 的。映射模型仍是产品用的那个。sv7 上 `code_v14/p2m_maps_at_times_v2.py`（多了 `--input-times`、`--add`）、`compare_maps_v1/run_compare_2.sh`。
+
+| | 逐小时 NSE / RMSE | 最大水深 RMSE / 平均差 | 最大水深超过 0.3 m：数值模式 / 映射 / 两边都有 | 超过 1 m：数值模式 / 映射 / 两边都有 |
+|---|---|---|---|---|
+| Ida，喂实测水位 | 0.73 / 0.15 m | 0.33 / −0.12 m | 10,467 / 9,518 / 9,030 km² | 3,916 / 3,271 / 2,985 km² |
+| Francine，喂实测水位 | 0.55 / 0.22 m | 0.31 / −0.16 m | 12,841 / 8,260 / 7,487 km² | 1,615 / 398 / 320 km² |
+| Francine，喂提前 6 小时的预报 | 0.56 / 0.22 m | 0.30 / −0.08 m | 12,841 / 9,646 / 8,805 km² | 1,615 / 1,765 / 642 km² |
+
+- Ida 喂实测和喂运行自己的水位几乎一样（NSE 0.73 对 0.74）。
+- Francine 喂实测时比喂运行自己的水位差一截（NSE 0.55 对 0.78），整体偏浅 0.11 m：实测水位挪到模式零点用的"各站的差"是按 Ida 定的，而且 Francine 的后报在各站和实测本来就有出入。
+- 喂提前 6 小时的预报和喂实测差不多（0.56 对 0.55）；登陆后半天东边（Breton Sound 一侧）偏深 0.5 m 以上，最大水深超过 1 m 的面积反而比数值模式多（1,765 对 1,615 km²），两边重合的只有 642 km²。
+
+图：`35_floodmap/mapping_model_fed_with_observed_levels_against_numerical_model_ida_hours.png`、`_largest.png`，`..._francine_hours.png`、`_largest.png`，`mapping_model_fed_with_forecast_6h_against_numerical_model_francine_hours.png`、`_largest.png`；表同名 `_summary.csv`、`_hourly.csv`。
+
+**二、出图范围不再用 30 个控制点连成的直线圈，海上改用等深线（组会上提的，导师邮件里说整个模式区域都可以有水位，展示时在 200 m 等深线左右截掉）。**
+
+- 现状：映射模型只在那个圈里（46,252 km²）拟合过。整个网格 147,668 km²；圈外 101,416 km²，其中陆地 56,499 km²（92.5°W 以西 23,157，30.4°N 以北 31,833，南边零碎 1,510），海洋模式的格点 42,369 km²。
+- 网格里的水深：海洋模式的格点 59,236 km²，深于 20 m 的 18,660，深于 50 m 的 5,786，深于 100 m 的 3,056，深于 200 m 的 2,296 km²。50 m 以上的等深线只在东南角（Mississippi 河口外）出现，西边的网格南缘还不到 30 m。图 `35_floodmap/map_area_hull_and_isobaths.png`（脚本 `scripts/p2m/map_area_isobaths_fig.py`）。
+- **圈外的格点要补拟合映射模型**，用已有的数值模式结果，不用新跑数值模式。设置和产品用的那个映射模型完全相同（Ida 11 组、业务预报能用的 2790 小时、Francine 后报登陆前后 10 天；加输入误差 0.12 m；每个格点用最近的 8 个控制点；同一个程序 `code_v12/p2m_paper_v3.py`）。圈外的 10,141,627 个格点按经度分成六份并行，另有业务预报里水深不一致的 472 个格点单独拟合（不含业务预报）；Francine 里水深不一致的格点圈外没有。2026-12-03 在 sv7 上启动（`p2m/whole_domain_v1/run_fit_1.sh`），拟合全部格点，等深线只在出图时用，所以选哪条线不影响拟合。
+- 要注意的：圈外是外推（每个格点仍用最近的 8 个控制点），北边河谷的淹没来自降雨（第七轮），映射在那里只能给出训练里的"底"；这些要等拟合完和数值模式比过才知道行不行。
 
 
 ## 文件
