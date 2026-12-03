@@ -21,40 +21,60 @@
 # removes single readings that stand more than 0.5 m apart from both neighbours before the hourly values are made; the copy in repo
 # (commit edd85fb), used until the forecast of 2026-12-03 12 UTC, has no such step. Nothing else differs in the forecast. levels.pkl
 # keeps the readings as they came; manifest.json lists the gauges with removed readings under despiked_readings.
+# Jump check of the readings (since 2026-12-03 18 UTC, README_15.txt): between the forecast and the map, reading_jump_check.py
+# marks a gauge whose hourly level, in the 72 h before the forecast time, rose or fell within one hour by more than 2 times the
+# largest rise (fall) of its own record of 2010 to 2023 and by more than 0.5 m. The map is made from a copy of forecast.csv in which
+# such a gauge has the status "jump of the reading" (forecasts_jump_checked/<forecast time>/forecast.csv); the map program counts
+# it as a missing gauge. forecasts/<forecast time>/forecast.csv stays as the model made it and is the one that is scored. If the
+# check fails, the map is made from the forecast as it is. jump_check.csv has one line per run.
+# FLOODMAP_OUT=DIR writes everything (forecasts, maps, logs, status) into DIR instead of floodmap_trial/: a trial by hand.
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
 set -u
 R=/data/ywan245/subdomainLSTM; T=$R/floodmap_trial; P=$R/p2m; PY=$R/venv/bin/python
+O=${FLOODMAP_OUT:-$T}                           # where the results go (the programs, tables and caches are always those of $T)
 STOP="2026-12-15 00:00"                         # UTC: two weeks from 30 November 2026, as the user chose
 now=$(date -u +%s)
 [ "$now" -gt "$(date -u -d "$STOP" +%s)" ] && exit 0
-mkdir -p $T/log $T/forecasts $T/floodmaps $T/forecast_cache
-exec 9> $T/log/lock.auto; flock -n 9 || exit 0  # never two runs at once
+mkdir -p $O/log $O/forecasts $O/floodmaps $T/forecast_cache
+exec 9> $O/log/lock.auto; flock -n 9 || exit 0  # never two runs at once
 
 c=$((now / 21600 * 21600))                      # the 6-hourly forecast time this run belongs to (00, 06, 12, 18 UTC)
 [ -n "${FLOODMAP_CYCLE:-}" ] && c=$(date -u -d "${FLOODMAP_CYCLE/T/ }:00" +%s)      # FLOODMAP_CYCLE=YYYY-MM-DDTHH: a trial by hand
-C=$(date -u -d "@$c" +%Y-%m-%dT%H); D=$(date -u -d "@$c" +%Y%m%dT%H); L=$T/log/$D.log; t0=$(date -u +%s)
+C=$(date -u -d "@$c" +%Y-%m-%dT%H); D=$(date -u -d "@$c" +%Y%m%dT%H); L=$O/log/$D.log; t0=$(date -u +%s)
 echo "=== forecast time $C, started $(date -u '+%Y-%m-%d %H:%M:%S') UTC" >> $L
 
 a=skipped
-if [ ! -e $T/forecasts/$D/forecast.csv ]; then
+if [ ! -e $O/forecasts/$D/forecast.csv ]; then
   cd $R/repo_despike_20261118/scripts/operational
-  timeout 2400 $PY forecast.py --model $R/runs/v15r_mean5 --cycle $C --out $T/forecasts --wind-cache $T/forecast_cache/wind --rain-cache $T/forecast_cache/rain >> $L 2>&1; a=$?
+  timeout 2400 $PY forecast.py --model $R/runs/v15r_mean5 --cycle $C --out $O/forecasts --wind-cache $T/forecast_cache/wind --rain-cache $T/forecast_cache/rain >> $L 2>&1; a=$?
 fi
-n=0; [ -e $T/forecasts/$D/forecast.csv ] && n=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(sys.argv[1]).status == 'ok').sum()))" $T/forecasts/$D/forecast.csv 2>/dev/null || echo 0)
+F=$O/forecasts/$D/forecast.csv                 # the forecast as the model made it
+n=0; [ -e $F ] && n=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(sys.argv[1]).status == 'ok').sum()))" $F 2>/dev/null || echo 0)
+
+J=$O/forecasts_jump_checked/$D/forecast.csv; j=skipped; k=""      # the copy the map is made from
+if [ -e $F ] && [ ! -e $J ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
+  echo "--- jump check of the readings" >> $L
+  timeout 300 $PY $T/code/reading_jump_check_v3.py --levels $O/forecasts/$D/levels.pkl --limits $T/reading_jump_limits_from_records_2010_2023.csv --forecast $F --out $J --factor 2.0 --floor 0.5 --hours 72 --despike on --common $R/repo_despike_20261118/scripts/data >> $L 2>&1; j=$?
+  [ "$j" != 0 ] && echo "jump check failed (exit $j): the map is made from the forecast as it is" >> $L
+fi
+U=$F; u="forecast as it is"
+if [ -e $J ]; then U=$J; u="checked copy"; k=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(sys.argv[1]).status == 'jump of the reading').sum()))" $J 2>/dev/null); fi
 
 b=-1; w=""
-if [ -e $T/forecasts/$D/forecast.csv ] && [ ! -e $T/floodmaps/$D/floodmap.nc ]; then
-  timeout 900 $PY $T/code/floodmap_cycle_v16.py --forecast $T/forecasts/$D/forecast.csv --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+if [ -e $F ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
+  timeout 900 $PY $T/code/floodmap_cycle_v16.py --forecast $U --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
     --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v2/added_to_the_water_blocks.npz --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $T/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
-elif [ -e $T/floodmaps/$D/floodmap.nc ]; then
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --leveed $P/levee_v1/leveed_area_mask.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v2/added_to_the_water_blocks.npz --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $O/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+elif [ -e $O/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi
-[ -e $T/floodmaps/$D/summary.json ] && w=$($PY -c "import json, sys; print(len(json.load(open(sys.argv[1]))['warnings']))" $T/floodmaps/$D/summary.json 2>/dev/null)
-[ -e $T/status.csv ] || echo "written_utc,forecast_time,exit_forecast,stations_with_a_forecast,exit_map,warnings_of_the_map,seconds" > $T/status.csv
-echo "$(date -u +%Y-%m-%dT%H:%M:%S),$D,$a,$n,$b,$w,$(( $(date -u +%s) - t0 ))" >> $T/status.csv
-echo "=== done: forecast exit $a, $n stations; map exit $b, warnings $w" >> $L
+[ -e $O/floodmaps/$D/summary.json ] && w=$($PY -c "import json, sys; print(len(json.load(open(sys.argv[1]))['warnings']))" $O/floodmaps/$D/summary.json 2>/dev/null)
+[ -e $O/status.csv ] || echo "written_utc,forecast_time,exit_forecast,stations_with_a_forecast,exit_map,warnings_of_the_map,seconds" > $O/status.csv
+echo "$(date -u +%Y-%m-%dT%H:%M:%S),$D,$a,$n,$b,$w,$(( $(date -u +%s) - t0 ))" >> $O/status.csv
+[ -e $O/jump_check.csv ] || echo "written_utc,forecast_time,exit_jump_check,gauges_marked,map_made_from" > $O/jump_check.csv
+echo "$(date -u +%Y-%m-%dT%H:%M:%S),$D,$j,$k,$u" >> $O/jump_check.csv
+echo "=== done: forecast exit $a, $n stations; jump check exit $j, marked $k; map exit $b from the $u, warnings $w" >> $L
 
 # crontab of the user on sv7 (the server clock is UTC-6; the hours are local, the minutes are the same in UTC):
 #   # subdomainLSTM flood map trial, every 6 h; does nothing after 2026-12-15 00 UTC (set up 2026-11-30)

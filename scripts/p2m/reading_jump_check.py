@@ -1,4 +1,5 @@
-"""Flood map trial: jump check of the readings, a step between the water-level forecast and the map (a trial offline).
+"""Flood map trial: jump check of the readings, a step between the water-level forecast and the map (tried offline on
+2 December 2026, in the scheduled product from the forecast of 3 December 2026 18 UTC: floodmap_auto.sh).
 
 A gauge is marked when, in the --hours hours up to the forecast time, its hourly level rose or fell within one hour by more than
 --factor times the largest rise (fall) of its own record of 2010 to 2023 (reading_jump_limits.py), and by more than --floor m.
@@ -7,11 +8,13 @@ stretch inside them spoils the forecast even after the reading has come back. A 
 "jump of the reading" in a copy of forecast.csv; the map program counts every status other than ok as a missing gauge and
 takes its value from the other gauges. Nothing else of the forecast is changed, and forecast.csv itself is not touched.
 The hourly values are made as in forecast.py: the mean over the centred hour. --despike on removes single spikes first
-(despike_readings of scripts/data/common.py); the default is off, because the copy of forecast.py that the trial runs on the
-server does not remove them either, and the check has to see the hours the forecast was made from.
+(despike_readings of scripts/data/common.py), as forecast.py does since the forecast of 3 December 2026 18 UTC: the check has to
+see the hours the forecast was made from (levels.pkl holds the readings as they came). The default is off, for the forecasts
+made before that time.
 A jump across missing hours is not searched (the change over one hour needs both hours).
 Input : --levels levels.pkl of forecast.py (the readings as they came), --limits CSV of reading_jump_limits.py, --forecast forecast.csv
-Output: --out the copy of forecast.csv (only with --out); standard output one line per marked gauge
+Output: --out the copy of forecast.csv (only with --out; written under another name and renamed when complete, so a copy
+        that exists is whole); standard output one line per marked gauge
 Usage : python reading_jump_check.py --levels DIR/levels.pkl --limits limits.csv --forecast DIR/forecast.csv --out NEW/forecast.csv
 """
 from __future__ import annotations
@@ -45,7 +48,7 @@ def main() -> None:
     for k, v in marked.items():
         print(f"  {k[1]} {v}")
     if a.out:
-        hit = [k in marked for k in zip(f.source, f.station_id)]; f.loc[hit, "status"] = "jump of the reading"; Path(a.out).parent.mkdir(parents=True, exist_ok=True); assert not Path(a.out).exists(), f"{a.out} exists"; f.to_csv(a.out, index=False)
+        hit = [k in marked for k in zip(f.source, f.station_id)]; f.loc[hit, "status"] = "jump of the reading"; Path(a.out).parent.mkdir(parents=True, exist_ok=True); assert not Path(a.out).exists(), f"{a.out} exists"; part = Path(str(a.out) + ".part"); f.to_csv(part, index=False); part.rename(a.out)
 
 
 if __name__ == "__main__":
