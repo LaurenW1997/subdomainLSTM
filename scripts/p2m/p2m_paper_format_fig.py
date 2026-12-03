@@ -3,7 +3,8 @@
 From the output of p2m_paper_format.py:
   <out>_peak_maps.png         as the paper's Fig. 3: peak of the numerical model on top, below it the mapping model for every input
                               series (the lead times 1 to 6 h). On land the peak depth of water, on water the peak water level.
-  <out>_peak_differences.png  as the paper's Fig. 4: mapping model minus numerical model for every input series
+  <out>_peak_differences.png  as the paper's Fig. 4: mapping model minus numerical model for every input series, with the colour scale
+                              of that figure (+-1.5 m, pale); --difference-scale darker writes <out>_peak_differences_darker_scale.png
   <out>_table.png, .csv       as the paper's Table 1: NSE, RMSE, averaged flood peak, flooded area above 0.1 ... 3.0 m; one block
                               for the entire area (land and water, as the paper) and one for the land alone
 The ocean deeper than --isobath m is left out (white); with --grid the isobath is drawn as a line.
@@ -65,14 +66,14 @@ def maps(z, G, cols, title, out, cut, lim, word):
     fig.suptitle(title, fontsize=12, y=1 - 0.1 / H, va="top", linespacing=1.3); fig.savefig(out, dpi=170); plt.close(fig); print("->", out)
 
 
-def differences(z, G, cols, title, out, cut, lim, word):
+def differences(z, G, cols, title, out, cut, lim, word, paper=True):
     n = len(cols); nr = int(np.ceil(n / 3)); asp = (lim[3] - lim[2]) / ((lim[1] - lim[0]) * np.cos(np.deg2rad(29.9))); pw = 4.75; ph = pw * asp; H = nr * (ph + 0.42) + 1.75
     fig = plt.figure(figsize=(15.5, H)); gs = fig.add_gridspec(nr, 3, left=0.045, right=0.985, top=1 - 0.95 / H, bottom=0.95 / H, wspace=0.07, hspace=0.42 / ph)
     for k, name in enumerate(cols):
         x = fig.add_subplot(gs[k // 3, k % 3]); im = panel(x, z, G, name, "difference", cut, lim); x.set_title(f"({ABC[k]}) {name} {word} − numerical model" if word else f"({ABC[k]}) {name} − numerical model")
         if k % 3:
             x.set_yticklabels([])
-    bars(fig, [(im[0], "difference of the peak (m): depth on land, level on water; grey: land without a mapping model", "both")], 0.36 / H, 0.13 / H, 0.3, 0.7)
+    bars(fig, [(im[0], "difference of the peak (m): depth on land, level on water; grey: land without a mapping model" + ("; colour scale as in Fig. 4 of Bao et al. (2025)" if paper else ""), "both")], 0.36 / H, 0.13 / H, 0.3, 0.7)
     fig.suptitle(title, fontsize=12, y=1 - 0.1 / H, va="top", linespacing=1.3); fig.savefig(out, dpi=170); plt.close(fig); print("->", out)
 
 
@@ -108,7 +109,7 @@ def table(M, cols, groups, cells, title, note, out):
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--grid"); ap.add_argument("--storm", required=True); ap.add_argument("--columns", nargs="+"); ap.add_argument("--word", default="prediction")
     ap.add_argument("--fed", default="the forecasts of the water-level model (LSTM) at the 30 control points"); ap.add_argument("--area", default="the whole grid of the numerical model"); ap.add_argument("--isobath", type=float, default=0.0)
-    ap.add_argument("--difference-scale", choices=["ours", "paper"], default="ours", help="paper: the scale of the paper's Fig. 4 (+-1.5 m, pale blue - white - pale red)")
+    ap.add_argument("--difference-scale", choices=["paper", "darker"], default="paper", help="paper (default, decided by the author of the grid, 3 December 2026): the scale of the paper's Fig. 4 (+-1.5 m, pale blue - white - pale red); darker: +-1 m, dark colours")
     ap.add_argument("--cells", default="cells with a mapping model"); ap.add_argument("--groups", nargs="+", default=["entire area (land and water)", "land"]); ap.add_argument("--out", required=True)
     a = ap.parse_args(); d = Path(a.dir); global DIV, DMAX, NOMODEL
     if a.difference_scale == "paper":
@@ -118,11 +119,8 @@ def main() -> None:
     lim = (max(lon[ii.min()] - mx, lon[0]), min(lon[ii.max()] + mx, lon[-1]), max(lat[jj.min()] - my, lat[0]), min(lat[jj.max()] + my, lat[-1]))
     cut = f" The ocean deeper than {a.isobath:.0f} m is left out (line: the {a.isobath:.0f} m isobath)." if a.isobath and G is not None and (G["ocean_depth"][c] > a.isobath - 1).any() else ""
     tail = f"\nThe mapping model (P2M, after Bao et al. 2025) is fed with {a.fed}. Area: {a.area}.{cut}"
-    if a.difference_scale != "paper":
-        maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
-    differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + ("_peak_differences_scale_of_the_paper.png" if a.difference_scale == "paper" else "_peak_differences.png"), a.isobath if cut else 0, lim, a.word)
-    if a.difference_scale == "paper":
-        return
+    maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
+    differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + ("_peak_differences.png" if a.difference_scale == "paper" else "_peak_differences_darker_scale.png"), a.isobath if cut else 0, lim, a.word, a.difference_scale == "paper")
     hours = int(M.hours.iloc[0]); what = "a cell without a mapping model counts as dry in the mapping model" if a.cells == "all cells" else "the cells without a mapping model (low flood risk, as in the paper) are left out"
     note = (f"NSE and RMSE: of the peak depth, cell by cell (100 m), peak = largest depth within five days of the landfall ({hours} hours); {what}.\n"
             f"Land: cells that stay dry in the run without a hurricane. Water: depth of water, so the deep cells of the sea and the river lift NSE of the entire area.")
