@@ -2794,6 +2794,38 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 **这一节动过的服务器文件**：sv7 新目录 `p2m/map_v5/`，`p2m/code_v13/marsh_ground_cells.py`，`floodmap_trial/` 里的新文件 `floodmap_auto_v6.sh`、`floodmap_replays.sh`、`README_7.txt`、`crontab_before_auto_v6_20261201.txt`，新目录 `replay_verified_v10_ground_from_survey/`（约 120 MB）和它的 `.log`、`check_ground_from_survey/`（约 13 MB）；模式作者的定时任务表改了一行（`crontab` 命令自己把旧表另存到了 `~/.cache/crontab/crontab.bak`，会盖掉它上一次存的那份）。另外：sv7 `p2m/code_v13/` 里加了 `marsh_ground_at_gauges.py`、`marsh_ground_correction.py`、`marsh_ground_correction_v2.py`，新目录 `p2m/marsh_ground_v1/`、`p2m/marsh_ground_correction_v1/`、`p2m/marsh_ground_correction_v2/`（各不到 1 MB）和它们的 `.log`。没有删除或覆盖任何文件；试运行的程序和定时任务没有动。 后来（更正和渐变的检验）新加：`p2m/code_v13/marsh_ground_correction_v3.py`，`p2m/marsh_ground_correction_v3/` 和它的 `.log`，`p2m/fc_v4/`（69 MB），`floodmap_trial/floodmap_replays_at_v2.sh`、`README_8.txt`，`floodmap_trial/replay_verified_22_times/`（257 MB）和它的 `.log`；同样没有删除或覆盖任何文件，产品和定时任务没有动。 再后来（渐变的地面进产品）新加：`p2m/code_v13/marsh_ground_cells_v2.py`、`marsh_ground_correction_v4.py`，`p2m/map_v6/`（24 MB）和 `p2m/map_v6.log`，`floodmap_trial/` 里的 `floodmap_auto_v7.sh`、`floodmap_replays_at_v3.sh`、`README_9.txt`、`crontab_before_auto_v7_20261201.txt`，新目录 `check_ground_passing/`（约 26 MB）、`replay_verified_22_times_ground_passing/`（275 MB）和它的 `.log`、`replay_verified_22_times_ground_without_step/`（几 KB，停掉的那一次）；`/tmp` 里留了一个改定时任务表时用的临时文件。模式作者的定时任务表改了一行（`floodmap_auto_v6.sh` → `floodmap_auto_v7.sh`）。没有删除或覆盖任何文件。
 
 
+### 二十六、组会之后：映射模型和数值模式并排的淹没图，Ida 和 Francine（2026-12-03）
+
+起因：12 月 3 日和导师开会后，组里要几张淹没图来对比映射模型（P2M）和数值模式，Ida 和 Francine 各出几张。没有跑新的数值模式，也没有重新拟合：两场风暴的数值模式结果和映射模型都是 sv7 上已有的，只是按小时取出来。
+
+**做法**（脚本 `scripts/p2m/p2m_maps_at_times.py`、`p2m_maps_at_times_fig.py`；sv7 新目录 `p2m/code_v14/`、`p2m/compare_maps_v1/`，结果在本机 `data/p2m_compare_maps_v1/`）：
+
+- 映射模型用的是试运行产品里的那一个（Ida 的 11 组实验、业务预报、Francine 后报一起训练，加输入误差）。
+- 喂的是**这次运行自己在 30 个控制点上的水位**，和文章里用 Nicholas 做的检验同一种。这样两边的差只来自映射本身，不掺水位预报的误差和水位零点。喂什么是我取的，没有问过。
+- 每场风暴两张图，三列：数值模式、映射模型、映射减数值模式。一张是四个时刻（登陆前半天、登陆、登陆后半天、登陆后一天半），一张是登陆前后 5 天里的最大水深。图上每个 400 m 块取块里最大的水深，和产品网页一样。
+- 图里的数是在有映射模型的陆地格点上逐格（100 m）算的。数值模式那一列画的是全部陆地，映射那一列灰色的是没有模型的陆地。
+- 两场风暴的身份不一样，图的标题里写了：Ida 的后报没有参加训练，但同一场风暴的另外 11 组实验参加了；Francine 的后报参加了训练（5946 小时里的 241 小时）。所以另外用**没见过 Francine 的那个映射模型**（Ida 11 组加业务预报）给 Francine 再画了一套，这一套才是"没见过的风暴"。
+
+**结果**（有模型的陆地 19,874 km²，出图范围里的陆地共 24,819 km²；没见过 Francine 的那个模型是 18,299 km²）：
+
+| | 逐小时 NSE / RMSE | 最大水深 RMSE / 平均差 | 最大水深超过 0.3 m 的面积：数值模式 / 映射 / 两边都有 | 超过 1 m 的面积：数值模式 / 映射 / 两边都有 |
+|---|---|---|---|---|
+| Ida 后报 | 0.74 / 0.15 m | 0.34 / −0.15 m | 10,467 / 9,208 / 8,929 km² | 3,916 / 2,872 / 2,746 km² |
+| Francine 后报（参加了训练） | 0.78 / 0.16 m | 0.25 / −0.10 m | 12,928 / 10,362 / 9,637 km² | 1,624 / 685 / 598 km² |
+| Francine 后报，没见过它的映射模型 | 0.53 / 0.23 m | 0.33 / −0.15 m | 12,655 / 8,898 / 7,956 km² | 1,617 / 484 / 360 km² |
+
+- **大的格局对得上**：哪一片有水、什么时候涨、什么时候退，两边一致。最大水深超过 0.3 m 的面积，产品用的映射是数值模式的 80%（Francine）和 88%（Ida），没见过 Francine 的那个是 70%。
+- **最深的地方映射偏浅**。Ida 登陆后 1 小时，Mississippi 河东岸（Breton Sound 一侧）数值模式 2 m 以上，映射浅 1 m 左右；超过 1 m 的面积 Ida 少四分之一，Francine 少一半以上。
+- **Francine 时映射把 Ida 淹过的地方画深了**：Breton Sound 一侧在登陆后半天高出 0.5 m 左右，而 Francine 实际淹得深的 Atchafalaya 到 Terrebonne 一带偏浅。没见过 Francine 的模型这一点更重（登陆时超过 0.3 m 的面积 8,382 km² 只报出 4,186 km²）。这和第十八轮四、六两节用表说的是同一件事，这里是图。
+- Pontchartrain 湖西边（Maurepas 一带）两场风暴在登陆前后多数时刻偏深 0.3 m 左右（Ida 登陆一天半以后反过来偏浅）。
+
+图：`35_floodmap/mapping_model_against_numerical_model_ida_hours.png`、`_ida_largest.png`、`_francine_hours.png`、`_francine_largest.png`，`mapping_model_trained_without_francine_against_numerical_model_francine_hours.png`、`_largest.png`。表：同名的 `_summary.csv`、`_hourly.csv`（每个小时的 RMSE 和面积）。sv7 上每场风暴还存了登陆前 23 小时到登陆后 49 小时每 6 小时一个时刻的场（13 个），要换时刻不用再算。
+
+**没有做的**：这些图不含水位预报的误差（不是喂 LSTM 预报的图），也不含和实测的比较；水面上的水位没有画，只画了陆地上的水深。
+
+**这一节动过的服务器文件**：sv7 新目录 `p2m/code_v14/`（三个脚本）和 `p2m/compare_maps_v1/`（`run_compare_1.sh`、三个结果目录，共 36 MB）。旧文件只读。
+
+
 ## 文件
 
 | 文件 | 内容 |
