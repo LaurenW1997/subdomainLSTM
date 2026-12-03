@@ -2874,6 +2874,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 顺带看到：水面格点里有 950 km² 没有映射模型（"所有格点"那种算法下水面 RMSE 从 0.23 m 变成 0.58 m 就是它们造成的），原因还没查。
 - 图和表：`35_floodmap/as_in_the_paper_francine_lstm_forecasts_area_the_control_points_surround_peak_maps.png`、`_peak_differences.png`、`_table.png`、`_table.csv`、`_metrics.csv`。**这一套是现有范围的，新范围的要等圈外补拟合跑完；没有发给组里。**
 - Ida 没有样本外的 LSTM 预报（Ida 在 LSTM 的训练年份里），不能照文章做 1–6 小时那六栏；怎么处理待模式作者定。
+- **差值图的色标（模式作者问：文章的图 4 为什么看着误差小、干净）。** 数值上并不小：文章正文写 Buffalo Bayou 和海湾平均偏低 0.43–0.52 m，Greens Bayou 偏高 1.09–1.45 m，RMSE 0.26–0.29 m；我们 0.27–0.33 m。看着干净主要是画法和范围：(1) 文章的色标是 ±1.5 m、淡蓝—白—淡红，0.5 m 的差只是很淡的颜色，我前面用的是 ±1 m 的深色；(2) 文章的范围 432 km² 里水深超过 0.1 m 的只有 170 km²，其余两边都是干的，差值是 0，画出来是白的；我们这块有模型的 40,358 km² 里 38,509 km² 有水，几乎每个格点都有一个不为零的差（提前 1 小时，差值小于 0.1 m 的块只占 36%）；(3) 文章是 8 个控制点管 432 km²，我们 30 个管 46,252 km²，河东河西的增水不一样，所以误差是成片的。用文章的色标重画了一张：`35_floodmap/as_in_the_paper_francine_lstm_forecasts_area_the_control_points_surround_peak_differences_scale_of_the_paper.png`（`p2m_paper_format_fig.py --difference-scale paper`）。数据没有变，只是色标。
 
 
 ## 文件

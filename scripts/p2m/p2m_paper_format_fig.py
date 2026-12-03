@@ -108,14 +108,21 @@ def table(M, cols, groups, cells, title, note, out):
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--grid"); ap.add_argument("--storm", required=True); ap.add_argument("--columns", nargs="+"); ap.add_argument("--word", default="prediction")
     ap.add_argument("--fed", default="the forecasts of the water-level model (LSTM) at the 30 control points"); ap.add_argument("--area", default="the whole grid of the numerical model"); ap.add_argument("--isobath", type=float, default=0.0)
+    ap.add_argument("--difference-scale", choices=["ours", "paper"], default="ours", help="paper: the scale of the paper's Fig. 4 (+-1.5 m, pale blue - white - pale red)")
     ap.add_argument("--cells", default="cells with a mapping model"); ap.add_argument("--groups", nargs="+", default=["entire area (land and water)", "land"]); ap.add_argument("--out", required=True)
-    a = ap.parse_args(); d = Path(a.dir); z = np.load(d / "fields.npz"); G = np.load(a.grid) if a.grid else None; M = pd.read_csv(d / "metrics.csv"); cols = a.columns or [str(n) for n in z["names"]]
+    a = ap.parse_args(); d = Path(a.dir); global DIV, DMAX, NOMODEL
+    if a.difference_scale == "paper":
+        DIV, DMAX = LinearSegmentedColormap.from_list("paper", ["#7f7fff", "#ffffff", "#e0606a"]), 1.5
+    z = np.load(d / "fields.npz"); G = np.load(a.grid) if a.grid else None; M = pd.read_csv(d / "metrics.csv"); cols = a.columns or [str(n) for n in z["names"]]
     lon, lat = z["lon"], z["lat"]; c = (z["cell_share"] > 0) & (z["area_share"] >= 0.5); jj, ii = np.where(c); mx, my = 0.02 * (lon[ii.max()] - lon[ii.min()]), 0.03 * (lat[jj.max()] - lat[jj.min()])
     lim = (max(lon[ii.min()] - mx, lon[0]), min(lon[ii.max()] + mx, lon[-1]), max(lat[jj.min()] - my, lat[0]), min(lat[jj.max()] + my, lat[-1]))
     cut = f" The ocean deeper than {a.isobath:.0f} m is left out (line: the {a.isobath:.0f} m isobath)." if a.isobath and G is not None and (G["ocean_depth"][c] > a.isobath - 1).any() else ""
     tail = f"\nThe mapping model (P2M, after Bao et al. 2025) is fed with {a.fed}. Area: {a.area}.{cut}"
-    maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
-    differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + "_peak_differences.png", a.isobath if cut else 0, lim, a.word)
+    if a.difference_scale != "paper":
+        maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
+    differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + ("_peak_differences_scale_of_the_paper.png" if a.difference_scale == "paper" else "_peak_differences.png"), a.isobath if cut else 0, lim, a.word)
+    if a.difference_scale == "paper":
+        return
     hours = int(M.hours.iloc[0]); what = "a cell without a mapping model counts as dry in the mapping model" if a.cells == "all cells" else "the cells without a mapping model (low flood risk, as in the paper) are left out"
     note = (f"NSE and RMSE: of the peak depth, cell by cell (100 m), peak = largest depth within five days of the landfall ({hours} hours); {what}.\n"
             f"Land: cells that stay dry in the run without a hurricane. Water: depth of water, so the deep cells of the sea and the river lift NSE of the entire area.")
