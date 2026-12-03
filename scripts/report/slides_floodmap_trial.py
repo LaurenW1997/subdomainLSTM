@@ -4,10 +4,13 @@ eighteenth round, sections fourteen to twenty-five).
 Order: the chain; the water-level model; the two mappings; where each is used; two corrections of the map (trenches of the terrain
 beside the levees, no map inside the leveed areas); the third correction (ground of the marsh half from the surveyed gauges); the
 check on Hurricane Francine; the check on nine replayed forecast times (product as it runs now); thirteen more picked by a rule; all 22 in one figure; nine storms of the training years,
-each left out of the marsh fit; what was tried where the surge is highest; the water-level forecast behind the maps; the trial as it
-runs; what can and cannot be said.
+each left out of the marsh fit; what was tried where the surge is highest; the water level on the water, tied to the gauges; the
+error of the map at the gauges by kind of day and type of station (three kinds of day, then the five the times were picked by);
+the Atchafalaya floodway from its own gauges, its checks, and the first scheduled map with it; the water-level forecast behind
+the maps; the trial as it runs; what can and cannot be said.
 Same style as the other decks: white background, black Times New Roman, no title page, no page numbers.
-Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py), deliverables/35_floodmap/ (tables and figures of scripts/p2m),
+Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py; the two scheduled maps of 3 December 2026 from floodmap.png of the
+        product and floodway_product_fig.py), deliverables/35_floodmap/ (tables and figures of scripts/p2m),
         deliverables/37_agu/ (diagram of the network and numbers of the water-level model, agu_figs.py)
 Output: deliverables/38_floodmap_trial.pptx
 Usage : python slides_floodmap_trial.py [--out FILE]
@@ -20,6 +23,7 @@ from pathlib import Path
 
 import pandas as pd
 from pptx import Presentation
+from pptx.enum.text import PP_ALIGN
 from pptx.util import Inches
 
 from slides_figures import picture, text
@@ -27,7 +31,7 @@ from slides_partners import L, R, table
 
 REPO = Path(__file__).resolve().parents[2]
 S = REPO / "deliverables" / "35_floodmap"; T = REPO / "deliverables" / "38_floodmap_trial"; A = REPO / "deliverables" / "37_agu"
-BODY = 14
+BODY = 14; C = PP_ALIGN.CENTER
 MAP = "map: marsh level fitted on observations near the gauges, mapping model elsewhere"; ALONE = "mapping model alone"
 WHAT = {"2024-06-20 12:00:00": "high water, no hurricane", "2024-11-10 12:00:00": "high water, no hurricane", "2024-09-11 12:00:00": "Francine, 10 h before landfall", "2024-09-11 18:00:00": "Francine, 4 h before landfall",
         "2024-09-12 00:00:00": "Francine, 2 h after landfall", "2024-11-30 12:00:00": "low water", "2025-11-28 12:00:00": "low water", "2025-01-24 12:00:00": "among the lowest days", "2025-07-15 12:00:00": "ordinary summer day"}
@@ -45,8 +49,8 @@ def main() -> None:
     fr = pd.read_csv(S / "p2m_with_observation_fit_marsh_summary.csv"); rp = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_ground_from_survey.csv"); rp = rp[rp.lead_h == 6]; rp0 = pd.read_csv(S / "floodmap_trial_replays_depth_against_marsh_gauges_program_in_use.csv"); rp0 = rp0[rp0.lead_h == 6]
     CAP = "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m"; gb = pd.read_csv(S / "marsh_ground_transition_replays.csv"); gb = gb[gb.ground == CAP].assign(t=lambda d: d.forecast_time_utc.astype(str)).set_index("t")      # between the gauges: every gauge corrected from the others
     bf = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); nt = bf.forecast_time_utc.nunique(); bm = bf.groupby(["stations", "lead_h"])[["rmse_cm", "mean_error_cm"]].mean()
-    cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = {4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight"}
-    sch = bf[(bf.forecast_time_utc >= "2026-11-30 18:00:00") & (bf.stations == cp) & (bf.lead_h == 6)]; NUM.update({3: "Three", 9: "Nine", 10: "Ten"})
+    cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = dict(enumerate("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split()))
+    sch = bf[(bf.forecast_time_utc >= "2026-11-30 18:00:00") & (bf.stations == cp) & (bf.lead_h == 6)]; day = lambda t: f"{pd.Timestamp(t).day} {pd.Timestamp(t):%B}"; dh = lambda t: f"{day(t)} {pd.Timestamp(t):%H} UTC"
 
     # ---- 1 the chain
     sl = new("From the water-level forecast to a flood map: the chain now runs by itself")
@@ -202,37 +206,143 @@ def main() -> None:
         "-  Figure and first two points: with the ground of the grid.",
     ], size=BODY)
 
+    # ---- the water on the map
+    sl = new("Water on the map: the level of rivers, lakes and bays, tied to the gauges")
+    yb = picture(sl, T / "trial_scheduled_map_20261203T00.png", 0.5, 0.9, 12.3, 3.4)
+    text(sl, 0.5, yb + 0.15, 12.3, 3.0, [
+        "-  Until 2 December the map showed the depth on land only. Now the cells of water carry a water level (m NAVD88) from the mapping model: 4,525 km\u00b2 on the side of the land model (rivers, lakes, channels; the Mississippi is there) and 15,839 km\u00b2 on the side of the ocean model (bays, the sea near the shore).",
+        "-  Tied to the gauges: at each gauge standing in the water the fixed difference between the observed level and the mapping model (median of the 22 replayed times) is carried along the water to the cells, weight 1 / (distance + 1 km)\u00b2; away from the gauges it fades to the median of all (20 km, a choice). About 27 gauges and 63 marsh gauges that stand in the water.",
+        "-  Check at three replayed times, a gauge left out and its difference brought from the others: the mean error goes from 0.10 to 0.16 m too low to within 0.06 m; the RMSE of a gauge stays where it was (0.13 to 0.15 m, median of the gauges). The differences are local.",
+        "-  The difference is fixed, not that of the hour. On the ocean side half of the cells lie more than 13 km from a gauge used; nothing can check them.",
+        "-  In the scheduled runs since 2 December 2026 18 UTC.",
+    ], size=BODY)
+
+    # ---- error at the gauges by kind of day and type of station (three kinds of day)
+    et = pd.read_csv(S / "floodmap_trial_error_by_kind_of_day_and_type_of_station_floodway_from_its_gauges.csv"); eb = pd.read_csv(S / "floodmap_trial_error_by_kind_of_day_and_type_of_station.csv"); pick = lambda d, k, t: d[(d.kind_of_day == k) & (d.type_of_station == t)].iloc[0]
+    TYPE = [("marsh", "Marsh"), ("tide gauge", "Tide gauge"), ("estuary / tidal channel", "Estuary / tidal channel"), ("lake", "Lake"), ("river / canal", "River / canal"), ("gauges in the water, all types", "All gauges in the water")]; RC, ALLW = TYPE[4][0], TYPE[5][0]
+    NOCP = "river / canal without Chicot Pass near Myette Point near Charenton, LA"; K3 = [("ordinary days", "Ordinary days"), ("high water without a hurricane", "High water, no hurricane"), ("Francine", "Hurricane Francine")]
+
+    def four(d, k, t):
+        r = pick(d, k, t); ncp = r.gauges_not_control_points
+        return [f"{int(r.gauges)} ({int(r['values']):,})", f2(r.rmse_m), sg(r.mean_error_m), f"{f2(r.rmse_not_control_points_m)} ({int(ncp)})" if ncp == ncp else "-"]
+
+    sl = new("Error of the map at the gauges, by kind of day and type of station")
+    text(sl, 0.5, 0.9, 12.3, 0.6, "Level of the map minus the level observed afterwards, 6 h ahead, at the 22 replayed forecast times of 2024 and 2025. Types of station as in the evaluation of the water-level model. Marsh: the marsh level at the gauge. In the water: the level of the 400 m block the gauge stands in.", size=13)
+    cols = [(0.5, 2.5, L)] + [(3.05 + 3.27 * k + dx, w, R) for k in range(3) for dx, w in ((0.0, 1.0), (1.02, 0.6), (1.64, 0.68), (2.34, 0.88))]
+    head = [["Type of station", ""]] + [h_ for _ in K3 for h_ in (["Gauges", "(values)"], ["RMSE", "(m)"], ["Mean", "(m)"], ["Others*", "(gauges)"])]
+    for k, (kind, lab) in enumerate(K3):
+        text(sl, 3.05 + 3.27 * k, 1.6, 3.22, 0.3, f"{lab} ({int(pick(et, kind, 'marsh').forecast_times)} times)", size=12.5, bold=True, align=C)
+    rows = [[lab] + [c for kind, _ in K3 for c in four(et, kind, t)] for t, lab in TYPE]
+    rows += [["Before the floodway change:"] + [""] * 12] + [[lab] + [c for kind, _ in K3 for c in four(eb, kind, t)] for t, lab in TYPE[4:]]
+    yb = table(sl, 1.92, cols, head, rows, size=12.5, step=0.3)
+    now = [pick(et, k, RC).rmse_m for k, _ in K3]; bef = [pick(eb, k, RC).rmse_m for k, _ in K3]; now1 = [pick(et, k, NOCP).rmse_m for k, _ in K3]; bef1 = [pick(eb, k, NOCP).rmse_m for k, _ in K3]
+    calm = [pick(et, k, t).rmse_m for k, _ in K3[:2] for t, _ in TYPE[:5]]; storm = [pick(et, "Francine", t).rmse_m for t, _ in TYPE[:5]]; lk = pick(et, "Francine", "lake")
+    text(sl, 0.5, yb + 0.12, 12.3, 1.9, [
+        f"-  Floodway change: the Atchafalaya floodway takes the level of its own gauges (3 December 2026, slides after). River / canal on ordinary and high-water days: {f2(bef[0])} to {f2(now[0])} m. All of it is one gauge, Chicot Pass in the Atchafalaya floodway (1.20 to 0.09 m). It is now one of the gauges that give the level there, so this is not an independent check; without it {f2(bef1[0])} to {f2(now1[0])} m and {f2(bef1[1])} to {f2(now1[1])} m. Nothing else changed.",
+        f"-  Outside a hurricane {f2(min(calm))} to {f2(max(calm))} m for every type; in Francine {f2(min(storm))} to {f2(max(storm))} m. The lakes are worst ({lk.largest_at.split(' (')[0]}: {abs(lk.largest_error_m):.2f} m too low before the landfall). 5 to 10 gauges per type stand in the water, so one gauge moves a number.",
+        "-  * Others: the gauges that are not control points of the mapping model, so their own forecast does not drive the map there; RMSE (number of gauges). In the water the level is tied to every gauge with its difference at the other replayed times; the numbers say how steady that difference is, not how good the map is between the gauges.",
+    ], size=13)
+
+    # ---- the same, the forecast times split the way they were picked (five kinds of day)
+    e5 = pd.read_csv(S / "floodmap_trial_error_by_kind_of_day_and_type_of_station_five_kinds_floodway_from_its_gauges.csv")
+    K5 = [("ordinary (median of the days)", "Ordinary days"), ("picked by date across the seasons", "Picked by date"), ("high water (85th percentile of the days)", "High water"), ("highest water", "Highest water"), ("Francine", "Francine")]
+    sl = new("The same error, the 22 forecast times split the way they were picked")
+    text(sl, 0.5, 0.9, 12.3, 0.6, "Ordinary: four days at the median of the daily water on the marsh. High water: four days at its 85th percentile. Highest water: the five highest days away from the times already replayed. Picked by date: the six of the first nine replays that are not of Francine (high water, low water, a summer day). 6 h ahead, level of the map minus observed.", size=13)
+    cols = [(0.5, 2.45, L)] + [(3.0 + 1.97 * k + dx, w, R) for k in range(5) for dx, w in ((0.0, 0.62), (0.64, 0.6), (1.26, 0.66))]
+    head = [["Type of station", ""]] + [h_ for _ in K5 for h_ in (["Values", ""], ["RMSE", "(m)"], ["Mean", "(m)"])]
+    for k, (kind, lab) in enumerate(K5):
+        text(sl, 3.0 + 1.97 * k, 1.75, 1.92, 0.3, f"{lab} ({int(pick(e5, kind, 'marsh').forecast_times)} times)", size=12.5, bold=True, align=C)
+    rows = [[lab] + [c for kind, _ in K5 for c in (f"{int(pick(e5, kind, t)['values']):,}", f2(pick(e5, kind, t).rmse_m), sg(pick(e5, kind, t).mean_error_m))] for t, lab in TYPE]
+    yb = table(sl, 2.07, cols, head, rows, size=12.5, step=0.32); mx = max(abs(pick(e5, k, t).mean_error_m) for k, _ in K5 for t, _ in TYPE); m5 = [pick(e5, k, "marsh").rmse_m for k, _ in K5]; w5 = [pick(e5, k, ALLW).rmse_m for k, _ in K5]
+    text(sl, 0.5, yb + 0.2, 12.3, 2.2, [
+        f"-  On the marsh the error grows with the water: {f2(m5[0])} m on ordinary days, {f2(m5[2])} m at high water, {f2(m5[3])} m on the highest days, {f2(m5[4])} m in Francine.",
+        f"-  In the water it does not, outside a hurricane: {f2(min(w5[:4]))} to {f2(max(w5[:4]))} m in the four groups, {f2(w5[4])} m in Francine. There the map is tied to the gauges, and what is left is how much a gauge moves against the mapping model from one day to another.",
+        f"-  The mean error stays within {mx:.2f} m in every group and type: the map is not low or high as a whole. Where it is low is where the surge is highest (slides before), which a mean over all gauges does not show.",
+        "-  Values: gauge times forecast time. With the Atchafalaya floodway taking the level of its gauges; one gauge across a flood gate from the water of its block is not compared.",
+    ], size=BODY)
+
+    # ---- the Atchafalaya floodway: why and what
+    sl = new("Atchafalaya floodway: the water level from its own gauges")
+    picture(sl, S / "floodway_in_the_product_before_and_after.png", 0.5, 0.95, 5.6, 6.4)
+    text(sl, 6.3, 1.1, 6.55, 6.2, [
+        "-  The Louisiana grid has no inflow on the Atchafalaya. The numerical model has no river stage in the floodway, and neither has the mapping model trained on it: at Chicot Pass the map was 1.45 m off (mean 1.26 m too low; hourly forecasts of 2024 and 2025).",
+        "",
+        "-  Now, between 29.70 and 30.00\u00b0N (742 km\u00b2: 652 km\u00b2 of land, 90 km\u00b2 of water), the level comes from the forecasts of the water-level model at 8 gauges of the floodway with a NAVD88 datum, weight 1 / distance\u00b2. Land: depth = level minus ground. Made when at least 6 of the 8 have a forecast (98% of the hours of 2024 and 2025).",
+        "",
+        "-  High river of 7 June 2025, 6 h ahead (top): land of the zone deeper than 0.3 m 60 to 650 km\u00b2, median depth 0.10 to 1.76 m; the two gauges in the zone read 2.7 and 3.1 m. Francine (bottom): 54 to 47 km\u00b2; the river was low.",
+        "",
+        "-  In the scheduled product since 3 December 2026 00 UTC. Nothing changes outside the zone.",
+        "",
+        "-  North of 30.0\u00b0N the map is as before, 1 to 2 m low at high river, so there is a step along that line. Reason on the next slide.",
+    ], size=BODY)
+
+    # ---- the floodway: the checks
+    lo6 = pd.read_csv(S / "floodway_trial_left_out_gauges.csv").set_index("gauge"); rt = pd.read_csv(S / "floodway_real_time_scored_forecasts.csv"); rt = rt[rt.observed_m.notna()]; rms = lambda x: float((x ** 2).mean() ** 0.5); nrt = rt.forecast_time.nunique(); rows = []; own6 = []; out6 = {}
+    for _, g in rt.drop_duplicates("gauge").sort_values("lat", ascending=False).iterrows():
+        s = rt[rt.gauge == g.gauge]; own = [100 * rms(s[s.lead_h == h_].forecast_m - s[s.lead_h == h_].observed_m) for h_ in (1, 3, 6)]; s6 = s[s.lead_h == 6]; e = s6.from_the_other_gauges_m - s6.observed_m; own6.append(own[2]); out6[g.gauge] = rms(e)
+        rows.append([g.gauge, "north of the zone" if g.lat > 30.0 else "in the zone" if g.lat > 29.7 else "outlet, south edge"] + ([f2(lo6.loc[g.gauge, "rmse_m"]), sg(lo6.loc[g.gauge, "mean_error_m"])] if g.gauge in lo6.index else ["-", "-"]) + [f"{v:.1f}" for v in own] + [f2(rms(e)), sg(e.mean())])
+    sl = new("The floodway: what a gauge left out says")
+    text(sl, 0.5, 0.9, 12.3, 0.6, "A gauge is left out and its level made from the other gauges, as for a cell between the gauges. Left: hourly records since 2016, observed levels, all stages of the river. Right: the scheduled forecasts of the trial that have been scored, a low river.", size=13)
+    cols = [(0.5, 2.2, L), (2.75, 2.0, L), (5.0, 0.9, R), (5.95, 0.9, R), (7.45, 0.75, R), (8.25, 0.75, R), (9.05, 0.75, R), (10.5, 0.95, R), (11.5, 0.95, R)]
+    head = [["Gauge", "(north to south)"], ["Where", ""], ["RMSE", "(m)"], ["Mean", "(m)"], ["1 h", "(cm)"], ["3 h", "(cm)"], ["6 h", "(cm)"], ["RMSE", "(m)"], ["Mean", "(m)"]]
+    for x, w, lab in ((4.2, 2.7, "Left out, records since 2016"), (6.9, 2.95, f"Trial: its own forecast, {nrt} times"), (9.9, 2.6, "Trial: left out, 6 h ahead")):
+        text(sl, x, 1.6, w, 0.3, lab, size=12.5, bold=True, align=R)
+    yb = table(sl, 1.92, cols, head, rows, size=13, step=0.32)
+    text(sl, 0.5, yb + 0.2, 12.3, 2.3, [
+        f"-  The two gauges inside the zone are met from the others to {f2(lo6.loc['Chicot Pass', 'rmse_m'])} and {f2(lo6.loc['Buffalo Cove', 'rmse_m'])} m over the records since 2016; with the hourly forecasts of 2024 and 2025 to 0.12 and 0.14 m, the same at 1, 3 and 6 h; in the trial to {f2(out6['Chicot Pass'])} and {f2(out6['Buffalo Cove'])} m.",
+        "-  North of 30.0\u00b0N they are not (0.65 to 1.42 m): the backwater lakes (Lake Pelba, Arm of Grand Lake) stand higher than the channel beside them (Butte La Rose, Bayou Darby), and a gauge of one says nothing of the other. That is why the zone ends at 30.0\u00b0N; the line itself is a choice.",
+        f"-  The forecast at the gauges themselves is not the limit: {min(own6):.1f} to {max(own6):.1f} cm at 6 h.",
+        "-  Not verified: the depth on the land of the floodway (no gauge stands on it; level minus the ground of the grid); the east side, which has no gauge with a known datum; real time at high river.",
+    ], size=BODY)
+
+    # ---- the first scheduled map with the floodway, and the page
+    sl = new("The first scheduled map with the floodway, and a page to read the map")
+    picture(sl, T / "trial_floodway_first_scheduled_map.png", 0.5, 1.0, 7.6, 5.9)
+    text(sl, 8.35, 1.2, 4.5, 6.0, [
+        "-  Forecast of 3 December 2026 00 UTC: started by the schedule, map ready 3 minutes later, no warning, all 8 gauges of the floodway at every lead.",
+        "",
+        "-  In the zone, 6 h ahead: water level 0.34 to 0.56 m (the run before: -0.20 to 1.82 m); at Chicot Pass 0.48 m against 0.11 m. The river is low, so the land stays dry in both: 4.5 km\u00b2 deeper than 0.3 m.",
+        "",
+        "-  A page to read the map: click a place and get its level or depth 0 to 6 h ahead, with a range from the errors of past forecasts where there is one and, for the replayed times, the level observed afterwards.",
+        "",
+        "-  On it: this scheduled run and five replayed times (Francine, high water, ordinary days, high river). A private page of the author, not public; it does not update itself.",
+    ], size=BODY)
+
     # ---- 7 the forecast behind the maps
     sl = new("The water-level forecast behind the maps")
     picture(sl, T / "trial_forecast_rmse_by_lead.png", 0.5, 1.1, 7.0, 5.6); v = lambda grp, h, k="rmse_cm": bm.loc[(grp, h), k]
-    text(sl, 7.9, 1.3, 5.0, 5.2, [
+    WR = "2026-12-02 12:00:00"; w = lambda h: bf[(bf.stations == mg) & (bf.lead_h == h) & (bf.forecast_time_utc != WR)].rmse_cm.mean(); bad = bf[(bf.stations == mg) & (bf.lead_h == 6) & (bf.forecast_time_utc == WR)].rmse_cm.iloc[0]
+    text(sl, 7.9, 1.05, 5.0, 6.2, [
         "-  What goes into the maps can be checked a few hours later, once the forecast hours have been observed.",
         "",
-        f"-  {NUM[nt]} forecast times, 29 November to 1 December 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {v(mg, 1):.1f}, {v(mg, 3):.1f} and {v(mg, 6):.1f} cm.",
+        f"-  {NUM[nt]} forecast times, {day(bf.forecast_time_utc.min())} to {day(bf.forecast_time_utc.max())} 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {w(1):.1f}, {w(3):.1f} and {w(6):.1f} cm without the forecast of 2 December 12 UTC (with it, the blue line: {v(mg, 6):.1f} cm at 6 h).",
+        "",
+        f"-  In that one a river gauge (Tickfaw River at Holden) had read 12.7 m instead of 5.9 m for some hours; the forecast started from it and was 6.6 m off at 6 h. That alone puts the RMSE of the 146 at {bad:.0f} cm (the upper edge of the band).",
         "",
         f"-  At the control points the forecast is slightly low, by {-v(cp, 6, 'mean_error_cm'):.1f} cm at 6 h.",
         "",
-        f"-  {NUM[len(sch)]} of them were issued by the schedule in real time (30 November 18 UTC to 1 December 06 UTC): {sch.rmse_cm.min():.1f} to {sch.rmse_cm.max():.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete.",
+        f"-  {NUM[len(sch)]} of them were issued by the schedule in real time ({dh(sch.forecast_time_utc.min())} to {dh(sch.forecast_time_utc.max())}): {sch.rmse_cm.min():.1f} to {sch.rmse_cm.max():.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete.",
         "",
-        "-  Every scheduled forecast is now scored by itself, 7 h 20 min after it is issued.",
+        "-  Every scheduled forecast is scored by itself, 7 h 20 min after it is issued. The one of 2 December 00 UTC has no score: the data service of the tide gauges did not answer at that moment.",
     ], size=BODY)
 
     # ---- 8 the trial
     sl = new("The trial: every 6 hours, unattended, until 14 December")
-    yb = picture(sl, T / "trial_two_days.png", 0.5, 0.95, 12.3, 4.2)
-    text(sl, 0.5, yb + 0.1, 12.3, 2.3, [
-        "-  At 00, 06, 12 and 18 UTC: the water-level model, then the map (depth on the 100 m grid, 1 to 6 h ahead).",
+    yb = picture(sl, T / "trial_two_days.png", 0.5, 0.9, 12.3, 3.5)
+    text(sl, 0.5, yb + 0.1, 12.3, 3.0, [
+        "-  At 00, 06, 12 and 18 UTC: the water-level model, then the map (depth on land and water level on the water, 100 m grid, 1 to 6 h ahead).",
         "-  A gauge without a forecast or with an implausible level is left out and its value taken from the other gauges; the run says so.",
-        "-  The schedule has started by itself four times so far (30 November 18 UTC to 1 December 12 UTC), 3 to 4 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
-        "-  Both maps: with the ground of the marsh from the surveyed gauges.",
+        "-  The schedule has started by itself ten times so far (30 November 18 UTC to 3 December 00 UTC), 3 to 4 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
+        "-  A wrong reading passed the check: on 2 December a river gauge read 12.7 m instead of 5.9 m for some hours. The check leaves a gauge out when its level is far from anything in the training years; this river has been that high, so 3 of the 14 lead times of two runs were left out and the rest used. The marsh level moved by up to 0.2 m (more than 0.1 m at 19 of the 330 marsh gauges). Not handled yet.",
+        "-  Added while it runs: the ground of the marsh from the surveyed gauges (2 December 00 UTC), the water level on the water (2 December 18 UTC), the Atchafalaya floodway from its gauges (3 December 00 UTC). The two maps above: depth on land only.",
         "-  Everything is kept (maps, inputs, scores), so the two weeks can be set against the marsh observations once they are published.",
     ], size=BODY)
 
     # ---- 9 what can be said
     sl = new("What can be said, and what cannot")
     text(sl, 0.5, 1.05, 5.9, 0.4, "Holds", size=16, bold=True)
-    text(sl, 0.5, 1.6, 5.9, 5.3, [
-        "-  The chain from the gauges to a map runs by itself and survives missing and bad readings.",
+    text(sl, 0.5, 1.6, 5.9, 5.6, [
+        "-  The chain from the gauges to a map runs by itself (ten scheduled runs so far) and survives missing readings.",
         "",
         "-  On the marsh the RMSE of the depth is 0.05 to 0.18 m between the gauges on 19 of 22 replayed forecast times, and the map is no longer too dry.",
         "",
@@ -241,21 +351,27 @@ def main() -> None:
         "-  Ten storms through the marsh half (nine left out of the fit in turn, and Francine): RMSE of the largest depth 0.15 to 0.54 m.",
         "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
-    ], size=BODY)
+        "",
+        f"-  At the gauges standing in the water the level of the map is right to {f2(pick(et, K3[1][0], ALLW).rmse_m)} to {f2(pick(et, K3[0][0], ALLW).rmse_m)} m (RMSE) on ordinary and high-water days, {f2(pick(et, 'Francine', ALLW).rmse_m)} m in Francine.",
+        "",
+        "-  Atchafalaya floodway south of 30.0°N: a gauge left out is met to 0.12 to 0.14 m from the others (map before: 1.45 m at Chicot Pass).",
+    ], size=13)
     text(sl, 6.95, 1.05, 5.9, 0.4, "Open", size=16, bold=True)
     text(sl, 6.95, 1.6, 5.9, 5.3, [
         "-  Where the surge is highest the map is too low: 0.8 to 1 m in Francine, 0.2 to 0.6 m in six of the seven storms left out of the fit. More inputs and a second, upper map remove a part of it only.",
         "",
         "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.23 to 0.40 m.",
         "",
-        "-  Only the marsh has observations. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
+        "-  Only the marsh has observations of depth, and not in real time: the depth of today's map cannot be checked today. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
         "",
         "-  The corrected ground of the marsh rests on limits of 0.3 and 0.7 m that the gauges cannot test. On quiet days the mapping-model part shows shallow water that cannot be judged.",
         "",
-        "-  The depth of today's map cannot be checked today.",
+        "-  Atchafalaya floodway: north of 30.0°N the map is still 1 to 2 m low at high river, with a step along that line; the depth on its land is not verified; in real time only a low river has been seen.",
+        "",
+        "-  A wrong reading inside the range of the training years passes the check (2 December, one river gauge: marsh level moved by up to 0.2 m).",
         "",
         "-  The mapping-model part has one unseen storm (Francine). Louisiana only; the Texas and Galveston grids are not started.",
-    ], size=BODY)
+    ], size=13)
 
     prs.save(a.out); print("->", a.out, len(prs.slides), "slides")
 

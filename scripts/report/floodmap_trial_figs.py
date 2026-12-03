@@ -66,7 +66,7 @@ def rmse() -> None:
     for g, col, lab in (("control points of the mapping model", MAPPING, "30 control points of the mapping model"), ("gauges of the marsh half", MARSH, "146 gauges behind the marsh level")):
         x = t[t.stations == g].groupby("lead_h").rmse_cm; m = x.mean(); ax.fill_between(m.index, x.min(), x.max(), color=col, alpha=0.12, lw=0); ax.plot(m.index, m, "-o", color=col, lw=2, ms=5, label=lab)
     ax.set_xlabel("Hours ahead"); ax.set_ylabel("RMSE of the water-level forecast (cm)"); ax.set_xticks(range(1, 7)); ax.set_ylim(0, None); ax.grid(alpha=0.3); ax.spines[["top", "right"]].set_visible(False); ax.legend(frameon=False, fontsize=11, loc="upper left")
-    ax.set_title(f"{n} forecast times, 29 November to 1 December 2026 (line: mean; band: lowest to highest)", fontsize=11, loc="left")
+    d = pd.to_datetime(t.forecast_time_utc); ax.set_title(f"{n} forecast times, {d.min().day} {d.min():%B} to {d.max().day} {d.max():%B} {d.max().year} (line: mean; band: lowest to highest)", fontsize=11, loc="left")
     fig.savefig(O / "trial_forecast_rmse_by_lead.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
