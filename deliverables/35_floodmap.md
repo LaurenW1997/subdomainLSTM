@@ -2640,6 +2640,12 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 页面：这种时次的按钮写 "Scheduled forecast of … (with the level observed afterwards at the gauges in the water; the marsh gauges are not real-time)"，打开时先显示一个有实测的水里的站；最新那次写 "observed up to the forecast time …"。顺带改正：水面的范围"来自多少个回放时次"原来把定时出图的文件夹也数进去了，现在只数有实测的回放（回放时次 19–21 个，定时时次 22 个）。
   - 服务器：只有链接的新文件夹 `floodmap_trial/page_times_v3/`。本地预览打开正常，没有报错。
   - 链接：私有页面的地址不变；给别人看要由模式作者本人在页面的 Share 里打开分享，助手改不了可见范围。也可以直接把 `35_floodmap/floodmap_click_time_series.html`（4.3 MB，自带数据，不联网）发给对方用浏览器打开。
+- **幻灯片更新到 2026-12-03 下午（模式作者 2026-12-03："你再更新一下slides"）**。`38_floodmap_trial.pptx` 由 21 页变为 25 页（`scripts/report/slides_floodmap_trial.py`、`floodmap_trial_figs.py`）。做的时候是 15:30 UTC，带两道读数检查的第一次定时运行（18 UTC）还没有发生，幻灯片里写明了。
+  - 新的四页：(19) 读图的网页（页面的截图：12 月 3 日 06 UTC 那次、点开 Company Canal near Lockport 这个不是控制点的站；范围和包络的含义；页面是私有的、手动更新）；(20) 一次定时出图当天对实测（06 UTC 那次，站在水里的站，图 `38_floodmap_trial/trial_scheduled_map_against_observed_levels.png`，每站一条线：地图水位减实测，当时到提前 6 小时；表 `35_floodmap/floodmap_page_scheduled_20261203T06_level_against_observed.csv`）；(22) 错读数进了两次定时出图和为它试的跳变检查（图 `35_floodmap/reading_jump_check_trial.png`）；(23) 定时运行里的两道读数检查：做什么、代价和查不到的（四个设置是助手先定的，没有调过）。
+  - 06 UTC 那次的数字和网页那一条相同：不是控制点的 18 个站 126 个值，RMSE 0.10 m，平均 −0.02 m，各站 RMSE 的中位数 0.05 m；11 个控制点 0.04 m。18 个里含 Bayou Teche at Calumet（它的格子是泄洪道的水，站在泄洪道外；不算它是 17 个站 119 个值，RMSE 仍是 0.10 m）。多数站的误差随提前量几乎不变（是地点的偏差），两个站随提前量漂（Bayou Teche、Caillou Lake）。只有一次、平静的低水位日，对风暴没有说明力。
+  - 改的旧页：(1) 链条图加一个虚线框（两道读数检查，12 月 3 日 18 UTC 起）；(18) 只讲泄洪道的第一次定时出图，网页的内容移到第 19 页；(21) 水位预报的分数更新到 15 个预报时刻（服务器 `verify/summary_all_cycles.csv` 到 12 月 3 日 06 UTC，本地的 `35_floodmap/floodmap_trial_scheduled_forecast_scores.csv` 换成它的拷贝，旧的 144 行一行不差），并写上 12 月 2 日 00 UTC 补的分数（沼泽那一半的站 6 小时 58 cm，不算 Tickfaw 是 3.6 cm；那一次是预报对、读数错；不进图）；(24) 定时自己启动 12 次（到 12 月 3 日 12 UTC，每次 2–6 分钟），错读数那一条改成"12 月 3 日 18 UTC 起处理"；(25) 能说的加"当天对实测 0.10 m"，没解决的把错读数那一条改成"单点尖刺和跳变已查，限值是先定的，缓慢漂移或卡住的仍查不到"。
+  - 版面：用 PowerPoint 导出 25 页逐页看过新页和改过的页，没有溢出。服务器上没有新增、没有改动（只读了 `status.csv` 和 `verify/summary_all_cycles.csv`）。
+
 - **点沼泽站**（330 个）：水位线、全区一张表的范围（第 10–90 百分位）、该站自己的包络、测量的沼泽面、事后的实测。
 - **点沼泽那一半的任意位置**（81,720 个 400 m 格）：这一格由格内地面最低的那个 100 m 格点代表（不取地形文件的深槽格点）；水位、范围和包络是它最近 4 个站的加权平均，权重和产品相同；地面是产品现用的地面。所以点开看到的水深就是地图上这一格的颜色。没有实测。
 - **点沼泽以外**（映射模型，41,436 格）：只有水深线，没有范围，因为那里没有实测可以定范围；页面上写明了。堤防区内（28,978 格）和水面：说明没有图。

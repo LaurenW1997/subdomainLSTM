@@ -6,11 +6,15 @@ beside the levees, no map inside the leveed areas); the third correction (ground
 check on Hurricane Francine; the check on nine replayed forecast times (product as it runs now); thirteen more picked by a rule; all 22 in one figure; nine storms of the training years,
 each left out of the marsh fit; what was tried where the surge is highest; the water level on the water, tied to the gauges; the
 error of the map at the gauges by kind of day and type of station (three kinds of day, then the five the times were picked by);
-the Atchafalaya floodway from its own gauges, its checks, and the first scheduled map with it; the water-level forecast behind
-the maps; the trial as it runs; what can and cannot be said.
+the Atchafalaya floodway from its own gauges, its checks, and the first scheduled map with it; the page to read the map; a
+scheduled map set against the level observed afterwards at the gauges in the water; the water-level forecast behind the maps; a
+wrong reading that went into two maps and the jump check tried for it; the two checks of the readings in the scheduled runs; the
+trial as it runs; what can and cannot be said.
 Same style as the other decks: white background, black Times New Roman, no title page, no page numbers.
 Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py; the two scheduled maps of 3 December 2026 from floodmap.png of the
-        product and floodway_product_fig.py), deliverables/35_floodmap/ (tables and figures of scripts/p2m),
+        product and floodway_product_fig.py; trial_page_scheduled_run_opened.png is a picture of the page
+        deliverables/35_floodmap/floodmap_click_time_series.html with the run of 3 December 06 UTC opened at the gauge USGS 07381355),
+        deliverables/35_floodmap/ (tables and figures of scripts/p2m),
         deliverables/37_agu/ (diagram of the network and numbers of the water-level model, agu_figs.py)
 Output: deliverables/38_floodmap_trial.pptx
 Usage : python slides_floodmap_trial.py [--out FILE]
@@ -296,34 +300,102 @@ def main() -> None:
     ], size=BODY)
 
     # ---- the first scheduled map with the floodway, and the page
-    sl = new("The first scheduled map with the floodway, and a page to read the map")
+    sl = new("The first scheduled map with the floodway")
     picture(sl, T / "trial_floodway_first_scheduled_map.png", 0.5, 1.0, 7.6, 5.9)
     text(sl, 8.35, 1.2, 4.5, 6.0, [
         "-  Forecast of 3 December 2026 00 UTC: started by the schedule, map ready 3 minutes later, no warning, all 8 gauges of the floodway at every lead.",
         "",
         "-  In the zone, 6 h ahead: water level 0.34 to 0.56 m (the run before: -0.20 to 1.82 m); at Chicot Pass 0.48 m against 0.11 m. The river is low, so the land stays dry in both: 4.5 km\u00b2 deeper than 0.3 m.",
         "",
-        "-  A page to read the map: click a place and get its level or depth 0 to 6 h ahead, with a range from the errors of past forecasts where there is one and, for the replayed times, the level observed afterwards.",
+        "-  North of 30.0\u00b0N the map is as before (the mapping model): there it is still 1 to 2 m low when the river is high.",
+    ], size=BODY)
+
+    # ---- the page to read the map
+    sl = new("A page to read the map: click a place, get its level for the next 6 hours")
+    picture(sl, T / "trial_page_scheduled_run_opened.png", 0.4, 1.1, 8.2, 6.0)
+    text(sl, 8.85, 1.1, 4.1, 6.2, [
+        "-  Click a gauge or any place: its water level (on the water) or depth (on land) now and 1 to 6 h ahead.",
         "",
-        "-  On it: this scheduled run and five replayed times (Francine, high water, ordinary days, high river). A private page of the author, not public; it does not update itself.",
+        "-  Dark band, the range: 8 times in 10 the observed level was this close to the map at a gauge left out, over the 22 replayed times. Light band, the envelope: the largest excess and shortfall the gauges around the place have had at those times.",
+        "",
+        "-  On it: the newest scheduled run, the last scheduled run that can be compared with observations, and five replayed times (Francine, high water, ordinary days, high river).",
+        "",
+        "-  Circles: the level observed, also after the forecast time where it is known (here Company Canal near Lockport, forecast of 3 December 06 UTC).",
+        "",
+        "-  A private page of the author, not part of the product. It does not follow the schedule: it is made again by hand when a newer run is wanted.",
+    ], size=13)
+
+    # ---- a scheduled map against the level observed afterwards
+    ob = pd.read_csv(S / "floodmap_page_scheduled_20261203T06_level_against_observed.csv", dtype={"station_id": str}); rm = lambda q: float((q ** 2).mean() ** 0.5); oo, oc = ob[~ob.control_point], ob[ob.control_point]; g6 = oo.groupby("station_id").error_m; one = lambda sid: oo[oo.station_id == sid].error_m
+    sl = new("A scheduled map checked the same day: forecast of 3 December 2026 06 UTC")
+    picture(sl, T / "trial_scheduled_map_against_observed_levels.png", 0.5, 1.1, 7.2, 5.9)
+    text(sl, 8.0, 1.2, 4.9, 6.0, [
+        "-  The marsh gauges are not real-time, so the depth on the marsh cannot be checked the same day. The gauges standing in the water can: the readings of the next run are the observation.",
+        "",
+        f"-  {oo.station_id.nunique()} gauges that are not control points, now to 6 h ahead ({len(oo)} values): RMSE {rm(oo.error_m):.2f} m, mean error {oo.error_m.mean():+.2f} m, median gauge {g6.apply(rm).median():.2f} m. At {oc.station_id.nunique()} control points {rm(oc.error_m):.2f} m; the map is tied to them.",
+        "",
+        f"-  At most gauges the error hardly changes with the hours ahead: it belongs to the place more than to the forecast (two drift: Bayou Teche at Calumet, Caillou Lake). Largest: Wilkinson Bayou {one('292939089544400').mean():+.2f} m, Lake Cataouatche {one('2951190901217').mean():+.2f} m, Northeast Bay Gardene {one('07374527').mean():+.2f} m.",
+        "",
+        "-  One run, on a quiet day with low water: it shows that the chain gives the level of an ordinary day at places it was not tied to. It says nothing about a storm.",
     ], size=BODY)
 
     # ---- 7 the forecast behind the maps
     sl = new("The water-level forecast behind the maps")
     picture(sl, T / "trial_forecast_rmse_by_lead.png", 0.5, 1.1, 7.0, 5.6); v = lambda grp, h, k="rmse_cm": bm.loc[(grp, h), k]
     WR = "2026-12-02 12:00:00"; w = lambda h: bf[(bf.stations == mg) & (bf.lead_h == h) & (bf.forecast_time_utc != WR)].rmse_cm.mean(); bad = bf[(bf.stations == mg) & (bf.lead_h == 6) & (bf.forecast_time_utc == WR)].rmse_cm.iloc[0]
+    rs = pd.read_csv(S / "floodmap_trial_forecast_score_20261202T00_scored_a_day_later.csv"); rs = rs[(rs.lead_h == 6) & (rs.stations == mg)].set_index("gauges").rmse_cm
     text(sl, 7.9, 1.05, 5.0, 6.2, [
         "-  What goes into the maps can be checked a few hours later, once the forecast hours have been observed.",
         "",
         f"-  {NUM[nt]} forecast times, {day(bf.forecast_time_utc.min())} to {day(bf.forecast_time_utc.max())} 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {w(1):.1f}, {w(3):.1f} and {w(6):.1f} cm without the forecast of 2 December 12 UTC (with it, the blue line: {v(mg, 6):.1f} cm at 6 h).",
         "",
-        f"-  In that one a river gauge (Tickfaw River at Holden) had read 12.7 m instead of 5.9 m for some hours; the forecast started from it and was 6.6 m off at 6 h. That alone puts the RMSE of the 146 at {bad:.0f} cm (the upper edge of the band).",
+        f"-  That one started from a wrong reading of a river gauge (Tickfaw River at Holden: 12.7 m instead of 5.9 m) and was 6.6 m off there at 6 h. That alone puts the RMSE of the 146 at {bad:.0f} cm (the upper edge of the band).",
+        "",
+        f"-  The forecast of 2 December 00 UTC was right and is scored against the wrong reading: {rs['as scored']:.0f} cm as scored, {rs['without USGS 07376000']:.1f} cm without that gauge. It was scored a day later (the data service did not answer at its time) and is not in the figure.",
         "",
         f"-  At the control points the forecast is slightly low, by {-v(cp, 6, 'mean_error_cm'):.1f} cm at 6 h.",
         "",
-        f"-  {NUM[len(sch)]} of them were issued by the schedule in real time ({dh(sch.forecast_time_utc.min())} to {dh(sch.forecast_time_utc.max())}): {sch.rmse_cm.min():.1f} to {sch.rmse_cm.max():.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete.",
+        f"-  {NUM[len(sch)]} of them were issued by the schedule in real time ({dh(sch.forecast_time_utc.min())} to {dh(sch.forecast_time_utc.max())}): {sch.rmse_cm.min():.1f} to {sch.rmse_cm.max():.1f} cm at 6 h at the control points. The others were made afterwards, with the readings complete. Each is scored by itself, 7 h 20 min after it is issued.",
+    ], size=13)
+
+    # ---- a wrong reading in two maps, and the jump check tried for it
+    sl = new("A wrong reading went into two scheduled maps; a check for it")
+    picture(sl, S / "reading_jump_check_trial.png", 0.4, 1.0, 7.9, 6.2)
+    text(sl, 8.5, 1.1, 4.4, 6.2, [
+        "-  (a) 2 December 2026: a river gauge read 12.7 m instead of 5.85 m for 13 hours. The river has been that high, so the check of the map program let it pass at 11 of the 14 lead times of the runs of 06 and 12 UTC.",
         "",
-        "-  Every scheduled forecast is scored by itself, 7 h 20 min after it is issued. The one of 2 December 00 UTC has no score: the data service of the tide gauges did not answer at that moment.",
+        "-  (c) On those maps the marsh level moved by up to 0.19 m; the land deeper than 0.1 m was 8 to 12 % less than without the gauge (run of 12 UTC: 1,173 to 1,340 km\u00b2 against 1,277 to 1,474 km\u00b2).",
+        "",
+        "-  Rule tried: a gauge is marked when, in the 72 h before the forecast time, its hourly level rose or fell within one hour by more than twice the largest rise (fall) of its own record of 2010 to 2023, and by more than 0.5 m. A marked gauge counts as missing; its value comes from the other gauges.",
+        "",
+        "-  (b) Records of 2024 to 2026, 153 gauges: the rule marks 1 event, a sensor that failed in Francine. With 1.5 times it marks 3, one of them a real flood; one limit of 1 m for all gauges marks 105.",
+    ], size=13)
+
+    # ---- the two checks of the readings in the scheduled runs
+    sl = new("Two checks of the readings in the scheduled runs, from the forecast of 3 December 18 UTC")
+    text(sl, 0.5, 1.05, 5.9, 0.4, "What runs", size=16, bold=True)
+    text(sl, 0.5, 1.6, 5.9, 5.6, [
+        "-  Single spikes are removed before the model: a reading more than 0.5 m from both its neighbours, while those two agree. In the runs tried: 9 to 10 readings at 3 to 5 gauges, the forecast changes at 2 to 4 stations by up to 0.03 m.",
+        "",
+        "-  Then the jump check. The map is made from the checked copy; the forecast is kept and scored as the model made it. If the check fails, the map is made from the forecast as it is and the log says so.",
+        "",
+        "-  On the saved forecast of 2 December 12 UTC the gauge is marked (+4.23 m in an hour, limit +1.55 m) and the map equals, cell by cell, the one made by hand without the gauge.",
+        "",
+        "-  The 35 forecasts kept since 18 November: two gauges marked, both with wrong readings (Tickfaw River at Holden, Wolf River near Landon); no real change marked.",
+        "",
+        "-  The first scheduled run with both checks is that of 3 December 18 UTC, after this deck was made.",
+    ], size=BODY)
+    text(sl, 6.95, 1.05, 5.9, 0.4, "What it costs, and what it does not catch", size=16, bold=True)
+    text(sl, 6.95, 1.6, 5.9, 5.6, [
+        "-  A real rise faster than twice the fastest of 14 years (a levee breach, a gate) would take the gauge out of the map for 72 hours.",
+        "",
+        "-  A marked gauge stays out until its jump is 72 hours old, also when the reading came back after an hour: Tickfaw River at Holden is out until 5 December 02 UTC, although its reading has been right since 2 December 16 UTC.",
+        "",
+        "-  Not caught: a sensor that sticks or drifts slowly, a jump across missing hours, a jump older than 72 hours.",
+        "",
+        "-  A gauge whose own record holds wrong readings has loose limits (two navigation locks of the Pearl River: 3.9 m in an hour).",
+        "",
+        "-  The four settings (twice, 0.5 m, 72 hours, limits from 2010 to 2023) are first choices, not tuned: one failed sensor and two wrong readings are all they have met.",
     ], size=BODY)
 
     # ---- 8 the trial
@@ -332,9 +404,9 @@ def main() -> None:
     text(sl, 0.5, yb + 0.1, 12.3, 3.0, [
         "-  At 00, 06, 12 and 18 UTC: the water-level model, then the map (depth on land and water level on the water, 100 m grid, 1 to 6 h ahead).",
         "-  A gauge without a forecast or with an implausible level is left out and its value taken from the other gauges; the run says so.",
-        "-  The schedule has started by itself ten times so far (30 November 18 UTC to 3 December 00 UTC), 3 to 4 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
-        "-  A wrong reading passed the check: on 2 December a river gauge read 12.7 m instead of 5.9 m for some hours. The check leaves a gauge out when its level is far from anything in the training years; this river has been that high, so 3 of the 14 lead times of two runs were left out and the rest used. The marsh level moved by up to 0.2 m (more than 0.1 m at 19 of the 330 marsh gauges). Not handled yet.",
-        "-  Added while it runs: the ground of the marsh from the surveyed gauges (2 December 00 UTC), the water level on the water (2 December 18 UTC), the Atchafalaya floodway from its gauges (3 December 00 UTC). The two maps above: depth on land only.",
+        "-  The schedule has started by itself twelve times so far (30 November 18 UTC to 3 December 12 UTC), 2 to 6 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
+        "-  A wrong reading passed that check: on 2 December a river gauge read 12.7 m instead of 5.9 m for 13 hours, a level this river has reached. In two runs the marsh level moved by up to 0.2 m. From the forecast of 3 December 18 UTC single spikes of the readings are removed and a gauge whose level jumps as it never did in 2010 to 2023 is left out.",
+        "-  Added while it runs: the ground of the marsh from the surveyed gauges (2 December 00 UTC), the water level on the water (2 December 18 UTC), the Atchafalaya floodway from its gauges (3 December 00 UTC), the two checks of the readings (3 December 18 UTC). The two maps above: depth on land only.",
         "-  Everything is kept (maps, inputs, scores), so the two weeks can be set against the marsh observations once they are published.",
     ], size=BODY)
 
@@ -342,7 +414,7 @@ def main() -> None:
     sl = new("What can be said, and what cannot")
     text(sl, 0.5, 1.05, 5.9, 0.4, "Holds", size=16, bold=True)
     text(sl, 0.5, 1.6, 5.9, 5.6, [
-        "-  The chain from the gauges to a map runs by itself (ten scheduled runs so far) and survives missing readings.",
+        "-  The chain from the gauges to a map runs by itself (twelve scheduled runs so far) and survives missing readings.",
         "",
         "-  On the marsh the RMSE of the depth is 0.05 to 0.18 m between the gauges on 19 of 22 replayed forecast times, and the map is no longer too dry.",
         "",
@@ -352,7 +424,7 @@ def main() -> None:
         "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
         "",
-        f"-  At the gauges standing in the water the level of the map is right to {f2(pick(et, K3[1][0], ALLW).rmse_m)} to {f2(pick(et, K3[0][0], ALLW).rmse_m)} m (RMSE) on ordinary and high-water days, {f2(pick(et, 'Francine', ALLW).rmse_m)} m in Francine.",
+        f"-  At the gauges standing in the water the level of the map is right to {f2(pick(et, K3[1][0], ALLW).rmse_m)} to {f2(pick(et, K3[0][0], ALLW).rmse_m)} m (RMSE) on ordinary and high-water days, {f2(pick(et, 'Francine', ALLW).rmse_m)} m in Francine; on a scheduled map checked the same day (3 December 06 UTC, {oo.station_id.nunique()} gauges that are not control points) to {rm(oo.error_m):.2f} m.",
         "",
         "-  Atchafalaya floodway south of 30.0°N: a gauge left out is met to 0.12 to 0.14 m from the others (map before: 1.45 m at Chicot Pass).",
     ], size=13)
@@ -368,7 +440,7 @@ def main() -> None:
         "",
         "-  Atchafalaya floodway: north of 30.0°N the map is still 1 to 2 m low at high river, with a step along that line; the depth on its land is not verified; in real time only a low river has been seen.",
         "",
-        "-  A wrong reading inside the range of the training years passes the check (2 December, one river gauge: marsh level moved by up to 0.2 m).",
+        "-  Wrong readings: single spikes and jumps are caught from 3 December 18 UTC, with limits that are first choices (two wrong readings met so far, no real fast rise). A sensor that sticks or drifts slowly still passes.",
         "",
         "-  The mapping-model part has one unseen storm (Francine). Louisiana only; the Texas and Galveston grids are not started.",
     ], size=13)

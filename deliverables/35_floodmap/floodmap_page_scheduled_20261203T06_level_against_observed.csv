@@ -1,0 +1,204 @@
+station_id,name,control_point,lead_h,level_of_the_map_m,observed_m,error_m
+8747437,Bay Waveland Yacht Club,True,0,0.24,0.231,0.009
+8747437,Bay Waveland Yacht Club,True,1,0.18,0.196,-0.016
+8747437,Bay Waveland Yacht Club,True,2,0.16,0.162,-0.002
+8747437,Bay Waveland Yacht Club,True,3,0.12,0.141,-0.021
+8747437,Bay Waveland Yacht Club,True,4,0.1,0.136,-0.036
+8747437,Bay Waveland Yacht Club,True,5,0.08,0.123,-0.043
+8747437,Bay Waveland Yacht Club,True,6,0.08,0.102,-0.022
+8761305,Shell Beach,True,0,0.27,0.257,0.013
+8761305,Shell Beach,True,1,0.27,0.245,0.025
+8761305,Shell Beach,True,2,0.25,0.24,0.01
+8761305,Shell Beach,True,3,0.21,0.224,-0.014
+8761305,Shell Beach,True,4,0.19,0.182,0.008
+8761305,Shell Beach,True,5,0.15,0.159,-0.009
+8761305,Shell Beach,True,6,0.13,0.147,-0.017
+8761927,New Canal Station,True,0,0.18,0.159,0.021
+8761927,New Canal Station,True,1,0.2,0.169,0.031
+8761927,New Canal Station,True,2,0.22,0.186,0.034
+8761927,New Canal Station,True,3,0.22,0.198,0.022
+8761927,New Canal Station,True,4,0.24,0.201,0.039
+8761927,New Canal Station,True,5,0.24,0.205,0.035
+8761927,New Canal Station,True,6,0.24,0.206,0.034
+8762482,"West Bank 1, Bayou Gauche",False,0,0.25,0.128,0.122
+8762482,"West Bank 1, Bayou Gauche",False,1,0.27,0.135,0.135
+8762482,"West Bank 1, Bayou Gauche",False,2,0.27,0.137,0.133
+8762482,"West Bank 1, Bayou Gauche",False,3,0.29,0.14,0.15
+8762482,"West Bank 1, Bayou Gauche",False,4,0.29,0.141,0.149
+8762482,"West Bank 1, Bayou Gauche",False,5,0.27,0.151,0.119
+8762482,"West Bank 1, Bayou Gauche",False,6,0.27,0.154,0.116
+07374000,"Mississippi River at Baton Rouge, LA",True,0,1.76,1.753,0.007
+07374000,"Mississippi River at Baton Rouge, LA",True,1,1.76,1.756,0.004
+07374000,"Mississippi River at Baton Rouge, LA",True,2,1.76,1.766,-0.006
+07374000,"Mississippi River at Baton Rouge, LA",True,3,1.76,1.775,-0.015
+07374000,"Mississippi River at Baton Rouge, LA",True,4,1.76,1.779,-0.019
+07374000,"Mississippi River at Baton Rouge, LA",True,5,1.78,1.787,-0.007
+07374000,"Mississippi River at Baton Rouge, LA",True,6,1.78,1.78,0.0
+07374525,"Mississippi River at Belle Chasse, LA",True,0,0.5,0.475,0.025
+07374525,"Mississippi River at Belle Chasse, LA",True,1,0.48,0.455,0.025
+07374525,"Mississippi River at Belle Chasse, LA",True,2,0.48,0.442,0.038
+07374525,"Mississippi River at Belle Chasse, LA",True,3,0.46,0.427,0.033
+07374525,"Mississippi River at Belle Chasse, LA",True,4,0.44,0.405,0.035
+07374525,"Mississippi River at Belle Chasse, LA",True,5,0.42,0.393,0.027
+07374525,"Mississippi River at Belle Chasse, LA",True,6,0.4,0.387,0.013
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,0,0.41,0.446,-0.036
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,1,0.41,0.447,-0.037
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,2,0.41,0.432,-0.022
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,3,0.39,0.419,-0.029
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,4,0.39,0.406,-0.016
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,5,0.37,0.387,-0.017
+073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,False,6,0.37,0.367,0.003
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,0,0.39,0.37,0.02
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,1,0.37,0.349,0.021
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,2,0.33,0.325,0.005
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,3,0.29,0.281,0.009
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,4,0.25,0.263,-0.013
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,5,0.21,0.23,-0.02
+07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",False,6,0.19,0.218,-0.028
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,0,0.18,0.314,-0.134
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,1,0.16,0.284,-0.124
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,2,0.12,0.264,-0.144
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,3,0.08,0.244,-0.164
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,4,0.04,0.2,-0.16
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,5,0.0,0.178,-0.178
+07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",False,6,-0.02,0.147,-0.167
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,0,0.28,0.335,-0.055
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,1,0.26,0.296,-0.036
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,2,0.22,0.273,-0.053
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,3,0.2,0.22,-0.02
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,4,0.16,0.21,-0.05
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,5,0.14,0.229,-0.089
+073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",False,6,0.12,0.187,-0.067
+07380249,"Caminada Pass NW of Grand Isle, LA",True,0,0.45,0.397,0.053
+07380249,"Caminada Pass NW of Grand Isle, LA",True,1,0.43,0.385,0.045
+07380249,"Caminada Pass NW of Grand Isle, LA",True,2,0.41,0.377,0.033
+07380249,"Caminada Pass NW of Grand Isle, LA",True,3,0.41,0.357,0.053
+07380249,"Caminada Pass NW of Grand Isle, LA",True,4,0.39,0.336,0.054
+07380249,"Caminada Pass NW of Grand Isle, LA",True,5,0.39,0.331,0.059
+07380249,"Caminada Pass NW of Grand Isle, LA",True,6,0.37,0.328,0.042
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,0,0.18,0.196,-0.016
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,1,0.18,0.187,-0.007
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,2,0.16,0.164,-0.004
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,3,0.16,0.155,0.005
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,4,0.14,0.133,0.007
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,5,0.12,0.11,0.01
+073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",False,6,0.12,0.1,0.02
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,0,0.18,0.237,-0.057
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,1,0.16,0.222,-0.062
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,2,0.16,0.193,-0.033
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,3,0.14,0.178,-0.038
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,4,0.12,0.158,-0.038
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,5,0.1,0.14,-0.04
+073802512,"Hackberry Bay NW of Grand Isle, LA",False,6,0.1,0.136,-0.036
+073802516,"Barataria Pass at Grand Isle, LA",False,0,0.29,0.346,-0.056
+073802516,"Barataria Pass at Grand Isle, LA",False,1,0.27,0.325,-0.055
+073802516,"Barataria Pass at Grand Isle, LA",False,2,0.25,0.322,-0.072
+073802516,"Barataria Pass at Grand Isle, LA",False,3,0.23,0.285,-0.055
+073802516,"Barataria Pass at Grand Isle, LA",False,4,0.23,0.283,-0.053
+073802516,"Barataria Pass at Grand Isle, LA",False,5,0.23,0.291,-0.061
+073802516,"Barataria Pass at Grand Isle, LA",False,6,0.23,0.297,-0.067
+07380260,"Empire Waterway south of Empire, LA",True,0,0.31,0.283,0.027
+07380260,"Empire Waterway south of Empire, LA",True,1,0.29,0.262,0.028
+07380260,"Empire Waterway south of Empire, LA",True,2,0.27,0.256,0.014
+07380260,"Empire Waterway south of Empire, LA",True,3,0.25,0.25,0.0
+07380260,"Empire Waterway south of Empire, LA",True,4,0.25,0.236,0.014
+07380260,"Empire Waterway south of Empire, LA",True,5,0.25,0.25,0.0
+07380260,"Empire Waterway south of Empire, LA",True,6,0.25,0.266,-0.016
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,0,0.26,0.248,0.012
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,1,0.26,0.252,0.008
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,2,0.28,0.255,0.025
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,3,0.28,0.244,0.036
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,4,0.28,0.232,0.048
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,5,0.26,0.216,0.044
+07380330,"Bayou Perot at Point Legard near Cutoff, LA",False,6,0.26,0.203,0.057
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,0,0.29,0.288,0.002
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,1,0.31,0.275,0.035
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,2,0.29,0.235,0.055
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,3,0.27,0.173,0.097
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,4,0.25,0.124,0.126
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,5,0.21,0.102,0.108
+07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",False,6,0.19,0.07,0.12
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,0,0.36,0.306,0.054
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,1,0.38,0.317,0.063
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,2,0.4,0.326,0.074
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,3,0.4,0.333,0.067
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,4,0.38,0.341,0.039
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,5,0.36,0.344,0.016
+07381355,"Company Canal at Salt Barrier near Lockport, LA",False,6,0.34,0.342,-0.002
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,0,0.41,0.432,-0.022
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,1,0.45,0.469,-0.019
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,2,0.47,0.504,-0.034
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,3,0.47,0.517,-0.047
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,4,0.45,0.498,-0.048
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,5,0.43,0.474,-0.044
+073815450,"Chicot Pass near Myette Point near Charenton, LA",False,6,0.41,0.448,-0.038
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,0,0.48,0.415,0.065
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,1,0.52,0.47,0.05
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,2,0.54,0.495,0.045
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,3,0.52,0.498,0.022
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,4,0.48,0.438,0.042
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,5,0.44,0.373,0.067
+07381600,"Lower Atchafalaya River at Morgan City, LA",True,6,0.4,0.316,0.084
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,0,0.42,0.382,0.038
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,1,0.4,0.359,0.041
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,2,0.34,0.253,0.087
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,3,0.28,0.197,0.083
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,4,0.2,0.11,0.09
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,5,0.14,0.064,0.076
+073816525,Mouth of Atchafalaya River at Atchafalaya Bay,True,6,0.12,0.038,0.082
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,0,0.3,0.323,-0.023
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,1,0.32,0.354,-0.034
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,2,0.3,0.379,-0.079
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,3,0.26,0.38,-0.12
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,4,0.22,0.348,-0.128
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,5,0.14,0.306,-0.166
+07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",False,6,0.1,0.29,-0.19
+07387040,"Vermilion Bay near Cypremort Point, LA",True,0,0.31,0.459,-0.149
+07387040,"Vermilion Bay near Cypremort Point, LA",True,1,0.43,0.501,-0.071
+07387040,"Vermilion Bay near Cypremort Point, LA",True,2,0.43,0.504,-0.074
+07387040,"Vermilion Bay near Cypremort Point, LA",True,3,0.43,0.459,-0.029
+07387040,"Vermilion Bay near Cypremort Point, LA",True,4,0.39,0.408,-0.018
+07387040,"Vermilion Bay near Cypremort Point, LA",True,5,0.35,0.325,0.025
+07387040,"Vermilion Bay near Cypremort Point, LA",True,6,0.29,0.233,0.057
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,0,0.12,0.117,0.003
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,1,0.1,0.089,0.011
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,2,0.08,0.081,-0.001
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,3,0.08,0.052,0.028
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,4,0.06,0.044,0.016
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,5,0.06,0.038,0.022
+291929089562600,"Barataria Bay near Grand Terre Island, LA",False,6,0.04,0.036,0.004
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,0,0.18,0.209,-0.029
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,1,0.18,0.205,-0.025
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,2,0.18,0.198,-0.018
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,3,0.16,0.188,-0.028
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,4,0.16,0.174,-0.014
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,5,0.16,0.157,0.003
+292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",False,6,0.14,0.142,-0.002
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,0,0.09,0.376,-0.286
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,1,0.09,0.363,-0.273
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,2,0.07,0.341,-0.271
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,3,0.05,0.328,-0.278
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,4,0.03,0.306,-0.276
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,5,0.01,0.278,-0.268
+292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",False,6,0.01,0.268,-0.258
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,0,0.33,0.198,0.132
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,1,0.33,0.206,0.124
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,2,0.35,0.219,0.131
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,3,0.37,0.225,0.145
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,4,0.39,0.231,0.159
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,5,0.41,0.232,0.178
+2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",False,6,0.41,0.235,0.175
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,0,0.21,0.273,-0.063
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,1,0.21,0.28,-0.07
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,2,0.21,0.27,-0.06
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,3,0.21,0.274,-0.064
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,4,0.21,0.283,-0.073
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,5,0.21,0.263,-0.053
+301001089442600,"Rigolets at Hwy 90 near Slidell, LA",False,6,0.21,0.247,-0.037
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,0,0.17,0.155,0.015
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,1,0.19,0.165,0.025
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,2,0.21,0.177,0.033
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,3,0.21,0.181,0.029
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,4,0.23,0.194,0.036
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,5,0.23,0.197,0.033
+301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",True,6,0.23,0.191,0.039
