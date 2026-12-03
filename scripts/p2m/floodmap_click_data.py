@@ -12,7 +12,8 @@ cell of the terrain): the page gives the block the levels of that cell's nearest
 and its ground, so the depth of the block is the largest of the block as on the map. Outside the marsh half the depth of the
 mapping model is kept per block and lead (largest of the block, steps of 0.02 m); it has no range (no observations there).
 For a replayed forecast time the level observed at the gauges in the 12 h before and the 6 h after is added (not known in real
-time). A check is written with every forecast time: the depth the page will show for the marsh blocks 6 h ahead against the
+time). A forecast time after the end of the dataset (a scheduled run of the trial product: its folder under floodmaps/ has the same
+files as a replay) is marked real_time and carries no observed level. A check is written with every forecast time: the depth the page will show for the marsh blocks 6 h ahead against the
 largest depth of the block in the stored map.
 With --model the water is added (river, lakes, bays, sea: the product shows the depth on land only): the mapping model has a
 model for the cells that are under water without a storm too; their depth minus the depth of the bed is the water level (the
@@ -282,7 +283,7 @@ def main() -> None:
                 e = er[er.name == nm]
                 if len(e):
                     lines.append(f"{t}:   {nm}: page {e.page.min():.2f} to {e.page.max():.2f} m, observed {e.observed.min():.2f} to {e.observed.max():.2f} m, bias {e.e.mean():+.2f} m")
-        out["cases"][t] = {"issue_utc": issue.strftime("%Y-%m-%d %H:%M"), "leads_h": leads, "observed_hours": hours, "level": [rnd(L[:, s]) for s in range(NG)], "lo": [rnd(B["lo"][:, s]) for s in range(NG)], "hi": [rnd(B["hi"][:, s]) for s in range(NG)],
+        out["cases"][t] = {"issue_utc": issue.strftime("%Y-%m-%d %H:%M"), **({"real_time": True} if issue > tm[-1] else {}), "leads_h": leads, "observed_hours": hours, "level": [rnd(L[:, s]) for s in range(NG)], "lo": [rnd(B["lo"][:, s]) for s in range(NG)], "hi": [rnd(B["hi"][:, s]) for s in range(NG)],
                            "elo": [rnd(B["elo"][:, s]) for s in range(NG)], "ehi": [rnd(B["ehi"][:, s]) for s in range(NG)], "observed": [rnd(obs[s]) for s in range(NG)],
                            "mapping_wet": {"n": int(wet.sum()), "block": b64(m2[wet], "<u4"), "depth": b64(np.clip(np.rint(dm[:, wet].T / STEP), 0, 255), "u1")}}
         if len(f6):

@@ -2554,6 +2554,11 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 服务器（都在模式作者自己的目录下，只新增，没有删除或覆盖任何文件）：程序 `floodmap_trial/code/floodmap_cycle_v16.py`，定时脚本 `floodmap_auto_v12.sh`（改之前的定时表存在 `crontab_before_auto_v11_20261202.txt` 和 `crontab_before_auto_v12_20261202.txt`，只改了出图那一行），范围和权重 `p2m/floodway_v1/floodway_south_of_30N.npz`，8 个站两年的逐小时预报 `p2m/fc_v5/`，回放 `floodmap_trial/replay_verified_22_times_floodway_from_6_gauges/`，说明 `README_12.txt`、`README_13.txt`（13 更正了 12 里的两处）。
   - 本地：`scripts/p2m/floodmap_cycle.py`（= v16）、`floodway_zone.py`（划范围）、`floodway_product_fig.py`、`floodmap_auto.sh`、`floodmap_replays_at.sh`；网页 `floodmap_click_data.py`、`floodmap_click_page.py`。图 `35_floodmap/floodway_in_the_product_before_and_after.png`；表 `35_floodmap/floodmap_trial_error_by_kind_of_day_and_type_of_station_floodway_from_its_gauges.csv`（五类日子的版本文件名多一个 `five_kinds`）。
   - 网页现在有五个时次（多了河高的 2025-06-07 05 UTC）；泄洪道陆地 4,283 格、水面 676 格，点开有说明，没有范围。下面三条里的格数相应变成：沼泽那一半 80,978、映射模型 38,269、堤防区 28,975。
+- **网页放在哪、实时的一次加进网页（2026-12-02，模式作者："私有页面"、"加进去"）。**
+  - 网页发成 claude.ai 上的私有页面，只有模式作者本人登录后能看，没有公开；不放 GitHub 公开页面，不碰组里的网站。
+  - 页面第一个时次是实时的定时出图（2026-12-03 00 UTC，第一次带泄洪道），后面是五个回放时次。实时这一次没有事后实测（页面上写明），范围和包络照旧（沼泽来自九场风暴，水面来自 22 个回放时次）。
+  - 核对：实时这一次沼泽格 6 小时后的水深，99.9% 的格和存下的图相差在 0.02 m 以内；Atchafalaya 流域方框里泄洪道水面 675 格全部在 0.02 m 以内，其他水面 9,753 格里 93% 在 0.02 m 以内、最大差 0.20 m（网页的系固量是从现在这 22 个回放重新算的，产品用的是之前存下的那份）。Chicot Pass 6 小时后网页 0.47 m，产品 0.48 m。
+  - 不会自动更新：私有页面只能重新发布；要换成更新的一次实时出图，在服务器上另建一个只有链接的文件夹（`floodmap_trial/page_times_v1/` 是这一次的），再跑 `floodmap_click_data.py`。脚本里预报时刻晚于数据集末尾的时次自动标成实时。
 - **点沼泽站**（330 个）：水位线、全区一张表的范围（第 10–90 百分位）、该站自己的包络、测量的沼泽面、事后的实测。
 - **点沼泽那一半的任意位置**（81,720 个 400 m 格）：这一格由格内地面最低的那个 100 m 格点代表（不取地形文件的深槽格点）；水位、范围和包络是它最近 4 个站的加权平均，权重和产品相同；地面是产品现用的地面。所以点开看到的水深就是地图上这一格的颜色。没有实测。
 - **点沼泽以外**（映射模型，41,436 格）：只有水深线，没有范围，因为那里没有实测可以定范围；页面上写明了。堤防区内（28,978 格）和水面：说明没有图。

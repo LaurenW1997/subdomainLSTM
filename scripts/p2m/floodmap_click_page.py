@@ -59,7 +59,7 @@ button[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1p
 table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { padding:2px 10px 2px 0; text-align:left; font-weight:normal; } th { color:var(--muted); }
 </style></head><body>
 <h1>Flood map with a time series behind every point</h1>
-<p class="muted">On land the map is the most likely depth, as the trial product draws it; on the water it is the water level: the rivers, lakes and channels of the land model (the Mississippi among them) and the bays and the sea of the ocean model. Click a gauge or any point of the map to see the water level there for the next 6 h. Made from __NCASES__ replayed forecast times; not part of the product.</p>
+<p class="muted">On land the map is the most likely depth, as the trial product draws it; on the water it is the water level: the rivers, lakes and channels of the land model (the Mississippi among them) and the bays and the sea of the ocean model. Click a gauge or any point of the map to see the water level there for the next 6 h. Made from __NCASES__; not part of the product.</p>
 <div class="row" id="cases"></div>
 <div class="wrap">
   <div class="panel"><h2 id="maptitle"></h2><div class="row leads" id="leads" style="margin:2px 0 8px"></div>
@@ -128,7 +128,7 @@ function blockDepth(b, i) {
 }
 function drawCases() {
   const c = document.getElementById("cases"); c.innerHTML = "";
-  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || k; b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); drawMap(); pickDefault(); }; c.appendChild(b); }
+  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || (D.cases[k].real_time ? "Real time: scheduled forecast of " + new Date(D.cases[k].issue_utc.replace(" ", "T") + ":00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}) + " " + D.cases[k].issue_utc.slice(11, 13) + " UTC (the level observed afterwards is not yet known)" : k); b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); drawMap(); pickDefault(); }; c.appendChild(b); }
   const l = document.getElementById("leads"); l.innerHTML = "<span class='muted'>Map for:</span>";
   D.cases[CASE].leads_h.forEach(h => { const b = document.createElement("button"); b.textContent = h === 0 ? "now" : "+" + h + " h"; b.setAttribute("aria-pressed", h === LEAD); b.onclick = () => { LEAD = h; drawCases(); drawMap(); }; l.appendChild(b); });
 }
@@ -179,7 +179,7 @@ box.addEventListener("click", e => {
 function drawChart() {
   const c = D.cases[CASE], g = document.getElementById("chart"), read = document.getElementById("read"), note = document.getElementById("note"); g.innerHTML = ""; read.innerHTML = ""; note.textContent = ""; if (!SEL) return;
   let s = null, obs = null, mode = "level", title = "", gl = "", unr = null, fw = false;
-  if (SEL.type === "gauge") { const n = SEL.n, a = D.gauges[n]; s = {level: c.level[n], lo: c.lo[n], hi: c.hi[n], elo: c.elo[n], ehi: c.ehi[n], ground: a.surface}; obs = c.observed[n]; title = "Gauge " + a.id + " (" + a.lat.toFixed(3) + "°N, " + (-a.lon).toFixed(3) + "°W)"; gl = "marsh surface at the gauge (surveyed), " + f2(a.surface) + " m"; unr = UNR(n) || null;
+  if (SEL.type === "gauge") { const n = SEL.n, a = D.gauges[n]; s = {level: c.level[n], lo: c.lo[n], hi: c.hi[n], elo: c.elo[n], ehi: c.ehi[n], ground: a.surface}; obs = c.observed[n].some(v => v != null) ? c.observed[n] : null; title = "Gauge " + a.id + " (" + a.lat.toFixed(3) + "°N, " + (-a.lon).toFixed(3) + "°W)"; gl = "marsh surface at the gauge (surveyed), " + f2(a.surface) + " m"; unr = UNR(n) || null;
     if (unr) note.textContent = "The observed values of this gauge are marked as not reliable from " + unr.from + " to " + unr.to + ": " + unr.what + " The level and the ranges drawn here are not made from them: the level comes from the real-time gauges, the ranges from nine earlier storms."; }
   else { const b = SEL.b, k = KIND[b], la = G.lat0 + Math.floor(b / G.cols) * G.dlat, lo = G.lon0 + (b % G.cols) * G.dlon; title = "Point " + la.toFixed(3) + "°N, " + (-lo).toFixed(3) + "°W (400 m block)";
     if (asWater(b)) { mode = "water"; s = waterSeries(b); const n = WG.findIndex(g_ => g_.block === b && !g_.other_water), ow = WG.find(g_ => g_.block === b && g_.other_water), oc = ofOcean(b); fw = !!ofFloodway(b); title += fw ? ": water of the Atchafalaya floodway" : oc ? ": bay or sea (ocean model)" : ": river, lake or channel (land model)";
@@ -264,7 +264,7 @@ def main() -> None:
             rm = lambda v: float(np.sqrt(np.mean(np.square(list(v))))) if len(v) else float("nan"); keep = [v for n, v in e.items() if not (str(n) in un and un[str(n)]["hours"][h6])]
             print(f"{t}: marked as not reliable: " + (", ".join(f"{ids[int(n)]} (observed minus level 6 h ahead " + (f"{e[int(n)]:+.2f} m" if int(n) in e else "n/a") + ")" for n in un) or "none") + f"; marsh gauges 6 h ahead: RMSE {rm(e.values()):.3f} m with all {len(e)}, {rm(keep):.3f} m without the marked ({len(keep)})")
     words = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}; water = base64.b64encode(np.packbits((c["water_frac"] >= 0.5).ravel()).tobytes()).decode(); page = PAGE
-    for k, v in (("__DATAZ__", base64.b64encode(gzip.compress(json.dumps(data, separators=(",", ":")).encode(), 9, mtime=0)).decode()), ("__WATER__", json.dumps(water)), ("__LABEL__", json.dumps(LABEL)), ("__BOX__", json.dumps(BOX)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__DRY__", DRY), ("__SEA__", WATER), ("__NCASES__", words.get(len(data["cases"]), str(len(data["cases"]))))):
+    for k, v in (("__DATAZ__", base64.b64encode(gzip.compress(json.dumps(data, separators=(",", ":")).encode(), 9, mtime=0)).decode()), ("__WATER__", json.dumps(water)), ("__LABEL__", json.dumps(LABEL)), ("__BOX__", json.dumps(BOX)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__DRY__", DRY), ("__SEA__", WATER), ("__NCASES__", (lambda r_, n_: (f"the scheduled run of {r_[0]} UTC of the trial product and " if len(r_) == 1 else f"{len(r_)} scheduled runs of the trial product and " if r_ else "") + f"{words.get(n_, str(n_))} replayed forecast times")([c_["issue_utc"] for c_ in data["cases"].values() if c_.get("real_time")], sum(1 for c_ in data["cases"].values() if not c_.get("real_time"))))):
         assert page.count(k) == 1, k; page = page.replace(k, v)
     Path(a.out).write_text(page, encoding="utf-8", newline="\n"); print("->", a.out, f"{len(page) / 1e6:.2f} MB")
 
