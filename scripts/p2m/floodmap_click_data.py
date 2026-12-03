@@ -13,7 +13,11 @@ and its ground, so the depth of the block is the largest of the block as on the 
 mapping model is kept per block and lead (largest of the block, steps of 0.02 m); it has no range (no observations there).
 For a replayed forecast time the level observed at the gauges in the 12 h before and the 6 h after is added (not known in real
 time). A forecast time after the end of the dataset (a scheduled run of the trial product: its folder under floodmaps/ has the same
-files as a replay) is marked real_time and carries no observed level. A check is written with every forecast time: the depth the page will show for the marsh blocks 6 h ahead against the
+files as a replay) is marked real_time and carries no observed level, unless --readings is given: then the gauges standing in the
+water get the level observed around such a time from the readings a later scheduled run saved (levels.pkl of forecast.py: the
+newest one made at or after the forecast time and not more than 60 h after it; hourly mean over the centred hour as in forecast.py,
+readings as they came; the last hour of that file holds its first half only). The marsh gauges have no readings in real time, so
+the marsh half of a scheduled run cannot be compared with observations. A check is written with every forecast time: the depth the page will show for the marsh blocks 6 h ahead against the
 largest depth of the block in the stored map.
 With --model the water is added (river, lakes, bays, sea: the product shows the depth on land only): the mapping model has a
 model for the cells that are under water without a storm too; their depth minus the depth of the bed is the water level (the
@@ -57,7 +61,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     for k in ("levels", "cells", "replays", "dataset"):
         ap.add_argument(f"--{k}", required=True)
-    for k in ("model", "sums", "ida", "land", "leveed", "table", "code", "corrections"):
+    for k in ("model", "sums", "ida", "land", "leveed", "table", "code", "corrections", "readings"):
         ap.add_argument(f"--{k}")
     ap.add_argument("--tie", action="store_true"); ap.add_argument("--tie-scale", type=float, default=0.0, help="km: with a value above 0 the difference of a gauge fades with the distance through the water towards the median of all gauges (the gauge counts half at this distance); 0 = the three nearest gauges at any distance"); ap.add_argument("--try-scales", type=float, nargs="*", default=[], help="further values of --tie-scale for the check only"); ap.add_argument("--min-cells", type=int, default=4, help="water cells a block needs to be a water block"); ap.add_argument("--save-tie", help="NPZ (must not exist): the amount added to every water block, from all the replayed forecast times; for the product"); ap.add_argument("--steady", type=float, default=0.3); ap.add_argument("--tie-crms", action="store_true"); ap.add_argument("--box", type=float, nargs=4, default=[-94.0, -88.6, 28.9, 30.65], help="lon0 lon1 lat0 lat1: water blocks outside are left out"); ap.add_argument("--chunk", type=int, default=200000)
     ap.add_argument("--times", nargs="+", required=True); ap.add_argument("--before", type=int, default=12); a = ap.parse_args()
@@ -133,7 +137,7 @@ def main() -> None:
                 continue
             near = sorted((abs(dr) + abs(dq), (j_ // 4 + dr) * WB + i_ // 4 + dq) for dr in range(-2, 3) for dq in range(-2, 3) if 0 <= j_ // 4 + dr < HB and 0 <= i_ // 4 + dq < WB and wpos[(j_ // 4 + dr) * WB + i_ // 4 + dq] >= 0)
             if near and (near[0][0] == 0 or r_.cell_is_water == "True"):          # in a water block, or a gauge in the water of the grid whose own block has too few water cells: the nearest water block within two blocks
-                wg.append({"id": r_.station_id, "name": r_.name, "lat": round(float(r_.lat), 5), "lon": round(float(r_.lon), 5), "block": int(near[0][1]), "cell": (j_, i_), "row": arow[(r_.source, r_.station_id)], "add": float(r_.to_navd88_add_m), "control": (r_.source, r_.station_id.lstrip("0")) in [k for k, u in zip(ckeys, model["used"]) if u]})
+                wg.append({"id": r_.station_id, "name": r_.name, "lat": round(float(r_.lat), 5), "lon": round(float(r_.lon), 5), "block": int(near[0][1]), "cell": (j_, i_), "key": (r_.source, r_.station_id), "row": arow[(r_.source, r_.station_id)], "add": float(r_.to_navd88_add_m), "control": (r_.source, r_.station_id.lstrip("0")) in [k for k, u in zip(ckeys, model["used"]) if u]})
         W = {"sel": wsel, "blk": wblk_of, "n": len(wb), "gauges": wg, "bed": hb[mj[wsel], mi[wsel]].astype(np.float64)}
         if a.tie:
             tie = [{"block": g["block"], "row": g["row"], "add": g["add"], "crms": False, "id": g["id"]} for g in wg]
@@ -268,11 +272,23 @@ def main() -> None:
             base = np.where(has, np.clip(np.rint(np.nan_to_num(lvw[0]) * 100), -32000, 32000), -32768); dl = np.where(has[None, :], np.clip(np.rint((lvw[1:] - np.rint(lvw[0] * 100) / 100) / 0.02), -127, 127), 0)
             water = {"tied": TIE is not None, "base_cm": b64(base, "<i2"), "delta_2cm": b64(dl.T, "i1"), "observed": []}
             if ENV is not None:
-                water.update({"range_lo": rnd(RNG[0]), "range_hi": rnd(RNG[1]), "range_n": int(np.asarray(far).sum()), "envelope_2cm": b64(np.clip(np.rint(np.nan_to_num(ENV) / 0.02), -127, 127), "i1")})
-            back = np.where(has[None, :], np.concatenate([base[None, :] / 100, base[None, :] / 100 + dl * 0.02]), np.nan); er = []
+                water.update({"range_lo": rnd(RNG[0]), "range_hi": rnd(RNG[1]), "range_n": int((np.asarray(far) & np.isfinite(TIE["diff"]).any((1, 2))).sum()), "envelope_2cm": b64(np.clip(np.rint(np.nan_to_num(ENV) / 0.02), -127, 127), "i1")})
+            back = np.where(has[None, :], np.concatenate([base[None, :] / 100, base[None, :] / 100 + dl * 0.02]), np.nan); er = []; RD = None
+            if a.readings and issue > tm[-1]:                                  # a scheduled run: the level observed at the gauges in the water, from the readings a later run saved
+                cand = sorted(p_.name for p_ in Path(a.readings).iterdir() if (p_ / "levels.pkl").exists() and t <= p_.name <= (issue + pd.Timedelta(hours=60)).strftime("%Y%m%dT%H"))
+                if cand:
+                    RD = pd.read_pickle(Path(a.readings) / cand[-1] / "levels.pkl"); water["observed_from_readings_of"] = cand[-1]; hidx = pd.DatetimeIndex([issue + pd.Timedelta(hours=h) for h in hours])
             for g_ in W["gauges"]:
-                og = np.where(ti >= 0, np.asarray(vals[g_["row"]][np.clip(ti, 0, None)], np.float64), np.nan) + g_["add"]; water["observed"].append(rnd(og)); pg = back[:, np.searchsorted(wb, g_["block"])]
+                og = np.where(ti >= 0, np.asarray(vals[g_["row"]][np.clip(ti, 0, None)], np.float64), np.nan) + g_["add"]
+                if RD is not None:
+                    s_ = RD.get(g_["key"]); og = np.full(len(hours), np.nan)
+                    if s_ is not None and len(s_) > 1:
+                        s_ = s_[~s_.index.duplicated(keep="first")].sort_index().dropna(); s_.index = s_.index + pd.Timedelta(minutes=30); og = s_.resample("1h").mean().reindex(hidx).to_numpy(np.float64) + g_["add"]
+                water["observed"].append(rnd(og)); pg = back[:, np.searchsorted(wb, g_["block"])]
                 er += [{"id": g_["id"], "name": g_["name"], "control": g_["control"], "lead": ld, "page": pg[i], "observed": og[hours.index(ld)]} for i, ld in enumerate(leads)]
+            if RD is not None:
+                last = [h for h, col in zip(hours, zip(*water["observed"])) if any(v is not None for v in col)]; water["observed_until_h"] = max(last) if last else None
+                lines.append(f"{t}: observed level of the gauges in the water from the readings saved by the run of {water['observed_from_readings_of']}: {sum(any(v is not None for v in o_) for o_ in water['observed'])} of {len(W['gauges'])} gauges with a value, hours up to {water['observed_until_h']} h after the forecast time")
             er = pd.DataFrame(er); er = er[np.isfinite(er.page) & np.isfinite(er.observed)]; er["e"] = er.page - er.observed
             lines.append(f"{t}: water blocks with a level {int(has.sum()):,} of {W['n']:,}; level {np.nanmin(lvw):.2f} to {np.nanmax(lvw):.2f} m; largest change within 6 h {np.nanmax(np.abs(lvw[1:] - lvw[0])):.2f} m")
             for name, pick in (("gauges in the water, not control points", ~er.control), ("control points", er.control)):

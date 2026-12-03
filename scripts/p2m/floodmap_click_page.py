@@ -9,7 +9,8 @@ model (river, lakes, channels) and that of the ocean model (bays, sea) are named
 (the product shows the depth on land only); a click there draws that level, at a gauge standing in the water with the level
 observed. Where the data hold the Atchafalaya floodway from its gauges (floodmap_click_data.py: floodway_blocks, and the water
 blocks flagged floodway) the depth and the level there are those of the stored map, named as such, without a range.
-Made from replays; not part of the product.
+Made from replays; not part of the product. A scheduled run whose data carry observed levels at the gauges in the water
+(floodmap_click_data.py --readings) is named as such and opens on one of these gauges.
 With --unreliable the observed values of a marsh gauge inside a listed period (a sensor that drifts) are marked: drawn struck out in
 the chart, named in the table, a cross on the dot of the map; they stay on the page. The map and the ranges do not use them (the
 level comes from the real-time gauges, the ranges from nine earlier storms).
@@ -128,7 +129,7 @@ function blockDepth(b, i) {
 }
 function drawCases() {
   const c = document.getElementById("cases"); c.innerHTML = "";
-  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || (D.cases[k].real_time ? "Real time: scheduled forecast of " + new Date(D.cases[k].issue_utc.replace(" ", "T") + ":00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}) + " " + D.cases[k].issue_utc.slice(11, 13) + " UTC (the level observed afterwards is not yet known)" : k); b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); drawMap(); pickDefault(); }; c.appendChild(b); }
+  for (const k of Object.keys(D.cases)) { const b = document.createElement("button"); b.textContent = LABEL[k] || (D.cases[k].real_time ? ((D.cases[k].water || {}).observed_until_h >= 6 ? "Scheduled forecast of " : "Real time: scheduled forecast of ") + new Date(D.cases[k].issue_utc.replace(" ", "T") + ":00Z").toLocaleDateString("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"}) + " " + D.cases[k].issue_utc.slice(11, 13) + " UTC" + ((D.cases[k].water || {}).observed_until_h >= 6 ? " (with the level observed afterwards at the gauges in the water; the marsh gauges are not real-time)" : (D.cases[k].water || {}).observed_until_h != null ? " (observed up to the forecast time at the gauges in the water; the level afterwards is not yet known)" : " (the level observed afterwards is not yet known)") : k); b.setAttribute("aria-pressed", k === CASE); b.onclick = () => { setCase(k); drawCases(); drawMap(); pickDefault(); }; c.appendChild(b); }
   const l = document.getElementById("leads"); l.innerHTML = "<span class='muted'>Map for:</span>";
   D.cases[CASE].leads_h.forEach(h => { const b = document.createElement("button"); b.textContent = h === 0 ? "now" : "+" + h + " h"; b.setAttribute("aria-pressed", h === LEAD); b.onclick = () => { LEAD = h; drawCases(); drawMap(); }; l.appendChild(b); });
 }
@@ -165,7 +166,9 @@ document.getElementById("zin").onclick = () => zoomAt(box.clientWidth / 2, box.c
 function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar").innerHTML = h;
   h = ""; LEVEL.forEach((c, i) => { h += `<span class="t">${i ? LEVEL_B[i] : ""}</span><span class="sw" style="background:${c}"></span>`; }); document.getElementById("bar2").innerHTML = h; }
 function select(s) { SEL = s; drawOverlay(); drawChart(); }
-function pickDefault() { const c = D.cases[CASE]; let best = 0, bv = -9; D.gauges.forEach((g, n) => { const o = c.observed[n][c.observed[n].length - 1]; if (g.surface != null && o != null && !UNR(n) && c.level[n][0] != null && o - g.surface > bv) { bv = o - g.surface; best = n; } }); select({type: "gauge", n: best}); }
+function pickDefault() { const c = D.cases[CASE]; let best = 0, bv = -9;
+  if (c.real_time && c.water && c.water.observed_until_h != null) { let bw = -1, bn = 0; WG.forEach((g, n) => { if (g.other_water || ofFloodway(g.block)) return; const m = c.water.observed[n].filter(v => v != null).length; if (m > bn || (m === bn && bw >= 0 && g.name === "Lake Maurepas at Pass Manchac")) { bn = m; bw = n; } }); if (bw >= 0) return select({type: "block", b: WG[bw].block}); }
+  D.gauges.forEach((g, n) => { const o = c.observed[n][c.observed[n].length - 1]; if (g.surface != null && o != null && !UNR(n) && c.level[n][0] != null && o - g.surface > bv) { bv = o - g.surface; best = n; } }); select({type: "gauge", n: best}); }
 box.addEventListener("click", e => {
   if (e.target.closest(".zoom")) return; if (moved) { moved = false; return; }
   const r = document.getElementById("over").getBoundingClientRect(), fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height, c = D.cases[CASE]; let best = -1, bd = 8;
