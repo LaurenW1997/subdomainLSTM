@@ -2939,6 +2939,8 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 副作用：改动最大的地方在 Breton Sound（29.7°N、89.5°W），那里增水本身就有很陡的梯度，平均会把尖峰削掉 0.3–0.4 m（Ida 那里原来 2.3 m、数值模式 2.6 m，处理后 1.9 m，变差；Francine 那里原来 1.9 m、数值模式 1.05 m，处理后 1.56 m，变好）。所以宽度不宜大，10 km 以内。
   - 没做的：陆地（要按"水面高程"而不是水深来过渡，还没试）；逐小时 100 m 的图。
 
+- **一条分界线的具体例子（给模式作者解释用）。** 外海 28.9°N 上相距 15 km 的两点，A（91.92°W）在线西，B（91.76°W）在线东。两点各用最近的 8 个控制点，其中 7 个相同，只有 1 个不同：A 用 Calcasieu Pass（西边 140 km，Ida 没到那里），B 换成 Grand Isle 旁边的 Caminada Pass（东边 170 km，Ida 登陆点附近）。Ida 的最大水位：数值模式 A 0.15 m、B 0.16 m（几乎一样）；映射模型 A 0.18 m、B 0.65 m。B 把 Caminada Pass 的风暴增水"搬"到了 170 km 外的外海。分界线就是"到 Calcasieu Pass 和到 Caminada Pass 一样远"的那条线（严格说是第 8 近的站换人的地方）。图 `35_floodmap/border_between_sets_of_control_points_explained_with_two_places_ida.png`，脚本 `scripts/p2m/p2m_control_point_groups_example_fig.py`。
+
 
 ## 文件
 
