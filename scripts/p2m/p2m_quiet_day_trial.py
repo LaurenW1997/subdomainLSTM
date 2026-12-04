@@ -13,6 +13,8 @@ Cases:
   a storm      --storm-inputs NPZ:key with --storm-times NPZ:key and --storm-run RUN: the hours --storm-hours of the run
                (hours from its first hour); the numerical model of that run is the reference there (nothing is added, the
                numerical model has no added level either)
+               The run on sv7 of 4 December 2026 (results_v2/storm_hours.csv) was made before the depth of the numerical
+               model was taken the right way on the cells of the land model: that file is wrong, see hourly_check_v2.py.
 Output: --out DIR/quiet_days.csv, storm_hours.csv, inputs_against_training.csv, fields_400m.npz (largest depth of every
 400 m block for the first quiet case and every variant), summary.txt
 Usage : see run_quiet_day_trial_1.sh on sv7 (p2m/quiet_day_trial_v1)
@@ -40,7 +42,7 @@ def main() -> None:
     def say(s):
         print(s, flush=True); L.append(s)
     B = netCDF4.Dataset(a.cells_of); src = np.ma.filled(B["source"][:], -1); lat = B["lat"][:].data; NY, NX = src.shape; hull = np.load(a.hull)["area"].astype(bool); north = np.broadcast_to(lat[:, None] > 30.3, (NY, NX))
-    h = np.ma.filled(netCDF4.Dataset(f"{a.runs}/grid_lower_mississippi_100m.nc")["h"][:], np.nan)
+    G_ = netCDF4.Dataset(f"{a.runs}/grid_lower_mississippi_100m.nc"); h = np.ma.filled(G_["h"][:], np.nan); roms = np.asarray(G_["domain_mask"][:]) == 1
     M = []
     for f in a.models:
         z = np.load(f, allow_pickle=True); M.append({k: z[k] for k in z.files})
@@ -97,7 +99,7 @@ def main() -> None:
             if len(k) != 1 or not np.isfinite(Xs[k[0]]).all():
                 say(f"  {t}: no complete inputs, left out"); continue
             x0 = Xs[k[0]]
-            nmd = np.nan_to_num(np.maximum(np.ma.filled(D["water_level"][hr], np.nan) + h, 0), nan=0.0)[jj, ii]; nmd = np.where(nmd > wet, nmd, 0)
+            w = np.ma.filled(D["water_level"][hr], np.nan)[jj, ii]; nmd = np.nan_to_num(np.maximum(np.where(roms[jj, ii], w + h[jj, ii], w), 0), nan=0.0); nmd = np.where(nmd > wet, nmd, 0)      # depth as in mapping_fit.py: level + h on the ocean model, the value itself on the land model
             for vn, x in (("fed with observed levels", x0), ("fed with observed levels, held in the range", np.clip(x0, lo, hi))):
                 for m, s, nm in zip(M, sel, a.names):
                     d = depth(m, s, x); r = {"time_utc": str(t), "hours_from_the_first": hr, "inputs": vn, "mapping_model": nm}
