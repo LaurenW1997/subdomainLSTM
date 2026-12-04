@@ -5,7 +5,11 @@ control points; 4 December 2026):
                                                          the mapping model against the numerical model
   trial_mapping_model_quiet_hours.png                    land outside the area the control points surround deeper than 0.3 m
                                                          at hours without a storm: the numerical model and the mapping model
-Input : deliverables/35_floodmap/trial_mapping_models_quiet_forecast_times.csv (quiet_days.csv of p2m_quiet_day_trial.py),
+  trial_where_each_is_used_whole_grid.png                 what the map is made of on the whole grid (scheduled from the forecast
+                                                         of 5 December 2026 00 UTC): marsh half, mapping model, floodway, water
+Input : data/p2m_leveed_areas_check_v1/source_400m_whole_grid_without_mask.npz (the variable source of a map of the whole grid,
+        per 400 m block; from sv7 floodmap_trial/check_no_leveed_mask_v1), fields_400m_for_figure.npz (leveed areas),
+        deliverables/35_floodmap/trial_mapping_models_quiet_forecast_times.csv (quiet_days.csv of p2m_quiet_day_trial.py),
         deliverables/35_floodmap/trial_mapping_models_francine_hour_by_hour.csv, trial_mapping_models_quiet_hours_of_the_numerical_model.csv
         (hourly_francine.csv and quiet_hours.csv of p2m_quiet_day_hourly_check.py; the rows of the mapping model with all 30 control points)
 Output: deliverables/38_floodmap_trial/
@@ -17,7 +21,11 @@ import numpy as np
 import pandas as pd
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
-from floodmap_trial_figs import INK, MAPPING, MARSH, O, S, arrow, box, plt
+from matplotlib.colors import ListedColormap
+from matplotlib.lines import Line2D
+from matplotlib.patches import Patch
+
+from floodmap_trial_figs import DATA, DRY, INK, MAPPING, MARSH, O, S, WATER, arrow, box, plt
 
 C30, NM = "#c8452f", "#111111"; N30 = "all 30 control points"
 
@@ -81,5 +89,18 @@ def quiet() -> None:
     fig.tight_layout(w_pad=2); fig.savefig(O / "trial_mapping_model_quiet_hours.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
+def where_whole_grid() -> None:
+    D = DATA.parent / "p2m_leveed_areas_check_v1"; z = np.load(D / "source_400m_whole_grid_without_mask.npz"); lev = np.load(D / "fields_400m_for_figure.npz")["leveed"] >= 0.5; c = np.load(DATA / "map_v3_map_coarse.npz"); cp = pd.read_csv(S / "p2m_paper_too_dry_level_offsets.csv")
+    src, lat, lon = z["source"], z["lat"], z["lon"]; ext = [lon[0], lon[-1], lat[0], lat[-1]]; FW = "#7b5aa6"; k = np.select([src == 1, src == 2, src == 6, np.isin(src, (4, 5, 7))], [1.0, 2.0, 3.0, 4.0], np.nan)
+    fig, ax = plt.subplots(figsize=(12.6, 5.6)); ax.set_facecolor(DRY); ax.imshow(k, extent=ext, origin="lower", cmap=ListedColormap([MARSH, MAPPING, FW, WATER]), vmin=1, vmax=4, aspect="auto", interpolation="nearest", alpha=0.9)
+    ax.contour(lon, lat, lev.astype(float), levels=[0.5], colors="#444444", linewidths=0.5); ax.scatter(c["site_lon"], c["site_lat"], s=6, color="white", edgecolor=INK, linewidth=0.45, zorder=4); ax.scatter(cp.lon, cp.lat, s=42, marker="^", color=INK, zorder=5)
+    ax.set_xlim(lon[0], lon[-1]); ax.set_ylim(lat[0], lat[-1]); ax.set_aspect(1 / np.cos(np.deg2rad(29.9))); ax.xaxis.set_major_formatter(lambda v, p: f"{-v:.0f}°W"); ax.yaxis.set_major_formatter(lambda v, p: f"{v:.1f}°N"); ax.tick_params(labelsize=11, length=3)
+    ax.legend(handles=[Patch(fc=MARSH, alpha=0.9, label="water level fitted on observations (11,796 km$^2$)"), Patch(fc=MAPPING, alpha=0.9, label="mapping model after Bao et al. (2025) (28,954 km$^2$)"), Patch(fc=FW, alpha=0.9, label="Atchafalaya floodway: level of its gauges (652 km$^2$)"),
+                       Patch(fc=WATER, label="water with a water level (62,707 km$^2$)"), Patch(fc=DRY, ec="0.6", label="no map: land without a mapping model, sea beyond the 200 m isobath"), Line2D([], [], color="#444444", lw=0.8, label="outline of the leveed areas (drawn like the land around)"),
+                       Line2D([], [], marker="o", ls="", mfc="white", mec=INK, mew=0.6, ms=4.5, label="marsh gauge (CRMS), 330"), Line2D([], [], marker="^", ls="", color=INK, ms=7, label="control point of the mapping model, 30")],
+              loc="upper left", bbox_to_anchor=(1.01, 1.0), frameon=False, fontsize=10.5, handletextpad=0.5)
+    fig.savefig(O / "trial_where_each_is_used_whole_grid.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+
+
 if __name__ == "__main__":
-    workflow(); hourly(); quiet(); print("->", O)
+    workflow(); hourly(); quiet(); where_whole_grid(); print("->", O)

@@ -28,9 +28,15 @@
 # it as a missing gauge. forecasts/<forecast time>/forecast.csv stays as the model made it and is the one that is scored. If the
 # check fails, the map is made from the forecast as it is. jump_check.csv has one line per run.
 # Leveed areas (since the forecast of 2026-12-05 00 UTC, README_16.txt): the map is no longer left empty inside the leveed areas
-# (3,767 km2; the option --leveed of the map program is not given any more). There the depth comes from the mapping model, like
-# on the other land away from the marsh gauges. The water inside a leveed area comes from rainfall and pumps, which the gauges
-# do not see: the depth there is not checked against observations. Nothing else differs from floodmap_auto_v14.sh.
+# (the option --leveed of the map program is not given any more). There the depth comes from the mapping model, like on the
+# other land away from the marsh gauges. The water inside a leveed area comes from rainfall and pumps, which the gauges do not
+# see: the depth there is not checked against observations.
+# Whole grid (since the forecast of 2026-12-05 00 UTC, README_17.txt): the map covers the whole grid of the numerical model, no
+# longer only the area the control points surround, and every cell of the mapping model uses all 30 control points, no longer
+# its 8 nearest (p2m/all_control_points_v1/model_whole_grid/model.npz; same program, training and settings as before; map
+# program code/floodmap_cycle_v17.py). The water level is tied to the gauges by p2m/water_tie_v3, made for this mapping model;
+# it holds no block of the ocean model deeper than 200 m, so the sea is cut at the 200 m isobath. floodmap.png shows the whole
+# grid. Outside the area the control points surround the map is not checked against observations.
 # FLOODMAP_OUT=DIR writes everything (forecasts, maps, logs, status) into DIR instead of floodmap_trial/: a trial by hand.
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
@@ -67,9 +73,9 @@ if [ -e $J ]; then U=$J; u="checked copy"; k=$($PY -c "import pandas as pd, sys;
 
 b=-1; w=""
 if [ -e $F ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
-  timeout 900 $PY $T/code/floodmap_cycle_v16.py --forecast $U --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
-    --model $P/more_v1/fit_ida11_operational_francine_with_input_error_composed/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v2/added_to_the_water_blocks.npz --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $O/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+  timeout 1500 $PY $T/code/floodmap_cycle_v17.py --forecast $U --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+    --model $P/all_control_points_v1/model_whole_grid/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v3/added_to_the_water_blocks_ocean_cut_at_200m.npz --map-box -94.11 -88.39 28.74 31.15 --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $O/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
 elif [ -e $O/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi

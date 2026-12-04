@@ -3,9 +3,9 @@ eighteenth round, sections fourteen to twenty-five).
 
 Order: the chain; the whole workflow (what is fitted once, what runs every 6 hours); the water-level model; the two mappings; where
 each is used; the mapping model of the whole grid (every cell with all 30 control points) against the numerical model in the form
-of Bao et al. (2025) (Hurricane Ida, Hurricane Francine, Francine hour by hour, a day without a storm, the trial run of the map on
-the whole grid); two corrections of the map (trenches of the terrain
-beside the levees, no map inside the leveed areas); the third correction (ground of the marsh half from the surveyed gauges); the
+of Bao et al. (2025) (Hurricane Ida, Hurricane Francine, Francine hour by hour, a day without a storm, the map on the whole grid as
+scheduled from 5 December 2026 00 UTC); two corrections of the map (trenches of the terrain beside the levees; the leveed areas, left
+empty from 1 to 4 December); the leveed areas drawn again and what the depth there is worth; the third correction (ground of the marsh half from the surveyed gauges); the
 check on Hurricane Francine; the check on nine replayed forecast times (product as it runs now); thirteen more picked by a rule; all 22 in one figure; nine storms of the training years,
 each left out of the marsh fit; what was tried where the surge is highest; the water level on the water, tied to the gauges; the
 error of the map at the gauges by kind of day and type of station (three kinds of day, then the five the times were picked by);
@@ -91,7 +91,7 @@ def main() -> None:
         "",
         "-  The mapping model of this deck covers the whole grid of the numerical model; every cell uses all 30 control points.",
         "",
-        "-  The scheduled runs still make the map with an earlier fit of it, inside the area the control points surround. The map of the whole grid has been tried once (slides after) and is not in the schedule.",
+        "-  From the forecast of 5 December 2026 00 UTC the schedule makes the map with it, on the whole grid. Until then the map came from an earlier fit, inside the area the control points surround.",
     ], size=BODY)
 
     # ---- 2 the water-level model
@@ -132,10 +132,11 @@ def main() -> None:
 
     # ---- 4 where each is used
     sl = new("Where each mapping is used")
-    yb = picture(sl, T / "trial_where_each_is_used.png", 0.5, 0.95, 12.3, 5.2)
-    text(sl, 0.5, yb + 0.2, 12.3, 1.1, [
-        "-  Within 10 km of a marsh gauge: the level fitted on observations. Elsewhere: the mapping model, where a cell has a model. Inside the leveed areas: no map.",
-        "-  Land that floods by rainfall (much of the north) is mapped by the mapping model from two storms only and has not been checked.",
+    yb = picture(sl, T / "trial_where_each_is_used_whole_grid.png", 0.5, 0.95, 12.3, 4.3)
+    text(sl, 0.5, yb + 0.2, 12.3, 2.0, [
+        "-  The map as scheduled from 5 December 2026 00 UTC: the whole grid of the numerical model, the sea cut at the 200 m isobath.",
+        "-  Within 10 km of a marsh gauge, east of 92.5°W: the level fitted on observations. Elsewhere: the mapping model, where a cell has a model; the leveed areas are drawn like the land around them. The marsh west of 92.5°W has marsh gauges too, but the level fitted on observations was set up inside the area the control points surround only.",
+        "-  Land that floods by rainfall (the north, the inside of the levees) is mapped from the levels at the coast, which do not carry the rain; it has not been checked against any observation.",
     ], size=BODY)
 
     # ---- the mapping model against the numerical model, as in Bao et al. (2025): Hurricane Ida
@@ -209,17 +210,17 @@ def main() -> None:
     ], size=BODY)
 
     # ---- the map of the whole grid: one trial run
-    sl = new("The map on the whole grid: tried once, not in the schedule")
-    yb = picture(sl, S / "trial_product_map_20261204T12_as_scheduled_8_nearest_control_points.png", 0.4, 0.95, 8.3, 2.4); picture(sl, S / "trial_product_map_20261204T12_all_30_control_points_whole_grid_not_in_the_schedule.png", 0.4, yb + 0.15, 8.3, 2.4)
+    sl = new("The map on the whole grid: in the schedule from 5 December 2026 00 UTC")
+    yb = picture(sl, S / "trial_product_map_20261204T18_as_scheduled_until_then.png", 0.4, 0.95, 8.3, 2.4); picture(sl, S / "trial_product_map_20261204T18_whole_grid_all_30_control_points_leveed_areas_drawn.png", 0.4, yb + 0.15, 8.3, 2.4)
     text(sl, 8.9, 1.0, 4.05, 3.6, [
-        "-  The same forecast (4 December 2026 12 UTC). Top: the map as scheduled, an earlier fit of the mapping model, inside the area the control points surround. Bottom: the trial, whole grid, ocean cut at the 200 m isobath. It ran through in 94 s (17 s as scheduled), no warning.",
+        "-  The same forecast (4 December 2026 18 UTC). Top: the map as scheduled until then, an earlier fit of the mapping model, inside the area the control points surround, nothing inside the leveed areas. Bottom: the map from now on, whole grid, the sea cut at the 200 m isobath, the leveed areas drawn. The map step takes 84 s (17 s before), the whole chain 4 minutes.",
         "",
-        "-  Where both have a map: the marsh half is the same (0.02 m at most); land of the mapping model +0.02 m on average; water -0.005 m (1st to 99th percentile -0.14 to +0.13 m).",
+        "-  Where both have a map: the marsh half is the same (0.01 m at most); land of the mapping model +0.02 m on average (1st to 99th percentile -0.20 to +0.23 m); water 0.00 m (-0.12 to +0.12 m).",
     ], size=13)
     text(sl, 0.5, yb + 2.75, 12.3, 1.9, [
-        "-  New on the trial map and not verified against any observation: the land outside the area the control points surround. Inland river gauges there are 1.2 to 3.5 m off the map (three gauges); the grid does not resolve those channels.",
-        "-  Straight edges on the sea of the trial map: the 0.25 m step of the colour scale crossing a flat surface (neighbouring cells differ by 0.02 m at most). They are not steps of the level.",
-        "-  The schedule still runs the map of the top row. The mapping model of the whole grid, its tie to the gauges and the program are ready on the server; nothing calls them.",
+        "-  Land with a depth: 17,300 km² before, 41,400 km² now; water with a level: 20,400 and 62,700 km². Land deeper than 0.3 m on this day without a storm: 468 km² before, 3,286 km² now (about 940 km² of it inside the leveed areas, about 2,000 km² outside the area the control points surround).",
+        "-  New on the map and not verified against any observation: the land outside the area the control points surround and the inside of the leveed areas. Inland river gauges are 1.2 to 3.5 m off the map (three gauges); the grid does not resolve those channels.",
+        "-  Straight edges on the sea: the 0.25 m step of the colour scale crossing a flat surface (neighbouring cells differ by 0.02 m at most). They are not steps of the level.",
     ], size=BODY)
 
     # ---- 5 two corrections of the map
@@ -230,11 +231,26 @@ def main() -> None:
         "-  Beside the levees the ground of the grid has narrow trenches, 4 m and more below the land around. They showed as lines of deep water.",
         "-  Such a cell now takes the depth of the land around it (120 km\u00b2). In the replay of Francine the largest depth of the map falls from 8.3 to 3.5 m.",
     ], size=BODY)
-    text(sl, 6.95, yb + 0.15, 5.9, 0.4, "No map inside the leveed areas", size=16, bold=True)
+    text(sl, 6.95, yb + 0.15, 5.9, 0.4, "The leveed areas: left empty for four days", size=16, bold=True)
     text(sl, 6.95, yb + 0.65, 5.9, 2.2, [
-        "-  On a quiet hour the numerical model has no water inside the levees; the mapping model, fed the same levels, shows 550 km\u00b2 deeper than 0.1 m.",
-        "-  Water inside the levees comes from rainfall, which the gauges do not see. These 3,767 km\u00b2 are left without a map.",
+        "-  Water inside the levees comes from rainfall and pumps, which the gauges do not see. From 1 December to 4 December 18 UTC the map was left empty there.",
+        "-  From 5 December 00 UTC the leveed areas are drawn again: the whole map is wanted (next slide).",
     ], size=BODY)
+
+    # ---- the leveed areas drawn again
+    sl = new("The leveed areas are drawn again: what the depth there is worth")
+    picture(sl, S / "floodmap_trial_whole_grid_leveed_areas_empty_and_drawn.png", 0.4, 0.95, 7.9, 5.9)
+    lq = pd.read_csv(S / "leveed_areas_against_numerical_model_quiet_hours.csv"); lq = lq[lq.mapping_model.str.contains("all 30")]; lqn = lq[lq.what.str.startswith("numerical model")]["deeper_than_0.3_m_km2"]
+    lk = pd.read_csv(S / "leveed_areas_against_numerical_model_francine_largest_depth.csv"); lk = lk[lk.mapping_model.str.contains("all 30") & (lk.inputs == "observed levels")].iloc[0]
+    text(sl, 8.5, 1.0, 4.45, 6.0, [
+        "-  Left: the leveed areas empty. Right: drawn, as scheduled now. Top: a day without a storm. Bottom: the replay of a forecast time of Hurricane Francine.",
+        "",
+        f"-  The water inside the levees is rain. On hours without a storm the numerical model has {km(lqn.min())} to {km(round(lqn.max(), -1))} km\u00b2 deeper than 0.3 m there ({len(lqn)} hours of its runs), by the rain of the days before. The mapping model shows 944 km\u00b2 on this quiet day (top right), whatever the rain.",
+        "",
+        f"-  Hurricane Francine hour by hour against the numerical model ({int(lk.hours)} hours, observed levels): RMSE {f2(lk.rmse_all_hours_m)} m, bias {lk.bias_all_hours_m:+.2f} m, flooded land {100 * lk.area_ratio_median:.0f}% of the numerical model's. On the other land of the mapping model: 0.18 to 0.19 m.",
+        "",
+        "-  No observation of depth exists inside the levees. The depth there is what the numerical model has on average at such water levels, not a measurement of today's rain.",
+    ], size=13)
 
     # ---- the third correction: the ground of the marsh half
     sl = new("Third correction: the ground of the marsh from the surveyed gauges")
@@ -258,7 +274,7 @@ def main() -> None:
     text(sl, 0.5, yb + 0.2, 12.3, 1.0, [
         "-  The level fitted on observations does not put the water where Ida put it; the mapping model, trained mostly on Ida, does.",
         "-  Where the surge was highest (dark dots on the coast) every map is 0.8 to 1 m too low.",
-        "-  The leveed areas are left blank in all three maps (no map there). Maps and table were made with the ground of the grid, the table before the leveed areas were left out.",
+        "-  The leveed areas are left blank in all three maps (the product had no map there until 4 December 2026). Maps and table were made with the ground of the grid, the table before the leveed areas were left out.",
     ], size=BODY)
 
     # ---- 6 replays
@@ -527,8 +543,8 @@ def main() -> None:
     yb = table(sl, 1.0, cols, head, rows, size=12.5, step=0.3)
     text(sl, 0.5, yb + 0.15, 12.3, 1.9, [
         "-  Lines 1 to 4 are against the numerical model, lines 6 to 8 against observations. The water-level forecast (centimetres) is not what limits the map; the mapping from the levels to the land is (0.2 m every hour, 0.2 to 0.3 m at the peak), and in a hurricane the level where the surge is highest (up to 1 m).",
-        "-  Lines 2 to 4: the mapping model of the whole grid, every cell with all 30 control points. Lines 6 to 8: the map as the schedule makes it, with an earlier fit of the mapping model inside the area the control points surround.",
-        "-  No line can be written for: land that floods by rainfall (no observation of depth), the land outside the area the control points surround against observations, the inside of the leveed areas (no map).",
+        "-  Lines 2 to 4: the mapping model of the whole grid, every cell with all 30 control points. It makes the scheduled map from 5 December 2026 00 UTC. Lines 6 to 8: the map as the schedule made it until then, with an earlier fit of the mapping model inside the area the control points surround; the marsh half and the tie of the water to the gauges, which carry those lines, are the same in both.",
+        "-  No line can be written for: land that floods by rainfall (no observation of depth), the land outside the area the control points surround and the inside of the leveed areas against observations (against the numerical model: 0.18 m and 0.27 m hour by hour through Francine).",
     ], size=13)
 
     # ---- 8 the trial
@@ -539,7 +555,7 @@ def main() -> None:
         "-  A gauge without a forecast or with an implausible level is left out and its value taken from the other gauges; the run says so.",
         "-  The schedule has started by itself twelve times so far (30 November 18 UTC to 3 December 12 UTC), 2 to 6 minutes each. Once 7 of the 30 control points had no reading at the forecast time; the run said so and the map was made.",
         "-  A wrong reading passed that check: on 2 December a river gauge read 12.7 m instead of 5.9 m for 13 hours, a level this river has reached. In two runs the marsh level moved by up to 0.2 m. From the forecast of 3 December 18 UTC single spikes of the readings are removed and a gauge whose level jumps as it never did in 2010 to 2023 is left out.",
-        "-  Added while it runs: the ground of the marsh from the surveyed gauges (2 December 00 UTC), the water level on the water (2 December 18 UTC), the Atchafalaya floodway from its gauges (3 December 00 UTC), the two checks of the readings (3 December 18 UTC). The two maps above: depth on land only.",
+        "-  Added while it runs: the ground of the marsh from the surveyed gauges (2 December 00 UTC), the water level on the water (2 December 18 UTC), the Atchafalaya floodway from its gauges (3 December 00 UTC), the two checks of the readings (3 December 18 UTC), the whole grid with all 30 control points and the leveed areas (5 December 00 UTC). The two maps above: depth on land only, as scheduled on those days.",
         "-  Everything is kept (maps, inputs, scores), so the two weeks can be set against the marsh observations once they are published.",
     ], size=BODY)
 
@@ -569,7 +585,7 @@ def main() -> None:
         "",
         "-  When the water rises fast the 6 h water-level forecast lags (Francine before landfall, 10 April 2024): RMSE 0.23 to 0.40 m.",
         "",
-        "-  Only the marsh has observations of depth, and not in real time: the depth of today's map cannot be checked today. On land that floods by rainfall nothing has been checked; inside the levees there is no map.",
+        "-  Only the marsh has observations of depth, and not in real time: the depth of today's map cannot be checked today. On land that floods by rainfall (the north, the inside of the levees) nothing has been checked against observations.",
         "",
         "-  The corrected ground of the marsh rests on limits of 0.3 and 0.7 m that the gauges cannot test. On quiet days the mapping-model part shows water on land within what the numerical model has on such days; it cannot tell a dry spell from the days after rain.",
         "",
