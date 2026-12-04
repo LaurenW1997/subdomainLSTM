@@ -2921,6 +2921,8 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 - 图和表：`35_floodmap/as_in_the_paper_francine_lstm_forecasts_whole_grid_peak_maps.png`、`_peak_differences.png`、`_table.png`、`_table.csv`、`_metrics.csv`；`as_in_the_paper_ida_observed_levels_whole_grid_peak_maps_and_difference.png`、`_table.png`、`_table.csv`、`_metrics.csv`；现有范围的 Ida 一套 `as_in_the_paper_ida_observed_levels_area_the_control_points_surround_*`。差值图用文章图 4 的色标。**没有发给组里，由模式作者决定发哪些。**
 - 服务器（只新增，没有删除或覆盖）：`p2m/whole_domain_v1/model_whole_grid_parts_put_together/`、`model_whole_grid/`、`run_whole_grid_1.sh`（整个目录 1.7 GB）；`p2m/paper_format_v1/`（62 MB：`francine_whole_grid/`、`ida_whole_grid/`、`ida_observed_levels_present_area/`、`test_francine_forecasts_lead_1_to_6h_present_area/` 和各自的脚本、日志）。
 
+- **差值图上的直线分界（模式作者问：是不是数值模式和湿地数据分开训练造成的）。** 不是。这一套对比图里没有湿地数据：映射模型全部是用数值模式的结果拟合的，湿地站那一半只在试运行产品里。直线来自"每个格点用最近的 8 个控制点"：用同一组 8 个点的格点连成一片，片与片的边是到两个控制点等距离的直线，整个网格共 169 片；相邻两片各有各的回归，在离控制点远的地方（外海、圈外）给出的水位不一样，边上就出台阶。把片的边界叠到 Ida 的差值图上，图里的直边都落在边界上（`35_floodmap/as_in_the_paper_ida_observed_levels_whole_grid_difference_with_borders_of_control_point_sets.png`，脚本 `scripts/p2m/p2m_control_point_groups_fig.py`，边界 sv7 `p2m/whole_domain_v1/control_point_groups_400m.npz`）。圈外水面上相邻两块（400 m）差值的变化：跨边界中位数 0.03 m（十分之一超过 0.16 m），片内 0.0003 m；Francine 提前 6 小时 0.02 m（十分之一超过 0.09 m）对 0.0003 m。补拟合按经度分成的六份和这些线没有关系（每个格点的拟合互相独立）。文章只有 8 个控制点、每个格点都用全部 8 个，所以没有这种边。要去掉台阶得改做法（比如边界两侧按距离过渡），属于对文章的扩展，没有动。
+
 
 ## 文件
 
