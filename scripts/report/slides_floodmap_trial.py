@@ -2,9 +2,9 @@
 eighteenth round, sections fourteen to twenty-five).
 
 Order: the chain; the whole workflow (what is fitted once, what runs every 6 hours); the water-level model; the two mappings; where
-each is used; the mapping model against the numerical model in the form of Bao et al. (2025) (Hurricane Ida, Hurricane Francine,
-the straight edges, every cell with all 30 control points, the two compared, Francine hour by hour, a day without a storm, the
-trial run of the map on the whole grid); two corrections of the map (trenches of the terrain
+each is used; the mapping model of the whole grid (every cell with all 30 control points) against the numerical model in the form
+of Bao et al. (2025) (Hurricane Ida, Hurricane Francine, Francine hour by hour, a day without a storm, the trial run of the map on
+the whole grid); two corrections of the map (trenches of the terrain
 beside the levees, no map inside the leveed areas); the third correction (ground of the marsh half from the surveyed gauges); the
 check on Hurricane Francine; the check on nine replayed forecast times (product as it runs now); thirteen more picked by a rule; all 22 in one figure; nine storms of the training years,
 each left out of the marsh fit; what was tried where the surge is highest; the water level on the water, tied to the gauges; the
@@ -18,7 +18,7 @@ Input : deliverables/38_floodmap_trial/ (floodmap_trial_figs.py; the two schedul
         product and floodway_product_fig.py; trial_page_scheduled_run_opened.png is a picture of the page
         deliverables/35_floodmap/floodmap_click_time_series.html with the run of 3 December 06 UTC opened at the gauge USGS 07381355),
         deliverables/35_floodmap/ (tables and figures of scripts/p2m), deliverables/38_floodmap_trial/trial_workflow_*.png and
-        trial_mapping_models_*.png (floodmap_whole_grid_figs.py),
+        trial_mapping_model_*.png (floodmap_whole_grid_figs.py),
         deliverables/37_agu/ (diagram of the network and numbers of the water-level model, agu_figs.py)
 Output: deliverables/38_floodmap_trial.pptx
 Usage : python slides_floodmap_trial.py [--out FILE]
@@ -59,23 +59,18 @@ def main() -> None:
     bf = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); nt = bf.forecast_time_utc.nunique(); bm = bf.groupby(["stations", "lead_h"])[["rmse_cm", "mean_error_cm"]].mean()
     cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = dict(enumerate("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split()))
     sch = bf[(bf.forecast_time_utc >= "2026-11-30 18:00:00") & (bf.stations == cp) & (bf.lead_h == 6)]; day = lambda t: f"{pd.Timestamp(t).day} {pd.Timestamp(t):%B}"; dh = lambda t: f"{day(t)} {pd.Timestamp(t):%H} UTC"
-    # the mapping model of the whole grid against the numerical model: the cell with its 8 nearest control points, and with all 30
-    N8, N30 = "8 nearest control points", "all 30 control points"; OBS = "fed with observed levels"; ENT, LND = "entire area (land and water)", "land"; AREA = "the area the control points surround"; km = lambda q: f"{q:,.0f}"; f3 = lambda q: f"{q:.3f}"
+    # the mapping model of the whole grid (every cell with all 30 control points) against the numerical model
+    OBS = "fed with observed levels"; ENT, LND = "entire area (land and water)", "land"; AREA = "the area the control points surround"; LIN, LOUT = f"land inside {AREA}", f"land outside {AREA}"; km = lambda q: f"{q:,.0f}"; f3 = lambda q: f"{q:.3f}"; LD = [f"{k}-h" for k in range(1, 7)]
+    paper = lambda storm: (lambda d: d[d.cells == "cells with a mapping model"])(pd.read_csv(S / f"as_in_the_paper_{storm}_whole_grid_all_30_control_points_metrics.csv"))
+    fp, ip = paper("francine_lstm_forecasts"), paper("ida_observed_levels"); pm = lambda d, grp, inp, k="rmse_m": float(d[(d.group == grp) & (d.input == inp)][k].iloc[0]); PKN, PKM = "averaged_flood_peak_numerical_model_m", "averaged_flood_peak_mapping_model_m"
+    ID = lambda grp, k="rmse_m": pm(ip, grp, OBS, k); FR = lambda grp, k="rmse_m": [pm(fp, grp, l_, k) for l_ in LD]; F3 = lambda grp: " / ".join(f2(pm(fp, grp, l_)) for l_ in ("1-h", "3-h", "6-h")); rng = lambda q: f"{f2(min(q))} to {f2(max(q))}"
+    hf = pd.read_csv(S / "trial_mapping_models_francine_hour_by_hour.csv"); hf = hf[hf.mapping_model == "all 30 control points"]; qh = pd.read_csv(S / "trial_mapping_models_quiet_hours_of_the_numerical_model.csv"); qd = pd.read_csv(S / "trial_mapping_models_quiet_forecast_times.csv"); qd = qd[qd.mapping_model == "all 30 control points"]; HO, H6 = "observed levels", "forecasts 6 h ahead"
 
-    def paper(storm):
-        d = pd.concat([pd.read_csv(S / f"as_in_the_paper_{storm}_whole_grid{k}_metrics.csv").assign(model=m) for k, m in (("", N8), ("_all_30_control_points", N30))]); return d[d.cells == "cells with a mapping model"]
+    def hr(zone, inp=HO):                            # RMSE of the depth over all hours and cells of Hurricane Francine
+        d = hf[hf.inputs == inp]; return float((d[zone + "_sum_of_squares"].sum() / d[zone + "_cells"].sum()) ** 0.5)
 
-    fp, ip = paper("francine_lstm_forecasts"), paper("ida_observed_levels"); pm = lambda d, grp, inp, mod, k="rmse_m": float(d[(d.group == grp) & (d.input == inp) & (d.model == mod)][k].iloc[0])
-    hf = pd.read_csv(S / "trial_mapping_models_francine_hour_by_hour.csv"); qh = pd.read_csv(S / "trial_mapping_models_quiet_hours_of_the_numerical_model.csv"); qd = pd.read_csv(S / "trial_mapping_models_quiet_forecast_times.csv"); HO, H6 = "observed levels", "forecasts 6 h ahead"
-
-    def hr(zone, mod, inp=HO):                       # RMSE over all hours and cells of Hurricane Francine
-        d = hf[(hf.mapping_model == mod) & (hf.inputs == inp)]; return float((d[zone + "_sum_of_squares"].sum() / d[zone + "_cells"].sum()) ** 0.5)
-
-    def hw(zone, inp=HO):                            # hours in which all 30 control points have the lower RMSE
-        p = hf[hf.inputs == inp].pivot(index="time_utc", columns="mapping_model", values=zone + "_rmse_m"); return int((p[N30] < p[N8]).sum())
-
-    def qa(mod, inp, zone="outside", how="median", first=False):   # land deeper than 0.3 m on days without a storm (km2)
-        d = qd[(qd.mapping_model == mod) & (qd.inputs == inp)]; d = d[d.valid_utc == qd.valid_utc.iloc[0]] if first else d; return float(d[zone + "_deeper_than_0.3_m_km2"].agg(how))
+    def qa(inp, zone="outside", how="median", first=False):   # land deeper than 0.3 m on days without a storm (km2)
+        d = qd[qd.inputs == inp]; d = d[d.valid_utc == qd.valid_utc.iloc[0]] if first else d; return float(d[zone + "_deeper_than_0.3_m_km2"].agg(how))
 
     # ---- 1 the chain
     sl = new("From the water-level forecast to a flood map: the chain now runs by itself")
@@ -94,9 +89,9 @@ def main() -> None:
         "",
         "-  Every 6 hours: readings, two checks of the readings, the forecast 1 to 6 h ahead, the two mappings, one map. No run of the numerical model is in it.",
         "",
-        "-  In the schedule: the mapping model in which a cell uses its 8 nearest of the 30 control points, mapped inside the area the control points surround.",
+        "-  The mapping model of this deck covers the whole grid of the numerical model; every cell uses all 30 control points.",
         "",
-        "-  Fitted and tried, not in the schedule: a mapping model for the whole grid in which every cell uses all 30 control points (slides after).",
+        "-  The scheduled runs still make the map with an earlier fit of it, inside the area the control points surround. The map of the whole grid has been tried once (slides after) and is not in the schedule.",
     ], size=BODY)
 
     # ---- 2 the water-level model
@@ -126,7 +121,7 @@ def main() -> None:
     ], size=BODY)
     text(sl, 6.95, 1.05, 5.9, 0.4, "Mapping model after Bao et al. (2025)", size=16, bold=True)
     text(sl, 6.95, 1.6, 5.9, 5.3, [
-        "-  For every 100 m land cell: its depth as a function of the level at the 8 nearest of 30 control points (gauges the numerical model follows).",
+        "-  For every 100 m land cell: its depth as a function of the levels at 30 control points (gauges the numerical model follows).",
         "",
         "-  Per cell the best of three simple regressions, chosen by cross-validation.",
         "",
@@ -145,17 +140,17 @@ def main() -> None:
 
     # ---- the mapping model against the numerical model, as in Bao et al. (2025): Hurricane Ida
     sl = new("Mapping model against the numerical model, reported as in Bao et al. (2025): Hurricane Ida")
-    yb = picture(sl, S / "as_in_the_paper_ida_observed_levels_whole_grid_peak_maps_and_difference.png", 0.5, 0.95, 12.3, 3.85); I8 = lambda grp, k="rmse_m": pm(ip, grp, OBS, N8, k)
+    yb = picture(sl, S / "as_in_the_paper_ida_observed_levels_whole_grid_all_30_control_points_peak_maps_and_difference.png", 0.5, 0.95, 12.3, 3.85)
     text(sl, 0.5, yb + 0.15, 12.3, 2.6, [
         "-  How the mapping model is judged: can it give back the flood of the numerical model it was fitted on? In the form of the paper: the largest depth of the storm in both, their difference (colour scale of its Fig. 4), and NSE, RMSE, averaged flood peak and flooded areas over the cells that have a mapping model.",
-        "-  Area: the whole grid of the numerical model, the ocean cut at the 200 m isobath (145,372 km², of which 103,328 km² have a mapping model). Mapping model as in the product: a cell uses its 8 nearest control points. Nothing is added to the inputs here.",
+        "-  Area: the whole grid of the numerical model, the ocean cut at the 200 m isobath (145,372 km², of which 103,328 km² have a mapping model). Every cell of the mapping model uses all 30 control points, as the paper does with its 8. Nothing is added to the inputs here.",
         "-  Ida lies in the training years of the water-level model, so the mapping model is fed with the levels observed at the control points. The hindcast of Ida is not in the training of the mapping model; eleven other runs of the same storm are.",
-        f"-  Entire area: NSE {f2(I8(ENT, 'nse'))}, RMSE {f2(I8(ENT))} m (paper: 0.98 to 0.99 and 0.26 to 0.29 m, in 432 km²). Land alone: NSE {f2(I8(LND, 'nse'))}, RMSE {f2(I8(LND))} m; averaged flood peak {f2(I8(LND, 'averaged_flood_peak_numerical_model_m'))} m in the numerical model, {f2(I8(LND, 'averaged_flood_peak_mapping_model_m'))} m in the mapping model; deeper than 0.5 m {km(I8(LND, 'above_0.5m_numerical_model_km2'))} against {km(I8(LND, 'above_0.5m_mapping_model_km2'))} km².",
+        f"-  Entire area: NSE {f2(ID(ENT, 'nse'))}, RMSE {f2(ID(ENT))} m (paper: 0.98 to 0.99 and 0.26 to 0.29 m, in 432 km²). Land alone: NSE {f2(ID(LND, 'nse'))}, RMSE {f2(ID(LND))} m; averaged flood peak {f2(ID(LND, PKN))} m in the numerical model, {f2(ID(LND, PKM))} m in the mapping model; deeper than 0.5 m {km(ID(LND, 'above_0.5m_numerical_model_km2'))} against {km(ID(LND, 'above_0.5m_mapping_model_km2'))} km².",
     ], size=BODY)
 
     # ---- the same for Hurricane Francine: the peak maps
     sl = new("The same for Hurricane Francine: mapping model fed with the forecasts 1 to 6 h ahead")
-    picture(sl, S / "as_in_the_paper_francine_lstm_forecasts_whole_grid_peak_maps.png", 0.4, 0.95, 8.7, 6.0)
+    picture(sl, S / "as_in_the_paper_francine_lstm_forecasts_whole_grid_all_30_control_points_peak_maps.png", 0.4, 0.95, 8.7, 6.0)
     text(sl, 9.3, 1.1, 3.6, 6.2, [
         "-  As Fig. 3 of the paper: on top the numerical model, below it the mapping model fed with the forecasts of the water-level model 1 to 6 h ahead. Largest value within 5 days of the landfall (233 hours).",
         "",
@@ -163,107 +158,68 @@ def main() -> None:
         "",
         "-  The hindcast of Francine itself is in the training of the mapping model (241 of its 5,946 hours).",
         "",
-        "-  The pattern is the same in all seven maps. White patch off Terrebonne Bay: shallow water without a mapping model (low flood risk by the rule of the paper; 1,103 km² in all).",
+        "-  White patch off Terrebonne Bay: shallow water without a mapping model (low flood risk by the rule of the paper; 1,103 km² in all).",
     ], size=BODY)
 
     # ---- Francine: the differences and the table
     sl = new("Hurricane Francine: mapping model minus numerical model, and the table of the paper")
-    picture(sl, S / "as_in_the_paper_francine_lstm_forecasts_whole_grid_peak_differences.png", 0.5, 0.9, 7.4, 3.6); LD = [f"{k}-h" for k in range(1, 7)]; F8 = lambda grp, k="rmse_m": [pm(fp, grp, l_, N8, k) for l_ in LD]; pk = F8(LND, "averaged_flood_peak_mapping_model_m"); pk0 = pm(fp, LND, "1-h", N8, "averaged_flood_peak_numerical_model_m")
+    picture(sl, S / "as_in_the_paper_francine_lstm_forecasts_whole_grid_all_30_control_points_peak_differences.png", 0.5, 0.9, 7.4, 3.6); pk = FR(LND, PKM); pk0 = pm(fp, LND, "1-h", PKN); po = FR(LOUT, PKM); po0 = pm(fp, LOUT, "1-h", PKN)
     text(sl, 8.1, 1.0, 4.8, 3.5, [
-        "-  West of the Mississippi (Atchafalaya, Terrebonne) the mapping model is 0.25 to 1 m low; east of it (Breton Sound, east of Barataria) it is high, more so at the longer leads. It puts water where Ida put it.",
+        "-  West of the Mississippi (Atchafalaya, Terrebonne) the mapping model is low; east of it (Breton Sound, Lake Pontchartrain) it is high, more so at the longer leads. It puts water where Ida put it.",
         "",
-        f"-  Entire area, as in the paper: RMSE {f2(min(F8(ENT)))} to {f2(max(F8(ENT)))} m (paper: 0.26 to 0.29 m). The NSE is 1.00 because the area holds deep sea; it says little.",
+        f"-  Entire area, as in the paper: RMSE {rng(FR(ENT))} m (paper: 0.26 to 0.29 m). The NSE is 1.00 because the area holds deep sea; it says little.",
         "",
-        f"-  Land alone: RMSE 0.3 m, NSE {f2(min(F8(LND, 'nse')))} to {f2(max(F8(LND, 'nse')))}, the averaged flood peak {100 * min(pk) / pk0:.0f} to {100 * max(pk) / pk0:.0f}% of that of the numerical model.",
+        f"-  Land alone: RMSE {rng(FR(LND))} m, NSE {rng(FR(LND, 'nse'))}, the averaged flood peak {100 * min(pk) / pk0:.0f} to {100 * max(pk) / pk0:.0f}% of that of the numerical model. Land deeper than 1 m goes from too little at 1 h to too much at 6 h.",
     ], size=13)
-    cols = [(0.5, 4.2, L), (4.75, 1.7, R)] + [(6.6 + 1.05 * k, 0.95, R) for k in range(6)]; head = ["Cells with a mapping model, 8 nearest control points", "Numerical model"] + [f"{k} h" for k in range(1, 7)]
-    rows = [["Entire area: RMSE (m)", "-"] + [f2(q) for q in F8(ENT)], ["Land: NSE", "-"] + [f2(q) for q in F8(LND, "nse")], ["Land: RMSE (m)", "-"] + [f2(q) for q in F8(LND)], ["Land: averaged flood peak (m)", f2(pk0)] + [f2(q) for q in pk]]
-    rows += [[f"Land deeper than {d_} m (km²)", km(pm(fp, LND, "1-h", N8, f"above_{d_}m_numerical_model_km2"))] + [km(q) for q in F8(LND, f"above_{d_}m_mapping_model_km2")] for d_ in ("0.5", "1.0")]
+    cols = [(0.5, 4.2, L), (4.75, 1.7, R)] + [(6.6 + 1.05 * k, 0.95, R) for k in range(6)]; head = ["Cells with a mapping model", "Numerical model"] + [f"{k} h" for k in range(1, 7)]
+    rows = [["Entire area: RMSE (m)", "-"] + [f2(q) for q in FR(ENT)], ["Land: NSE", "-"] + [f2(q) for q in FR(LND, "nse")], ["Land: RMSE (m)", "-"] + [f2(q) for q in FR(LND)], ["Land: averaged flood peak (m)", f2(pk0)] + [f2(q) for q in pk]]
+    rows += [[f"Land deeper than {d_} m (km²)", km(pm(fp, LND, "1-h", f"above_{d_}m_numerical_model_km2"))] + [km(q) for q in FR(LND, f"above_{d_}m_mapping_model_km2")] for d_ in ("0.5", "1.0")]
     yb = table(sl, 4.7, cols, head, rows, size=13, step=0.31)
-    text(sl, 0.5, yb + 0.1, 12.3, 0.6, "-  Land outside the area the control points surround: the mapping model has about half of the water of the numerical model (river valleys in the north and west, fed by rainfall, which the levels at the coast do not carry).", size=13)
-
-    # ---- the straight edges
-    sl = new("The straight edges: borders between sets of the 8 nearest control points")
-    yb = picture(sl, S / "as_in_the_paper_ida_observed_levels_whole_grid_difference_with_borders_of_control_point_sets.png", 0.5, 0.95, 12.3, 4.1)
-    text(sl, 0.5, yb + 0.15, 12.3, 2.3, [
-        "-  Cells that share the same 8 nearest control points form a patch (169 patches). Each patch has its own regressions; far from the control points two neighbouring patches give different levels, and the border shows as a straight edge.",
-        "-  One border offshore at 28.9°N: two places 15 km apart share 7 of their 8 control points. West of the border the eighth is Calcasieu Pass (highest observed level in Ida 0.35 m), east of it Caminada Pass beside Grand Isle (1.88 m), both 170 km away. Numerical model: 0.15 and 0.16 m. Mapping model: 0.18 and 0.65 m.",
-        "-  They do not come from fitting the marsh and the numerical model apart: there is no marsh data in these figures. The paper has 8 control points in 432 km² and every cell uses all 8, so it has no such borders. Taking the 8 nearest of 30 was our own step.",
-    ], size=BODY)
-
-    # ---- every cell with all 30 control points
-    sl = new("Every cell with all 30 control points: the straight edges go")
-    yb = picture(sl, S / "as_in_the_paper_ida_observed_levels_whole_grid_all_30_control_points_peak_maps_and_difference.png", 0.5, 0.95, 12.3, 3.85); I2 = lambda grp, k="rmse_m": f"{f2(pm(ip, grp, OBS, N8, k))} to {f2(pm(ip, grp, OBS, N30, k))}"
-    text(sl, 0.5, yb + 0.15, 12.3, 2.6, [
-        "-  The mapping model fitted again for the whole grid, every cell with all 30 control points, as the paper does with its 8. Same program, same 5,946 hours of the numerical model, same settings; no run of the numerical model.",
-        "-  The straight edges are gone: the step across a former border, exceeded at one border cell in ten, falls from 0.20 to 0.004 m (Ida, offshore, on a sample of one cell per 400 m).",
-        f"-  Hurricane Ida, fed with observed levels, 8 nearest to all 30: land RMSE {I2(LND)} m, NSE {I2(LND, 'nse')}, averaged flood peak {I2(LND, 'averaged_flood_peak_mapping_model_m')} m (numerical model {f2(pm(ip, LND, OBS, N8, 'averaged_flood_peak_numerical_model_m'))} m); water RMSE {I2('water')} m.",
-        "-  The cost: a wrong reading at one control point now reaches every cell of the map, not only the cells near it.",
-    ], size=BODY)
-
-    # ---- 8 nearest or all 30: the error against the numerical model
-    sl = new("8 nearest or all 30 control points: error against the numerical model")
-    yb = picture(sl, T / "trial_mapping_models_error_against_numerical_model.png", 0.5, 0.95, 12.3, 3.8); GI, GO = f"inside {AREA}", f"outside {AREA}"; F3 = lambda grp, mod: " / ".join(f2(pm(fp, grp, l_, mod)) for l_ in ("1-h", "3-h", "6-h")); a1 = lambda mod: km(pm(fp, LND, "6-h", mod, "above_1.0m_mapping_model_km2"))
-    text(sl, 0.5, yb + 0.15, 12.3, 2.7, [
-        "-  RMSE of the largest depth of the storm, cells with a mapping model, split into land and water, inside and outside the area the control points surround.",
-        f"-  Hurricane Ida (observed levels): all 30 are better in all four groups, most on land (inside {I2('land ' + GI)} m, outside {I2('land ' + GO)} m).",
-        f"-  Hurricane Francine (forecasts 1 / 3 / 6 h ahead): better on land outside the area ({F3('land ' + GO, N8)} to {F3('land ' + GO, N30)} m) and on the water outside it ({F3('water ' + GO, N8)} to {F3('water ' + GO, N30)} m); the water inside changes little.",
-        f"-  Not better on the land inside the area in Francine: {F3('land ' + GI, N8)} to {F3('land ' + GI, N30)} m. Land deeper than 1 m, 6 h ahead: {km(pm(fp, LND, '6-h', N8, 'above_1.0m_numerical_model_km2'))} km² in the numerical model, {a1(N8)} km² with the 8 nearest, {a1(N30)} km² with all 30 (from too little to too much).",
-        "-  Both mapping models have the hindcast of Francine in their training; Ida only as eleven other runs of the storm.",
-    ], size=BODY)
+    text(sl, 0.5, yb + 0.1, 12.3, 0.6, f"-  Land inside the area the control points surround: RMSE {rng(FR(LIN))} m. Outside it: {rng(FR(LOUT))} m, and the mapping model has about two thirds of the water of the numerical model (averaged flood peak {rng(po)} against {f2(po0)} m): river valleys in the north and west, fed by rainfall, which the levels at the coast do not carry.", size=13)
 
     # ---- hour by hour through Francine
     sl = new("Hour by hour through Hurricane Francine")
-    picture(sl, T / "trial_mapping_models_francine_hour_by_hour.png", 0.4, 1.0, 8.6, 6.0); hc = hf.iloc[0]; nh = hf.time_utc.nunique(); ar = lambda zone, who, mod=N8: (lambda d: f"{km(d.min())} to {km(d.max())}")(hf[(hf.mapping_model == mod) & (hf.inputs == HO)][f"{zone}_{who}_deeper_than_0.3_m_km2"])
-    text(sl, 9.2, 1.05, 3.75, 6.3, [
-        f"-  The largest depth says nothing of the hours. Here every hour from {-int(hf.hours_from_landfall.min())} h before to {int(hf.hours_from_landfall.max())} h after the landfall, on the land the product maps with the mapping model (one cell per 400 m; {km(0.16 * hc.inside_cells)} km² inside the area the control points surround, {km(0.16 * hc.outside_cells)} km² outside).",
-        "",
-        f"-  RMSE of the depth over all hours, fed with observed levels: inside {f3(hr('inside', N8))} m (8 nearest) and {f3(hr('inside', N30))} m (all 30), all 30 lower in {'every one' if hw('inside') == nh else hw('inside')} of the {nh} hours; outside {f3(hr('outside', N8))} and {f3(hr('outside', N30))} m ({hw('outside')} of {nh}).",
-        "",
-        f"-  North of 30.3°N the 8 nearest are better: {f3(hr('outside_north_of_30.3N', N8))} against {f3(hr('outside_north_of_30.3N', N30))} m.",
-        "",
-        f"-  Fed with the forecasts 6 h ahead the numbers hardly move (inside {f3(hr('inside', N8, H6))} and {f3(hr('inside', N30, H6))} m): the mapping sets this error, not the water-level forecast.",
-        "",
-        f"-  Both have less flooded land than the numerical model at every hour, also days before the storm (outside: {ar('outside', 'numerical_model')} km² against {ar('outside', 'mapping_model')} and {ar('outside', 'mapping_model', N30)} km²). All 30 are closer.",
-    ], size=13)
+    yb = picture(sl, T / "trial_mapping_model_francine_hour_by_hour.png", 0.5, 0.95, 12.3, 3.9); hc = hf.iloc[0]; ho = hf[hf.inputs == HO]; sh = lambda zone: 100 * float((ho[f"{zone}_mapping_model_deeper_than_0.3_m_km2"] / ho[f"{zone}_numerical_model_deeper_than_0.3_m_km2"]).median())
+    text(sl, 0.5, yb + 0.15, 12.3, 2.6, [
+        f"-  The largest depth says nothing of the hours. Here every hour from {-int(hf.hours_from_landfall.min())} h before to {int(hf.hours_from_landfall.max())} h after the landfall, on the land the product would map with the mapping model (one cell per 400 m; {km(0.16 * hc.inside_cells)} km² inside the area the control points surround, {km(0.16 * hc.outside_cells)} km² outside). Nothing added to the inputs.",
+        f"-  RMSE of the depth over all hours: {f3(hr('inside'))} m inside the area and {f3(hr('outside'))} m outside, fed with observed levels; {f3(hr('inside', H6))} and {f3(hr('outside', H6))} m fed with the forecasts 6 h ahead. The mapping sets this error, not the water-level forecast.",
+        f"-  The mapping model has less flooded land than the numerical model at every hour, also days before the storm: {sh('inside'):.0f}% of it inside the area, {sh('outside'):.0f}% outside (median of the hours). On average it is {-ho.inside_bias_m.mean():.2f} m shallow inside and {-ho.outside_bias_m.mean():.2f} m outside.",
+        "-  It follows the rise and the fall of the storm at the right hours; fed with the forecasts 6 h ahead the peak of the flooded land is sharper.",
+    ], size=BODY)
 
     # ---- a day without a storm
-    Q1 = lambda mod, inp, zone="outside": km(qa(mod, inp, zone, "max", first=True)); AS, NO = "as it is", "nothing added"
+    Q1 = lambda inp, zone="outside": km(qa(inp, zone, "max", first=True)); AS, NO = "as it is", "nothing added"
     sl = new("A day without a storm: water on land in the mapping model")
-    picture(sl, S / "trial_quiet_day_whole_grid_all_30_or_8_nearest_control_points_with_and_without_0.35m.png", 0.4, 1.0, 8.7, 6.0)
-    text(sl, 9.3, 1.1, 3.6, 6.2, [
-        "-  Forecast of 4 December 2026 12 UTC, 6 h ahead; no storm. Depth on the land the product would map with the mapping model, for the two mapping models, with and without the 0.35 m added to the inputs.",
-        "",
-        f"-  Land deeper than 0.3 m outside the area the control points surround: {Q1(N30, AS)} km² with all 30 and the 0.35 m, {Q1(N8, AS)} km² with the 8 nearest; without the 0.35 m {Q1(N30, NO)} and {Q1(N8, NO)} km².",
-        "",
-        f"-  Inside the area: {Q1(N30, AS, 'inside')}, {Q1(N8, AS, 'inside')}, {Q1(N30, NO, 'inside')} and {Q1(N8, NO, 'inside')} km².",
-        "",
+    yb = picture(sl, S / "trial_quiet_day_whole_grid_all_30_control_points_with_and_without_0.35m.png", 0.5, 0.95, 12.3, 4.4)
+    text(sl, 0.5, yb + 0.15, 12.3, 1.8, [
+        "-  Forecast of 4 December 2026 12 UTC, 6 h ahead; no storm. Depth on the land the product would map with the mapping model, with and without the 0.35 m added to the inputs.",
+        f"-  Land deeper than 0.3 m outside the area the control points surround: {Q1(AS)} km² with the 0.35 m, {Q1(NO)} km² without. Inside the area: {Q1(AS, 'inside')} and {Q1(NO, 'inside')} km².",
         "-  About 40% of the water outside lies north of 30.3°N (river valleys); most of the rest is coastal marsh west of 92.5°W.",
     ], size=BODY)
 
     # ---- is that water wrong: the numerical model at hours without a storm
-    qn = qh["outside_numerical_model_deeper_than_0.3_m_km2"]; QM = lambda mod, inp: km(qa(mod, inp))
+    qn = qh["outside_numerical_model_deeper_than_0.3_m_km2"]
     sl = new("Is that water wrong? The numerical model at hours without a storm")
-    yb = picture(sl, T / "trial_mapping_models_quiet_hours.png", 0.5, 0.95, 12.3, 4.2)
+    yb = picture(sl, T / "trial_mapping_model_quiet_hours.png", 0.5, 0.95, 12.3, 4.2)
     text(sl, 0.5, yb + 0.15, 12.3, 2.2, [
         f"-  The numerical model itself has water on that land at hours without a storm: {km(qn.min())} to {km(round(qn.max(), -2))} km² deeper than 0.3 m in {len(qn)} such hours of its runs, {km(round(qn.quantile(0.25), -2))} to {km(round(qn.quantile(0.75), -2))} km² in the middle half. It depends on the rain of the days before.",
         "-  So the water of the mapping model on a quiet day lies within what the numerical model has; the mapping does not make up a flood. What it cannot do: tell a dry spell from the days after rain. It sees water levels only.",
-        f"-  The 0.35 m added to the inputs is the largest term (median of 18 forecast times: {QM(N30, AS)} against {QM(N30, NO)} km² with all 30, {QM(N8, AS)} against {QM(N8, NO)} km² with the 8 nearest). It stands for sea level the numerical model lacks; far inland it has no physical reason.",
+        f"-  The 0.35 m added to the inputs is the largest term (median of 18 forecast times: {km(qa(AS))} km² with it, {km(qa(NO))} km² without). It stands for sea level the numerical model lacks; far inland it has no physical reason.",
         "-  In none of the 18 forecast times was a control point outside the range of its training hours.",
     ], size=BODY)
 
     # ---- the map of the whole grid: one trial run
-    sl = new("The map on the whole grid with all 30 control points: tried once, not in the schedule")
+    sl = new("The map on the whole grid: tried once, not in the schedule")
     yb = picture(sl, S / "trial_product_map_20261204T12_as_scheduled_8_nearest_control_points.png", 0.4, 0.95, 8.3, 2.4); picture(sl, S / "trial_product_map_20261204T12_all_30_control_points_whole_grid_not_in_the_schedule.png", 0.4, yb + 0.15, 8.3, 2.4)
     text(sl, 8.9, 1.0, 4.05, 3.6, [
-        "-  The same forecast (4 December 2026 12 UTC). Top: the map as scheduled. Bottom: the trial, whole grid, ocean cut at the 200 m isobath. It ran through in 94 s (17 s as scheduled), no warning.",
+        "-  The same forecast (4 December 2026 12 UTC). Top: the map as scheduled, an earlier fit of the mapping model, inside the area the control points surround. Bottom: the trial, whole grid, ocean cut at the 200 m isobath. It ran through in 94 s (17 s as scheduled), no warning.",
         "",
         "-  Where both have a map: the marsh half is the same (0.02 m at most); land of the mapping model +0.02 m on average; water -0.005 m (1st to 99th percentile -0.14 to +0.13 m).",
     ], size=13)
     text(sl, 0.5, yb + 2.75, 12.3, 1.9, [
         "-  New on the trial map and not verified against any observation: the land outside the area the control points surround. Inland river gauges there are 1.2 to 3.5 m off the map (three gauges); the grid does not resolve those channels.",
         "-  Straight edges on the sea of the trial map: the 0.25 m step of the colour scale crossing a flat surface (neighbouring cells differ by 0.02 m at most). They are not steps of the level.",
-        "-  The schedule still runs the map of the top row. The mapping model of the bottom row, its tie to the gauges and the program are ready on the server; nothing calls them.",
+        "-  The schedule still runs the map of the top row. The mapping model of the whole grid, its tie to the gauges and the program are ready on the server; nothing calls them.",
     ], size=BODY)
 
     # ---- 5 two corrections of the map
@@ -560,9 +516,9 @@ def main() -> None:
     cols = [(0.5, 3.0, L), (3.6, 3.3, L), (7.0, 3.2, L), (10.3, 2.6, L)]; head = ["Link of the chain", "Set against", "Error (RMSE unless said otherwise)", "Reading"]
     rows = [
         [["1  Water-level forecast", "    (mean of five LSTMs)"], ["levels observed at the 30 control", f"points, {nt} forecast times of the trial"], [f"{v(cp, 1):.1f} / {v(cp, 3):.1f} / {v(cp, 6):.1f} cm", "1 / 3 / 6 h ahead"], ["small; it lags when the", "water rises fast"]],
-        [["2  Mapping model alone", "    (fed with observed levels)"], ["numerical model, land, every hour", f"of Hurricane Francine ({hf.time_utc.nunique()} hours)"], [f"{f2(hr('inside', N8))} m inside the area the", f"control points surround, {f2(hr('outside', N8))} m outside"], ["the largest term against", "the numerical model"]],
-        [["3  Mapping model in the chain", "    (fed with the forecast 6 h ahead)"], ["the same", ""], [f"{f2(hr('inside', N8, H6))} m inside,", f"{f2(hr('outside', N8, H6))} m outside"], ["the forecast adds nothing:", "the mapping is the limit"]],
-        [["4  The same, largest depth of the", "    storm (form of Bao et al.)"], ["numerical model, land with a", "mapping model, whole grid"], [f"Ida {f2(pm(ip, LND, OBS, N8))} m (observed levels);", f"Francine {F3(LND, N8)} m (1 / 3 / 6 h)"], ["flood peak 60 to 70% of", "the numerical model's"]],
+        [["2  Mapping model alone", "    (fed with observed levels)"], ["numerical model, land, every hour", f"of Hurricane Francine ({hf.time_utc.nunique()} hours)"], [f"{f2(hr('inside'))} m inside the area the", f"control points surround, {f2(hr('outside'))} m outside"], ["the largest term against", "the numerical model"]],
+        [["3  Mapping model in the chain", "    (fed with the forecast 6 h ahead)"], ["the same", ""], [f"{f2(hr('inside', H6))} m inside,", f"{f2(hr('outside', H6))} m outside"], ["the forecast adds nothing:", "the mapping is the limit"]],
+        [["4  The same, largest depth of the", "    storm (form of Bao et al.)"], ["numerical model, land with a", "mapping model, whole grid"], [f"Ida {f2(ID(LND))} m (observed levels);", f"Francine {F3(LND)} m (1 / 3 / 6 h)"], [f"flood peak {100 * min(pk) / pk0:.0f} to {100 * max(pk) / pk0:.0f}% of", "the numerical model's"]],
         [["5  Numerical model", "    against the gauges"], ["levels observed at the gauges", ""], ["its level zero is 0.35 m low", ""], ["a fixed 0.35 m is added to the", "inputs of the mapping model"]],
         [["6  Map on the marsh (level", "    fitted on observations)"], ["depth observed at the marsh gauges,", "22 replayed forecast times, 6 h ahead"], ["0.05 to 0.18 m on 19 of the 22;", "0.23 to 0.40 m when the water rises fast"], ["between the gauges;", "there the forecast lags"]],
         [["7  Map on the water", "    (tied to the gauges)"], ["levels observed at gauges in the", "water, the same 22 times"], [f"{f2(pick(et, K3[1][0], ALLW).rmse_m)} to {f2(pick(et, K3[0][0], ALLW).rmse_m)} m outside a hurricane,", f"{f2(pick(et, 'Francine', ALLW).rmse_m)} m in Francine"], ["how steady a gauge is", "against the mapping model"]],
@@ -570,8 +526,8 @@ def main() -> None:
     ]
     yb = table(sl, 1.0, cols, head, rows, size=12.5, step=0.3)
     text(sl, 0.5, yb + 0.15, 12.3, 1.9, [
-        "-  Lines 1 to 4 are against the numerical model, lines 6 to 8 against observations. The water-level forecast (centimetres) is not what limits the map; the mapping from the levels to the land is (0.2 m every hour, 0.3 m at the peak), and in a hurricane the level where the surge is highest (up to 1 m).",
-        f"-  With all 30 control points for every cell line 2 becomes {f2(hr('inside', N30))} and {f2(hr('outside', N30))} m, line 4 {f2(pm(ip, LND, OBS, N30))} m for Ida and {F3(LND, N30)} m for Francine. Not in the schedule.",
+        "-  Lines 1 to 4 are against the numerical model, lines 6 to 8 against observations. The water-level forecast (centimetres) is not what limits the map; the mapping from the levels to the land is (0.2 m every hour, 0.2 to 0.3 m at the peak), and in a hurricane the level where the surge is highest (up to 1 m).",
+        "-  Lines 2 to 4: the mapping model of the whole grid, every cell with all 30 control points. Lines 6 to 8: the map as the schedule makes it, with an earlier fit of the mapping model inside the area the control points surround.",
         "-  No line can be written for: land that floods by rainfall (no observation of depth), the land outside the area the control points surround against observations, the inside of the leveed areas (no map).",
     ], size=13)
 
@@ -601,7 +557,7 @@ def main() -> None:
         "",
         "-  The water levels fed to the maps are forecast to a few centimetres.",
         "",
-        f"-  Against the numerical model the mapping model gives the depth on land to {f2(hr('inside', N8))} m hour by hour through Francine ({f2(pm(fp, LND, '6-h', N8))} to {f2(pm(fp, LND, '1-h', N8))} m for the largest depth); fed with the 6 h forecast or with observed levels, the same.",
+        f"-  Against the numerical model the mapping model gives the depth on land to {f2(hr('inside'))} m hour by hour through Francine ({rng(FR(LND))} m for the largest depth); fed with the 6 h forecast or with observed levels, the same.",
         "",
         f"-  At the gauges standing in the water the level of the map is right to {f2(pick(et, K3[1][0], ALLW).rmse_m)} to {f2(pick(et, K3[0][0], ALLW).rmse_m)} m (RMSE) on ordinary and high-water days, {f2(pick(et, 'Francine', ALLW).rmse_m)} m in Francine; on a scheduled map checked the same day (3 December 06 UTC, {oo.station_id.nunique()} gauges that are not control points) to {rm(oo.error_m):.2f} m.",
         "",

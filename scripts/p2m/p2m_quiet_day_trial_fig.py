@@ -33,7 +33,8 @@ def main() -> None:
         ax.set_aspect(1 / np.cos(np.deg2rad(29.9))); ax.tick_params(labelsize=9, length=2.5); ax.xaxis.set_major_formatter(lambda q, p: f"{-q:.0f}°W"); ax.yaxis.set_major_formatter(lambda q, p: f"{q:.1f}°N")
     for ax in axs.ravel()[n:]:
         ax.set_visible(False)
-    fig.subplots_adjust(left=0.05, right=0.99, top=0.9 if a.suptitle else 0.95, bottom=0.13, wspace=0.1, hspace=0.32); cax = fig.add_axes([0.3, 0.05, 0.4, 0.018]); cb = fig.colorbar(im, cax=cax, orientation="horizontal", extend="max", ticks=bounds); cb.set_label("depth on the land of the mapping model (m), largest of each 400 m block; outline: the area the control points surround", fontsize=10)
+    H = fig.get_figheight()      # margins in inches, so that one row of panels keeps its titles and the label of the colour bar
+    fig.subplots_adjust(left=0.05, right=0.99, top=1 - (0.9 if a.suptitle else 0.45) / H, bottom=1.17 / H, wspace=0.1, hspace=0.32); cax = fig.add_axes([0.3, 0.45 / H, 0.4, 0.16 / H]); cb = fig.colorbar(im, cax=cax, orientation="horizontal", extend="max", ticks=bounds); cb.set_label("depth on the land of the mapping model (m), largest of each 400 m block; outline: the area the control points surround", fontsize=10)
     if a.suptitle:
         fig.suptitle(a.suptitle, fontsize=12.5, x=0.05, ha="left")
     fig.savefig(a.out, dpi=170); print("->", a.out)
