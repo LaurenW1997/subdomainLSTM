@@ -1,0 +1,33 @@
+what,mapping_model,deeper_than_0.1_m_km2,deeper_than_0.3_m_km2,deeper_than_0.5_m_km2,deeper_than_1.0_m_km2
+"mapping model for the forecast of the quiet day, 6 h ahead, 0.35 m added",mapping model of the scheduled product,1237.92,722.72,389.44,106.24000000000001
+"mapping model for the forecast of the quiet day, 6 h ahead, nothing added",mapping model of the scheduled product,959.36,585.76,358.72,81.28
+"numerical model: Hurricane Ida hindcast, first hour of the window",mapping model of the scheduled product,1000.0,437.28000000000003,191.20000000000002,46.24
+"numerical model: Hurricane Ida hindcast, 24 h later",mapping model of the scheduled product,982.88,449.28000000000003,200.64000000000001,46.88
+"numerical model: run without a storm (drought river), hour 100",mapping model of the scheduled product,0.0,0.0,0.0,0.0
+"numerical model: Hurricane Francine run, 5 days before landfall",mapping model of the scheduled product,2057.6,1262.24,754.5600000000001,182.08
+"numerical model: Hurricane Francine run, 2 days before landfall",mapping model of the scheduled product,1762.72,1224.8,766.88,225.28
+"numerical model: operational run 20260708, hour 36",mapping model of the scheduled product,457.92,61.6,9.92,1.92
+"numerical model: operational run 20260722, hour 36",mapping model of the scheduled product,866.24,392.64,180.64000000000001,45.12
+"numerical model: operational run 20260813, hour 36",mapping model of the scheduled product,1017.76,1012.8000000000001,1012.64,697.28
+"numerical model: operational run 20260901, hour 36",mapping model of the scheduled product,1034.08,958.4,900.0,538.4
+"numerical model: operational run 20260918, hour 36",mapping model of the scheduled product,1227.84,929.12,816.32,566.88
+"numerical model: operational run 20261006, hour 36",mapping model of the scheduled product,1456.96,1062.4,861.76,596.0
+"numerical model: operational run 20261015, hour 36",mapping model of the scheduled product,1406.4,1057.1200000000001,868.96,600.32
+"numerical model: operational run 20261030, hour 36",mapping model of the scheduled product,0.0,0.0,0.0,0.0
+"numerical model: operational run 20261117, hour 36",mapping model of the scheduled product,16.48,0.48,0.0,0.0
+"mapping model for the forecast of the quiet day, 6 h ahead, 0.35 m added","mapping model of the whole grid, all 30 control points",1877.6000000000001,1003.2,575.2,92.64
+"mapping model for the forecast of the quiet day, 6 h ahead, nothing added","mapping model of the whole grid, all 30 control points",1095.52,559.04,394.72,46.72
+"numerical model: Hurricane Ida hindcast, first hour of the window","mapping model of the whole grid, all 30 control points",1617.6000000000001,708.0,332.48,59.36
+"numerical model: Hurricane Ida hindcast, 24 h later","mapping model of the whole grid, all 30 control points",1604.32,727.2,350.24,64.48
+"numerical model: run without a storm (drought river), hour 100","mapping model of the whole grid, all 30 control points",0.0,0.0,0.0,0.0
+"numerical model: Hurricane Francine run, 5 days before landfall","mapping model of the whole grid, all 30 control points",3258.08,1783.68,1000.96,238.08
+"numerical model: Hurricane Francine run, 2 days before landfall","mapping model of the whole grid, all 30 control points",2676.8,1728.48,1057.6,311.04
+"numerical model: operational run 20260708, hour 36","mapping model of the whole grid, all 30 control points",858.24,137.76,22.88,4.32
+"numerical model: operational run 20260722, hour 36","mapping model of the whole grid, all 30 control points",1500.0,715.84,351.84000000000003,77.44
+"numerical model: operational run 20260813, hour 36","mapping model of the whole grid, all 30 control points",1020.96,1015.84,1015.6800000000001,697.44
+"numerical model: operational run 20260901, hour 36","mapping model of the whole grid, all 30 control points",1039.52,961.44,903.04,541.28
+"numerical model: operational run 20260918, hour 36","mapping model of the whole grid, all 30 control points",1419.04,952.32,822.88,570.08
+"numerical model: operational run 20261006, hour 36","mapping model of the whole grid, all 30 control points",1841.6000000000001,1163.68,887.6800000000001,600.64
+"numerical model: operational run 20261015, hour 36","mapping model of the whole grid, all 30 control points",1777.92,1179.2,905.76,605.12
+"numerical model: operational run 20261030, hour 36","mapping model of the whole grid, all 30 control points",0.0,0.0,0.0,0.0
+"numerical model: operational run 20261117, hour 36","mapping model of the whole grid, all 30 control points",24.32,0.96,0.16,0.0

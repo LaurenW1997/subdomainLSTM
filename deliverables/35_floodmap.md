@@ -2968,12 +2968,30 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
     - 教训：没有用 `mapping_fit.py` 里现成的取水深的写法，自己重写了一行，又没有先拿已有的结果对一下量级。之后凡是从 `water_level` 取水深，一律按 `domain_mask` 分开。
   - **slides（2026-12-04，作者：“那先不换吧 接下来把slides更新了 然后整个workflow 误差分析讲清楚 给出对比图”）**。`deliverables/38_floodmap_trial.pptx` 从 25 页到 37 页（`scripts/report/slides_floodmap_trial.py`），新图 `scripts/report/floodmap_whole_grid_figs.py` → `38_floodmap_trial/trial_workflow_fitted_once_and_run_every_6_hours.png`、`trial_mapping_models_error_against_numerical_model.png`、`trial_mapping_models_francine_hour_by_hour.png`、`trial_mapping_models_quiet_hours.png`；逐小时和平静时刻的表从 sv7 `p2m/quiet_day_trial_v1/hourly_v2/`、`results_v2/` 抄到 `35_floodmap/trial_mapping_models_francine_hour_by_hour.csv`、`trial_mapping_models_quiet_hours_of_the_numerical_model.csv`、`trial_mapping_models_quiet_forecast_times.csv`。新增的页（页的取舍和顺序是我定的）：第 2 页整个流程（哪些是事先拟合一次的、哪些每 6 小时跑）；第 6–15 页映射模型和数值模式的对比（按文章格式的 Ida、Francine 最大水深图、差值图和表；直线边的来历；每个格点用全部 30 个站；最近 8 个站和全部 30 个站的误差对比；Francine 逐小时；没有风暴的一天；数值模式在平静时刻的水；整个网格的图试跑一次、没有进排程）；第 35 页误差分析（链条上每一环一行：水位预报 2–6 cm；映射模型对数值模式逐小时 0.2 m、最大水深 0.3 m，喂预报和喂实测一样；数值模式零点低 0.35 m；湿地上 0.05–0.18 m；水面上 0.13–0.25 m；增水最高处偏低 0.8–1 m）。全部用更正后的数字。产品没有换。**同一天改（作者：“8个控制点那些不要说了 直接删掉就行”，问过后选“只留 30 个站的结果”；产品仍不换，作者：“先不换”）**：slides 变成 34 页。和数值模式的对比（第 6–8 页）换成全部 30 个站的图和表；删掉“直线边的来历”“每格用全部 30 个站后直线消失”“8 对 30 误差对比”三页；Francine 逐小时、平静天两页只留 30 个站（新图 `38_floodmap_trial/trial_mapping_model_francine_hour_by_hour.png`、`trial_mapping_model_quiet_hours.png`、`35_floodmap/trial_quiet_day_whole_grid_all_30_control_points_with_and_without_0.35m.png`；旧的三张 `trial_mapping_models_*.png` 从仓库里去掉）；误差分析页第 2–4 行改成 30 个站的数（逐小时 0.19 / 0.18 m，最大水深 Ida 0.21 m、Francine 0.29 / 0.28 / 0.28 m）。slides 里只在第 2 页、整网格试跑那一页和误差分析页各留一句：排程里的图仍是用早先拟合的映射模型、在控制点围住的范围内做的。
   - **磁盘**。作者 12 月 3 日先让只看不动，看完后批准了一份清单（"删这 51 GB"）：sv7 `p2m/` 里第一种映射方法的 22 个中间文件，记录在 `p2m/deleted_files_20261203.txt`；`xfer_v1/` 只删了四个大的 `eval_*.npz`，指标和粗场保留。其余没有批准的都没动。
+  - **堤防保护区里重新出图（2026-12-04，作者：“我老板要画全部 把leveed area unmask掉”）**。12 月 1 日起堤防保护区里不出图（上面第二十一节）；现在把这个遮罩去掉。做法：出图程序不变（`floodmap_cycle_v16.py`），只是不再给 `--leveed` 这个选项；sv7 新脚本 `floodmap_trial/floodmap_auto_v16.sh`（= `floodmap_auto_v14.sh` 去掉这一个选项），说明 `README_16.txt`，定时任务表出图那一行从 v14 改指 v16（改之前的表 `crontab_before_auto_v16_20261204.txt`），**从 2026-12-05 00 UTC 这一班起生效**；之前的图不重做。映射模型、范围（控制点围住的范围）、湿地那一半、水面、泄洪道都没动。本地 `scripts/p2m/floodmap_auto.sh` 等于 v16（原来没提交的整网格草稿和 sv7 的 `floodmap_auto_v15.sh` 相同，留在 sv7）。
+    - 改之前的检查（sv7 `floodmap_trial/check_auto_v16/`：整条链手动跑 12 月 4 日 18 UTC，407 个站、无警告、145 秒；`check_no_leveed_mask_v1/`：同一份预报有遮罩和无遮罩各出一张）。提前 6 h 那一张：堤外的水深逐格相同，只有堤边深槽里的 27 个格点变了（取周围水深，现在堤内的格点也算周围；最多 0.40 m）；水面水位逐格相同，堤内多 332 个水格（3 km²）有了水位。堤内 3,764 km² 的陆地有了水深，另有 6,868 km² 仍然空着（映射模型在那里没有模型）。取周围水深的深槽格点从 12.6 回到 120.3 km²。
+    - 图上多出来的水（100 m 格点，提前 6 h）：
+
+      | | 堤外深于 0.3 m | 堤内深于 0.3 m | 堤内深于 0.5 m | 堤内深于 1 m |
+      |---|---|---|---|---|
+      | 没有风暴的一天（2026-12-04 18 UTC 的预报） | 464 km² | 669 km² | 343 km² | 82 km² |
+      | Francine 回放（2024-09-11 18 UTC 的预报，登陆后 2 h） | 6,988 km² | 943 km² | 520 km² | 149 km² |
+
+      平常日子图上深于 0.3 m 的陆地从 464 变成 1,133 km²，多出来的全在堤内。图 `35_floodmap/floodmap_trial_leveed_areas_empty_and_drawn.png`（脚本 `scripts/p2m/floodmap_leveed_areas_fig.py`）。
+    - **堤内的水深可信到什么程度**（和数值模式比，sv7 `p2m/leveed_areas_check_v1/`，脚本 `scripts/p2m/leveed_areas_against_numerical_model.py`，表 `35_floodmap/leveed_areas_against_numerical_model_*.csv`；堤内有模型的陆地 3,771 km²，每 400 m 取一个格点，水深按 `domain_mask` 分开取）：
+      - 数值模式自己在平静时刻堤内深于 0.3 m 的面积从 0 到 1,262 km² 不等：2026 年 10 月 30 日、11 月 17 日的业务化预报和没有降雨的运行是 0；7–10 月的业务化预报 62–1,062；Ida 前 437–449；Francine 前 1,225–1,262。取决于前几天下没下雨。所以 12 月 1 日那张表里“数值模式自己 0 km²”只是 11 月 14 日那一个干的时刻，不能当成“堤内平时是干的”。
+      - 映射模型看不到雨：12 月 4 日 18 UTC 这份预报它给 723 km²（不加 0.35 m 是 586），不管前几天天气如何。（这个检查是 723，图上是 669：图上深槽格点取了周围的水深；其余格点两边相差不到 0.004 m。）
+      - Francine 逐小时（117 个时刻，实测水位驱动，不加 0.35 m）：RMSE 0.35 m，平均偏低 0.18 m，深于 0.3 m 的面积是数值模式的一半（中位数 0.52）；整场风暴的最大水深，深于 0.5 m 的面积数值模式 1,416 km²、映射模型 774 km²。堤外同样的检查是 0.19 m。Francine 的后报在映射模型的训练数据里。
+      - 堤内没有水深的实测，和实测比不了。
+      - 整个网格、全部 30 个站的映射模型在堤内更接近数值模式（RMSE 0.27 m，偏低 0.09 m，面积比 0.76；堤内有模型的陆地 5,920 km²），它没有进排程。
+    - 没做的：私有网页还是带遮罩的图（手动更新）；slides 里“堤内不出图”的几处还没改；00 UTC 这一班是不是按新脚本跑出来了，写这段时还没到点。
 
 
 ## 文件
 
 | 文件 | 内容 |
 |---|---|
+| `35_floodmap/floodmap_trial_leveed_areas_empty_and_drawn.png`，`leveed_areas_against_numerical_model_quiet_hours.csv`、`_hourly_francine.csv`、`_francine_largest_depth.csv`，`scripts/p2m/floodmap_leveed_areas_fig.py`、`leveed_areas_against_numerical_model.py` | 第十八轮（2026-12-04）：堤防保护区里重新出图。留空和画出的对比图（平常日子、Francine 回放）；堤内映射模型和数值模式的对比表（平静时刻、Francine 逐小时、整场最大水深）；脚本 |
 | `35_floodmap/p2m_level_zero_francine_forecast_map.png`，`p2m_level_zero_plus_0.35_ida11_operational_francine_with_input_error_coarse_francine_leads.npz`、`_crms.csv`，`scripts/p2m/p2m_level_zero_map_fig.py` | 第十八轮：定为正式一步之后的 Francine 淹没图（不加 / 加 0.35 m 并排）和 CRMS 实测；画图用的场和逐站的数字；脚本 |
 | `35_floodmap/level_zero_shift_marsh_gauges.png`、`level_zero_shift_marsh_gauges.csv`，`scripts/p2m/p2m_level_zero_shift_score.py` | 第十八轮水位零点的试验：映射的输入统一加 0–0.4 m，和 CRMS 实测比（两种训练、三种输入、分东西）；图；脚本 |
 | `35_floodmap/level_zero_control_points.csv`、`level_zero_marsh_gauges.csv`、`level_zero_marsh_gauges_summary.csv`，`scripts/p2m/level_zero_check.py`、`p2m_run_level_at_sites.py` | 第十八轮水位零点：NOAA 潮位站上模式减实测和公布的平均海平面；CRMS 站位置上模式的水位、地面、水深和实测的对比（逐站和汇总）；脚本 |
