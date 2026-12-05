@@ -42,10 +42,10 @@ def main() -> None:
     def new(title):
         sl = prs.slides.add_slide(blank); text(sl, 0.5, 0.3, 12.3, 0.5, title, size=20, bold=True); return sl
 
-    n = json.loads((A / "agu_numbers.json").read_text()); ty = n["test_2024_2025"]; f2 = lambda v: f"{v:.2f}"; pc = lambda v: f"{100 * v:.0f}%"; r1 = lambda v: f"{v + 1e-9:.1f}"; sg = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}"
+    n = json.loads((A / "agu_numbers.json").read_text()); ty = n["test_2024_2025"]; f2 = lambda v: f"{v:.2f}"; pc = lambda v: f"{100 * v:.0f}%"; r1 = lambda v: f"{v + 1e-9:.1f}"; sg = lambda v: "0.00" if abs(v) < 0.005 else f"{v:+.2f}"; sg1 = lambda v: "0.0" if abs(v) < 0.05 else f"{v:+.1f}"
     CAP = "surveyed surface within 0.3 m of it, passing to the grid by 0.7 m"; gb = pd.read_csv(S / "marsh_ground_transition_replays.csv"); gb = gb[gb.ground == CAP].set_index("forecast_time_utc").hourly_rmse_m      # the 22 replayed times: depth between the gauges
     bf = pd.concat([pd.read_csv(S / "floodmap_trial_backfill_forecast_scores.csv"), pd.read_csv(S / "floodmap_trial_scheduled_forecast_scores.csv")]); nt = bf.forecast_time_utc.nunique(); bm = bf.groupby(["stations", "lead_h"])[["rmse_cm", "mean_error_cm"]].mean()
-    cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = dict(enumerate("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split())); day = lambda t: f"{pd.Timestamp(t).day} {pd.Timestamp(t):%B}"
+    cp, mg = "control points of the mapping model", "gauges of the marsh half"; NUM = dict(enumerate("Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty".split())); NUM.update({20 + k: f"Twenty-{NUM[k].lower()}" for k in range(1, 10)}); day = lambda t: f"{pd.Timestamp(t).day} {pd.Timestamp(t):%B}"
     v = lambda grp, h, k="rmse_cm": bm.loc[(grp, h), k]
     # the mapping model (every cell with all 30 control points) against the numerical model
     OBS = "fed with observed levels"; ENT, LND = "entire area (land and water)", "land"; AREA = "the area the control points surround"; LIN, LOUT = f"land inside {AREA}", f"land outside {AREA}"; km = lambda q: f"{q:,.0f}"; f3 = lambda q: f"{q:.3f}"; LD = [f"{k}-h" for k in range(1, 7)]
@@ -95,15 +95,16 @@ def main() -> None:
     # ---- the forecast behind the maps
     sl = new("The water-level forecast behind the maps")
     picture(sl, T / "trial_forecast_rmse_by_lead.png", 0.5, 1.1, 7.0, 5.6)
-    WR = "2026-12-02 12:00:00"; w = lambda h: bf[(bf.stations == mg) & (bf.lead_h == h) & (bf.forecast_time_utc != WR)].rmse_cm.mean()
+    WR = "2026-12-02 12:00:00"; RAIN = ("2026-12-04 00:00:00", "2026-12-05 00:00:00"); h6 = bf[bf.lead_h == 6].pivot(index="forecast_time_utc", columns="stations", values="rmse_cm")
+    rn = h6[(h6.index >= RAIN[0]) & (h6.index <= RAIN[1])]; calm = h6[(h6.index != WR) & ~h6.index.isin(rn.index)]; w = lambda h: bf[(bf.stations == mg) & (bf.lead_h == h) & (bf.forecast_time_utc != WR) & ~bf.forecast_time_utc.isin(rn.index)].rmse_cm.mean()
     text(sl, 7.9, 1.2, 5.0, 6.0, [
         "-  What goes into the maps can be checked a few hours later, once the forecast hours have been observed. Each forecast is scored by itself, 7 h 20 min after it is issued.",
         "",
-        f"-  {NUM[nt]} forecast times, {day(bf.forecast_time_utc.min())} to {day(bf.forecast_time_utc.max())} 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h; at the 146 gauges behind the marsh level {w(1):.1f}, {w(3):.1f} and {w(6):.1f} cm without one forecast.",
+        f"-  {NUM[nt]} forecast times, {day(bf.forecast_time_utc.min())} to {day(bf.forecast_time_utc.max())} 2026: RMSE at the 30 control points {v(cp, 1):.1f} cm at 1 h, {v(cp, 3):.1f} cm at 3 h, {v(cp, 6):.1f} cm at 6 h, with no bias ({sg1(v(cp, 6, 'mean_error_cm'))} cm at 6 h). At the 146 gauges behind the marsh level {w(1):.1f}, {w(3):.1f} and {w(6):.1f} cm on the {len(calm)} forecast times outside the two cases below.",
         "",
-        "-  That one (2 December 12 UTC) started from a wrong reading of a river gauge, 12.7 m instead of 5.9 m: the upper edge of the blue band. The checks of the readings (next slide) take such a gauge out of the map.",
+        f"-  Rain, 4 December: rivers in Mississippi rose 1 to 2.8 m within 6 hours (Wolf River near Landon from 1.6 to 4.4 m) and the forecast followed only part of the rise. RMSE at 6 h at the gauges behind the marsh level {rn[mg].min():.0f} to {rn[mg].max():.0f} cm on {NUM[len(rn)].lower()} forecast times; at the control points, on the coast, {rn[cp].min():.0f} to {rn[cp].max():.0f} cm.",
         "",
-        f"-  At the control points the forecast is slightly low, by {-v(cp, 6, 'mean_error_cm'):.1f} cm at 6 h.",
+        f"-  The upper edge of the blue band is one forecast (2 December 12 UTC) that started from a wrong reading of a river gauge, 12.7 m instead of 5.9 m: {h6.loc[WR, mg]:.0f} cm at 6 h. The checks of the readings (next slide) take such a gauge out of the map.",
     ], size=BODY)
 
     # ---- the two checks of the readings
