@@ -46,12 +46,12 @@ def arrow(ax, p, q):
 def chain() -> None:
     fig, ax = plt.subplots(figsize=(13.2, 4.3)); ax.set_xlim(0, 13.2); ax.set_ylim(0, 4.3); ax.axis("off")
     box(ax, 0.1, 1.25, 2.55, 1.8, "Gauges", ["water level observed", "in real time"]); box(ax, 3.15, 1.25, 2.75, 1.8, "Water-level model", ["mean of five LSTMs:", "level at every gauge,", "1 to 6 h ahead"])
-    box(ax, 6.5, 2.3, 3.75, 1.85, "Near the marsh gauges", ["water level fitted on the", "observations of 2016 to 2023,", "minus the ground of the grid"], edge=MARSH, face="#edf3fb", lw=1.8)
+    box(ax, 6.5, 2.3, 3.75, 1.85, "Near the marsh gauges", ["water level fitted on the", "observations of 2016 to 2023,", "minus the ground"], edge=MARSH, face="#edf3fb", lw=1.8)
     box(ax, 6.5, 0.15, 3.75, 1.85, "Elsewhere", ["mapping model after Bao et al.", "(2025), trained on runs of", "the numerical model"], edge=MAPPING, face="#fdf0e6", lw=1.8)
-    box(ax, 10.85, 1.25, 2.25, 1.8, "Flood map", ["water depth on land,", "100 m grid,", "1 to 6 h ahead"])
+    box(ax, 10.85, 1.25, 2.25, 1.8, "Flood map", ["depth on land,", "level on the water,", "100 m, 1 to 6 h ahead"])
     arrow(ax, (2.68, 2.15), (3.12, 2.15)); arrow(ax, (5.93, 2.35), (6.47, 3.1)); arrow(ax, (5.93, 1.95), (6.47, 1.2)); arrow(ax, (10.28, 3.1), (10.82, 2.4)); arrow(ax, (10.28, 1.2), (10.82, 1.9))
-    ax.add_patch(FancyBboxPatch((0.1, 0.12), 5.8, 0.92, boxstyle="round,pad=0.02,rounding_size=0.08", fc="white", ec=INK, lw=1.1, ls=(0, (4, 3))))      # the two checks of the readings, in the scheduled runs from 3 December 2026 18 UTC
-    ax.text(3.0, 0.58, "Checks of the readings (from 3 December 2026 18 UTC):\nsingle spikes removed before the model; a gauge whose level\njumps as never in 2010 to 2023 is left out of the map", ha="center", va="center", fontsize=11.5, color=INK, linespacing=1.35)
+    ax.add_patch(FancyBboxPatch((0.1, 0.12), 5.8, 0.92, boxstyle="round,pad=0.02,rounding_size=0.08", fc="white", ec=INK, lw=1.1, ls=(0, (4, 3))))      # the two checks of the readings
+    ax.text(3.0, 0.58, "Checks of the readings:\nsingle spikes removed before the model; a gauge whose level\njumps as never in 2010 to 2023 is left out of the map", ha="center", va="center", fontsize=11.5, color=INK, linespacing=1.35)
     fig.savefig(O / "trial_chain.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 

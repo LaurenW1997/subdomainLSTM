@@ -1,0 +1,44 @@
+not compared: 07385820 Bayou Teche W of Calumet Flood Gate at Calumet, LA (its block of the page holds water of the Atchafalaya floodway, the gauge stands outside the floodway)
+lead 6 h, 22 forecast times, error = level of the page minus observed; gauges in the water, every time together:
+                   type            site                                               name                    where  control  n  rmse  mean   low  high
+estuary / tidal channel        07374527    Northeast Bay Gardene near Point-A-LA-Hache, LA water of the ocean model    False 15  0.30  0.07 -0.31  1.01
+estuary / tidal channel       073745257  Crooked B. NW of L. Cuatro Caballo near Delacroix  water of the land model    False 22  0.26  0.02 -0.31  0.71
+estuary / tidal channel       073745275 Black Bay nr Stone Island nr Pointe-A-La-Hache, LA water of the ocean model    False 20  0.24  0.08 -0.19  0.60
+estuary / tidal channel        08030530                    Sabine Rv at I-10 nr Orange, TX  water of the land model    False 22  0.20 -0.00 -0.63  0.34
+estuary / tidal channel        07374526 Black Bay nr Snake Island nr Pointe-A-La-Hache, LA water of the ocean model    False 22  0.20  0.05 -0.16  0.85
+estuary / tidal channel        08030540             Sabine Rv (at Navy Pier) at Orange, TX  water of the land model    False 22  0.15  0.02 -0.20  0.34
+estuary / tidal channel 292939089544400  Wilkinson Bayou cutoff north of Wilkinson Bay, LA  water of the land model    False 12  0.15  0.02 -0.24  0.23
+estuary / tidal channel        08017118                     Calcasieu River at Cameron, LA  water of the land model    False 21  0.12  0.01 -0.27  0.26
+estuary / tidal channel 301001089442600                Rigolets at Hwy 90 near Slidell, LA water of the ocean model    False 22  0.10  0.01 -0.13  0.28
+estuary / tidal channel        07380330        Bayou Perot at Point Legard near Cutoff, LA water of the ocean model    False 22  0.10 -0.00 -0.23  0.23
+estuary / tidal channel       073813498                     Caillou Bay SW of Cocodrie, LA water of the ocean model    False 19  0.09 -0.00 -0.22  0.16
+estuary / tidal channel        07380260                Empire Waterway south of Empire, LA water of the ocean model     True 22  0.06  0.00 -0.16  0.09
+estuary / tidal channel       073802512                 Hackberry Bay NW of Grand Isle, LA water of the ocean model    False 19  0.06  0.00 -0.10  0.10
+estuary / tidal channel        07380249                 Caminada Pass NW of Grand Isle, LA water of the ocean model     True 22  0.05  0.01 -0.07  0.14
+                   lake        07381349         Caillou Lake (Sister Lake) SW of Dulac, LA  water of the land model    False 21  0.35 -0.05 -1.36  0.29
+                   lake   2951190901217  L. Cataouatche at Whiskey Canal S of Waggaman, LA water of the ocean model    False 22  0.25  0.09 -0.41  0.72
+                   lake        07387040             Vermilion Bay near Cypremort Point, LA  water of the land model     True 20  0.17  0.02 -0.27  0.37
+                   lake 291929089562600          Barataria Bay near Grand Terre Island, LA water of the ocean model    False 18  0.15 -0.01 -0.36  0.24
+                   lake 292800090060000     Little Lake near Bay Dosgris E of Galliano, LA water of the ocean model    False 21  0.10  0.02 -0.09  0.36
+                   lake 301200090072400 L Pontchartrain at Crossover 4 near Mandeville, LA water of the ocean model     True 22  0.04 -0.00 -0.16  0.10
+                  marsh 294045092492300                                    CRMS0615-H01-RT  water of the land model    False 21  0.14  0.01 -0.30  0.29
+                  marsh 295231093100100                                    CRMS2418-H01-RT  water of the land model    False 21  0.14  0.02 -0.24  0.29
+          river / canal        08017044        Calcasieu River at I-10 at Lake Charles, LA  water of the land model    False 22  0.27  0.08 -0.21  0.84
+          river / canal        07381355    Company Canal at Salt Barrier near Lockport, LA  water of the land model    False 22  0.22  0.07 -0.19  0.76
+          river / canal        07381600         Lower Atchafalaya River at Morgan City, LA  water of the land model     True 22  0.18 -0.06 -0.38  0.32
+          river / canal       073816525      Mouth of Atchafalaya River at Atchafalaya Bay  water of the land model     True 22  0.16 -0.03 -0.51  0.17
+          river / canal       073802516                   Barataria Pass at Grand Isle, LA water of the ocean model    False 22  0.09  0.02 -0.12  0.35
+          river / canal       073815450   Chicot Pass near Myette Point near Charenton, LA  water of the land model    False 19  0.09  0.01 -0.10  0.31
+          river / canal        07374525              Mississippi River at Belle Chasse, LA  water of the land model     True 19  0.09  0.01 -0.11  0.27
+          river / canal       073802511    Barataria Waterway at Mud Lake S of Lafitte, LA water of the ocean model    False 19  0.07  0.00 -0.17  0.14
+          river / canal        07374000               Mississippi River at Baton Rouge, LA  water of the land model     True 22  0.04 -0.00 -0.12  0.06
+             tide gauge         8767961                                      Bulk Terminal  water of the land model    False 22  0.28  0.09 -0.18  0.87
+             tide gauge         8762482                          West Bank 1, Bayou Gauche  water of the land model    False 22  0.19  0.06 -0.12  0.64
+             tide gauge         8770520                                     Rainbow Bridge  water of the land model    False 22  0.15  0.04 -0.15  0.35
+             tide gauge         8761305                                        Shell Beach water of the ocean model     True 22  0.13 -0.00 -0.21  0.49
+             tide gauge         8761955                                         Carrollton  water of the land model    False 22  0.13 -0.02 -0.32  0.20
+             tide gauge         8770475                                        Port Arthur  water of the land model     True 22  0.12  0.02 -0.13  0.26
+             tide gauge         8768094                                     Calcasieu Pass  water of the land model     True 22  0.11  0.01 -0.29  0.28
+             tide gauge         8761927                                  New Canal Station  water of the land model     True 22  0.10 -0.00 -0.29  0.31
+             tide gauge         8747437                            Bay Waveland Yacht Club water of the ocean model     True 22  0.10  0.02 -0.19  0.28
+             tide gauge         8770822                           Texas Point, Sabine Pass  water of the land model     True 22  0.07  0.02 -0.06  0.27

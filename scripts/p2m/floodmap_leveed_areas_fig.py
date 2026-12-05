@@ -25,16 +25,17 @@ DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6"]; BOUN
 CASES = (("quiet", "Day without a storm: forecast of 4 December 2026 18 UTC, 6 h ahead"), ("francine", "Hurricane Francine: replay of the forecast of 11 September 2024 18 UTC, 6 h ahead (2 h after landfall)"))
 COLS = (("with mask", "No map inside the leveed areas"), ("without mask", "Leveed areas drawn"))
 BOX = (-92.75, -88.75, 28.95, 30.65)
+SHORT = {"quiet": "Day without a storm: forecast of 4 December 2026 18 UTC, 6 h ahead", "francine": "Hurricane Francine: forecast of 11 September 2024 18 UTC, 6 h ahead (2 h after landfall)"}
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--fields", required=True); ap.add_argument("--areas", required=True); ap.add_argument("--box", nargs=4, type=float, default=list(BOX), help="west east south north"); ap.add_argument("--out", required=True); a = ap.parse_args(); AR = json.load(open(a.areas))
+    ap = argparse.ArgumentParser(); ap.add_argument("--fields", required=True); ap.add_argument("--areas", required=True); ap.add_argument("--box", nargs=4, type=float, default=list(BOX), help="west east south north"); ap.add_argument("--drawn-only", action="store_true", help="one row, the maps with the leveed areas drawn only"); ap.add_argument("--out", required=True); a = ap.parse_args(); AR = json.load(open(a.areas))
     z = np.load(a.fields); lat, lon, lev = z["lat"], z["lon"], z["leveed"]; ext = [lon[0], lon[-1], lat[0], lat[-1]]; inl = lev >= 0.5
     plt.rcParams.update({"font.family": ["Times New Roman", "Nimbus Roman", "STIXGeneral"], "font.size": 11, "mathtext.fontset": "stix", "hatch.linewidth": 0.5, "hatch.color": "#8a8a8a"})
-    cm = ListedColormap(DEPTH); cm.set_over("#0d3570"); norm = BoundaryNorm(BOUNDS, cm.N); fig, axs = plt.subplots(2, 2, figsize=(14.4, 9.6)); H = fig.get_figheight()
+    cm = ListedColormap(DEPTH); cm.set_over("#0d3570"); norm = BoundaryNorm(BOUNDS, cm.N); cols = COLS[1:] if a.drawn_only else COLS; fig, axs = plt.subplots(1, 2, figsize=(14.4, 5.3)) if a.drawn_only else plt.subplots(2, 2, figsize=(14.4, 9.6)); H = fig.get_figheight()
     for r, (case, row_title) in enumerate(CASES):
-        for c, (col, col_title) in enumerate(COLS):
-            ax = axs[r, c]; d = z[f"{case} | {col} | depth"]; w = z[f"{case} | {col} | water_level"]; ax.set_facecolor(DRY)
+        for c, (col, col_title) in enumerate(cols):
+            ax = axs[r] if a.drawn_only else axs[r, c]; d = z[f"{case} | {col} | depth"]; w = z[f"{case} | {col} | water_level"]; ax.set_facecolor(DRY)
             ax.imshow(np.where(np.isfinite(w) & ~np.isfinite(d), 1.0, np.nan), extent=ext, origin="lower", cmap=ListedColormap([WATER]), aspect="auto", interpolation="nearest")
             im = ax.imshow(np.where(d > 0.1, d, np.nan), extent=ext, origin="lower", cmap=cm, norm=norm, aspect="auto", interpolation="nearest")
             if col == "with mask":
@@ -42,11 +43,11 @@ def main() -> None:
             ax.contour(lon, lat, inl.astype(float), levels=[0.5], colors="#555555", linewidths=0.45)
             n_in, n_out = AR[case]["inside_km2"], AR[case]["outside_km2"]
             sub = f"deeper than 0.3 m: outside the leveed areas {n_out:,.0f} km$^2$" + (f", inside {n_in:,.0f} km$^2$" if col == "without mask" else ", inside no map")
-            ax.set_title((row_title + "\n" if c == 0 else "\n") + f"{col_title}\n{sub}", fontsize=11.5, loc="left"); ax.set_xlim(a.box[0], a.box[1]); ax.set_ylim(a.box[2], a.box[3]); ax.set_aspect(1 / np.cos(np.deg2rad(29.8)))
+            ax.set_title(SHORT[case] + f"\ndeeper than 0.3 m: outside the leveed areas {n_out:,.0f} km$^2$, inside {n_in:,.0f} km$^2$" if a.drawn_only else (row_title + "\n" if c == 0 else "\n") + f"{col_title}\n{sub}", fontsize=11.5, loc="left"); ax.set_xlim(a.box[0], a.box[1]); ax.set_ylim(a.box[2], a.box[3]); ax.set_aspect(1 / np.cos(np.deg2rad(29.8)))
             ax.tick_params(labelsize=9, length=2.5); ax.xaxis.set_major_formatter(lambda q, p: f"{-q:.0f}°W"); ax.yaxis.set_major_formatter(lambda q, p: f"{q:.1f}°N"); ax.set_xticks(range(int(np.ceil(a.box[0])), int(np.floor(a.box[1])) + 1))
     fig.subplots_adjust(left=0.05, right=0.99, top=1 - 0.75 / H, bottom=1.15 / H, wspace=0.08, hspace=0.3); cax = fig.add_axes([0.08, 0.5 / H, 0.4, 0.16 / H]); cb = fig.colorbar(im, cax=cax, orientation="horizontal", extend="max", ticks=BOUNDS)
     cb.set_label("depth on land (m), largest of each 400 m block; the areas in the titles are counted on the 100 m cells", fontsize=10)
-    fig.legend(handles=[Patch(facecolor=DRY, edgecolor="#555555", linewidth=0.6, label="outline: leveed areas (National Levee Database)"), Patch(facecolor=DRY, edgecolor="#8a8a8a", hatch="////", linewidth=0.3, label="no map"), Patch(facecolor=WATER, edgecolor="none", label="water (river, lakes, bays, sea)")],
+    fig.legend(handles=[Patch(facecolor=DRY, edgecolor="#555555", linewidth=0.6, label="outline: leveed areas (National Levee Database)")] + ([] if a.drawn_only else [Patch(facecolor=DRY, edgecolor="#8a8a8a", hatch="////", linewidth=0.3, label="no map")]) + [Patch(facecolor=WATER, edgecolor="none", label="water (river, lakes, bays, sea)")],
                loc="lower right", bbox_to_anchor=(0.99, 0.2 / H), ncol=3, frameon=False, fontsize=10)
     fig.savefig(a.out, dpi=170); print("->", a.out)
 

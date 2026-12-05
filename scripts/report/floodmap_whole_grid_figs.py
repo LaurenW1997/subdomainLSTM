@@ -51,7 +51,7 @@ def workflow() -> None:
     fitted(ax, 6.2, -0.55, 4.25, 1.3, "Fitted on the numerical model", ["56 runs, 5,946 hours: scenarios of Hurricane Ida,", "operational forecasts of 2026, Hurricane Francine"])
     dashed(ax, (4.33, 5.22), (4.33, 4.33)); dashed(ax, (8.33, 5.22), (8.33, 5.03)); dashed(ax, (8.33, 0.78), (8.33, 1.08))
     ax.text(0.1, 1.55, "Solid: runs every 6 hours, unattended.\nDashed: fitted once, beforehand.", fontsize=12.5, color=INK, va="center", linespacing=1.5)
-    ax.text(0.1, 0.25, "Not in the map: the inside of the leveed areas.\nAtchafalaya floodway south of 30.0\u00b0N:\nlevel of its own gauges.", fontsize=12, color=INK, va="center", linespacing=1.45)
+    ax.text(0.1, 0.25, "The map: the whole grid of the numerical model,\nthe sea cut at the 200 m isobath.\nAtchafalaya floodway south of 30.0\u00b0N:\nlevel of its own gauges.", fontsize=12, color=INK, va="center", linespacing=1.45)
     fig.savefig(O / "trial_workflow_fitted_once_and_run_every_6_hours.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
@@ -77,16 +77,13 @@ def quiet() -> None:
             d = pd.Timestamp(t.split()[2].rstrip(",")) + pd.Timedelta(hours=36); return f"operational forecast, {d.day} {d:%B %Y}"
         return {"Hurricane Ida hindcast, first hour of the window": "Ida hindcast, 5 days before landfall", "Hurricane Ida hindcast, 24 h later": "Ida hindcast, 4 days before landfall", "run without a storm (drought river), hour 100": "run without storm and rainfall",
                 "Hurricane Francine run, 5 days before landfall": "Francine run, 5 days before landfall", "Hurricane Francine run, 2 days before landfall": "Francine run, 2 days before landfall"}[t]
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(13.2, 4.9), gridspec_kw={"width_ratios": [1.5, 1]}); y = np.arange(len(H)); ax.barh(y, H[col], color="#8c8c8c", height=0.62)
-    for yi, v in zip(y, H[col]):
-        ax.text(v + 30, yi, f"{v:,.0f}", va="center", fontsize=10.5, color=INK)
-    ax.set_yticks(y); ax.set_yticklabels([short(t) for t in H.numerical_model], fontsize=10.5); ax.set_xlabel("land outside the area the control points surround deeper than 0.3 m (km$^2$)"); ax.set_title("Numerical model at hours without a storm", fontsize=13.5, loc="left"); ax.set_xlim(0, 3400)
-    for k, (vn, al) in enumerate((("nothing added", 0.45), ("as it is", 1.0))):
-        v = D[D.inputs == vn]["outside_deeper_than_0.3_m_km2"]; bx.bar(k, v.median(), 0.5, color=C30, alpha=al); bx.plot([k, k], [v.min(), v.max()], color=INK, lw=1.3); bx.scatter(np.full(len(v), k) + np.linspace(-0.16, 0.16, len(v)), np.sort(v.values), s=9, color=INK, zorder=3); bx.text(k + 0.3, v.median(), f"{v.median():,.0f}", va="center", fontsize=11, color=INK)
-    bx.set_xticks(range(2)); bx.set_xticklabels(["nothing added\nto the inputs", "0.35 m added\nto the inputs"], fontsize=11); bx.set_xlim(-0.6, 1.7); bx.set_ylim(0, 3400); bx.set_ylabel("the same land deeper than 0.3 m (km$^2$)"); bx.set_title(f"Mapping model, {D.valid_utc.nunique()} forecast times without a storm\n(14 November to 4 December 2026)", fontsize=13.5, loc="left")
-    for a_ in (ax, bx):
-        a_.spines[["top", "right"]].set_visible(False); a_.tick_params(length=3)
-    fig.tight_layout(w_pad=2); fig.savefig(O / "trial_mapping_model_quiet_hours.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
+    v = D[D.inputs == "as it is"]["outside_deeper_than_0.3_m_km2"]; fig, ax = plt.subplots(figsize=(12.6, 5.0)); y = np.arange(len(H)); ax.barh(y, H[col], color="#8c8c8c", height=0.62, label="numerical model, one hour without a storm of the run named on the left")
+    for yi, q in zip(y, H[col]):
+        ax.text(q + 30, yi, f"{q:,.0f}", va="center", fontsize=10.5, color=INK, zorder=5, bbox=dict(fc="white", ec="none", pad=0.6, alpha=0.85))
+    ax.axvspan(v.min(), v.max(), color=C30, alpha=0.13, lw=0, label=f"mapping model of the product, {D.valid_utc.nunique()} forecast times without a storm (14 November to 4 December 2026): lowest to highest"); ax.axvline(v.median(), color=C30, lw=2, label=f"their median, {v.median():,.0f} km$^2$")
+    ax.set_yticks(y); ax.set_yticklabels([short(t) for t in H.numerical_model], fontsize=10.5); ax.set_xlabel("land outside the area the control points surround deeper than 0.3 m (km$^2$)"); ax.set_xlim(0, 3400); ax.spines[["top", "right"]].set_visible(False); ax.tick_params(length=3)
+    ax.legend(frameon=False, fontsize=10.5, loc="lower center", bbox_to_anchor=(0.42, 1.0), ncol=1)
+    fig.tight_layout(); fig.savefig(O / "trial_mapping_model_quiet_hours.png", dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
 
 
 def where_whole_grid() -> None:

@@ -1,0 +1,19 @@
+kind_of_day,forecast_times,type_of_station,gauges,values,rmse_m,mean_error_m,median_rmse_of_a_gauge_m,largest_error_m,largest_at,gauges_not_control_points,rmse_not_control_points_m
+ordinary days,10,marsh,325,2846,0.087,-0.011,0.069,-0.46,CRMS0217-H01 20250124T12,,
+ordinary days,10,tide gauge,10,100,0.145,0.04,0.094,0.65,Bulk Terminal 20240128T09,4,0.21
+ordinary days,10,estuary / tidal channel,14,130,0.13,0.036,0.096,0.59,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA 20250922T17",12,0.141
+ordinary days,10,lake,6,56,0.171,0.068,0.129,0.72,"L. Cataouatche at Whiskey Canal S of Waggaman, LA 20240128T09",4,0.201
+ordinary days,10,river / canal,9,88,0.139,0.008,0.055,0.76,"Company Canal at Salt Barrier near Lockport, LA 20240128T09",5,0.164
+ordinary days,10,"gauges in the water, all types",41,393,0.143,0.031,0.107,0.76,"Company Canal at Salt Barrier near Lockport, LA 20240128T09",27,0.168
+high water without a hurricane,9,marsh,324,2720,0.106,-0.028,0.09,-0.59,CRMS0463-H01 20240410T12,,
+high water without a hurricane,9,tide gauge,10,90,0.107,-0.032,0.104,-0.32,Carrollton 20240517T11,4,0.128
+high water without a hurricane,9,estuary / tidal channel,14,117,0.132,-0.039,0.1,-0.63,"Sabine Rv at I-10 nr Orange, TX 20240517T11",12,0.142
+high water without a hurricane,9,lake,6,51,0.127,-0.019,0.137,0.33,"L. Cataouatche at Whiskey Canal S of Waggaman, LA 20240517T11",4,0.133
+high water without a hurricane,9,river / canal,9,77,0.117,-0.018,0.082,-0.43,Mouth of Atchafalaya River at Atchafalaya Bay 20240410T12,5,0.117
+high water without a hurricane,9,"gauges in the water, all types",41,352,0.123,-0.024,0.11,-0.63,"Sabine Rv at I-10 nr Orange, TX 20240517T11",27,0.134
+Francine,3,marsh,292,872,0.23,-0.017,0.132,-1.5,CRMS0311-H01 20240911T18,,
+Francine,3,tide gauge,10,30,0.245,0.138,0.177,0.87,Bulk Terminal 20240912T00,4,0.297
+Francine,3,estuary / tidal channel,13,35,0.312,0.151,0.187,1.01,"Northeast Bay Gardene near Point-A-LA-Hache, LA 20240912T00",11,0.341
+Francine,3,lake,6,17,0.402,-0.075,0.254,-1.36,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",4,0.475
+Francine,3,river / canal,8,24,0.266,0.125,0.208,0.84,"Calcasieu River at I-10 at Lake Charles, LA 20240912T00",4,0.305
+Francine,3,"gauges in the water, all types",39,112,0.295,0.103,0.195,-1.36,"Caillou Lake (Sister Lake) SW of Dulac, LA 20240911T18",25,0.34
