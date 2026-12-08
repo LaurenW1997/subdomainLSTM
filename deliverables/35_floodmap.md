@@ -3010,6 +3010,13 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
       - 按域（31 个定时时次，合在一起）：Louisiana100m 3.4 / 6.8 / 11.2 cm（207 站），Galveston100m 3.3 / 6.8 / 9.3 cm（152 站），Texas100m 1.4 / 4.8 / 5.8 cm（80 站）。按站型 6 h：验潮站 3.4–5.9 cm，湖 1.7–3.6 cm，河口和潮汐水道 6.2–7.7 cm，河和渠 6.6–12.7 cm（Louisiana 最大），休斯敦市区小河 11.5 cm。
       - 按单站（418 个有 10 次以上评分的站）：6 h RMSE 中位数 3.6 cm；小于 5 cm 的 262 个，5–10 cm 的 97 个，10–20 cm 的 48 个，20 cm 以上 11 个，全是河、渠和市区小河（Tickfaw River at Holden 124 cm 来自那次错读数；Wolf River nr Landon 55 cm，Cypress Creek nr Janice 37 cm，Caney Ck nr Van Vleck 34 cm，Bear Br at The Woodlands 28 cm）。
       - 12 月 5 日 06 UTC 之后新出现的大误差：6 日 18 UTC Baton Rouge 周围的小河 6 小时涨 0.5–0.9 m（Comite River、Ward Creek、Dawson Creek、Bayou Fountain），湿地那一半的站 6 h 12.1 cm；6 日 12 UTC 休斯敦北边的小河涨 0.6–0.7 m（Bear Br、Willow Ck、Cypress Ck、Spring Ck）；5 日 18 UTC 和 6 日 00 UTC Amite River at Grangeville 的实测在 1 小时后跳了 0.6 和 2.1 m 又回到原值（像错读数，没有核实）；8 日 06 UTC Pearl River Navigation Canal Lock and Dam No. 2 实测 6 小时降 1.13 m，预报没有变。控制点这几次都在 2–9 cm。
+    - **误差从哪里来（2026-12-08，作者：“误差怎么来的 能溯源码”）**：31 个定时时次的逐站评分（12,681 条 6 h 预报）按“预报发出到 6 小时后实测做了什么”分类，算每一类占误差平方和的份额。脚本 `scripts/p2m/floodmap_trial_error_sources.py`，表 `35_floodmap/floodmap_trial_forecast_error_sources_20261130_to_20261208T06_classes.csv`（各站组 × 时效 × 类别）、`…_tidal_parts.csv`、`…_largest.csv`（最大的 40 条），图 `38_floodmap_trial/trial_forecast_error_sources.png`。分类的界限（0.1 m、0.3 m，跳变 0.3 m 后一小时内回到 0.1 m 以内）是我定的。
+      - 每个数都能追到底：sv7 `floodmap_trial/verify/<时次>/verification.csv` 一行一个站（最后一次实测、每个时效的实测和预报、误差），实测原件在同目录 `raw_verify/`，预报在 `forecasts/<时次>/forecast.csv`。
+      - 三个域所有站，6 h（RMSE 9.7 cm）：错读数或跳变的读数 36%（12 条，0.1%；其中 Tickfaw River at Holden 12 月 2 日 12 UTC 一条就占 35.8%）；河和小河 6 小时涨 0.3 m 以上 27%（141 条，1.1%，RMSE 48 cm）；落 0.3 m 以上 8%（105 条）；变化 0.1–0.3 m 7%；变化不到 0.1 m 的河 14%（66% 的预报，RMSE 4.4 cm）；验潮站、河口、湖 8%（26% 的预报，RMSE 5.5 cm）。去掉错读数 7.8 cm，再去掉涨落 0.3 m 以上的河 5.3 cm。
+      - Louisiana100m 的站（11.2 cm）：错读数 56%，快涨 17%，快落 7%；去掉错读数 7.5 cm，再去掉快涨快落 5.1 cm。
+      - 快涨时预报只跟上一部分：实测平均涨 0.62 m，预报给 0.36 m（Louisiana 0.61 对 0.43 m）；快落时实测 −0.48 m，预报 −0.29 m。
+      - 30 个控制点（5.4 cm）：没有错读数，快涨快落只占 5%；75% 来自 21 个沿海站（验潮站、河口、湖，RMSE 5.6 cm）。这部分误差里 33% 是同一时次所有站同向的（1 h 时 22%，3 h 时 29%），4% 是某个站一直偏，62% 是各站各时次自己的（4.4 cm）。
+      - 没有做的：涨水时预报用的降雨（HRRR）里有没有那场雨、沿海站同向的那部分是不是风，都要去看预报的输入，这次没有查。8 日 06 UTC Pearl River Lock and Dam No. 2 降 1.13 m 那条归在“快落”里，它 12 月 1 日有过一次一小时掉 0.88 m 又回来的读数，可能也是错读数。归为跳变的 Whiteoak Bayou（3 日 18 UTC）可能是真的洪峰。
 
 
 ## 文件
