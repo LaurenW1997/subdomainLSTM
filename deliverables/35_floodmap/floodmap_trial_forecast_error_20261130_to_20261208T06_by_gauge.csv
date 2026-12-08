@@ -1,0 +1,423 @@
+source,station_id,name,domains,type,scored_times,rmse_1h_cm,rmse_3h_cm,rmse_6h_cm,mean_error_6h_cm,largest_abs_error_6h_cm
+USGS,07376000,"Tickfaw River at Holden, LA",Louisiana100m,river / canal,28,6.61,76.43,124.13,26.35,655.8
+USGS,02481510,"WOLF RIVER NR LANDON, MS",Louisiana100m,river / canal,18,3.36,28.2,54.72,-7.78,225.41
+USGS,02479155,"CYPRESS CREEK NR JANICE, MS",Louisiana100m,river / canal,31,5.21,22.23,36.83,2.26,145.84
+USGS,08117855,"Caney Ck at SH 35 nr Van Vleck, TX",Texas100m;Galveston100m,river / canal,31,2.31,34.92,34.33,-6.45,191.11
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",Galveston100m,urban creek (Houston),31,4.68,7.44,28.42,-0.0,126.69
+USGS,08188590,"North end of GBRA Calhoun Canal nr Long Mott,TX",Texas100m,river / canal,31,3.71,10.27,23.24,7.66,83.11
+USGS,08068325,"Willow Ck nr Tomball, TX",Galveston100m,urban creek (Houston),31,9.5,11.06,21.81,-1.26,91.04
+USGS,02479000,"PASCAGOULA RIVER AT MERRILL, MS",Louisiana100m,river / canal,31,1.34,5.61,21.01,-2.14,113.99
+USGS,07383500,"Bayou Des Glaises Diversion Ch. at Moreauville, LA",Louisiana100m,river / canal,27,1.03,4.37,20.73,7.17,91.72
+USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",Galveston100m,urban creek (Houston),31,3.94,8.38,20.59,1.29,80.88
+USGS,02492100,Pearl River Navigation Canal Lock and Dam No. 2,Louisiana100m,river / canal,31,0.16,0.43,20.34,3.78,113.21
+USGS,08073700,"Buffalo Bayou at Piney Point, TX",Galveston100m,urban creek (Houston),31,7.08,20.64,19.97,3.94,95.91
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",Galveston100m,urban creek (Houston),31,1.92,5.46,19.93,1.28,91.44
+USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",Galveston100m,urban creek (Houston),31,2.08,5.94,19.88,0.11,82.31
+USGS,02481000,"BILOXI RIVER AT WORTHAM, MS",Louisiana100m,river / canal,31,3.02,10.86,19.49,0.03,74.69
+USGS,02481130,"BILOXI RIVER NR LYMAN, MS",Louisiana100m,river / canal,31,5.19,10.63,19.14,-0.66,57.96
+USGS,08072800,"Langham Ck nr Addicks, TX",Galveston100m,urban creek (Houston),31,5.98,15.91,19.01,0.5,97.57
+USGS,08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",Galveston100m,urban creek (Houston),31,7.2,20.74,18.88,2.01,63.96
+USGS,08068500,"Spring Ck nr Spring, TX",Galveston100m,urban creek (Houston),31,1.23,7.4,18.61,-1.5,83.11
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",Galveston100m,urban creek (Houston),31,4.8,11.57,18.49,4.89,64.22
+USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",Galveston100m,urban creek (Houston),31,4.08,7.28,17.99,0.11,70.67
+USGS,08076180,"Garners Bayou nr Humble, TX",Galveston100m,urban creek (Houston),31,7.42,7.6,17.85,0.54,74.58
+USGS,08074250,"Brickhouse Gully at Costa Rica St, Houston, TX",Galveston100m,urban creek (Houston),31,10.37,14.51,17.27,1.01,81.24
+USGS,07378050,"Comite R. at Greenwell Spg Rd near Baton Rouge, LA",Louisiana100m,river / canal,31,1.54,6.78,16.8,5.69,86.31
+USGS,02475000,"LEAF RIVER NR MCLAIN, MS",Louisiana100m,river / canal,31,0.76,2.7,16.2,0.62,78.2
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",Galveston100m,urban creek (Houston),31,1.61,3.36,16.06,-0.53,83.86
+USGS,07379960,"Dawson Cr. at Bluebonnet Blvd near Baton Rouge, LA",Louisiana100m,river / canal,31,2.71,7.9,15.91,4.49,73.06
+USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",Galveston100m,urban creek (Houston),31,17.4,20.96,15.89,0.35,58.03
+USGS,08076000,"Greens Bayou nr Houston, TX",Galveston100m,urban creek (Houston),31,4.17,16.21,15.42,2.56,45.25
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",Galveston100m,urban creek (Houston),30,0.95,9.93,15.35,0.01,62.89
+USGS,08162500,"Colorado Rv nr Bay City, TX",Texas100m;Galveston100m,river / canal,29,7.28,15.07,15.25,3.8,64.55
+USGS,02479300,"RED CREEK AT VESTRY, MS",Louisiana100m,river / canal,31,4.11,8.27,15.14,-4.47,55.17
+USGS,02479310,"PASCAGOULA RIVER AT GRAHAM FERRY, MS",Louisiana100m,river / canal,31,2.4,6.57,14.74,-4.8,64.43
+USGS,08074150,"Cole Ck at Deihl Rd, Houston, TX",Galveston100m,urban creek (Houston),31,7.47,11.06,14.69,1.13,68.37
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",Galveston100m,urban creek (Houston),31,4.31,6.63,14.42,5.25,54.15
+USGS,02481521,"WOLF RIVER AT BELLE FERRY ROAD NEAR LONG BEACH, MS",Louisiana100m,estuary / tidal channel,31,3.27,9.93,14.21,-1.54,48.55
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",Galveston100m,urban creek (Houston),31,2.07,4.87,14.18,1.11,63.85
+USGS,07386940,"Vermilion River at Hwy 733 near Lafayette, LA",Louisiana100m,river / canal,31,2.39,7.01,13.69,-0.68,36.91
+USGS,07378000,"Comite River near Comite, LA",Louisiana100m,river / canal,31,1.1,6.07,13.59,5.11,53.34
+USGS,07379100,"North Branch Ward Creek at Baton Rouge, LA",Louisiana100m,river / canal,31,6.12,9.13,13.35,-2.45,60.56
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",Galveston100m,estuary / tidal channel,31,3.86,8.97,13.22,2.67,32.72
+USGS,08074800,"Keegans Bayou at Roark Rd nr Houston, TX",Galveston100m,urban creek (Houston),31,6.89,10.94,13.03,-0.14,45.08
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",Galveston100m,estuary / tidal channel,29,4.94,10.92,12.94,1.08,35.01
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",Galveston100m,urban creek (Houston),31,4.78,12.57,12.73,5.78,44.76
+USGS,08014800,"Bundick Creek near DeRidder, LA",Louisiana100m,river / canal,31,1.72,6.3,12.66,3.78,57.76
+USGS,08072730,"Bear Ck nr Barker, TX",Galveston100m,urban creek (Houston),31,1.89,4.95,12.24,2.38,44.24
+USGS,08066200,"Long King Ck at Livingston, TX",Galveston100m,river / canal,31,2.76,7.37,12.2,4.84,53.7
+USGS,02479130,"BLACK CREEK NR BROOKLYN, MS",Louisiana100m,river / canal,31,1.2,5.29,12.14,3.26,61.92
+USGS,08074500,"Whiteoak Bayou at Houston, TX",Galveston100m,urban creek (Houston),31,9.41,12.52,12.0,4.89,43.54
+USGS,08075000,"Brays Bayou at Houston, TX",Galveston100m,urban creek (Houston),31,5.11,13.94,11.57,3.44,46.74
+USGS,07378810,"Bayou Fountain at Bluebonnet Blvd near  B.R., LA",Louisiana100m,river / canal,31,1.52,5.59,11.33,2.49,60.75
+USGS,07379050,"Ward Creek at Essen Lane near Baton Rouge, LA",Louisiana100m,river / canal,31,12.75,17.67,10.84,3.26,49.95
+USGS,08116400,"Dry Ck nr Rosenberg, TX",Galveston100m,urban creek (Houston),31,1.24,5.13,10.83,1.69,27.07
+USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",Galveston100m,urban creek (Houston),31,1.67,8.75,10.72,2.71,45.94
+USGS,08069000,"Cypress Ck nr Westfield, TX",Galveston100m,urban creek (Houston),31,1.99,6.96,10.66,2.17,42.43
+USGS,07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",Louisiana100m,estuary / tidal channel,31,3.05,8.18,10.47,-0.25,48.42
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",Galveston100m,estuary / tidal channel,31,4.36,7.04,10.34,1.08,28.44
+USGS,02479500,"ESCATAWPA RIVER NEAR WILMER, AL",Louisiana100m,river / canal,31,1.52,5.41,10.32,-2.71,48.84
+USGS,07378100,"Beaver Bayou at Wax Rd near Baton Rouge, LA",Louisiana100m,river / canal,9,0.92,5.77,10.16,4.07,30.32
+USGS,08066175,"Kickapoo Ck at Onalaska, TX",Galveston100m,river / canal,31,1.35,4.91,10.02,2.25,53.89
+USGS,08074000,"Buffalo Bayou at Houston, TX",Galveston100m,estuary / tidal channel,31,7.19,7.05,9.91,0.01,27.18
+USGS,08074020,"Whiteoak Bayou at Alabonson Rd, Houston, TX",Galveston100m,urban creek (Houston),31,2.96,8.64,9.85,3.31,47.84
+NOAA_COOPS,8766072,Freshwater Canal Locks,Louisiana100m,tide gauge,31,5.08,7.42,9.24,2.54,35.56
+USGS,02480590,"TCHOUTACABOUFFA RIVER NR D'IBERVILLE, MS",Louisiana100m,river / canal,31,4.64,8.13,9.19,2.2,22.2
+USGS,08075400,"Sims Bayou at Hiram Clarke St, Houston, TX",Galveston100m,urban creek (Houston),31,0.8,3.85,9.1,4.03,39.46
+USGS,08031020,"Cole Ck at I-10 nr Orange, TX",Louisiana100m,river / canal,31,1.89,9.82,9.06,3.3,27.71
+USGS,02481660,"JOURDAN RIVER NR BAY ST LOUIS, MS",Louisiana100m,river / canal,31,4.5,10.29,9.04,0.85,23.86
+USGS,07380102,"Welsh Gully at J. Broussard Rd nr Prairieville, LA",Louisiana100m,river / canal,31,1.51,3.41,9.01,2.64,45.35
+USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",Galveston100m,urban creek (Houston),31,2.14,6.25,8.86,0.34,45.99
+USGS,08041788,"Bairds Bayou at I-10 nr Beaumont, TX",Louisiana100m;Galveston100m,river / canal,12,1.88,5.54,8.85,-1.18,23.51
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",Galveston100m,estuary / tidal channel,31,3.06,5.04,8.71,0.55,22.35
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",Galveston100m,estuary / tidal channel,31,3.81,5.77,8.6,-0.04,21.28
+USGS,08075500,"Sims Bayou at Houston, TX",Galveston100m,estuary / tidal channel,31,4.31,5.55,8.52,0.43,22.63
+USGS,08075780,"Greens Bayou at Cutten Rd nr Houston, TX",Galveston100m,urban creek (Houston),31,1.88,5.45,8.42,2.3,39.5
+USGS,08072350,"Buffalo Bayou nr Fulshear, TX",Galveston100m,urban creek (Houston),31,1.21,3.36,8.38,0.95,28.81
+USGS,08164504,"E Mustang Ck nr Louise, TX",Texas100m;Galveston100m,river / canal,31,0.53,2.88,8.37,-0.87,45.97
+NOAA_COOPS,8764227,"LAWMA, Amerada Pass",Louisiana100m,tide gauge,31,3.74,5.9,8.21,-1.45,27.33
+USGS,07387050,"Vermilion Bay(B. Fearman) nr Intracoastal City, LA",Louisiana100m,estuary / tidal channel,31,1.74,5.04,8.21,-2.05,20.52
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",Galveston100m,urban creek (Houston),31,0.82,3.87,8.12,2.05,30.42
+USGS,08010000,"Bayou Des Cannes near Eunice, LA",Louisiana100m,river / canal,31,1.6,4.3,8.06,1.56,25.77
+USGS,07381670,"GIWW at Bayou Sale Ridge near Franklin, LA",Louisiana100m,river / canal,31,2.25,4.41,8.04,-0.39,25.23
+NOAA_COOPS,8770808,High Island,Galveston100m,tide gauge,31,2.98,5.16,8.03,2.22,19.48
+USGS,08068450,"Panther Br nr Spring, TX",Galveston100m,urban creek (Houston),31,1.46,5.74,7.92,1.27,25.19
+USGS,08117705,"San Bernard Rv nr Sweeny, TX",Texas100m;Galveston100m,estuary / tidal channel,31,3.39,6.4,7.89,0.86,20.98
+USGS,07387040,"Vermilion Bay near Cypremort Point, LA",Louisiana100m,lake,31,1.41,4.0,7.79,-0.78,17.83
+USGS,073816525,Mouth of Atchafalaya River at Atchafalaya Bay,Louisiana100m,river / canal,31,3.39,6.43,7.77,0.05,19.36
+USGS,0738022295,"Grand Goudine at Babin Rd Near Duplessis, LA",Louisiana100m,river / canal,31,0.87,3.59,7.71,2.26,37.21
+USGS,08076500,"Halls Bayou at Houston, TX",Galveston100m,urban creek (Houston),31,2.99,6.24,7.7,0.94,27.19
+USGS,08074540,"Little Whiteoak Bayou at Trimble St, Houston, TX",Galveston100m,urban creek (Houston),31,9.14,11.63,7.7,2.56,24.78
+NOAA_COOPS,8770777,Manchester,Galveston100m,tide gauge,31,2.16,4.55,7.65,0.78,20.28
+USGS,08031000,"Cow Bayou nr Mauriceville, TX",Louisiana100m,river / canal,31,0.53,2.79,7.47,3.85,18.38
+USGS,08028000,"Bayou Anacoco near Rosepine, LA",Louisiana100m,river / canal,31,0.95,2.93,7.44,1.73,35.01
+USGS,08116850,"Brazos Rv nr West Columbia, TX",Galveston100m,estuary / tidal channel,31,4.23,5.94,7.24,0.31,14.68
+USGS,08017118,"Calcasieu River at Cameron, LA",Louisiana100m,estuary / tidal channel,31,2.24,5.12,7.16,-1.59,13.95
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",Galveston100m,urban creek (Houston),31,3.35,4.21,7.09,2.0,20.53
+NOAA_COOPS,8770971,Rollover Pass,Galveston100m,tide gauge,31,2.45,3.96,7.02,1.43,19.2
+USGS,07379075,Old Ward Crk Div. at Highland Rd. nr Baton Rouge,Louisiana100m,river / canal,31,0.76,3.51,6.93,1.65,31.57
+USGS,08079120,"Old Brazos Rv nr Freeport, TX",Texas100m;Galveston100m,estuary / tidal channel,31,3.31,4.48,6.92,-1.02,13.74
+USGS,08029500,"Big Cow Ck nr Newton, TX",Louisiana100m,river / canal,31,2.15,4.11,6.9,2.4,20.83
+USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",Galveston100m,river / canal,31,1.55,2.51,6.88,1.69,31.31
+USGS,08077600,"Clear Ck nr Friendswood, TX",Galveston100m,urban creek (Houston),31,2.46,4.63,6.85,1.32,17.89
+USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",Galveston100m,urban creek (Houston),31,2.95,4.11,6.82,2.38,24.78
+USGS,08031010,"Cow Bayou at FM 1442 nr Orangefield, TX",Louisiana100m,estuary / tidal channel,31,1.11,4.32,6.79,1.01,20.29
+USGS,08164503,"W Mustang Ck nr Ganado, TX",Texas100m;Galveston100m,river / canal,31,0.77,2.5,6.74,-0.89,27.45
+USGS,08017044,"Calcasieu River at I-10 at Lake Charles, LA",Louisiana100m,river / canal,11,1.48,4.76,6.73,-3.57,17.23
+USGS,0248018020,"ESCATAWPA RIVER AT I-10 NR ORANGE GROVE, MS",Louisiana100m,river / canal,31,3.39,5.97,6.62,0.55,16.51
+USGS,07381590,"Wax Lake Outlet at Calumet, LA",Louisiana100m,river / canal,31,2.25,4.28,6.38,0.42,15.97
+USGS,07381482,Old River Outflow Channel below Hydropower Channel,Louisiana100m,river / canal,31,3.52,5.98,6.35,-0.24,18.75
+NOAA_COOPS,8767816,Lake Charles,Louisiana100m,tide gauge,31,1.26,4.32,6.35,0.29,16.04
+USGS,08068780,"Little Cypress Ck nr Cypress, TX",Galveston100m,urban creek (Houston),31,2.28,2.77,6.32,0.55,23.71
+USGS,073802512,"Hackberry Bay NW of Grand Isle, LA",Louisiana100m,estuary / tidal channel,31,1.16,3.14,6.31,-4.54,11.78
+NOAA_COOPS,8761305,Shell Beach,Louisiana100m,tide gauge,31,1.18,3.7,6.3,-0.85,17.8
+USGS,08068275,"Spring Ck nr Tomball, TX",Galveston100m,urban creek (Houston),31,1.63,2.66,6.29,2.24,19.67
+NOAA_COOPS,8768094,Calcasieu Pass,Louisiana100m,tide gauge,31,3.68,5.11,6.23,1.07,15.51
+NOAA_COOPS,8770822,"Texas Point, Sabine Pass",Louisiana100m,tide gauge,31,3.51,5.27,6.19,1.87,13.97
+NOAA_COOPS,8767961,Bulk Terminal,Louisiana100m,tide gauge,31,1.31,4.01,6.18,0.31,17.87
+USGS,07378008,"Hurricane Creek at Baton Rouge, LA",Louisiana100m,river / canal,31,4.35,9.14,6.13,1.75,24.58
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",Galveston100m,urban creek (Houston),31,2.7,3.62,6.11,2.49,19.66
+NOAA_COOPS,8764044,"Berwick, Atchafalaya River",Louisiana100m,tide gauge,31,1.15,3.71,6.07,0.28,15.81
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",Galveston100m,tide gauge,31,1.68,3.4,6.06,1.51,14.92
+USGS,08040600,"Neches Rv nr Town Bluff, TX",Galveston100m,river / canal,31,0.39,2.19,6.05,0.67,22.32
+NOAA_COOPS,8747437,Bay Waveland Yacht Club,Louisiana100m,tide gauge,31,2.19,4.79,6.0,1.1,18.22
+USGS,08079010,"Oyster Ck at FM 2004 nr Lake Jackson, TX",Texas100m;Galveston100m,estuary / tidal channel,31,1.04,3.57,6.0,0.79,16.72
+USGS,08072300,"Buffalo Bayou nr Katy, TX",Galveston100m,urban creek (Houston),31,1.61,5.72,5.95,-0.16,24.75
+USGS,07378083,"Beaver Bayou at Hooper Road near Baton Rouge, LA",Louisiana100m,river / canal,25,2.59,6.24,5.92,1.41,23.21
+USGS,08067525,"Goose Ck at Baytown, TX",Galveston100m,urban creek (Houston),31,1.6,3.4,5.89,2.41,18.66
+USGS,073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",Louisiana100m,estuary / tidal channel,31,4.39,5.35,5.88,-0.09,12.59
+USGS,301141089320300,"EAST PEARL RIVER AT CSX RAILROAD NR CLAIBORNE, MS",Louisiana100m,river / canal,31,2.29,3.86,5.84,0.43,11.38
+USGS,302318088512600,"BILOXI BAY AT POINT CADET HARBOR AT BILOXI, MS",Louisiana100m,estuary / tidal channel,31,3.4,5.34,5.83,1.36,16.66
+USGS,08030730,"Adams Bayou at FM 3247 nr Orange, TX",Louisiana100m,estuary / tidal channel,31,1.64,4.0,5.82,0.46,14.72
+USGS,02481299,"OLD FORT BAYOU AT OCEAN SPRINGS, MS",Louisiana100m,estuary / tidal channel,31,2.35,5.47,5.81,1.36,18.38
+USGS,08030530,"Sabine Rv at I-10 nr Orange, TX",Louisiana100m,estuary / tidal channel,31,1.45,3.38,5.79,0.48,16.25
+USGS,02492343,"EAST HOBOLOCHITTO CREEK NR CAESAR, MS",Louisiana100m,river / canal,31,0.56,1.91,5.76,0.58,20.66
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",Texas100m;Galveston100m,estuary / tidal channel,31,3.15,4.97,5.73,1.09,12.53
+USGS,08026000,"Sabine Rv nr Burkeville, TX",Louisiana100m,river / canal,31,1.25,2.5,5.57,3.47,14.92
+USGS,07374525,"Mississippi River at Belle Chasse, LA",Louisiana100m,river / canal,31,2.22,3.85,5.55,0.45,12.9
+USGS,08117500,"San Bernard Rv nr Boling, TX",Galveston100m,urban creek (Houston),31,1.57,2.58,5.51,0.23,22.61
+USGS,08070500,"Caney Ck nr Splendora, TX",Galveston100m,urban creek (Houston),31,3.58,5.56,5.5,1.18,20.32
+NOAA_COOPS,8771972,San Luis Pass,Galveston100m,tide gauge,21,1.68,4.63,5.48,-0.94,15.84
+USGS,07381600,"Lower Atchafalaya River at Morgan City, LA",Louisiana100m,river / canal,31,2.02,3.88,5.46,0.19,14.39
+USGS,08014500,"Ouiska Chitto Creek Near Oberlin, LA",Louisiana100m,river / canal,31,1.05,3.25,5.44,0.16,17.47
+NOAA_COOPS,8772471,Freeport Harbor,Texas100m;Galveston100m,tide gauge,31,1.63,3.18,5.42,-0.53,9.96
+USGS,08028500,"Sabine Rv nr Bon Wier, TX",Louisiana100m,river / canal,31,1.16,2.88,5.37,2.0,26.29
+USGS,07378500,"Amite River near Denham Springs, LA",Louisiana100m,river / canal,31,0.29,1.89,5.33,1.37,25.65
+USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",Galveston100m,urban creek (Houston),29,0.93,2.72,5.32,1.01,22.63
+NOAA_COOPS,8773259,Port Lavaca,Texas100m,tide gauge,31,1.08,3.18,5.29,-0.46,16.12
+USGS,08030540,"Sabine Rv (at Navy Pier) at Orange, TX",Louisiana100m,estuary / tidal channel,31,1.01,2.91,5.26,1.74,11.79
+USGS,08031050,"Cow Bayou at SH 87 nr Bridge City, TX",Louisiana100m,estuary / tidal channel,31,1.1,3.25,5.26,0.43,12.97
+NOAA_COOPS,8770520,Rainbow Bridge,Louisiana100m,tide gauge,31,1.07,2.95,5.25,1.11,11.23
+USGS,08211502,"Nueces Rv nr Odem, TX",Texas100m,river / canal,31,1.27,2.74,5.22,0.3,13.14
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",Galveston100m,tide gauge,31,1.95,3.87,5.2,0.47,11.31
+USGS,08075730,"Vince Bayou at Pasadena, TX",Galveston100m,urban creek (Houston),31,1.7,3.76,5.18,2.55,18.16
+USGS,08030800,"Adams Bayou at SH87 nr Orange, TX",Louisiana100m,estuary / tidal channel,31,1.02,2.82,5.16,0.48,13.07
+NOAA_COOPS,8771450,Galveston Pier 21,Galveston100m,tide gauge,31,1.87,3.64,5.11,0.54,11.47
+USGS,08030500,"Sabine Rv nr Ruliff, TX",Louisiana100m,river / canal,31,2.31,5.14,5.06,-0.97,13.88
+USGS,0738022395,"Black Bayou at Hwy 621 near Prairieville, LA",Louisiana100m,river / canal,29,0.77,2.59,5.04,0.38,23.2
+USGS,08071000,"Peach Ck at Splendora, TX",Galveston100m,urban creek (Houston),31,0.71,2.74,5.02,1.07,14.95
+USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",Galveston100m,urban creek (Houston),31,0.81,1.68,5.0,1.12,16.48
+USGS,08066250,"Trinity Rv nr Goodrich, TX",Galveston100m,river / canal,31,0.51,2.01,4.99,2.35,17.14
+USGS,07376500,"Natalbany River at Baptist, LA",Louisiana100m,river / canal,31,0.31,1.67,4.92,1.52,22.54
+USGS,073745235,"Bayou Dupre Sector Gate near Violet, LA",Louisiana100m,river / canal,31,1.04,2.71,4.87,-0.67,11.38
+USGS,07380126,"Henderson Bayou near Port Vincent, LA",Louisiana100m,river / canal,31,0.54,2.29,4.83,0.31,16.87
+USGS,08073500,"Buffalo Bayou nr Addicks, TX",Galveston100m,urban creek (Houston),31,2.39,3.75,4.82,2.46,18.01
+NOAA_COOPS,8771486,Galveston Railroad Bridge,Galveston100m,tide gauge,31,1.41,3.67,4.73,0.19,12.04
+USGS,07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",Louisiana100m,lake,31,1.79,3.23,4.73,-0.12,9.62
+USGS,08013000,"Calcasieu River nr Glenmora, LA",Louisiana100m,river / canal,31,0.97,2.39,4.72,-0.25,19.29
+NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,Texas100m,tide gauge,31,2.03,3.05,4.71,-0.55,8.96
+USGS,07375222,"Abita River north of Abita Springs, LA",Louisiana100m,river / canal,31,0.4,1.36,4.7,1.7,17.0
+USGS,073813498,"Caillou Bay SW of Cocodrie, LA",Louisiana100m,estuary / tidal channel,31,2.79,5.25,4.69,-0.26,10.06
+USGS,08074760,"Brays Bayou at Alief, TX",Galveston100m,urban creek (Houston),31,5.0,5.52,4.69,1.69,22.01
+NOAA_COOPS,8771013,"Eagle Point, Galveston Bay",Galveston100m,tide gauge,31,1.14,2.88,4.66,-0.02,13.1
+USGS,07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",Louisiana100m,estuary / tidal channel,31,1.3,3.06,4.62,-1.13,8.23
+USGS,07375175,"Bogue Falaya River at Boston St. at Covington, LA",Louisiana100m,river / canal,31,2.79,2.87,4.61,-0.43,10.94
+NOAA_COOPS,8741533,Pascagoula NOAA Lab,Louisiana100m,tide gauge,31,1.89,3.73,4.59,0.59,11.68
+USGS,292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",Louisiana100m,estuary / tidal channel,31,1.81,2.85,4.52,-1.52,11.66
+USGS,08072470,"Mason Ck at Prince Ck Court nr Houston, TX",Galveston100m,urban creek (Houston),31,0.31,1.9,4.48,-0.15,14.96
+USGS,301429089145600,MISSISSIPPI SOUND AT USGS MERRILL SHELL BANK LIGHT,Louisiana100m,estuary / tidal channel,31,2.63,3.74,4.47,0.79,10.05
+NOAA_COOPS,8779749,SPI Brazos Santiago,Texas100m,tide gauge,31,1.23,2.3,4.47,-0.17,9.68
+USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",Texas100m;Galveston100m,river / canal,31,0.8,2.42,4.46,0.53,9.01
+USGS,02492360,"WEST HOBOLOCHITTO CREEK NR MCNEILL, MS",Louisiana100m,river / canal,31,1.01,3.24,4.46,0.27,15.23
+USGS,08017095,"North Calcasieu Lake near Hackberry, LA",Louisiana100m,lake,8,1.3,3.52,4.41,-1.6,8.97
+USGS,07381490,"Atchafalaya River at Simmesport, LA",Louisiana100m,river / canal,30,1.65,2.79,4.36,0.07,8.95
+NOAA_COOPS,8770475,Port Arthur,Louisiana100m,tide gauge,31,1.69,3.09,4.34,1.32,8.68
+NOAA_COOPS,8775241,"Aransas, Aransas Pass",Texas100m,tide gauge,31,1.42,2.7,4.32,-0.38,8.55
+USGS,08188810,"Guadalupe Rv at SH 35 nr Tivoli, TX",Texas100m,estuary / tidal channel,31,2.98,2.76,4.32,-0.42,8.97
+USGS,073802516,"Barataria Pass at Grand Isle, LA",Louisiana100m,river / canal,31,1.32,3.16,4.3,-0.13,9.89
+NOAA_COOPS,8779770,Port Isabel,Texas100m,tide gauge,31,1.1,2.15,4.28,-0.59,8.38
+USGS,301001089442600,"Rigolets at Hwy 90 near Slidell, LA",Louisiana100m,estuary / tidal channel,31,1.74,2.71,4.25,-0.4,15.17
+USGS,07378746,"Bayou Manchac at Alligator B. near Kleinpeter, LA",Louisiana100m,river / canal,19,0.47,2.41,4.21,1.66,15.02
+USGS,08188800,"Guadalupe Rv nr Tivoli, TX",Texas100m,river / canal,31,2.89,3.14,4.19,-0.8,8.56
+USGS,08033500,"Neches Rv nr Rockland, TX",Galveston100m,river / canal,31,0.5,2.08,4.17,0.31,19.12
+USGS,07380260,"Empire Waterway south of Empire, LA",Louisiana100m,estuary / tidal channel,31,1.06,2.18,4.16,-1.18,8.11
+USGS,301849088350000,"MISSISSIPPI SOUND AT USGS ROUND ISLAND LIGHT, MS",Louisiana100m,estuary / tidal channel,31,2.36,3.61,4.12,0.43,8.91
+USGS,07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",Louisiana100m,river / canal,31,1.98,3.38,4.12,0.47,9.4
+USGS,073802273,"Bayou Francois at Hwy 61 Near Gonzales, LA",Louisiana100m,river / canal,31,0.94,2.26,4.07,-0.78,10.7
+USGS,08115000,"Big Ck nr Needville, TX",Galveston100m,urban creek (Houston),31,1.3,1.84,4.04,0.86,14.64
+NOAA_COOPS,8762075,"Port Fourchon, Belle Pass",Louisiana100m,tide gauge,31,1.27,2.19,4.0,-0.39,8.02
+USGS,07382500,"Bayou Courtableau at Washington, LA",Louisiana100m,river / canal,31,0.84,2.2,4.0,-0.08,11.21
+NOAA_COOPS,8779748,South Padre Island CG Station,Texas100m,tide gauge,31,1.01,2.21,3.97,-0.27,7.89
+USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",Galveston100m,urban creek (Houston),31,0.44,1.48,3.97,0.44,13.54
+USGS,07374581,"Bayou Liberty near Slidell,LA",Louisiana100m,river / canal,31,2.61,3.51,3.9,-0.01,9.66
+USGS,08116650,"Brazos Rv nr Rosharon, TX",Galveston100m,urban creek (Houston),31,0.85,2.37,3.87,0.62,10.73
+USGS,07378745,"Alligator Bayou near Kleinpeter, LA",Louisiana100m,river / canal,31,0.81,2.2,3.86,0.59,9.16
+USGS,07386880,"Vermilion River at Surrey St. at Lafayette, LA",Louisiana100m,river / canal,31,0.48,1.76,3.83,0.6,12.67
+USGS,08177300,"Perdido Ck at FM 622 nr Fannin, TX",Texas100m,river / canal,31,1.09,2.6,3.83,0.9,13.0
+NOAA_COOPS,8775237,Port Aransas,Texas100m,tide gauge,29,1.29,2.21,3.83,-0.44,7.64
+USGS,07377750,"Comite River near Zachary, LA",Louisiana100m,river / canal,31,0.32,1.44,3.82,1.37,19.76
+USGS,07381515,"Atchafalaya River at Butte La Rose, LA",Louisiana100m,river / canal,31,0.95,2.07,3.79,-0.6,10.46
+USGS,073802245,"Black Bayou E of Gonzales, LA",Louisiana100m,river / canal,31,0.66,1.86,3.78,-0.56,10.75
+USGS,073815945,"Bayou Teche E of Calumet Flood Gate at Calumet, LA",Louisiana100m,river / canal,31,1.28,1.62,3.67,-0.03,17.91
+NOAA_COOPS,8773701,Port O'Connor,Texas100m,tide gauge,31,0.91,2.12,3.66,-0.32,9.38
+USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",Galveston100m,river / canal,31,0.44,2.11,3.64,-0.9,11.35
+USGS,2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",Louisiana100m,lake,31,0.88,2.1,3.61,-2.03,7.95
+NOAA_COOPS,8777812,Rincon Del San Jose,Texas100m,tide gauge,31,1.05,1.97,3.59,0.21,10.14
+USGS,07380101,"Bayou Manchac near Little Prairie, LA",Louisiana100m,river / canal,24,0.73,2.1,3.58,0.33,13.51
+USGS,295501090190400,"Davis Pond Freshwater Diversion near Boutte, LA",Louisiana100m,river / canal,31,1.02,2.05,3.58,-0.63,7.46
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",Galveston100m,urban creek (Houston),31,0.75,1.98,3.58,1.13,13.7
+NOAA_COOPS,8761724,Grand Isle,Louisiana100m,tide gauge,31,0.98,2.21,3.54,-0.39,9.07
+USGS,07385702,Bayou Teche below Keystone L&D nr St. Martinville,Louisiana100m,river / canal,31,0.92,2.04,3.48,1.44,11.62
+USGS,300507091355600,Bayou Darby near Lake Fausse Point Cut,Louisiana100m,river / canal,31,1.08,1.78,3.48,-0.49,8.27
+USGS,073815450,"Chicot Pass near Myette Point near Charenton, LA",Louisiana100m,river / canal,31,1.58,2.4,3.45,-0.16,7.76
+USGS,08012000,"Bayou Nezpique near Basile, LA",Louisiana100m,river / canal,31,0.47,1.37,3.4,0.46,9.97
+USGS,07374000,"Mississippi River at Baton Rouge, LA",Louisiana100m,river / canal,31,0.63,1.53,3.39,-0.43,7.02
+USGS,07382000,"Bayou Cocodrie near Clearwater, LA",Louisiana100m,river / canal,31,0.73,1.83,3.39,-0.74,9.04
+USGS,295124089542100,"Caernarvon Outfall Channel at Caernarvon, LA",Louisiana100m,river / canal,31,1.2,2.45,3.37,-0.15,9.72
+USGS,07378075,"Beaver Bayou at Denham Road nr Baton Rouge, LA",Louisiana100m,river / canal,16,0.32,1.81,3.34,1.04,11.42
+NOAA_COOPS,8772985,Sargent,Texas100m;Galveston100m,tide gauge,31,1.39,2.31,3.32,-0.24,7.95
+USGS,07378748,"Bluff Swamp near Kleinpeter, LA",Louisiana100m,river / canal,31,0.54,1.68,3.31,0.22,6.94
+NOAA_COOPS,8760922,"Pilots Station East, S.W. Pass",Louisiana100m,tide gauge,31,0.87,1.92,3.3,-0.77,7.12
+USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",Galveston100m,river / canal,31,0.95,1.44,3.28,0.32,13.77
+USGS,291929089562600,"Barataria Bay near Grand Terre Island, LA",Louisiana100m,lake,30,1.54,2.58,3.25,-0.08,7.7
+USGS,07380127,"Henderson Bayou Pump Station near Port Vincent, LA",Louisiana100m,river / canal,31,0.45,1.51,3.24,-0.35,9.06
+NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",Texas100m,tide gauge,31,0.84,1.86,3.21,0.2,6.41
+NOAA_COOPS,8761927,New Canal Station,Louisiana100m,tide gauge,31,1.23,1.77,3.21,0.06,6.52
+USGS,073802332,Inner Harbor Navigation Canal nr Seabrook bridge,Louisiana100m,river / canal,31,1.48,2.27,3.2,-0.41,6.32
+USGS,073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,Louisiana100m,estuary / tidal channel,31,1.35,1.94,3.19,-0.7,8.47
+USGS,073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",Louisiana100m,river / canal,31,0.88,1.76,3.17,-0.12,9.13
+USGS,07381429,"Choctaw Bayou at I-10 east of Grosse Tete, LA",Louisiana100m,river / canal,31,1.38,2.46,3.14,-0.3,10.19
+USGS,07375230,"Tchefuncte River at Madisonville, LA",Louisiana100m,river / canal,31,1.16,2.2,3.13,0.54,6.04
+USGS,295011091184300,"Little Bayou Long North of Duck Lake, LA",Louisiana100m,river / canal,31,1.2,2.43,3.11,0.33,7.01
+USGS,301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",Louisiana100m,lake,31,0.77,1.83,3.09,0.43,6.43
+USGS,07380120,"Amite River at Port Vincent, LA",Louisiana100m,river / canal,31,0.4,1.43,3.09,-0.32,9.67
+NOAA_COOPS,8775222,Viola Turning Basin,Texas100m,tide gauge,31,1.34,1.78,3.09,-0.04,6.11
+USGS,073802220,"Panama Canal at Hwy 44 near Gonzales, LA",Louisiana100m,river / canal,31,0.42,1.18,3.03,0.26,7.66
+USGS,073802284,"New River Canal east of Sorrento, LA",Louisiana100m,river / canal,31,0.58,1.49,3.0,-0.21,7.41
+USGS,07386850,"Vermilion River near Lafayette, LA",Louisiana100m,river / canal,31,0.51,1.39,3.0,0.35,8.57
+USGS,073802339,"GIWW East Storm Surge Barrier at New Orleans, LA",Louisiana100m,river / canal,31,1.1,1.97,2.97,-0.22,7.13
+USGS,073745245,"Caernarvon Canal Sector Gate at Caernarvon, La",Louisiana100m,river / canal,31,0.57,1.87,2.96,-0.27,8.06
+USGS,07381567,"Buffalo Cove at Round Island near Charenton, LA",Louisiana100m,river / canal,31,0.96,2.02,2.95,0.08,8.29
+USGS,08160800,"Redgate Ck nr Columbus, TX",Galveston100m,river / canal,31,0.12,0.94,2.91,0.74,15.51
+USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",Galveston100m,urban creek (Houston),31,0.81,1.03,2.88,0.68,9.6
+USGS,073802282,"New River Canal near Sorrento, LA",Louisiana100m,river / canal,31,0.36,1.17,2.88,-0.5,7.78
+USGS,08015500,"Calcasieu River near Kinder, LA",Louisiana100m,river / canal,10,0.57,1.44,2.85,-0.05,5.41
+NOAA_COOPS,8779280,Realitos Peninsula,Texas100m,tide gauge,31,0.44,1.47,2.84,-0.44,6.51
+USGS,07380212,"Airline Canal at Blind River near Gramercy, LA",Louisiana100m,river / canal,31,0.59,1.35,2.83,-0.38,7.41
+USGS,07380238,"Naomi Diversion Canal near Naomi, LA",Louisiana100m,river / canal,31,0.84,1.55,2.81,0.35,7.47
+USGS,02492700,"Pearl River at I-10 near Slidell, LA",Louisiana100m,river / canal,31,1.42,2.14,2.8,-0.18,13.44
+NOAA_COOPS,8774513,Copano Bay,Texas100m,tide gauge,31,0.76,1.57,2.79,0.44,7.28
+USGS,294925089532101,"Delacroix Canal near Caernarvon, LA",Louisiana100m,river / canal,30,0.88,1.82,2.79,0.15,6.27
+USGS,07385765,"Bayou Teche at Adeline Bridge near Jeanerette, LA",Louisiana100m,river / canal,31,1.35,1.9,2.79,0.27,6.82
+USGS,08164000,"Lavaca Rv nr Edna, TX",Texas100m;Galveston100m,river / canal,31,0.48,1.31,2.79,0.1,10.81
+USGS,07380249,"Caminada Pass NW of Grand Isle, LA",Louisiana100m,estuary / tidal channel,30,1.01,1.86,2.78,-0.61,5.75
+USGS,08183200,"San Antonio Rv nr Floresville, TX",Texas100m,river / canal,31,0.61,1.31,2.77,-0.12,8.81
+USGS,073802280,"New River north of Sorrento, La",Louisiana100m,river / canal,31,0.58,1.36,2.77,-0.55,7.68
+USGS,08066300,"Menard Ck nr Rye, TX",Galveston100m,urban creek (Houston),30,0.26,1.28,2.76,0.17,9.31
+NOAA_COOPS,8775283,"Enbridge, Ingleside",Texas100m,tide gauge,31,0.66,1.43,2.75,0.04,5.67
+NOAA_COOPS,8760721,Pilottown,Louisiana100m,tide gauge,31,1.05,1.87,2.74,-0.08,5.48
+USGS,073745253,"Reggio Canal near Wills Point, LA",Louisiana100m,river / canal,31,0.55,1.29,2.7,-0.41,6.37
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",Galveston100m,estuary / tidal channel,31,0.83,1.39,2.62,0.48,9.99
+USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",Galveston100m,estuary / tidal channel,31,0.58,1.23,2.59,0.39,10.19
+USGS,07386600,"Vermilion River (B. Vermilion) near Carencro, LA",Louisiana100m,river / canal,31,0.46,1.34,2.56,0.41,10.95
+USGS,07380215,"Amite River at Hwy 22 near Maurepas, LA",Louisiana100m,river / canal,30,3.15,1.58,2.55,-0.22,7.2
+NOAA_COOPS,8773146,Matagorda City,Texas100m,tide gauge,31,1.05,1.66,2.53,0.05,4.92
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",Galveston100m,urban creek (Houston),31,0.4,1.26,2.52,0.7,8.9
+USGS,02492600,"Pearl River at Pearl River, LA",Louisiana100m,river / canal,31,0.63,1.79,2.42,-0.14,12.11
+USGS,07381450,"Lower Grand River at Bayou Sorrel, LA",Louisiana100m,river / canal,31,1.51,1.68,2.42,0.61,6.56
+USGS,07380200,"Amite River near French Settlement, LA",Louisiana100m,river / canal,31,0.82,1.59,2.38,-0.19,5.17
+USGS,07380330,"Bayou Perot at Point Legard near Cutoff, LA",Louisiana100m,estuary / tidal channel,31,0.5,1.52,2.37,-0.18,5.83
+USGS,08033000,"Neches Rv nr Diboll, TX",Galveston100m,river / canal,31,0.3,0.92,2.36,0.38,6.37
+USGS,07377500,"Comite River near Olive Branch, LA",Louisiana100m,river / canal,19,0.56,1.07,2.35,0.93,6.95
+USGS,02492511,"East Pearl River at I-59 near Nicholson, MS",Louisiana100m,river / canal,31,0.89,1.56,2.34,-0.36,6.02
+NOAA_COOPS,8775792,Packery Channel,Texas100m,tide gauge,31,0.84,1.63,2.3,-0.17,4.06
+USGS,292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",Louisiana100m,lake,31,0.96,1.17,2.23,-0.12,6.12
+NOAA_COOPS,8774230,Aransas Wildlife Refuge,Texas100m,tide gauge,31,1.56,1.83,2.2,-0.18,5.34
+USGS,295447091191500,Middle Fork Bayou Long at Bayou Long,Louisiana100m,river / canal,31,0.99,1.66,2.2,0.01,5.79
+NOAA_COOPS,8773037,Seadrift,Texas100m,tide gauge,30,0.59,1.53,2.17,0.05,4.72
+USGS,073815963,"Murphy Lake near Bayou Sorrel, LA",Louisiana100m,lake,31,0.58,1.36,2.16,0.05,6.7
+USGS,07377760,"Comite River at Comite Dr near Baton Rouge, LA",Louisiana100m,river / canal,31,0.45,0.76,2.12,1.22,7.24
+USGS,08212300,"Tranquitas Ck at Kingsville, TX",Texas100m,river / canal,31,0.9,1.55,2.1,-0.16,8.46
+USGS,08069500,"W Fk San Jacinto Rv nr Humble, TX",Galveston100m,urban creek (Houston),31,0.63,1.28,2.08,-0.05,6.1
+USGS,08041500,"Village Ck nr Kountze, TX",Galveston100m,river / canal,31,0.67,1.26,2.04,-0.95,6.4
+USGS,08111085,"New Year Ck at SH 105 nr Brenham, TX",Galveston100m,river / canal,31,0.14,0.79,2.04,0.9,10.28
+USGS,07379000,"Ward Creek at Government St at Baton Rouge, LA",Louisiana100m,river / canal,31,5.72,5.54,2.01,0.71,6.7
+USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",Galveston100m,urban creek (Houston),31,0.51,0.98,1.99,0.81,5.67
+USGS,07381150,"Bayou Lafourche at Lockport, LA",Louisiana100m,river / canal,31,0.8,1.2,1.99,-0.05,6.23
+NOAA_COOPS,8776139,S. Bird Island,Texas100m,tide gauge,31,0.43,1.14,1.98,-0.0,4.98
+USGS,08075605,"Berry Bayou at Nevada St, Houston, TX",Galveston100m,urban creek (Houston),31,0.44,1.48,1.98,0.85,6.84
+USGS,08065820,"Larrison Ck at FM 1428 nr Midway, TX",Galveston100m,river / canal,12,2.04,2.94,1.96,0.19,5.04
+NOAA_COOPS,8762482,"West Bank 1, Bayou Gauche",Louisiana100m,tide gauge,31,0.59,1.06,1.94,-0.14,4.56
+USGS,08162000,"Colorado Rv at Wharton, TX",Galveston100m,river / canal,31,0.33,0.96,1.93,0.45,5.81
+NOAA_COOPS,8774770,Rockport,Texas100m,tide gauge,31,0.82,1.24,1.92,-0.12,4.62
+USGS,08067500,"Cedar Bayou nr Crosby, TX",Galveston100m,urban creek (Houston),31,0.24,0.62,1.89,0.76,7.26
+USGS,08211500,"Nueces Rv at Calallen, TX",Texas100m,river / canal,31,0.5,1.08,1.88,0.73,4.52
+USGS,08114100,"Brazos Rv nr Sugar Land, TX",Galveston100m,urban creek (Houston),31,0.48,0.97,1.87,1.03,5.17
+USGS,08109310,"Thompsons Ck at SH 47 nr Bryan, TX",Galveston100m,river / canal,6,0.2,0.86,1.85,-0.75,3.08
+USGS,07375300,"Tangipahoa River near Kentwood, LA",Louisiana100m,river / canal,31,0.45,1.44,1.8,0.2,7.33
+USGS,08188060,"San Antonio Rv at SH 72 nr Runge, TX",Texas100m,river / canal,31,0.26,0.77,1.77,-0.36,6.6
+USGS,07381355,"Company Canal at Salt Barrier near Lockport, LA",Louisiana100m,river / canal,31,0.44,0.89,1.77,0.18,4.48
+USGS,07381460,"Bayou Milhomme near Stephensville, LA",Louisiana100m,river / canal,31,0.66,1.24,1.76,0.24,3.38
+USGS,08072000,"Lk Houston nr Sheldon, TX",Galveston100m,lake,31,0.62,1.26,1.74,-0.42,3.67
+USGS,07377600,"Comite R. at Pt. Hudson-Pride Rd near Milldale, LA",Louisiana100m,river / canal,31,0.38,0.66,1.74,0.66,6.56
+USGS,08012150,"Mermentau River At Mermentau, LA",Louisiana100m,river / canal,31,0.51,1.01,1.71,0.53,3.87
+NOAA_COOPS,8778490,Port Mansfield,Texas100m,tide gauge,31,0.94,1.24,1.71,-0.02,4.92
+USGS,07381427,"Bayou Grosse Tete S. of I10 at Grosse Tete, LA",Louisiana100m,river / canal,31,0.74,1.15,1.71,-0.15,3.41
+USGS,07375280,"TANGIPAHOA RIVER AT OSYKA, MS",Louisiana100m,river / canal,31,0.67,0.95,1.7,0.45,7.33
+USGS,07375650,"Tangipahoa River near Ponchatoula, LA",Louisiana100m,river / canal,31,0.33,0.73,1.63,0.31,3.58
+USGS,08111051,"Carters Ck at FM 60 nr College Station, TX",Galveston100m,river / canal,12,0.65,0.76,1.63,0.81,2.89
+USGS,08078000,"Chocolate Bayou nr Alvin, TX",Galveston100m,river / canal,31,0.23,0.57,1.62,0.56,5.94
+USGS,07377300,"Amite River at Magnolia, LA",Louisiana100m,river / canal,31,0.45,0.7,1.6,0.6,3.5
+USGS,08183500,"San Antonio Rv nr Falls City, TX",Texas100m,river / canal,31,0.35,0.82,1.59,-0.14,4.55
+USGS,08206600,"Frio Rv at Tilden, TX",Texas100m,river / canal,31,0.43,0.78,1.57,0.03,5.63
+USGS,02491500,"Bogue Chitto River at Franklinton, LA",Louisiana100m,river / canal,31,0.37,1.05,1.55,0.43,6.6
+USGS,08186500,"Ecleto Ck nr Runge, TX",Texas100m,river / canal,31,0.35,0.67,1.55,-1.42,3.03
+USGS,07381350,"Company Canal at Hwy 1 at Lockport, LA",Louisiana100m,river / canal,31,0.47,0.82,1.54,-0.02,4.17
+USGS,08111056,"Peach Ck at SH 6 nr Millican, TX",Galveston100m,river / canal,30,0.17,0.59,1.5,0.28,7.61
+USGS,08098450,"Brazos Rv at FM 485 near Hearne, TX",Galveston100m,river / canal,31,0.68,0.9,1.49,0.26,3.37
+USGS,08162600,"Tres Palacios Rv nr Midfield, TX",Texas100m;Galveston100m,river / canal,31,0.31,0.47,1.48,0.5,6.0
+USGS,07381454,"Belle River at Hwy 70 near Pierre Part, LA",Louisiana100m,river / canal,31,0.53,1.07,1.46,0.09,3.01
+USGS,07381452,"Choctaw Bayou at Hwy 404 W of White Castle, LA",Louisiana100m,river / canal,31,0.35,0.63,1.45,-0.08,4.43
+USGS,07375430,"Tangipahoa River near Amite, LA",Louisiana100m,river / canal,31,0.36,0.86,1.44,-0.1,6.93
+USGS,08114000,"Brazos Rv at Richmond, TX",Galveston100m,urban creek (Houston),31,0.36,0.74,1.43,0.6,2.87
+USGS,08013250,"Calcasieu River near Oakdale, LA",Louisiana100m,river / canal,31,0.22,0.61,1.41,0.49,5.45
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",Galveston100m,estuary / tidal channel,31,0.85,1.08,1.4,0.09,4.09
+USGS,08066500,"Trinity Rv at Romayor, TX",Galveston100m,urban creek (Houston),31,0.34,0.75,1.4,0.5,4.18
+USGS,07381000,"Bayou Lafourche at Thibodaux, LA",Louisiana100m,river / canal,31,0.28,0.81,1.39,0.54,5.53
+USGS,08111850,"Brazos Rv at San Felipe, TX",Galveston100m,river / canal,31,0.39,0.75,1.38,0.37,3.34
+USGS,08211520,"Oso Ck at Corpus Christi, TX",Texas100m,river / canal,31,0.21,0.35,1.37,0.37,7.26
+USGS,08014881,"Bundick Lake at Spillway near DeRidder, LA",Louisiana100m,lake,31,0.92,1.09,1.35,0.09,3.39
+USGS,07375050,"Tchefuncte River near Covington, LA",Louisiana100m,river / canal,31,0.24,0.48,1.31,0.5,4.05
+USGS,07375105,Bogue Falaya River near Camp Covington,Louisiana100m,river / canal,31,0.2,0.44,1.27,0.48,3.52
+USGS,02492519,Pearl River Navigation Canal Lock and Dam No. 1,Louisiana100m,river / canal,31,0.48,0.61,1.26,0.16,5.44
+USGS,08164450,"Sandy Ck nr Ganado, TX",Galveston100m,river / canal,31,0.23,0.3,1.25,0.07,6.19
+USGS,08041000,"Neches Rv at Evadale, TX",Louisiana100m;Galveston100m,river / canal,31,0.19,0.57,1.25,0.58,2.91
+USGS,08013500,"Calcasieu River near Oberlin, LA",Louisiana100m,river / canal,31,0.27,0.53,1.24,0.55,4.05
+NOAA_COOPS,8776604,Baffin Bay,Texas100m,tide gauge,31,0.64,0.98,1.24,-0.16,3.54
+USGS,08067000,"Trinity Rv at Liberty, TX",Galveston100m,urban creek (Houston),31,0.31,0.73,1.22,0.27,3.48
+USGS,08211000,"Nueces Rv nr Mathis, TX",Texas100m,river / canal,31,0.17,0.62,1.22,-0.38,5.48
+USGS,08110100,"Davidson Ck nr Lyons, TX",Galveston100m,river / canal,31,0.31,0.66,1.21,0.29,4.5
+USGS,300703089522700,"Y-Pipeline Cnl in Byu Sauvage NWR at N.O. East, LA",Louisiana100m,marsh,31,0.38,0.94,1.2,-0.4,5.46
+USGS,07375500,"Tangipahoa River at Robert, LA",Louisiana100m,river / canal,31,0.43,0.62,1.19,0.3,3.94
+USGS,07385700,"Bayou Teche at Keystone L&D nr St. Martinville, LA",Louisiana100m,river / canal,31,0.17,0.6,1.19,0.39,5.88
+USGS,08067280,"Turtle Bayou at I-10 nr Hankamer, TX",Galveston100m,urban creek (Houston),12,0.29,0.76,1.18,0.09,2.43
+USGS,08110200,"Brazos Rv at Washington, TX",Galveston100m,river / canal,31,0.43,0.71,1.17,0.43,2.8
+USGS,08065800,"Bedias Ck nr Madisonville, TX",Galveston100m,river / canal,31,0.43,0.83,1.16,0.37,3.74
+USGS,08161000,"Colorado Rv at Columbus, TX",Galveston100m,river / canal,31,0.32,0.52,1.16,0.45,2.92
+USGS,07375170,"Bogue Falaya at Covington, LA",Louisiana100m,river / canal,31,0.19,0.47,1.15,0.36,3.62
+USGS,08108700,"Brazos Rv at SH 21 nr Bryan, TX",Galveston100m,river / canal,31,0.45,0.69,1.12,0.26,3.2
+USGS,02492000,"Bogue Chitto River near Bush, LA",Louisiana100m,river / canal,15,0.2,0.52,1.11,0.23,2.4
+USGS,08111500,"Brazos Rv nr Hempstead, TX",Galveston100m,river / canal,31,0.36,0.5,1.1,0.56,2.84
+USGS,301655091440800,"Pontoon Bridge Canal near Butte Larose, LA",Louisiana100m,river / canal,31,0.54,0.82,1.09,-0.14,2.8
+USGS,02489500,"Pearl River near Bogalusa, LA",Louisiana100m,river / canal,31,0.21,0.67,1.08,0.37,2.24
+USGS,08078940,"Oyster Ck at CR 34 nr Angleton, TX",Galveston100m,river / canal,31,0.16,0.36,1.06,0.72,2.96
+USGS,07375800,"Tickfaw River at Liverpool, LA",Louisiana100m,river / canal,31,0.22,0.57,1.04,0.41,2.77
+USGS,08065925,"Nelson Ck at FM 247 nr Huntsville, TX",Galveston100m,river / canal,31,0.17,0.47,1.03,0.49,4.68
+USGS,08111700,"Mill Ck nr Bellville, TX",Galveston100m,river / canal,31,0.21,0.31,1.03,0.2,5.19
+USGS,08188500,"San Antonio Rv at Goliad, TX",Texas100m,river / canal,31,0.23,0.51,1.02,0.2,1.86
+USGS,07377000,"Amite River near Darlington, LA",Louisiana100m,river / canal,31,0.39,0.75,1.01,0.38,2.86
+USGS,073802225,"Bayou Conway near Sorrento, LA",Louisiana100m,river / canal,31,0.14,0.37,0.99,0.3,3.62
+USGS,300312091320000,Arm of Grand Lake near Crook Chene Cove,Louisiana100m,lake,31,0.3,0.5,0.97,0.26,4.72
+USGS,08189500,"Mission Rv at Refugio, TX",Texas100m,river / canal,31,0.41,0.92,0.95,0.2,3.22
+USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",Galveston100m,estuary / tidal channel,31,0.23,0.52,0.94,0.16,2.81
+USGS,08164390,"Navidad Rv at Strane Pk nr Edna, TX",Texas100m;Galveston100m,river / canal,31,0.32,1.02,0.91,0.41,2.11
+USGS,08177520,"Guadalupe Rv nr Bloomington, TX",Texas100m,river / canal,31,0.44,0.6,0.88,-0.04,2.43
+USGS,08211900,"San Fernando Ck at Alice, TX",Texas100m,river / canal,31,0.23,0.52,0.88,-0.03,2.33
+USGS,08067548,"W Fk San Jacinto Rv nr Huntsville, TX",Galveston100m,river / canal,27,0.19,0.35,0.87,0.46,3.12
+USGS,02490200,Pearl River Navigation Canal Lock and Dam No. 3,Louisiana100m,river / canal,31,0.14,0.33,0.85,0.32,3.15
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",Galveston100m,estuary / tidal channel,31,0.48,0.62,0.84,0.13,2.34
+USGS,08078930,"Oyster Ck at CR 42 nr Rosharon, TX",Galveston100m,river / canal,31,0.14,0.22,0.83,0.2,4.2
+USGS,08164350,"Navidad Rv nr Speaks, TX",Galveston100m,river / canal,31,0.23,0.38,0.83,0.42,2.92
+USGS,07375000,"Tchefuncte River near Folsom, LA",Louisiana100m,river / canal,31,0.14,0.36,0.83,0.22,1.89
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",Galveston100m,river / canal,31,0.29,0.41,0.82,-0.07,2.4
+USGS,08474118,"Cameron Co Ditch 2 at FM 1847 nr Los Fresnos, TX",Texas100m,river / canal,31,0.26,0.4,0.82,0.09,2.78
+USGS,07377150,"Amite River at Grangeville, LA",Louisiana100m,river / canal,31,38.9,0.52,0.8,0.32,2.28
+USGS,07380401,"Bayou Lafourche SW of Donaldsonville, LA",Louisiana100m,river / canal,31,0.16,1.39,0.77,0.33,2.73
+USGS,08207500,"Atascosa Rv nr McCoy, TX",Texas100m,river / canal,31,0.27,0.46,0.75,0.03,2.02
+USGS,08066087,"Gail Ck at FM 1280 nr Lovelady, TX",Galveston100m,river / canal,12,0.16,0.31,0.75,0.05,1.23
+USGS,08206700,"San Miguel Ck nr Tilden, TX",Texas100m,river / canal,31,0.16,0.56,0.72,0.23,3.69
+USGS,08189700,"Aransas Rv nr Skidmore, TX",Texas100m,river / canal,30,0.15,0.39,0.66,0.21,1.17
+USGS,07384400,"State Canal near Krotz Springs, LA",Louisiana100m,river / canal,31,0.15,0.45,0.66,0.01,1.91
+USGS,08111006,"Mathis Ck at US 190 nr Kurten, TX",Galveston100m,river / canal,12,0.22,0.29,0.65,-0.17,1.14
+USGS,08067070,"CWA Canal nr Dayton, TX",Galveston100m,urban creek (Houston),31,0.34,0.55,0.65,-0.28,2.15
+USGS,08164800,"Placedo Ck nr Placedo, TX",Texas100m,river / canal,31,0.31,0.31,0.62,0.43,2.03
+USGS,08079005,"Oyster Ck at CR 290 nr Angleton, TX",Texas100m;Galveston100m,river / canal,31,0.27,0.34,0.62,0.16,1.72
+USGS,07375960,"Tickfaw River at Montpelier, LA",Louisiana100m,river / canal,31,0.15,0.23,0.61,0.2,2.06
+USGS,07380500,"Bayou Lafourche at Napoleonville, LA",Louisiana100m,river / canal,31,0.26,0.31,0.6,0.28,1.74
+USGS,08206910,"Choke Canyon Res OWC nr Three Rivers, TX",Texas100m,river / canal,31,0.13,0.56,0.6,-0.06,2.99
+USGS,08066380,"Big Ck at SH 150 nr Shepherd, TX",Galveston100m,river / canal,12,0.18,0.31,0.58,-0.49,1.08
+USGS,08188570,"San Antonio Rv nr McFaddin, TX",Texas100m,river / canal,31,0.23,0.3,0.57,0.07,2.01
+USGS,08176500,"Guadalupe Rv at Victoria, TX",Texas100m,river / canal,31,0.11,0.31,0.57,0.28,1.76
+USGS,08117370,"San Bernard Rv nr Chesterville, TX",Galveston100m,river / canal,31,0.2,0.32,0.54,0.25,1.67
+USGS,08189200,"Copano Ck nr Refugio, TX",Texas100m,river / canal,31,0.08,0.19,0.54,0.23,2.54
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",Galveston100m,river / canal,31,0.22,0.36,0.53,-0.06,1.31
+USGS,302020091435700,"Lake Pelba at I-10 near Henderson, LA",Louisiana100m,lake,29,0.3,0.42,0.53,-0.02,1.6
+USGS,08110000,"Yegua Ck nr Somerville, TX",Galveston100m,river / canal,31,0.21,0.3,0.52,0.07,1.48
+USGS,08066000,"Trinity Rv at Riverside, TX",Galveston100m,river / canal,31,0.26,0.27,0.5,0.09,1.35
+USGS,08164600,"Garcitas Ck nr Inez, TX",Texas100m,river / canal,31,0.1,0.2,0.46,0.21,1.11
+USGS,08208000,"Atascosa Rv at Whitsett, TX",Texas100m,river / canal,31,0.12,0.21,0.44,0.34,0.95
+USGS,08175800,"Guadalupe Rv at Cuero, TX",Texas100m,river / canal,31,0.17,0.25,0.38,0.1,0.89
+USGS,08474300,"Old Main Drain No 2 at SH 4, Brownsville, TX",Texas100m,river / canal,31,0.14,0.25,0.37,-0.1,0.97
+USGS,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",Texas100m,river / canal,31,0.17,0.19,0.35,0.23,0.98
+USGS,08211200,"Nueces Rv at Bluntzer, TX",Texas100m,river / canal,31,0.12,0.2,0.34,-0.07,0.81
+USGS,08210000,"Nueces Rv nr Three Rivers, TX",Texas100m,river / canal,31,0.15,0.2,0.33,0.13,0.66
+USGS,08194200,"San Casimiro Ck nr Freer, TX",Texas100m,river / canal,31,0.32,0.31,0.32,0.18,0.71
+USGS,08194500,"Nueces Rv nr Tilden, TX",Texas100m,river / canal,30,0.17,0.22,0.32,0.07,0.55
+USGS,08189300,"Medio Ck nr Beeville, TX",Texas100m,river / canal,31,0.09,0.16,0.31,0.15,1.18
+USGS,08210400,"Lagarto Ck nr George West, TX",Texas100m,river / canal,31,0.1,0.22,0.31,-0.04,0.67
+USGS,08177500,"Coleto Ck nr Victoria, TX",Texas100m,river / canal,31,0.1,0.15,0.29,0.13,1.11
+USGS,08186000,"Cibolo Ck nr Falls City, TX",Texas100m,river / canal,30,0.08,0.14,0.26,0.01,0.73
+USGS,08187500,"Escondido Ck at Kenedy, TX",Texas100m,river / canal,31,0.12,0.12,0.21,0.07,0.47
+USGS,08176550,"Fifteenmile Ck nr Weser, TX",Texas100m,river / canal,31,0.04,0.1,0.17,0.04,0.39
+USGS,08212400,"Los Olmos Ck nr Falfurrias, TX",Texas100m,river / canal,31,0.07,0.11,0.12,0.01,0.28
+USGS,02490193,"Pearl River at Pools Bluff near Bogalusa, LA",Louisiana100m,river / canal,0,0.04,0.18,,,

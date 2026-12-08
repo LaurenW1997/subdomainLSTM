@@ -1,0 +1,115 @@
+group,how_grouped,lead_h,forecast_times,gauges,mean_of_the_rmse_of_the_forecast_times_cm,median_of_the_rmse_of_the_forecast_times_cm,largest_rmse_of_a_forecast_time_cm,rmse_all_gauges_and_times_together_cm,mean_error_cm
+all stations with a forecast,group of the score table,1,33,410.0,2.28,1.61,10.67,3.06,-0.01
+all stations with a forecast,group of the score table,2,33,410.1,3.15,2.49,10.92,3.83,0.06
+all stations with a forecast,group of the score table,3,33,410.1,4.73,3.25,20.17,6.15,0.18
+all stations with a forecast,group of the score table,4,33,410.1,5.76,3.66,28.21,7.68,0.29
+all stations with a forecast,group of the score table,5,33,409.8,6.7,4.34,33.07,8.86,0.35
+all stations with a forecast,group of the score table,6,33,409.4,7.64,5.26,32.72,9.64,0.43
+control points of the mapping model,group of the score table,1,33,29.6,2.13,1.94,4.14,2.29,-0.06
+control points of the mapping model,group of the score table,2,33,29.6,3.15,2.86,5.86,3.35,-0.02
+control points of the mapping model,group of the score table,3,33,29.6,3.94,3.56,9.4,4.25,0.04
+control points of the mapping model,group of the score table,4,33,29.6,4.62,3.77,12.18,5.06,-0.02
+control points of the mapping model,group of the score table,5,33,29.6,5.13,4.31,15.48,5.73,-0.1
+control points of the mapping model,group of the score table,6,33,29.5,5.57,4.76,16.62,6.23,-0.09
+gauges of the marsh half,group of the score table,1,33,142.1,1.92,1.59,6.89,2.22,0.01
+gauges of the marsh half,group of the score table,2,33,142.0,2.93,2.48,9.38,3.42,0.05
+gauges of the marsh half,group of the score table,3,33,142.0,4.97,3.33,33.96,7.63,0.2
+gauges of the marsh half,group of the score table,4,33,142.0,6.28,3.88,47.54,10.22,0.32
+gauges of the marsh half,group of the score table,5,33,141.8,7.46,4.99,55.75,12.06,0.39
+gauges of the marsh half,group of the score table,6,33,141.8,8.36,5.87,55.1,12.63,0.43
+Galveston100m,domain,1,31,152.0,2.3,1.38,11.57,3.32,0.03
+Galveston100m,domain,2,31,152.0,3.61,2.21,18.12,5.24,0.16
+Galveston100m,domain,3,31,152.0,4.67,2.55,21.16,6.76,0.32
+Galveston100m,domain,4,31,152.0,5.45,3.12,22.57,7.54,0.54
+Galveston100m,domain,5,31,152.0,6.2,3.6,21.67,8.32,0.71
+Galveston100m,domain,6,31,152.0,7.01,4.48,22.85,9.31,0.88
+Louisiana100m,domain,1,31,207.0,2.3,1.47,14.84,3.43,-0.04
+Louisiana100m,domain,2,31,207.0,2.82,2.27,8.74,3.22,0.06
+Louisiana100m,domain,3,31,207.0,4.64,3.03,28.7,6.81,0.2
+Louisiana100m,domain,4,31,207.0,5.81,3.67,40.17,9.08,0.32
+Louisiana100m,domain,5,31,207.0,6.86,4.28,47.11,10.67,0.38
+Louisiana100m,domain,6,31,207.0,7.7,5.12,46.56,11.24,0.44
+Texas100m,domain,1,31,80.0,1.25,1.01,3.34,1.42,0.02
+Texas100m,domain,2,31,80.0,2.08,1.53,10.57,2.75,0.0
+Texas100m,domain,3,31,80.0,2.92,1.95,22.82,4.77,-0.02
+Texas100m,domain,4,31,80.0,3.43,2.53,23.28,5.13,-0.04
+Texas100m,domain,5,31,80.0,3.85,2.95,23.11,5.37,-0.02
+Texas100m,domain,6,31,80.0,4.35,3.46,22.88,5.77,0.05
+Galveston100m: estuary / tidal channel,domain and type of gauge,1,31,17.0,3.14,2.73,9.19,3.47,-0.25
+Galveston100m: estuary / tidal channel,domain and type of gauge,2,31,17.0,4.12,3.61,7.94,4.45,-0.25
+Galveston100m: estuary / tidal channel,domain and type of gauge,3,31,17.0,5.07,4.38,10.27,5.54,-0.45
+Galveston100m: estuary / tidal channel,domain and type of gauge,4,31,17.0,5.84,5.0,12.46,6.44,-0.21
+Galveston100m: estuary / tidal channel,domain and type of gauge,5,31,17.0,6.37,5.8,12.5,7.04,0.01
+Galveston100m: estuary / tidal channel,domain and type of gauge,6,31,17.0,6.97,6.33,15.27,7.71,0.53
+Galveston100m: lake,domain and type of gauge,1,31,1.0,0.49,0.44,1.45,0.62,-0.09
+Galveston100m: lake,domain and type of gauge,2,31,1.0,0.85,0.69,4.29,1.19,-0.15
+Galveston100m: lake,domain and type of gauge,3,31,1.0,0.9,0.73,3.79,1.26,-0.24
+Galveston100m: lake,domain and type of gauge,4,31,1.0,1.26,1.04,3.74,1.62,-0.37
+Galveston100m: lake,domain and type of gauge,5,31,1.0,1.31,1.18,4.49,1.7,-0.34
+Galveston100m: lake,domain and type of gauge,6,31,1.0,1.36,1.0,3.67,1.74,-0.42
+Galveston100m: river / canal,domain and type of gauge,1,31,52.0,0.87,0.55,4.87,1.3,0.04
+Galveston100m: river / canal,domain and type of gauge,2,31,52.0,1.65,0.94,13.05,3.04,0.04
+Galveston100m: river / canal,domain and type of gauge,3,31,52.0,2.61,1.28,28.56,5.81,0.01
+Galveston100m: river / canal,domain and type of gauge,4,31,52.0,3.17,1.68,29.1,6.17,0.08
+Galveston100m: river / canal,domain and type of gauge,5,31,52.0,3.61,2.21,28.89,6.34,0.19
+Galveston100m: river / canal,domain and type of gauge,6,31,52.0,4.05,2.8,28.46,6.55,0.36
+Galveston100m: tide gauge,domain and type of gauge,1,31,11.0,1.77,1.56,3.61,1.92,0.08
+Galveston100m: tide gauge,domain and type of gauge,2,31,11.0,2.87,2.66,5.21,3.05,0.24
+Galveston100m: tide gauge,domain and type of gauge,3,31,11.0,3.58,3.43,7.38,3.8,0.23
+Galveston100m: tide gauge,domain and type of gauge,4,31,11.0,4.5,4.04,13.58,5.11,0.23
+Galveston100m: tide gauge,domain and type of gauge,5,31,11.0,4.88,4.73,11.72,5.26,0.43
+Galveston100m: tide gauge,domain and type of gauge,6,31,11.0,5.41,5.3,12.86,5.86,0.53
+Galveston100m: urban creek (Houston),domain and type of gauge,1,31,71.0,2.29,0.85,16.46,4.29,0.08
+Galveston100m: urban creek (Houston),domain and type of gauge,2,31,71.0,3.62,1.23,24.91,6.69,0.32
+Galveston100m: urban creek (Houston),domain and type of gauge,3,31,71.0,4.58,1.71,28.78,7.91,0.73
+Galveston100m: urban creek (Houston),domain and type of gauge,4,31,71.0,5.49,2.39,29.99,8.87,1.09
+Galveston100m: urban creek (Houston),domain and type of gauge,5,31,71.0,6.45,2.99,29.25,10.04,1.27
+Galveston100m: urban creek (Houston),domain and type of gauge,6,31,71.0,7.44,3.32,32.33,11.48,1.38
+Louisiana100m: estuary / tidal channel,domain and type of gauge,1,31,24.0,2.02,2.06,3.56,2.12,-0.05
+Louisiana100m: estuary / tidal channel,domain and type of gauge,2,31,24.0,3.32,3.21,6.78,3.56,0.02
+Louisiana100m: estuary / tidal channel,domain and type of gauge,3,31,24.0,4.19,3.99,7.88,4.48,0.01
+Louisiana100m: estuary / tidal channel,domain and type of gauge,4,31,24.0,4.87,4.53,12.78,5.4,-0.02
+Louisiana100m: estuary / tidal channel,domain and type of gauge,5,31,24.0,5.0,4.63,11.03,5.4,-0.26
+Louisiana100m: estuary / tidal channel,domain and type of gauge,6,31,24.0,5.7,5.01,12.24,6.22,-0.31
+Louisiana100m: lake,domain and type of gauge,1,31,11.0,0.97,0.88,1.96,1.07,-0.13
+Louisiana100m: lake,domain and type of gauge,2,31,11.0,1.55,1.37,3.04,1.68,-0.17
+Louisiana100m: lake,domain and type of gauge,3,31,11.0,2.1,2.05,3.71,2.2,-0.16
+Louisiana100m: lake,domain and type of gauge,4,31,11.0,2.45,2.31,4.54,2.61,-0.08
+Louisiana100m: lake,domain and type of gauge,5,31,11.0,3.01,2.77,5.68,3.2,-0.22
+Louisiana100m: lake,domain and type of gauge,6,31,11.0,3.42,3.28,6.15,3.63,-0.27
+Louisiana100m: marsh,domain and type of gauge,1,31,1.0,0.14,0.05,1.97,0.38,-0.1
+Louisiana100m: marsh,domain and type of gauge,2,31,1.0,0.29,0.05,5.28,0.98,-0.25
+Louisiana100m: marsh,domain and type of gauge,3,31,1.0,0.29,0.07,5.12,0.94,-0.25
+Louisiana100m: marsh,domain and type of gauge,4,31,1.0,0.34,0.12,5.43,1.0,-0.27
+Louisiana100m: marsh,domain and type of gauge,5,31,1.0,0.39,0.16,5.3,1.01,-0.3
+Louisiana100m: marsh,domain and type of gauge,6,31,1.0,0.5,0.15,5.46,1.2,-0.4
+Louisiana100m: river / canal,domain and type of gauge,1,31,153.0,2.3,1.29,17.28,3.82,-0.03
+Louisiana100m: river / canal,domain and type of gauge,2,31,153.0,2.65,2.01,9.99,3.26,0.07
+Louisiana100m: river / canal,domain and type of gauge,3,31,153.0,4.68,2.8,33.6,7.6,0.26
+Louisiana100m: river / canal,domain and type of gauge,4,31,153.0,5.95,3.49,47.04,10.22,0.42
+Louisiana100m: river / canal,domain and type of gauge,5,31,153.0,7.21,4.2,55.16,12.1,0.53
+Louisiana100m: river / canal,domain and type of gauge,6,31,153.0,8.16,4.6,54.51,12.69,0.63
+Louisiana100m: tide gauge,domain and type of gauge,1,31,18.0,1.99,1.59,4.63,2.24,-0.0
+Louisiana100m: tide gauge,domain and type of gauge,2,31,18.0,2.91,2.66,6.51,3.12,0.12
+Louisiana100m: tide gauge,domain and type of gauge,3,31,18.0,3.71,3.06,7.83,3.96,0.25
+Louisiana100m: tide gauge,domain and type of gauge,4,31,18.0,4.42,3.67,9.65,4.77,0.23
+Louisiana100m: tide gauge,domain and type of gauge,5,31,18.0,4.76,4.06,10.82,5.22,0.33
+Louisiana100m: tide gauge,domain and type of gauge,6,31,18.0,5.04,4.49,11.48,5.52,0.36
+Texas100m: estuary / tidal channel,domain and type of gauge,1,31,5.0,2.65,2.38,6.09,2.91,0.23
+Texas100m: estuary / tidal channel,domain and type of gauge,2,31,5.0,3.67,3.42,7.9,4.07,0.22
+Texas100m: estuary / tidal channel,domain and type of gauge,3,31,5.0,4.21,3.69,9.71,4.61,0.06
+Texas100m: estuary / tidal channel,domain and type of gauge,4,31,5.0,4.85,4.34,12.52,5.39,0.01
+Texas100m: estuary / tidal channel,domain and type of gauge,5,31,5.0,5.38,5.03,12.68,5.88,0.0
+Texas100m: estuary / tidal channel,domain and type of gauge,6,31,5.0,5.74,5.41,12.75,6.29,0.26
+Texas100m: river / canal,domain and type of gauge,1,31,51.0,0.97,0.64,4.05,1.32,0.02
+Texas100m: river / canal,domain and type of gauge,2,31,51.0,1.81,1.13,13.03,2.99,0.03
+Texas100m: river / canal,domain and type of gauge,3,31,51.0,2.72,1.37,28.51,5.62,-0.01
+Texas100m: river / canal,domain and type of gauge,4,31,51.0,3.28,1.76,29.0,5.96,-0.02
+Texas100m: river / canal,domain and type of gauge,5,31,51.0,3.71,2.35,28.78,6.15,0.03
+Texas100m: river / canal,domain and type of gauge,6,31,51.0,4.18,2.77,28.39,6.55,0.14
+Texas100m: tide gauge,domain and type of gauge,1,31,24.0,1.05,0.96,2.33,1.11,-0.02
+Texas100m: tide gauge,domain and type of gauge,2,31,24.0,1.57,1.48,3.52,1.65,-0.09
+Texas100m: tide gauge,domain and type of gauge,3,31,24.0,1.98,1.92,2.88,2.04,-0.05
+Texas100m: tide gauge,domain and type of gauge,4,31,24.0,2.38,2.21,3.69,2.47,-0.09
+Texas100m: tide gauge,domain and type of gauge,5,31,24.0,2.77,2.72,4.37,2.89,-0.13
+Texas100m: tide gauge,domain and type of gauge,6,31,24.0,3.31,3.09,5.19,3.42,-0.17
