@@ -37,6 +37,11 @@
 # program code/floodmap_cycle_v17.py). The water level is tied to the gauges by p2m/water_tie_v3, made for this mapping model;
 # it holds no block of the ocean model deeper than 200 m, so the sea is cut at the 200 m isobath. floodmap.png shows the whole
 # grid. Outside the area the control points surround the map is not checked against observations.
+# Gauges not used (since the forecast of 2026-12-09 00 UTC, README_18.txt): the gauges of gauges_not_used.csv (USGS 07376000 Tickfaw
+# River at Holden, taken out by the user on 2026-12-08) get the status "not used" in one more copy of forecast.csv
+# (forecasts_gauges_not_used/<forecast time>/forecast.csv, made by code/forecast_without_gauges_v1.py from the checked copy), and the
+# map is made from that copy: the map program counts the gauge as missing and takes its value from the other gauges. The
+# water-level model still makes a forecast there. If the step fails, the map is made from the checked copy.
 # FLOODMAP_OUT=DIR writes everything (forecasts, maps, logs, status) into DIR instead of floodmap_trial/: a trial by hand.
 # A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
 # ends by itself even if the crontab line is left in place.
@@ -70,6 +75,14 @@ if [ -e $F ] && [ ! -e $J ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
 fi
 U=$F; u="forecast as it is"
 if [ -e $J ]; then U=$J; u="checked copy"; k=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(sys.argv[1]).status == 'jump of the reading').sum()))" $J 2>/dev/null); fi
+
+X=$O/forecasts_gauges_not_used/$D/forecast.csv; x=skipped         # the same copy with the gauges of gauges_not_used.csv not used
+if [ -e $U ] && [ ! -e $X ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
+  echo "--- gauges not used" >> $L
+  timeout 120 $PY $T/code/forecast_without_gauges_v1.py --forecast $U --gauges $T/gauges_not_used.csv --out $X >> $L 2>&1; x=$?
+  [ "$x" != 0 ] && echo "taking the gauges out failed (exit $x): the map is made from the $u" >> $L
+fi
+if [ -e $X ]; then U=$X; u="$u without the gauges not used"; fi
 
 b=-1; w=""
 if [ -e $F ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then

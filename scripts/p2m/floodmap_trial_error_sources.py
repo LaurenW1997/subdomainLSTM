@@ -11,6 +11,7 @@ class makes. The classes (the limits are choices of this program, not of the tri
   tidal     tide gauge, estuary / tidal channel, lake, marsh gauge (any change)
 For the tidal gauges of a domain the squared error is also split into the part all gauges share at a forecast time (the mean
 error of that time), the part a gauge keeps through all times (its own mean error) and the rest.
+--drop SOURCE:ID ... leaves gauges out of everything.
 Input : --gauges CSV (the verification.csv of every scheduled time one after the other, the forecast time in front of each
         row, no header: last observation, and observation, forecast, error per lead), --controls CSV (the control points)
 Output: --out PREFIX + _classes.csv (population x lead x class), _tidal_parts.csv, _largest.csv (the 40 largest errors at
@@ -35,10 +36,10 @@ BLUE, INK = "#2a78d6", "#1a1a1a"
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--gauges", required=True); ap.add_argument("--controls", required=True); ap.add_argument("--wrong", nargs="*", default=[]); ap.add_argument("--fast", type=float, default=0.3)
+    ap = argparse.ArgumentParser(); ap.add_argument("--gauges", required=True); ap.add_argument("--controls", required=True); ap.add_argument("--wrong", nargs="*", default=[]); ap.add_argument("--drop", nargs="*", default=[]); ap.add_argument("--fast", type=float, default=0.3)
     ap.add_argument("--lead", type=int, default=6); ap.add_argument("--out", required=True); ap.add_argument("--fig", required=True); a = ap.parse_args()
     c = ["time", "source", "station_id", "name", "domains", "last_obs_m", "type"] + [f"{k}_{L}h" for L in range(1, 7) for k in ("obs", "fcst", "err")]
-    v = pd.read_csv(a.gauges, names=c, dtype={"station_id": str}); O = v[["last_obs_m"] + [f"obs_{L}h" for L in range(1, 7)]].to_numpy(float); F = v[[f"fcst_{L}h" for L in range(1, 7)]].to_numpy(float); d = np.diff(O, axis=1)
+    v = pd.read_csv(a.gauges, names=c, dtype={"station_id": str}); v = v[~(v.source + ":" + v.station_id).isin(a.drop)].reset_index(drop=True); O = v[["last_obs_m"] + [f"obs_{L}h" for L in range(1, 7)]].to_numpy(float); F = v[[f"fcst_{L}h" for L in range(1, 7)]].to_numpy(float); d = np.diff(O, axis=1)
     cp = pd.read_csv(a.controls, dtype={"station_id": str}); v["control"] = v.station_id.isin(set(cp.station_id)); tidal = v.type.isin(TIDAL).to_numpy(); wrong = np.zeros(len(v), bool)
     for w in a.wrong:
         g, t0, t1 = w.split(":"); wrong |= ((v.station_id == g) & (v.time >= t0) & (v.time <= t1)).to_numpy()
@@ -86,7 +87,7 @@ def main() -> None:
         x.set_title(f"{pn[0].upper() + pn[1:]}\nRMSE {s.loc['all', 'rmse_cm']:.1f} cm, {int(s.loc['all', 'forecasts']):,} forecasts", fontsize=12.5, loc="left")
     T0, T1 = pd.to_datetime(v.time.min(), format="%Y%m%dT%H"), pd.to_datetime(v.time.max(), format="%Y%m%dT%H")
     fig.supxlabel(f"Share of the squared error of the forecast {a.lead} h ahead (%); in brackets: share of the forecasts in the class; RMSE of the class", fontsize=13, y=0.0)
-    fig.suptitle(f"Flood map trial: where the error of the water-level forecast {a.lead} h ahead comes from, {v.time.nunique()} scheduled forecast times ({T0.day} {T0:%B %H} UTC to {T1.day} {T1:%B %Y %H} UTC)", fontsize=13, x=0.01, ha="left", y=1.0)
+    fig.suptitle(f"Flood map trial: where the error of the water-level forecast {a.lead} h ahead comes from, {v.time.nunique()} scheduled forecast times ({T0.day} {T0:%B %H} UTC to {T1.day} {T1:%B %Y %H} UTC{'; left out: ' + ', '.join(a.drop) if a.drop else ''})", fontsize=13, x=0.01, ha="left", y=1.0)
     fig.tight_layout(w_pad=1.0); fig.savefig(a.fig, dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)
     pd.set_option("display.width", 250); print(t[(t.lead_h == a.lead) & t.population.isin(show)][["population", "class", "forecasts", "share_of_the_forecasts_percent", "share_of_the_squared_error_percent", "rmse_cm", "mean_error_cm", "mean_observed_change_m", "mean_forecast_change_m", "gauges", "forecast_times"]].round(2).to_string(index=False))
     print(pd.DataFrame(parts)[lambda p: p.lead_h.isin([1, 3, 6])].round(1).to_string(index=False))

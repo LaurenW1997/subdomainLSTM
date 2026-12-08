@@ -3017,6 +3017,13 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
       - 快涨时预报只跟上一部分：实测平均涨 0.62 m，预报给 0.36 m（Louisiana 0.61 对 0.43 m）；快落时实测 −0.48 m，预报 −0.29 m。
       - 30 个控制点（5.4 cm）：没有错读数，快涨快落只占 5%；75% 来自 21 个沿海站（验潮站、河口、湖，RMSE 5.6 cm）。这部分误差里 33% 是同一时次所有站同向的（1 h 时 22%，3 h 时 29%），4% 是某个站一直偏，62% 是各站各时次自己的（4.4 cm）。
       - 没有做的：涨水时预报用的降雨（HRRR）里有没有那场雨、沿海站同向的那部分是不是风，都要去看预报的输入，这次没有查。8 日 06 UTC Pearl River Lock and Dam No. 2 降 1.13 m 那条归在“快落”里，它 12 月 1 日有过一次一小时掉 0.88 m 又回来的读数，可能也是错读数。归为跳变的 Whiteoak Bayou（3 日 18 UTC）可能是真的洪峰。
+    - **Tickfaw River at Holden（USGS 07376000）从地图里去掉（2026-12-08，作者：“这个该死的站点直接去掉”；从 12 月 9 日 00 UTC 的预报起）**：
+      - 它用在哪里：湿地水位那一半的 146 个输入站之一（`p2m/marsh_v9/model.npz`）；不是控制点，不是泄洪道的站，也不在水面对齐的站里。
+      - 做法（最轻的一种，是我定的）：定时脚本换成 `floodmap_auto_v18.sh`（v17 加一步），在跳变检查之后用 `code/forecast_without_gauges_v1.py`（本地 `scripts/p2m/forecast_without_gauges.py`）把 `gauges_not_used.csv`（本地 `config/floodmap_gauges_not_used.csv`）里的站在 forecast.csv 的拷贝里标成 "not used"，地图用这份拷贝；地图程序把它当缺测，用其余的站补。湿地模型没有重新拟合。以后再去掉别的站，往那张表里加一行。crontab 改之前的备份 `crontab_before_auto_v18_20261208.txt`，说明 `README_18.txt`。
+      - 改之前的检验：`check_gauges_not_used_v1/`——12 月 8 日 12 UTC（这个站读数正常的一天）同一份预报，不用这个站重出一张图，和定时的图比：330 个湿地站处的水位最多差 0.008 m，水深最多差 0.008 m，没有格点差到 0.05 m，6 h 时深于 0.3 m 的陆地 1,966.4 对 1,966.5 km²（表 `35_floodmap/floodmap_trial_map_20261208T12_scheduled_against_gauge_not_used.csv`）。`check_auto_v18/`——新脚本整条链手动跑 18 UTC 那次，193 秒，无警告。
+      - 这个站 12 月 8 日又跳了一次：15 UTC 那一小时 5.90 → 9.08 m，连着三个小时；18 UTC 的定时运行里已被跳变检查标出，没有进地图。
+      - 没有变的：水位模型仍然给这个站出预报，服务器上的定时评分仍然给它评分；汇总时用 `--drop USGS:07376000` 去掉。到 12 月 8 日 18 UTC 为止的地图不重做。slides 和网页没有动。组里网站 flood.lsu.edu 上跑的是他们自己的一份，这个站在那边去不去掉要他们改。
+      - 去掉这个站以后的误差（33 个时次，11 月 30 日 00 UTC 到 12 月 8 日 06 UTC；表 `…_20261130_to_20261208T06_without_tickfaw_at_holden_*.csv`，图 `38_floodmap_trial/trial_forecast_rmse_by_forecast_time_without_tickfaw_at_holden.png`、`trial_forecast_error_sources_without_tickfaw_at_holden.png`）：各时次 RMSE 的平均，1 / 3 / 6 h：控制点 2.1 / 3.9 / 5.6 cm（不变）；湿地那一半的 145 个站 1.9 / 4.0 / 6.8 cm（原来 1.9 / 5.0 / 8.4）；三个域所有站 2.3 / 4.2 / 6.8 cm（原来 2.3 / 4.7 / 7.6）。合在一起算的 6 h RMSE：所有站 9.6 → 7.8 cm，Louisiana100m 11.2 → 7.5 cm。剩下的误差里河和小河 6 小时涨 0.3 m 以上占 41%，落 0.3 m 以上 13%。逐站评分按“不去掉任何站”重算和服务器的评分表完全一致（630 个数，RMSE 差 0.00 cm）。
 
 
 ## 文件
