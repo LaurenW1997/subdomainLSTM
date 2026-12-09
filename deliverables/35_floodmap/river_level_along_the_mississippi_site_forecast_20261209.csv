@@ -1,0 +1,7 @@
+place,lat,lon,gauge_navd88_m_20261209T17,numerical_forecast_mean_m,numerical_forecast_min_m,numerical_forecast_max_m,flood_map_level_m,note
+Mississippi River at Baton Rouge,30.4457,-91.1916,3.14,-0.03,-0.45,0.32,3.13,numerical forecast of the site started 2026-12-08 00 UTC (73 h); without the 0.2 m the site adds; flood map level from the trial forecast of 2026-12-09 18 UTC at the deepest river cell within 600 m
+Carrollton (New Orleans),29.9329,-90.1355,,-0.03,-0.42,0.33,,gauge without data in the forecast table
+Mississippi River at Belle Chasse,29.8572,-89.9778,0.33,-0.03,-0.42,0.35,0.33,
+Pointe a la Hache (river),29.5716,-89.7930,,-0.04,-0.43,0.35,0.05,no gauge in the forecast table
+Pilottown,29.1793,-89.2588,-0.23,-0.11,-0.48,0.22,-0.01,
+Pilots Station East S.W. Pass,28.9322,-89.4075,0.28,-0.15,-0.52,0.20,-0.06,
