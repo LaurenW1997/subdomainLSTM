@@ -84,7 +84,7 @@ def main() -> None:
                 if val > TOP and L == 6:
                     x.annotate(f"{val:.0f} cm", (d, TOP), xytext=(0, 5), textcoords="offset points", ha="center", fontsize=10.5, color=col, annotation_clip=False)
         x.set_title(head, fontsize=13, loc="left", pad=16); x.set_ylim(0, TOP); x.grid(alpha=0.3); x.spines[["top", "right"]].set_visible(False)
-        x.xaxis.set_major_locator(mdates.DayLocator()); x.xaxis.set_major_formatter(mdates.DateFormatter("%d %b")); x.tick_params(axis="x", labelsize=11)
+        x.xaxis.set_major_locator(mdates.DayLocator()); x.xaxis.set_major_formatter(mdates.DateFormatter("%d %b")); x.tick_params(axis="x", labelsize=10 if nt > 34 else 11)
     ax[0].set_ylabel("RMSE of the water-level forecast (cm)"); ax[0].legend(frameon=False, fontsize=11, loc="upper right", ncol=3, handlelength=1.6, columnspacing=1.0); d = pd.to_datetime(t.forecast_time_utc)
     fig.suptitle(f"Flood map trial: error of the water-level forecast at each of the {nt} forecast times, {d.min().day} {d.min():%B} to {d.max().day} {d.max():%B %Y} (values above {TOP:.0f} cm written at the top{left})", fontsize=13, x=0.01, ha="left", y=0.99)
     fig.supxlabel("Forecast time (UTC)", fontsize=13, y=0.02); fig.tight_layout(w_pad=1.2); fig.savefig(a.fig, dpi=200, bbox_inches="tight", pad_inches=0.05); plt.close(fig)

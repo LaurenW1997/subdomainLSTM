@@ -1,0 +1,31 @@
+population,lead_h,tidal_gauges,forecasts,rmse_cm,shared_by_the_gauges_at_a_forecast_time_percent,kept_by_a_gauge_through_all_times_percent,rest_percent,rmse_of_the_rest_cm
+"all gauges with a forecast, three domains",1,106,3660,2.08,6.89,2.44,90.67,1.98
+"all gauges with a forecast, three domains",2,106,3660,3.0,10.69,2.61,86.7,2.79
+"all gauges with a forecast, three domains",3,106,3658,3.75,15.01,3.12,81.87,3.39
+"all gauges with a forecast, three domains",4,106,3660,4.51,17.02,2.75,80.23,4.04
+"all gauges with a forecast, three domains",5,106,3656,4.84,19.63,2.33,78.04,4.27
+"all gauges with a forecast, three domains",6,106,3656,5.39,20.98,2.81,76.22,4.7
+gauges of Louisiana100m,1,54,1859,1.91,12.75,2.58,84.66,1.76
+gauges of Louisiana100m,2,54,1859,2.98,14.72,3.19,82.09,2.7
+gauges of Louisiana100m,3,54,1857,3.78,18.68,3.82,77.5,3.33
+gauges of Louisiana100m,4,54,1860,4.55,20.52,4.08,75.4,3.95
+gauges of Louisiana100m,5,54,1856,4.8,23.94,3.65,72.41,4.08
+gauges of Louisiana100m,6,54,1855,5.35,24.17,4.04,71.79,4.53
+gauges of Galveston100m,1,29,999,2.81,11.63,2.19,86.18,2.61
+gauges of Galveston100m,2,29,998,3.75,18.82,1.95,79.23,3.34
+gauges of Galveston100m,3,29,998,4.65,25.0,2.38,72.63,3.96
+gauges of Galveston100m,4,29,997,5.62,28.02,1.28,70.71,4.73
+gauges of Galveston100m,5,29,998,6.06,30.73,0.82,68.45,5.01
+gauges of Galveston100m,6,29,999,6.67,32.76,1.16,66.07,5.42
+gauges of Texas100m,1,29,1012,1.53,9.24,2.67,88.09,1.44
+gauges of Texas100m,2,29,1013,2.21,13.86,1.93,84.21,2.03
+gauges of Texas100m,3,29,1013,2.6,19.18,1.3,79.52,2.32
+gauges of Texas100m,4,29,1013,3.09,23.6,1.25,75.15,2.68
+gauges of Texas100m,5,29,1012,3.5,25.08,1.12,73.81,3.01
+gauges of Texas100m,6,29,1012,3.95,28.39,0.99,70.62,3.32
+30 control points of the mapping model,1,21,735,2.31,21.02,1.05,77.93,2.04
+30 control points of the mapping model,2,21,735,3.25,26.21,1.11,72.69,2.77
+30 control points of the mapping model,3,21,735,4.03,28.55,1.81,69.64,3.36
+30 control points of the mapping model,4,21,735,4.62,30.77,2.64,66.59,3.77
+30 control points of the mapping model,5,21,735,5.05,32.13,3.09,64.78,4.06
+30 control points of the mapping model,6,21,733,5.48,33.17,3.33,63.5,4.37
