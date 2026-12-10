@@ -3150,3 +3150,14 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 | `35_floodmap/ida_peak_flood_depth.png`、`ida_peak_flood_depth_noisy_input.png` | 四联图 |
 | `scripts/p2m/control_points.py`、`mapping_fit.py`、`mapping_eval_summary.py`、`mapping_fig.py` | 四步的脚本 |
 | sv7 `/data/ywan245/subdomainLSTM/p2m/` | `ida/`（12 组实验和网格，从 sv6 拷来）、`work/`（控制点）、`fit_v1/`（每组实验的求和量、回归系数、检验结果） |
+
+## 扩展到三个域：先看已有的数值模式运行（2026-12-10）
+
+作者：“我们下面先把现有模型扩展到全部的三个subdomain … 我师兄Daoyang和师弟Ziyan分别跑过它们domain的Harvey模式 你先去看一下 Daoyang还做过Nicolas”。P2M 加 ensemble 的事先放下，等作者下周核对后再说。
+
+只读看了 sv6、sv7；QBD 和 mike 当天登不上（QBD 密钥被拒，mike 的登录验证过期）。
+
+- **sv6、sv7 上没有 Galveston100m 或 Texas100m 的 Harvey、Nicholas 数值模式输出。** 按目录名和文件名搜了 `/home`、`/data`、`/srv`（深度 5–6 层）。
+- sv6 `/home/dbao2/ML_ensemble/`（Daoyang，123 GB）里有的是他那套 P2M 的成品，不是模式输出：`Mapping_models/` 18,369 个拟合好的格点模型（Galveston100m 网格 i 1321–1673、j 1000–1233 那一块，8 个控制点 08072050、08074598、08075110、08075500、08076700、08070777、8771013、8770613）、`Prediction_models/`（每个控制点每个提前量一个 LSTM）、`Mapping.py`（用法）、`Step3_prepare_data*/`（LSTM 的检验数据，按 CFSR、GFS、HRRR、RAPGFS 各一套）。脚本里没有写模式输出放在哪。
+- sv6、sv7 上 zlei2 的目录里有三个域的网格和业务系统的输入、脚本（`grid/Texas100m`、`grid/Galveston100m`、`infile/…`），没有 Harvey 的输出。
+- 没有打开 Daoyang 的稿件（`ML_ensemble_v3_npj_format.docx` 和 `codex_paper/`）。只从文件名看，他的第二篇是多种气象强迫的 ensemble（CFSR、GFS、HRRR、RAP-GFS、NWM），分 Level 1–3。
