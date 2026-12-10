@@ -3161,3 +3161,12 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 - sv6 `/home/dbao2/ML_ensemble/`（Daoyang，123 GB）里有的是他那套 P2M 的成品，不是模式输出：`Mapping_models/` 18,369 个拟合好的格点模型（Galveston100m 网格 i 1321–1673、j 1000–1233 那一块，8 个控制点 08072050、08074598、08075110、08075500、08076700、08070777、8771013、8770613）、`Prediction_models/`（每个控制点每个提前量一个 LSTM）、`Mapping.py`（用法）、`Step3_prepare_data*/`（LSTM 的检验数据，按 CFSR、GFS、HRRR、RAPGFS 各一套）。脚本里没有写模式输出放在哪。
 - sv6、sv7 上 zlei2 的目录里有三个域的网格和业务系统的输入、脚本（`grid/Texas100m`、`grid/Galveston100m`、`infile/…`），没有 Harvey 的输出。
 - 没有打开 Daoyang 的稿件（`ML_ensemble_v3_npj_format.docx` 和 `codex_paper/`）。只从文件名看，他的第二篇是多种气象强迫的 ensemble（CFSR、GFS、HRRR、RAP-GFS、NWM），分 Level 1–3。
+
+**同一天稍后，QBD 和 mike 恢复登录后（只读）：**
+
+- **Galveston100m（Daoyang，集群上的账号是 `ray`），QBD：**
+  - 整理好的逐小时文件，整个网格（2690 × 2540）：`/work/ray/share/Harvey_coupled_run/Coupled_simulation_MMDD.nc`，60 个逐日文件，2017-08-01 到 09-29，1440 小时，92 GB；`/work/ray/share/Nicholas_coupled_run/`，30 个文件，2021-09-01 到 09-30，720 小时，46 GB。变量 `depth(t,y,x)`、`h(y,x)`、`lon`、`lat`。旁边有强迫（`NWM/`、`RAP/`）。
+  - 原始输出：`/work/ray/Harvey/dynamic_hydro_p`（ROMS 276 GB，WRF-Hydro 768 GB）、`/work/ray/Nicholas/dynamic_hydro_p`；设置在 `/project/zxue/ray/`。
+  - 他还有别的运行：Harvey 的几组试验（无风、延长、缩短、只跑 ROMS 等），Nicholas 用五种气象强迫各一次（CFSR、GFS、HRRR、NWM、RAPGFS，属于他第二篇文章），Beryl 的一个预报周期。
+- **Texas100m（Ziyan），算例目录叫 CC：** QBD `/work/zlei2/CC/Case_version_control/`，mike 同名目录下 `VERSIONS/2D_new_grid_agent/` 有约一百个试验目录（如 `OUTPUT_N1T_harvey_312h`）；起算 2017-08-23，288–312 小时。QBD 上“第一篇文章”那几组的输出目录几乎是空的。哪一次是定稿的 Harvey 运行，从目录看不出来，要问 Ziyan。
+- 没有拷贝任何数据，没有在别人的目录里写任何东西。
