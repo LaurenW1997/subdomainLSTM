@@ -3036,6 +3036,11 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
       - 不是这一次的问题：sv7 上留着的 47 个业务预报周期（7 月 8 日到 11 月 20 日）里，Baton Rouge 的水位一直在 0 m 附近（各周期平均 −0.14 m），而实测从 8.2 m（19,000 m³/s）落到 2.0 m（5,700 m³/s），两者相关系数 0.12。同一套网格的两次后报给了入流就有坡降：Francine（入流 5,305 m³/s）+0.9 m，Ida（13,180 m³/s）+3.4 m（表 `35_floodmap/river_level_at_baton_rouge_numerical_model_runs_against_the_gauge.csv`，图 `38_floodmap_trial/river_level_at_baton_rouge_numerical_forecast_against_the_gauge.png`，脚本 `scripts/p2m/river_level_numerical_forecast_check.py`；陆地模式格点存的是水深，水位 = 水深 − 河床深度 13.86 m）。
       - 推断：业务预报里密西西比河的上游入流没有加进去，或者远小于实际。没有证实：QBD 的登录验证过期，业务运行的入流文件没读到。
       - 更正：第十八轮“业务预报的数据有问题”里写的“Baton Rouge 在业务预报里的水位比 Ida 的参考值平均低 2.1 m，是 2026 年秋天的低水”不对。7 月流量 19,000 m³/s 时模式水位也在 0 m 附近，所以不是低水，是业务预报的河道水位不随流量变。
+    - **到 12 月 10 日 06 UTC 的表现（2026-12-10，作者问“到目前为止 我们的模式表现如何”）**：41 个时次，不含 Tickfaw River at Holden（表 `35_floodmap/floodmap_trial_forecast_error_20261130_to_20261210T06_without_tickfaw_at_holden_*.csv`、`floodmap_trial_forecast_error_sources_20261130_to_20261210T06_without_tickfaw_at_holden_*.csv`，图 `38_floodmap_trial/trial_forecast_rmse_by_forecast_time_to_20261210T06_without_tickfaw_at_holden.png`、`trial_forecast_error_sources_to_20261210T06_without_tickfaw_at_holden.png`）。
+      - 运行：41 次定时运行（到 10 日 12 UTC）全部成功，平均 4 分钟一次；3 次带地图的提示（1 日 06、2 日 06、10 日 06 UTC，都是 0 h 那一张有控制点缺实测，10 日那次 30 个里只有 23 个）。
+      - 水位预报，各时次 RMSE 的平均，1 / 3 / 6 h：控制点 2.1 / 3.9 / 5.5 cm（6 h 平均误差 −0.5 cm）；湿地那一半的 145 个站 1.8 / 3.7 / 6.2 cm；三个域所有站 2.1 / 3.9 / 6.3 cm。合在一起算的 6 h：所有站 7.4 cm，Louisiana100m 7.2，Galveston100m 8.5，Texas100m 6.5 cm。6 h RMSE 按时次数：控制点 26 次小于 5 cm、12 次 5–10 cm、3 次 10 cm 以上；所有站 22 / 12 / 7 次。单站（420 个）6 h 中位数 3.6 cm，267 个（64%）小于 5 cm，99 个 5–10 cm，47 个 10–20 cm，7 个 20 cm 以上。
+      - 来源（39 个定时时次，15,941 条 6 h 预报，RMSE 7.3 cm）：河和小河涨 0.3 m 以上 41%（1.1% 的预报，45 cm），落 0.3 m 以上 15%，变化 0.1–0.3 m 11%，变化不到 0.1 m 20%（4.0 cm），验潮站、河口、湖 13%（5.3 cm）；去掉涨落 0.3 m 以上的河 4.9 cm。控制点 5.4 cm，77% 来自沿海站，其中 37% 是同一时次各站同向的。
+      - 没有检验的：这 11 天没有风暴，陆地上的淹没水深没有实测可比；地图本身只在历史风暴（Ida、Francine）上对过湿地站。
 
 
 ## 文件
