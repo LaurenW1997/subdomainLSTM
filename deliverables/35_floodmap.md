@@ -3170,3 +3170,4 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
   - 他还有别的运行：Harvey 的几组试验（无风、延长、缩短、只跑 ROMS 等），Nicholas 用五种气象强迫各一次（CFSR、GFS、HRRR、NWM、RAPGFS，属于他第二篇文章），Beryl 的一个预报周期。
 - **Texas100m（Ziyan），算例目录叫 CC：** QBD `/work/zlei2/CC/Case_version_control/`，mike 同名目录下 `VERSIONS/2D_new_grid_agent/` 有约一百个试验目录（如 `OUTPUT_N1T_harvey_312h`）；起算 2017-08-23，288–312 小时。QBD 上“第一篇文章”那几组的输出目录几乎是空的。哪一次是定稿的 Harvey 运行，从目录看不出来，要问 Ziyan。
 - 没有拷贝任何数据，没有在别人的目录里写任何东西。
+- **补充，Texas100m 的输出（只读）：** mike 上 `VERSIONS/2D_new_grid_agent/` 共 41 个输出目录。名字带 harvey 的两个：`OUTPUT_N1R_harvey_312h`（174 GB）和 `OUTPUT_N1T_harvey_312h`（92 GB），各有 312 个逐小时陆面文件 `hydro_YYYYMMDDHH.nc`（2017-08-21 00 时到 09-02 23 时），前者还有合并好的 `hydro.nc`（88 GB）；这两个目录里没有 ROMS 的逐小时水位文件。QBD 上 `VERSIONS/01220260527/OUTPUT` 有 241 个逐小时陆面文件，ROMS 只有一个时刻（网格 3548 × 2490）。和 Galveston 不同，没有现成的“全网格逐小时水深”文件，也不知道哪一次算定稿。
