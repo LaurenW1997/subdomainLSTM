@@ -42,7 +42,7 @@ def panel(x, z, G, name, kind, cut, lim):
     if kind == "difference":
         im[0] = x.imshow(np.where(cell, z[f"difference | {name}"], np.nan), cmap=DIV, vmin=-DMAX, vmax=DMAX, zorder=3, **kw)
     else:
-        d = z["depth | numerical model, all land" if name == "numerical model" else f"depth | {name}"]; lv = z[f"level | {name}"]; ok = land & np.isfinite(d)
+        d = z["depth | numerical model, all land" if name == "numerical model" else f"depth | {name}"]; lv = z["level | numerical model, all water"] if name == "numerical model" and "level | numerical model, all water" in z else z[f"level | {name}"]; ok = land & np.isfinite(d)
         x.imshow(np.where(ok, 1.0, np.nan), cmap=ListedColormap([DRY]), zorder=2, **kw); im[0] = x.imshow(np.where(ok & (d >= SHOW), d, np.nan), cmap=SEQ, vmin=SHOW, vmax=VMAX, zorder=3, **kw)
         x.imshow(np.where(water & (z["water_model_share"] > 0) & ~np.isfinite(lv), 1.0, np.nan), cmap=ListedColormap([DRY]), zorder=2, **kw); im[1] = x.imshow(np.where(water, lv, np.nan), cmap=LEV, vmin=L0, vmax=L1, zorder=3, **kw)
     if cut and G is not None:

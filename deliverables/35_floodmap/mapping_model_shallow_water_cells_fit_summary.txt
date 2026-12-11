@@ -1,0 +1,8 @@
+training: Exp2_no_wind, Exp3_no_precipitation, Exp4_river_only, Exp5_Ida_base, Exp6_absolute_base, Exp7_wind_base, Exp8_precipitation_base, drought_river_storm, drought_river_no_storm, flood_river_storm, flood_river_no_storm, operational_20260708, ... (56 runs, listed in model.npz) (5946 hours, hours chosen by more_v1/hours); cells 1,057 km2, of them of the ocean model 994 km2, land (dry in the run without a hurricane) 0 km2; every cell uses all 30 control points; flooded = deeper than 0.05 m; assumed error of the inputs 0.12 m
+share of the training hours in which a cell is flooded (minimum, 5%, 25%, median, 75%, 95%, maximum): 0.988, 0.991, 0.996, 0.999, 1.000, 1.000, 1.000
+flooded in every hour (Model-1, as in the paper): 0 km2
+flooded in at least 50% of the hours, model chosen over all five folds: 1,057 km2 - Model-2 linear, flooded hours 781 km2 (74%); Model-3 hurdle 0 km2 (0%); Model-4 Tobit 275 km2 (26%)
+  of them with no fold / one fold holding flooded and dry hours: 0 km2 / 1,057 km2; share of flooded hours of these cells: 0.988, 0.991, 0.996, 0.999, 1.000, 1.000, 1.000
+flooded in fewer hours, left without a model (low flood risk): 0 km2
+never flooded in the training hours (no model): 0 km2
+cross-validation RMSE over all five folds (m), median: Model-2 linear, flooded hours 0.119, Model-3 hurdle 0.120, Model-4 Tobit 0.123; of the model chosen: median 0.119, 95% of the cells below 0.160

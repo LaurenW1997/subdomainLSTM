@@ -3171,3 +3171,17 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 - **Texas100m（Ziyan），算例目录叫 CC：** QBD `/work/zlei2/CC/Case_version_control/`，mike 同名目录下 `VERSIONS/2D_new_grid_agent/` 有约一百个试验目录（如 `OUTPUT_N1T_harvey_312h`）；起算 2017-08-23，288–312 小时。QBD 上“第一篇文章”那几组的输出目录几乎是空的。哪一次是定稿的 Harvey 运行，从目录看不出来，要问 Ziyan。
 - 没有拷贝任何数据，没有在别人的目录里写任何东西。
 - **补充，Texas100m 的输出（只读）：** mike 上 `VERSIONS/2D_new_grid_agent/` 共 41 个输出目录。名字带 harvey 的两个：`OUTPUT_N1R_harvey_312h`（174 GB）和 `OUTPUT_N1T_harvey_312h`（92 GB），各有 312 个逐小时陆面文件 `hydro_YYYYMMDDHH.nc`（2017-08-21 00 时到 09-02 23 时），前者还有合并好的 `hydro.nc`（88 GB）；这两个目录里没有 ROMS 的逐小时水位文件。QBD 上 `VERSIONS/01220260527/OUTPUT` 有 241 个逐小时陆面文件，ROMS 只有一个时刻（网格 3548 × 2490）。和 Galveston 不同，没有现成的“全网格逐小时水深”文件，也不知道哪一次算定稿。
+
+## 浅水格点补上映射模型（2026-12-10，作者说"补上"）
+
+起因：幻灯片 Ida 那一页南边（29.1°N、90.5°W，Terrebonne 湾、Timbalier 湾）有几块白。东南角另一块白是按 200 m 等深线截掉的深海，不是同一回事。
+
+- **为什么白**：这 1,103 km² 的格点平时有水（海洋模式的 1,040 km²，底高 0.6–3.6 m；陆面模式的 63 km²），训练的 5,946 小时里 98.8% 以上的小时都有水，只在风把水吹出湾的少数小时露底。文章的规则要求五折里至少两折同时有"有水"和"没水"的小时，这些格点只有一折，于是被归成"低洪水风险"，没有模型。(a) 栏数值模式也白，是我的出图程序在水面上只画有映射模型的格点造成的，不是模式没有水。
+- **怎么补（做法是我定的，属于对文章规则的扩展）**：平时有水、没有模型的格点，仍用文章的三种模型（只用有水小时的线性回归、hurdle、Tobit），按五折检验误差最小的选，五折都算数，不再要求每折里有干的小时。训练的 56 组运行、30 个控制点、输入误差 0.12 m 都和现有模型一样；在业务化运行或 Francine 运行里水深不同的格点照旧用不含那些运行的拟合。程序 `scripts/p2m/p2m_fit_water_cells_seldom_dry.py`，运行脚本在 `scripts/p2m/water_cells_seldom_dry/`。
+- **结果**：110,285 个格点全部有了模型（线性 785 km²，Tobit 318 km²）；五折检验误差中位数 0.12 m，95% 的格点低于 0.16 m。其余 14,656,515 个格点的类别、模型和系数与现有模型逐个相同（核对过）。有模型的格点 10,562,319 → 10,672,604。
+- **补上的格点和数值模式比（最大水位）**：Ida（实测水位驱动，Ida 后报不在训练里）RMSE 0.47 m，NSE 0.86，平均峰值 2.41 对 2.29 m，逐小时 RMSE 0.38 m；Francine（预报驱动，提前 1 / 3 / 6 h）RMSE 0.49 / 0.48 / 0.50 m，逐小时 0.17 m。这片正是两场风暴登陆的地方，误差比水面整体（0.17–0.30 m）大。
+- **整张表的变化**（只算有模型的格点，104,430 km²，原来 103,328）：Ida 全部 RMSE 0.263 → 0.266 m，水面 0.294 → 0.298；Francine 全部 0.221 / 0.221 / 0.252 → 0.225 / 0.225 / 0.256，水面 0.164 / 0.171 / 0.229 → 0.174 / 0.181 / 0.237。陆地各项不变。
+- **出图程序**：`p2m_paper_format.py` 多存一个"数值模式、全部水面格点"的水位场，另可用 `--groups` 给指定格点单独出一行指标；`p2m_paper_format_fig.py` 的数值模式一栏改画全部水面。
+- **图和表**：`35_floodmap/as_in_the_paper_ida_observed_levels_whole_grid_all_30_control_points_shallow_water_with_a_model_*`、`as_in_the_paper_francine_lstm_forecasts_whole_grid_all_30_control_points_shallow_water_with_a_model_*`，拟合摘要 `mapping_model_shallow_water_cells_fit_summary.txt`。幻灯片 `38_floodmap_trial.pptx` 第 11–13 页换成新图和新数。
+- **服务器（只新增）**：sv7 `p2m/code_v16/`、`p2m/water_cells_seldom_dry_v1/`（2.2 GB，主要是 `model_whole_grid/model.npz`）。
+- **没有做的**：试运行产品的排程仍用原来的模型（`all_control_points_v1/model_whole_grid`），没有换；产品在这片水面上画的是什么也还没有核对。

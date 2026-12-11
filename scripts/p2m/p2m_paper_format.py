@@ -14,6 +14,7 @@ Nothing is fitted and no numerical model is run.
               each of them inside / outside the area the control points surround. 'Land' = dry in the run without a hurricane.
   cells       'all cells': a cell without a mapping model (low flood risk in the paper) counts as dry in the mapping model;
               'cells with a mapping model': those cells are left out of both.
+  --groups    further groups of cells for the table, NAME=FILE[:key] (boolean [lat, lon]), e.g. the cells that got a model later.
 Depths up to the 'wet' depth of the model (0.05 m) count as 0 in both, as in the fit.
 Input : --ida DIR (grid, water_level_<run>.nc), --run, --model model.npz, --inputs FILE[:key] ... with --names NAME ...,
         --input-times NPZ:key (hours of the input series, if they are not the hours of the run), --add M (added to the inputs),
@@ -21,7 +22,8 @@ Input : --ida DIR (grid, water_level_<run>.nc), --run, --model model.npz, --inpu
 Output: --out DIR (new): metrics.csv (one row per group, cells and input series), fields.npz (blocks of --step x --step cells:
         'depth | <name>' largest peak depth of the land cells, 'level | <name>' mean peak level of the water cells,
         'difference | <name>' mean of mapping model minus numerical model over the cells with a model; <name> = 'numerical model',
-        'numerical model, all land' or an input name)
+        'numerical model, all land', 'numerical model, all water' (level only: every water cell, with a mapping model or not)
+        or an input name)
 Usage : python p2m_paper_format.py --ida DIR --run Francine_landfall_10_days --model FILE --inputs in.npz:lead1 in.npz:lead2 --names 1-h 2-h
             --input-times in.npz:times --land FILE --hull FILE --isobath 200 --landfall 2024-09-11T22 --out DIR
 """
@@ -49,6 +51,7 @@ def main() -> None:
     ap.add_argument("--inputs", nargs="+", required=True); ap.add_argument("--names", nargs="+", required=True); ap.add_argument("--input-times"); ap.add_argument("--add", type=float, default=0.0)
     ap.add_argument("--land", required=True); ap.add_argument("--hull"); ap.add_argument("--isobath", type=float, default=0.0); ap.add_argument("--landfall", required=True)
     ap.add_argument("--window", type=int, default=120); ap.add_argument("--step", type=int, default=4); ap.add_argument("--chunk", type=int, default=200000); ap.add_argument("--out", required=True)
+    ap.add_argument("--groups", nargs="*", default=[], help="NAME=FILE[:key] ...: further groups of cells for the table")
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; assert len(a.inputs) == len(a.names); out.mkdir(parents=True); t00 = time.time()
     z = np.load(a.model, allow_pickle=True); model = {k: z[k] for k in z.files}; wet = float(model["wet"]); ida = Path(a.ida); h, roms, lat, lon = grid(ida); NY, NX = h.shape
     d = netCDF4.Dataset(ida / f"water_level_{a.run}.nc"); tv = d["time"]; when = pd.to_datetime([str(x) for x in netCDF4.num2date(tv[:], tv.units)]); d.close()
@@ -74,6 +77,8 @@ def main() -> None:
     G = {"entire area (land and water)": area, "land": area & land, "water": area & ~land}
     if hull is not None:
         G.update({f"land {INSIDE}": area & land & hull, f"land {OUTSIDE}": area & land & ~hull, f"water {INSIDE}": area & ~land & hull, f"water {OUTSIDE}": area & ~land & ~hull})
+    for s in a.groups:
+        name, _, src = s.partition("="); f, _, key = src.partition(":"); G[name] = area & np.load(f)[key or "area"].astype(bool)[jj, ii]
     rows = []
     for g, m0 in G.items():
         for cells, m in (("all cells", m0), ("cells with a mapping model", m0 & has)):
@@ -104,6 +109,7 @@ def main() -> None:
     o = {"lat": lat[:ny * s].reshape(ny, s).mean(1), "lon": lon[:nx * s].reshape(nx, s).mean(1), "names": np.array(a.names), "cell_share": share(np.ones(N, bool)), "area_share": share(area), "land_share": share(land), "water_share": share(~land),
          "land_model_share": share(land & has), "water_model_share": share(~land & has), "hull_share": share(hull) if hull is not None else share(np.ones(N, bool))}
     o["depth | numerical model, all land"] = blocks(yp, land, "max"); o["depth | numerical model"] = blocks(yp, land & has, "max"); o["level | numerical model"] = blocks(yp - hc, ~land & has & (yp > wet), "mean")
+    o["level | numerical model, all water"] = blocks(yp - hc, ~land & (yp > wet), "mean")
     for k, name in enumerate(a.names):
         p = pp[k]; o[f"depth | {name}"] = blocks(p, land & has, "max"); o[f"level | {name}"] = blocks(p - hc, ~land & has & (np.nan_to_num(p) > wet), "mean"); o[f"difference | {name}"] = blocks(p - yp, has, "mean")
     np.savez_compressed(out / "fields.npz", **o); print(f"-> {out}, {time.time() - t00:.0f} s")
