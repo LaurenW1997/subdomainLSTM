@@ -3246,7 +3246,7 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 
 ### 全网格产品的训练数据（2026-12-14，作者："后续我们是要对标 Louisiana 做成全网格的产品"）
 
-文章的预测区只是用来确认方法能复现；产品要做全网格，和 Louisiana 一样。Louisiana 靠的是 56 场模拟，这里只有 Harvey 一场。盘点不用新跑模式就能拿到的（都只读）：
+文章的预测区只是用来确认方法能复现；产品要做全网格，和 Louisiana 一样。Louisiana 的产品模型用了 56 份数值模式结果训练（不是 56 场风暴：Ida 的 11 组实验、44 个业务预报周期、Francine 登陆前后 10 天；风暴只有 Ida 和 Francine 两场），这里只有 Harvey 一场。盘点不用新跑模式就能拿到的（都只读）：
 
 - **业务系统的 72 小时预报**（QBD `/work/zlei2/output/LSU_operational_system_qbd/results/Galveston100m/`）：网格和 Daoyang 的两场模拟是同一套（`h` 和 `mask_rho` 逐格点相同，最大差 0.00001 m）。152 个周期目录里，海洋和陆面输出都在的只有 **2026-09-01 以后的 33 个周期**（约 2,400 小时，平常日子，没有飓风）；7–8 月的周期只剩海洋模式的文件，陆面的没留，用不了；3 个目录没有读权限。
 - **已存下**：QBD `/work/yixuan97/operational_Galveston100m_cycles/cycles/`，每个周期一个文件 `depth_operational_<周期>.nc`（格式同 Daoyang 的共享文件：`depth` 是格点总水深，精度 1 mm），共 4.3 GB（作业 1259370）。抽查 20261006、20261211 两个周期，73 小时逐格点和原文件最大差 0.0005 m。**20260901、20260903、20260906 各有一个小时原文件里是缺测值（存成了 0），训练时要去掉这三个小时。** 程序 `scripts/p2m/galveston/pack_operational_cycles.py`。
