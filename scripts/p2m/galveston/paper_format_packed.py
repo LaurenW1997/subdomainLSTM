@@ -32,7 +32,7 @@ THR = (0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0)
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--runs", required=True); ap.add_argument("--run", required=True); ap.add_argument("--model", required=True); ap.add_argument("--land", required=True)
     ap.add_argument("--inputs", nargs="+", required=True); ap.add_argument("--names", nargs="+", required=True); ap.add_argument("--landfall", required=True); ap.add_argument("--isobath", type=float, default=0.0)
-    ap.add_argument("--window", type=int, default=120); ap.add_argument("--step", type=int, default=4); ap.add_argument("--chunk", type=int, default=200000); ap.add_argument("--out", required=True)
+    ap.add_argument("--area-file", help="NPZ:key, boolean [y, x]: only these cells count (e.g. the prediction area of the paper)"); ap.add_argument("--window", type=int, default=120); ap.add_argument("--step", type=int, default=4); ap.add_argument("--chunk", type=int, default=200000); ap.add_argument("--out", required=True)
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; assert len(a.inputs) == len(a.names); out.mkdir(parents=True); t00 = time.time(); R = Path(a.runs)
     z = np.load(a.model, allow_pickle=True); model = {k: z[k] for k in z.files}; wet = float(model["wet"]); g = np.load(R / "grid.npz"); h = g["h"]; roms = g["mask_rho"] == 1; lat, lon = g["lat"], g["lon"]; NY, NX = h.shape; NA = NY * NX
     when = pd.DatetimeIndex(pd.to_datetime(np.load(R / f"info_{a.run}.npz")["times"])); keep = np.where(np.asarray(abs((when - pd.Timestamp(a.landfall)) / pd.Timedelta(hours=1)) <= a.window))[0]; T = len(keep); L = len(a.inputs)
@@ -41,6 +41,8 @@ def main() -> None:
         f, _, key = s.rpartition(":"); x = np.asarray(np.load(f)[key], np.float64)[keep]; assert x.shape[1] == len(model["xmean"]) and np.isfinite(x).all(), s; X.append(x)
     jj, ii = model["jj"].astype(np.int64), model["ii"].astype(np.int64); N = len(jj); flat = jj * NX + ii; has = model["model"] > 0; land = np.load(a.land)["land"].ravel(); hf = h.ravel()
     area = ~(roms.ravel() & (hf > a.isobath)) if a.isobath > 0 else np.ones(NA, bool); hasA = np.zeros(NA, bool); hasA[flat] = has
+    if a.area_file:
+        f_, _, key_ = a.area_file.rpartition(":"); area &= np.load(f_)[key_].astype(bool).ravel()
     print(f"{a.run}: {T} hours {when[keep[0]]} .. {when[keep[-1]]}; grid {NA} cells, in the area {area.sum()}, with a model {(area & hasA).sum()}; land {(area & land).sum()}, of it with a model {(area & land & hasA).sum()}", flush=True)
     mm = np.load(R / f"depth_{a.run}.npy", mmap_mode="r"); Y = np.empty((T, N), np.float32); yp = np.zeros(NA, np.float32); sy = np.zeros(NA); sy2 = np.zeros(NA); areaH = np.zeros((T, len(THR)))
     for n, k in enumerate(keep):

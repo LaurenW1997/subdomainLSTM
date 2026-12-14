@@ -39,11 +39,14 @@ def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--runs", required=True); ap.add_argument("--controls", required=True); ap.add_argument("--train-run", default="Harvey"); ap.add_argument("--out", required=True)
     ap.add_argument("--dry-before", required=True); ap.add_argument("--wet", type=float, default=0.11); ap.add_argument("--noise", type=float, default=0.12); ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--ridge", type=float, default=1e-6); ap.add_argument("--chunk", type=int, default=40000); ap.add_argument("--threads", type=int, default=32); ap.add_argument("--fold-rule", default="as_in_the_code", choices=["as_in_the_code", "flooded_and_dry"])
-    ap.add_argument("--max-cells", type=int, help="for a test: only the first cells")
+    ap.add_argument("--max-cells", type=int, help="for a test: only the first cells"); ap.add_argument("--cells", help="NPZ:key, boolean [y, x]: only these cells get a model (e.g. the prediction area of the paper)")
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; out.mkdir(parents=True); t00 = time.time(); R = Path(a.runs); r = a.train_run
     g = np.load(R / "grid.npz"); roms = g["mask_rho"] == 1; NY, NX = roms.shape; info = np.load(R / f"info_{r}.npz"); times = pd.DatetimeIndex(pd.to_datetime(info["times"])); T = len(times)
     c = np.load(Path(a.controls) / "controls.npz"); X = c[f"model_{r}"].astype(np.float64); P = X.shape[1]; assert len(X) == T and np.isfinite(X).all()
-    ever = info["dmax"] > a.wet; jj, ii = np.where(ever)
+    ever = info["dmax"] > a.wet
+    if a.cells:
+        f_, _, key_ = a.cells.rpartition(":"); ever &= np.load(f_)[key_].astype(bool)
+    jj, ii = np.where(ever)
     if a.max_cells:
         jj, ii = jj[:a.max_cells], ii[:a.max_cells]
     N = len(jj); flat = jj.astype(np.int64) * NX + ii; mm = np.load(R / f"depth_{r}.npy", mmap_mode="r"); Y = np.empty((T, N), np.float32)

@@ -1,0 +1,9 @@
+source,station_id,name,lat,lon,to_navd88_add_m,best_j,best_i,cell_from,dj,di
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",29.87633426,-95.0938189,0.0,1261,1539,the code of the paper,0,0
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",29.76661676,-95.358549,0.0,1139,1283,the code of the paper,1,0
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",29.71416667,-95.3388889,0.0,1080,1302,the code of the paper,0,0
+USGS,08075500,"Sims Bayou at Houston, TX",29.67439687,-95.2893807,0.0,1036,1351,the code of the paper,0,1
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",29.8371695,-95.2332671,0.0,1217,1404,the code of the paper,0,0
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",29.681667,-94.985,0.0,1048,1645,control_cells_packed.py (the paper takes the station output of the ocean model),3,0
+NOAA_COOPS,8770777,Manchester,29.7263,-95.2658,0.0,1093,1376,the code of the paper,0,3
+NOAA_COOPS,8771013,"Eagle Point, Galveston Bay",29.481306,-94.91725,,820,1714,control_cells_packed.py (the paper takes the station output of the ocean model),-2,2
