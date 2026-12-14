@@ -11,7 +11,7 @@ From the output of p2m_paper_format.py:
                               for the entire area (land and water, as the paper) and one for the land alone
 The ocean deeper than --isobath m is left out (white); with --grid the isobath is drawn as a line.
 Input : --dir DIR (fields.npz, metrics.csv); --grid grid_coarse_400m.npz (ocean_depth, ocean_model_share; same blocks as fields.npz);
-        --storm NAME; --columns NAME ... (input series to show, default all); --fed TEXT; --cells 'cells with a mapping model' (default: the
+        --storm NAME; --columns NAME ... (input series to show, default all); --fed TEXT; --land-note TEXT; --cells 'cells with a mapping model' (default: the
         cells without one, low flood risk in the paper, are left out of the table as the paper leaves them out of its mapping model) | 'all cells'
 Output: --out PREFIX
 Usage : python p2m_paper_format_fig.py --dir DIR --grid FILE --storm "Hurricane Francine (2024)" --isobath 200 --out PREFIX
@@ -129,6 +129,7 @@ def main() -> None:
     ap.add_argument("--fed", default="the forecasts of the water-level model (LSTM) at the 30 control points"); ap.add_argument("--area", default="the whole grid of the numerical model"); ap.add_argument("--isobath", type=float, default=0.0)
     ap.add_argument("--difference-scale", choices=["paper", "darker"], default="paper", help="paper (default, decided by the author of the grid, 3 December 2026): the scale of the paper's Fig. 4 (+-1.5 m, pale blue - white - pale red); darker: +-1 m, dark colours")
     ap.add_argument("--no-model", choices=["dry", "grey"], default="dry", help="land without a mapping model (never or hardly flooded in the training runs; low flood risk in the paper): drawn as dry, as the paper does (default), or in grey")
+    ap.add_argument("--land-note", default="Land: cells that stay dry in the run without a hurricane.", help="how 'land' is defined, for the note under the table")
     ap.add_argument("--cells", default="cells with a mapping model"); ap.add_argument("--groups", nargs="+", default=["entire area (land and water)", "land"]); ap.add_argument("--out", required=True)
     a = ap.parse_args(); d = Path(a.dir); global DIV, DMAX, NOMODEL
     if a.difference_scale == "paper":
@@ -147,7 +148,7 @@ def main() -> None:
       differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + ("_peak_differences.png" if a.difference_scale == "paper" else "_peak_differences_darker_scale.png"), a.isobath if cut else 0, lim, a.word, a.difference_scale == "paper")
     hours = int(M.hours.iloc[0]); what = "a cell without a mapping model counts as dry in the mapping model" if a.cells == "all cells" else "the cells without a mapping model (low flood risk, as in the paper) are left out"
     note = (f"NSE and RMSE: of the peak depth, cell by cell (100 m), peak = largest depth within five days of the landfall ({hours} hours); {what}.\n"
-            f"Land: cells that stay dry in the run without a hurricane. Water: depth of water, so the deep cells of the sea and the river lift NSE of the entire area.")
+            f"{a.land_note} Water: depth of water, so the deep cells of the sea and the river lift NSE of the entire area.")
     table(M, cols, a.groups, a.cells, f"{a.storm}: numerical model and mapping model (P2M) fed with {a.fed}.\nArea: {a.area}." + (f" The ocean deeper than {a.isobath:.0f} m is left out." if cut else ""), note, a.out)
 
 

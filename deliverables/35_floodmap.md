@@ -3185,3 +3185,42 @@ Francine 登陆前 4 小时那一次，实测超过 1.2 m 的 17 个站：平均
 - **图和表**：`35_floodmap/as_in_the_paper_ida_observed_levels_whole_grid_all_30_control_points_shallow_water_with_a_model_*`、`as_in_the_paper_francine_lstm_forecasts_whole_grid_all_30_control_points_shallow_water_with_a_model_*`，拟合摘要 `mapping_model_shallow_water_cells_fit_summary.txt`。幻灯片 `38_floodmap_trial.pptx` 第 11–13 页换成新图和新数。
 - **服务器（只新增）**：sv7 `p2m/code_v16/`、`p2m/water_cells_seldom_dry_v1/`（2.2 GB，主要是 `model_whole_grid/model.npz`）。
 - **没有做的**：试运行产品的排程仍用原来的模型（`all_control_points_v1/model_whole_grid`），没有换；产品在这片水面上画的是什么也还没有核对。
+
+## Galveston100m：第一版映射模型（2026-12-14，作者说"先做 daoyang 的"）
+
+数据：Daoyang 在 QBD 上分享的两场耦合模拟，`/work/ray/share/Harvey_coupled_run`（2017-08-01 到 09-29，1440 小时）和 `/work/ray/share/Nicholas_coupled_run`（2021-09-01 到 09-30，720 小时），只读。文件里 `depth` 是格点的总水深，`h` 是床面（向下为正），水位 = `depth − h`；海洋模式的格点干的时候保留 0.09–0.105 m 的水。
+
+做了什么（程序在 `scripts/p2m/galveston/`，在 QBD 作者自己的目录 `/work/yixuan97/subdomainLSTM/p2m_galveston_v1/` 下跑，没有往 sv7 放大文件）：
+
+1. `pack_shared_run.py`：两场风暴读成 float32 数组（59 GB，在 /work 上）。
+2. `control_cells_packed.py`：控制点，规则和 Louisiana 一样（登陆前后 5 天和实测比；2 km 内常年有水的格点；相关 0.8 以上；涨落幅度是实测的 0.5–2 倍；LSTM 现在在报）。用 Harvey 选，Nicholas 只看不选。
+   - 域内 149 个站 → Harvey 期间有 200 小时以上实测 111 → 2 km 内有常年有水的格点 21 → 相关 0.8 以上 19 → 幅度合格 18 → **18 个控制点**（`galveston_controls_used_18_points.csv`）。
+   - Daoyang 文章的 8 个里有 7 个在内（缺 08076700）。陆面模式的河道平时没水，所以大多数 USGS 站没有"常年有水"的格点。
+   - 一个可疑的站：08074540 Little Whiteoak Bayou，取到的格点离站 1.4 km，模式比实测低 4 m（Harvey）/ 5.3 m（Nicholas），不像是同一条河。按规则它入选了，留着没动。
+3. `fit_packed.py`：用 Harvey 的 1440 小时拟合，全网格，每个格点用全部 18 个控制点，输入误差 0.12 m（和 Louisiana 的产品一样）。
+   - 这个域自己定的几件事（我的选择，待作者确认）：**水深 0.11 m 以上算淹**（Daoyang 的代码是每个水深减 0.1 m）；**哪些折算数按 Daoyang 的代码**（`KFold` 不打乱，这一折和其余四折里都有淹的小时就算；Louisiana 的产品用的是"这一折里既有淹又有干"，更严）；**陆地 = Harvey 那次模拟在风暴前（8 月 21 日以前）一半以上的小时是干的**（这里没有"无风暴"的对照模拟）。
+   - 结果（`galveston_mapping_model_fitted_on_harvey_fit_summary.txt`）：网格 68,326 km²；一直有水 10,061；有时淹、有模型 17,860（按更严的规则是 13,148）；有时淹但不到两折、没有模型 10,978；从没淹过 29,427。
+4. `paper_format_packed.py`：按文章的格式和数值模式比（登陆前后 5 天的峰值）。
+
+### 结果
+
+| 有映射模型的格点 | Harvey（训练用的那场）| Nicholas（没参加拟合）|
+|---|---|---|
+| 陆地 12,211 km²：峰值水深 RMSE，喂模式自己的水位 / 喂实测 | 0.12 / 0.24 m | **0.53 / 0.45 m** |
+| 陆地：平均峰值水深，数值模式 → 映射 | 1.07 → 1.02 / 1.03 m | **0.13 → 0.39 / 0.35 m** |
+| 陆地：水深超过 0.5 m 的面积，数值模式 → 映射 | 8,245 → 7,702 / 7,511 km² | **510 → 2,738 / 2,523 km²** |
+| 水域 15,710 km²：峰值 RMSE | 0.17 / 0.36 m | 0.96 / 0.69 m |
+| 整个区域 27,921 km²：峰值 RMSE | 0.15 / 0.31 m | 0.80 / 0.59 m |
+
+- **训练的那场能还原，换一场不行。** 在 Nicholas 上，映射模型把 Harvey 的河道洪水搬了过来：Brazos、San Jacinto、Trinity 沿河和几个水库偏深 1 m 以上；近岸和海湾里的风暴潮偏低 0.5–1 m（图 `galveston_nicholas_..._peak_differences.png`）。
+- 原因（我的判断）：只有一场训练风暴，而且 Harvey 是极端降雨。回归只见过"控制点水位高的时候，内陆的河都在泛滥"，分不开降雨和风暴潮。Louisiana 的映射模型用了 56 组模拟；Daoyang 的文章只做控制点周围 432 km² 的河道和海湾，这里是 68,326 km² 的全网格。
+- 喂实测比喂模式自己的水位还好一点，说明问题在映射本身，不在输入。
+
+### 没做的、要定的
+
+- **训练数据不够**：QBD 上 Daoyang 还有别的模拟（Harvey 的 8 组实验、Nicholas 的 5 种强迫、Beryl 的一个预报周期），但不在分享目录里，是原始输出，用不用、能不能用要问他。
+- **或者缩小范围**：只做控制点管得到的地方（比如他文章里的预测区）。
+- **LSTM 驱动的检验**：LSTM 的训练期到 2022 年底，Harvey 和 Nicholas 它都见过，不能当"没见过的风暴"。2024 年的 Beryl 在测试期里。
+- **ensemble**（按 Daoyang 未发表的文章）还没开始：它要 72 小时的数值预报轨迹做骨架。
+- 图上的经纬度是近似的：网格略微斜，每行/每列取了一个平均值，角上最多差 2 km。
+- QBD 上留下的：`p2m_galveston_v1/`（59 GB 的数组、模型 0.46 GB、日志）；空目录 `controls_v1/` 和算例目录 `synthetic_test_IrIL/` 是过程里产生的，没有删。用了约 75 SU（`loni_zxue_lonl`）。sv7 上只多了一个 0.7 MB 的实测文件（`p2m/galveston_v1/`）。

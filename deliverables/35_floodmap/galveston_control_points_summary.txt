@@ -1,0 +1,6 @@
+gauges of the domain with a row in the dataset: 149
+with at least 200 observed hours within 5 days of the landfall of Harvey: 111
+of these, with a cell that is always water within 20 cells: 21
+correlation at least 0.8: 19
+and standard deviation of the model 0.5 to 2.0 times the observed: 18
+and forecast by the LSTM now, used as control points: 18

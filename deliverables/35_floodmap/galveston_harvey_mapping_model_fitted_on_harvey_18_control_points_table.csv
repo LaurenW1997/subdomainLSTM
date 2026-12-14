@@ -1,0 +1,23 @@
+﻿,Numerical model,P2M fed with model levels,P2M fed with observed levels
+"Entire area (land and water) (27,921 km²)",,,
+  NSE,–,1.00,1.00
+  RMSE (m),–,0.15,0.31
+  Averaged flood peak (m),6.41,6.37,6.43
+  Flooded area for flood depths exceeding a threshold (km²),,,
+      > 0.1 m,"27,911","27,683","27,608"
+      > 0.5 m,"23,912","23,351","23,143"
+      > 1.0 m,"19,344","18,909","18,901"
+      > 1.5 m,"16,202","15,995","16,137"
+      > 2.0 m,"14,343","14,154","14,368"
+      > 3.0 m,"11,784","11,647","11,890"
+"Land (12,211 km²)",,,
+  NSE,–,0.99,0.94
+  RMSE (m),–,0.12,0.24
+  Averaged flood peak (m),1.07,1.02,1.03
+  Flooded area for flood depths exceeding a threshold (km²),,,
+      > 0.1 m,"12,201","11,972","11,898"
+      > 0.5 m,"8,245","7,702","7,511"
+      > 1.0 m,"4,381","4,132","4,060"
+      > 1.5 m,"2,669","2,562","2,577"
+      > 2.0 m,"1,708","1,654","1,742"
+      > 3.0 m,712,686,775
