@@ -33,6 +33,7 @@ SEQ = LinearSegmentedColormap.from_list("blue", ["#cde2fb", "#86b6ef", "#3987e5"
 DIV = LinearSegmentedColormap.from_list("blue_red", ["#0d366b", "#3987e5", "#f0efec", "#e34948", "#6e1414"])
 DRY, NOMODEL, SHOW, VMAX, L0, L1, DMAX = "#f1efe8", "#bdbdb9", 0.1, 2.0, -0.5, 2.5, 1.0
 ABC = "abcdefghijklmnop"; THR = (0.1, 0.5, 1.0, 1.5, 2.0, 3.0)
+WORDS = {"nomodel": " or, in the mapping model, no model (low flood risk)", "nomodel2": "\nor, in the mapping model, no model (low flood risk)", "level": "peak water level on water (m above the level zero of the numerical model)", "column": "P2M"}   # wording, changed by --product
 
 
 def panel(x, z, G, name, kind, cut, lim):
@@ -64,7 +65,7 @@ def maps(z, G, cols, title, out, cut, lim, word):
         x = fig.add_subplot(gs[1 + k // 3, k % 3]); panel(x, z, G, name, "mapping", cut, lim); x.set_title(f"({ABC[k + 1]}) {name} {word}" if word else f"({ABC[k + 1]}) {name}")
         if k % 3:
             x.set_yticklabels([])
-    bars(fig, [(im[0], "peak depth of water on land (m); pale: less than 0.1 m" + ("; grey: no mapping model" if NOMODEL else " or, in the mapping model, no model (low flood risk)"), "max"), (im[1], "peak water level on water (m above the level zero of the numerical model)", "both")], 0.36 / H, 0.13 / H, 0.12, 0.88)
+    bars(fig, [(im[0], "peak depth of water on land (m); pale: less than 0.1 m" + ("; grey: no mapping model" if NOMODEL else WORDS["nomodel"]), "max"), (im[1], WORDS["level"], "both")], 0.36 / H, 0.13 / H, 0.12, 0.88)
     fig.suptitle(title, fontsize=12, y=1 - 0.1 / H, va="top", linespacing=1.3); fig.savefig(out, dpi=170); plt.close(fig); print("->", out)
 
 
@@ -107,7 +108,7 @@ def table(M, cols, groups, cells, title, note, out):
         rows.append(["  Flooded area for flood depths exceeding a threshold (km²)"] + [""] * (len(cols) + 1))
         for th in THR:
             rows.append([f"      > {th:.1f} m", f"{S[f'above_{th}m_numerical_model_km2'].iloc[0]:,.0f}"] + [f"{S.loc[n, f'above_{th}m_mapping_model_km2']:,.0f}" for n in cols])
-    head = ["", "Numerical model"] + [f"P2M {n}" for n in cols]; pd.DataFrame(rows, columns=head).to_csv(out + "_table.csv", index=False, encoding="utf-8-sig")
+    head = ["", "Numerical model"] + [f"{WORDS['column']} {n}" for n in cols]; pd.DataFrame(rows, columns=head).to_csv(out + "_table.csv", index=False, encoding="utf-8-sig")
     nrow = len(rows); H = 0.27 * (nrow + 1) + 1.35; cw = max(1.25, 6.2 / (len(cols) + 1)); W = 4.6 + cw * (len(cols) + 1); fig = plt.figure(figsize=(W, H)); x = fig.add_axes([0, 0, 1, 1]); x.axis("off"); x.set_xlim(0, W); x.set_ylim(0, H)
     xs = [0.25] + [4.6 + cw * (k + 0.5) for k in range(len(cols) + 1)]; y0 = H - 0.75
     x.text(0.25, H - 0.2, title, fontsize=11.5, va="top", linespacing=1.3); x.plot([0.2, W - 0.2], [y0 + 0.2] * 2, color="k", lw=0.9)
@@ -131,6 +132,8 @@ def main() -> None:
     ap.add_argument("--no-model", choices=["dry", "grey"], default="dry", help="land without a mapping model (never or hardly flooded in the training runs; low flood risk in the paper): drawn as dry, as the paper does (default), or in grey")
     ap.add_argument("--land-note", default="Land: cells that stay dry in the run without a hurricane.", help="how 'land' is defined, for the note under the table")
     ap.add_argument("--cells", default="cells with a mapping model"); ap.add_argument("--groups", nargs="+", default=["entire area (land and water)", "land"]); ap.add_argument("--out", required=True)
+    ap.add_argument("--product", help="the columns are the maps of the flood map product (floodmap_product_paper_format.py), not the mapping model alone: this text says what the product is made of")
+    ap.add_argument("--peak-note", default="peak = largest depth within five days of the landfall", help="how the peak is taken, for the note under the table")
     a = ap.parse_args(); d = Path(a.dir); global DIV, DMAX, NOMODEL
     if a.difference_scale == "paper":
         DIV, DMAX = LinearSegmentedColormap.from_list("paper", ["#7f7fff", "#ffffff", "#e0606a"]), 1.5
@@ -140,16 +143,22 @@ def main() -> None:
     lon, lat = z["lon"], z["lat"]; c = (z["cell_share"] > 0) & (z["area_share"] >= 0.5); jj, ii = np.where(c); mx, my = 0.02 * (lon[ii.max()] - lon[ii.min()]), 0.03 * (lat[jj.max()] - lat[jj.min()])
     lim = (max(lon[ii.min()] - mx, lon[0]), min(lon[ii.max()] + mx, lon[-1]), max(lat[jj.min()] - my, lat[0]), min(lat[jj.max()] + my, lat[-1]))
     cut = f" The ocean deeper than {a.isobath:.0f} m is left out (line: the {a.isobath:.0f} m isobath)." if a.isobath and G is not None and (G["ocean_depth"][c] > a.isobath - 1).any() else ""
-    tail = f"\nThe mapping model (P2M, after Bao et al. 2025) is fed with {a.fed}.\nArea: {a.area}.{cut}"
+    tail = f"\nThe mapping model (P2M, after Bao et al. 2025) is fed with {a.fed}.\nArea: {a.area}.{cut}"; other = "mapping model"
+    if a.product:
+        tail = f"\nFlood map product: {a.product}, fed with {a.fed}.\nArea: {a.area}.{cut}"; other = "flood map product"
+        WORDS.update(nomodel=" or no map", nomodel2="\nor no map", level="peak water level on water (m; product: NAVD88, tied to the gauges; numerical model: its own level zero)", column="Product")
     if len(cols) == 1:
-        single(z, G, cols[0], f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + ("_peak_maps_and_difference.png" if a.difference_scale == "paper" else "_peak_maps_and_difference_darker_scale.png"), a.isobath if cut else 0, lim, a.difference_scale == "paper")
+        single(z, G, cols[0], f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and {other}{tail}", a.out + ("_peak_maps_and_difference.png" if a.difference_scale == "paper" else "_peak_maps_and_difference_darker_scale.png"), a.isobath if cut else 0, lim, a.difference_scale == "paper")
     else:
-      maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and mapping model{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
-      differences(z, G, cols, f"{a.storm}: difference of the peak, mapping model minus numerical model{tail}", a.out + ("_peak_differences.png" if a.difference_scale == "paper" else "_peak_differences_darker_scale.png"), a.isobath if cut else 0, lim, a.word, a.difference_scale == "paper")
-    hours = int(M.hours.iloc[0]); what = "a cell without a mapping model counts as dry in the mapping model" if a.cells == "all cells" else "the cells without a mapping model (low flood risk, as in the paper) are left out"
-    note = (f"NSE and RMSE: of the peak depth, cell by cell (100 m), peak = largest depth within five days of the landfall ({hours} hours); {what}.\n"
+      maps(z, G, cols, f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and {other}{tail}", a.out + "_peak_maps.png", a.isobath if cut else 0, lim, a.word)
+      differences(z, G, cols, f"{a.storm}: difference of the peak, {other} minus numerical model{tail}", a.out + ("_peak_differences.png" if a.difference_scale == "paper" else "_peak_differences_darker_scale.png"), a.isobath if cut else 0, lim, a.word, a.difference_scale == "paper")
+    lead = ""; hours = int(M.hours.iloc[0]); what = "a cell without a mapping model counts as dry in the mapping model" if a.cells == "all cells" else "the cells without a mapping model (low flood risk, as in the paper) are left out"
+    if a.product:
+        what = "a cell without a map counts as dry in the product" if a.cells == "all cells" else "the cells where the product has no map are left out"
+        lead = f"Flood map product: {a.product}. On water its level is tied to the gauges (NAVD88); the numerical model has its own level zero.\n"
+    note = (lead + f"NSE and RMSE: of the peak depth, cell by cell (100 m), {a.peak_note} ({hours} hours); {what}.\n"
             f"{a.land_note} Water: depth of water, so the deep cells of the sea and the river lift NSE of the entire area.")
-    table(M, cols, a.groups, a.cells, f"{a.storm}: numerical model and mapping model (P2M) fed with {a.fed}.\nArea: {a.area}." + (f" The ocean deeper than {a.isobath:.0f} m is left out." if cut else ""), note, a.out)
+    table(M, cols, a.groups, a.cells, (f"{a.storm}: numerical model and flood map product fed with {a.fed}.\nArea: {a.area}." if a.product else f"{a.storm}: numerical model and mapping model (P2M) fed with {a.fed}.\nArea: {a.area}.") + (f" The ocean deeper than {a.isobath:.0f} m is left out." if cut else ""), note, a.out)
 
 
 if __name__ == "__main__":

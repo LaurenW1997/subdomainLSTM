@@ -1,6 +1,7 @@
 """Figures of floodmap_storm_score.py (flood map of the trial product over a storm, from a map of every hourly forecast).
 
-  <out>_peak_maps.png     peak depth on land over the storm: numerical model, map 1 h ahead, map 6 h ahead, map 6 h ahead minus numerical model
+  (the maps of the peak depth against the numerical model are drawn in the form of Bao et al. (2025) by
+   floodmap_product_paper_format.py and p2m_paper_format_fig.py --product, not here)
   <out>_stations.png      rows: gauges. Left: forecast of the water-level model at the gauge itself. Right: the flood map at the gauge.
                           Observed black; one continuous line per lead (1, 3, 6 h)
   <out>_by_type.png       RMSE by lead and type of station: the map and the forecast of the water-level model at the same gauges
@@ -23,21 +24,7 @@ plt.rcParams["font.family"] = "Times New Roman"; plt.rcParams["mathtext.fontset"
 LEAD = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; INK = "#111111"
 DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6", "#0d3570"]; DEPTH_B = [0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0, 20]
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--stations", nargs="+", required=True); ap.add_argument("--marsh", nargs="*", default=[]); ap.add_argument("--title", required=True); ap.add_argument("--out", required=True); ap.add_argument("--only-stations", action="store_true")
-ap.add_argument("--box", nargs=4, type=float, default=[-94.11, -88.39, 28.74, 31.15]); a = ap.parse_args(); D = Path(a.dir)
-
-if not a.only_stations:
-    # peak maps
-    F = np.load(D / "fields_400m.npz"); lat, lon = F["lat"], F["lon"]; ext = [lon[0], lon[-1], lat[0], lat[-1]]; land = F["land_with_a_depth_share"] > 0; cm = ListedColormap(DEPTH); cm.set_under("#f5f4f0"); cm.set_bad("#dfe6ee"); nm = BoundaryNorm(DEPTH_B, cm.N)
-    P = pd.read_csv(D / "peak_table.csv").set_index("lead_h"); num, m1, m6 = F["peak_of_the_numerical_model_hours_of_lead_6h"], F["peak_of_the_map_lead_1h"], F["peak_of_the_map_lead_6h"]; msk = lambda x: np.where(land & (x >= 0), x, np.nan)
-    fig, ax = plt.subplots(2, 2, figsize=(17, 9.6)); panels = [("Numerical model (hindcast), peak depth", msk(num), None), (f"Flood map 1 h ahead, peak depth (RMSE against the numerical model {P.rmse_of_the_peak_depth_m[1]:.2f} m)", msk(m1), None), (f"Flood map 6 h ahead, peak depth (RMSE {P.rmse_of_the_peak_depth_m[6]:.2f} m)", msk(m6), None), ("Flood map 6 h ahead minus numerical model (m)", msk(m6) - msk(num), "diff")]
-    for x, (ttl, v, kind) in zip(ax.ravel(), panels):
-        if kind is None:
-            im = x.imshow(v, extent=ext, origin="lower", cmap=cm, norm=nm, aspect="auto", interpolation="nearest"); cb = fig.colorbar(im, ax=x, fraction=0.025, pad=0.01, ticks=DEPTH_B[:-1], spacing="uniform"); cb.set_label("depth on land (m), largest of each 400 m block")
-        else:
-            dm = plt.get_cmap("RdBu").copy(); dm.set_bad("#dfe6ee"); im = x.imshow(v, extent=ext, origin="lower", cmap=dm, vmin=-1.5, vmax=1.5, aspect="auto", interpolation="nearest"); cb = fig.colorbar(im, ax=x, fraction=0.025, pad=0.01, extend="both"); cb.set_label("m (blue: the map is deeper)")
-        x.set_xlim(a.box[0], a.box[1]); x.set_ylim(a.box[2], a.box[3]); x.set_aspect(1 / np.cos(np.deg2rad(29.7))); x.set_title(ttl, fontsize=12, loc="left"); x.xaxis.set_major_formatter(lambda q, p: f"{-q:.0f}°W"); x.yaxis.set_major_formatter(lambda q, p: f"{q:.1f}°N"); x.tick_params(labelsize=9)
-    fig.suptitle(f"{a.title}: peak depth on land over the storm\nGrey-blue: water or no map. The numerical model is the hindcast of the storm, not an observation.", fontsize=13.5, y=0.985); fig.tight_layout(rect=(0, 0, 1, 0.95)); fig.savefig(f"{a.out}_peak_maps.png", dpi=150); plt.close(fig); print("->", f"{a.out}_peak_maps.png")
-
+a = ap.parse_args(); D = Path(a.dir)
 
 # stations
 z = np.load(D / "series.npz", allow_pickle=True); V = pd.to_datetime(z["valid"]); wid = [str(s) for s in z["water_station_id"]]; wname = [str(s) for s in z["water_name"]]; msite = [str(s) for s in z["marsh_site"]]; G = pd.read_csv(D / "gauges.csv", dtype={"station_id": str})
