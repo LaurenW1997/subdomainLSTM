@@ -1,0 +1,5 @@
+within_km_of_a_gauge,marks_on_land,marks_joined_to_the_gauge,mark_depth_median_m,rmse_m | numerical model,rmse_m | mapping model (27 control points),"rmse_m | mapping model, level of the gauge near the gauge",within_0.5_m_percent | numerical model,within_0.5_m_percent | mapping model (27 control points),"within_0.5_m_percent | mapping model, level of the gauge near the gauge"
+1,10,6,0.39,0.64,0.93,0.36,80,70,90
+2,37,24,0.38,1.16,1.48,0.69,54,49,54
+3,68,41,0.49,1.38,1.76,0.91,46,37,43
+5,129,84,0.54,1.47,1.88,1.26,40,31,33
