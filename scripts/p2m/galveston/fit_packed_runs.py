@@ -64,6 +64,7 @@ def main() -> None:
     ap.add_argument("--dry-before", required=True); ap.add_argument("--wet", type=float, default=0.11); ap.add_argument("--noise", type=float, default=0.12); ap.add_argument("--folds", type=int, default=5)
     ap.add_argument("--ridge", type=float, default=1e-6); ap.add_argument("--chunk", type=int, default=40000); ap.add_argument("--threads", type=int, default=32); ap.add_argument("--fold-rule", default="as_in_the_code", choices=["as_in_the_code", "flooded_and_dry"])
     ap.add_argument("--cycles", required=True, help="folder of depth_operational_<cycle>.nc"); ap.add_argument("--max-cycles", type=int, help="for a test: only the first cycles"); ap.add_argument("--workers", type=int, default=8)
+    ap.add_argument("--k", type=int, default=0, help="every cell uses its K nearest control points (0: all)")
     ap.add_argument("--max-cells", type=int, help="for a test: only the first cells"); ap.add_argument("--cells", help="NPZ:key, boolean [y, x]: only these cells get a model (e.g. the prediction area of the paper)")
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; out.mkdir(parents=True); t00 = time.time(); R = Path(a.runs); r = a.train_run
     g = np.load(R / "grid.npz"); roms = g["mask_rho"] == 1; NY, NX = roms.shape; info = np.load(R / f"info_{r}.npz"); times = pd.DatetimeIndex(pd.to_datetime(info["times"])); T = len(times)
@@ -96,12 +97,18 @@ def main() -> None:
     print(f"{N} cells deeper than {a.wet} m at some training hour ({int(ever.sum())} in the grid of {NY * NX}), {P} control points, {T} training hours ({TH} of {r}, {T - TH} of {len(files)} cycles); read in {time.time() - t00:.0f} s", flush=True)
     kpre = int((times < pd.Timestamp(a.dry_before)).sum()); assert kpre >= 48; land = np.ones((NY, NX), bool); land[jj, ii] = (Y[:kpre] > a.wet).mean(0) < 0.5
     np.savez_compressed(out / "land.npz", land=land, rule=f"flooded (deeper than {a.wet} m) in fewer than half of the hours of {r} before {a.dry_before}", hours=kpre)
-    fold = np.concatenate([np.minimum(np.arange(n) * a.folds // n, a.folds - 1) for n in lens]); ft = torch.from_numpy(fold); q = P + 1; cols = np.tile(np.arange(P, dtype=np.int16), (N, 1)); xmean, xstd = X.mean(0), X.std(0)
+    fold = np.concatenate([np.minimum(np.arange(n) * a.folds // n, a.folds - 1) for n in lens]); ft = torch.from_numpy(fold); K = a.k or P; q = K + 1; cols = np.zeros((N, K), np.int16); xmean, xstd = X.mean(0), X.std(0); cj, ci = c["best_j"].astype(np.float32), c["best_i"].astype(np.float32)
+    for s0 in range(0, N, 500000):                                         # the K nearest control points of every cell (distance in cells of the grid)
+        d2 = (jj[s0:s0 + 500000, None] - cj[None, :]) ** 2 + (ii[s0:s0 + 500000, None] - ci[None, :]) ** 2; cols[s0:s0 + 500000] = np.sort(np.argsort(d2, 1, kind="stable")[:, :K], 1)
+    key = np.ascontiguousarray(cols).view([("", cols.dtype)] * K).ravel(); _, inv = np.unique(key, return_inverse=True); ng = int(inv.max()) + 1; order = np.argsort(inv, kind="stable"); bounds = np.searchsorted(inv[order], np.arange(ng + 1))
+    print(f"{ng} groups of cells with the same {K} control points", flush=True)
     typ = np.zeros(N, np.int8); mdl = np.zeros(N, np.int8); cv = np.full((N, 3), np.nan, np.float32); nval = np.zeros(N, np.int8); nval_code = np.zeros(N, np.int8); nval_dry = np.zeros(N, np.int8)
     B1 = np.zeros((N, q), np.float32); BL = np.zeros((N, q), np.float32); BT = np.zeros((N, q), np.float32); share = np.zeros(N, np.float32); torch.set_num_threads(a.threads)
-    Xd = torch.from_numpy(np.concatenate([np.ones((T, 1)), X], 1).astype(np.float32)); Xs = torch.from_numpy(np.concatenate([np.ones((T, 1)), (X - xmean) / xstd], 1).astype(np.float32)); Pinv = proj(Xd, a.noise)
-    for s0 in range(0, N, a.chunk):
-        cs = np.arange(s0, min(s0 + a.chunk, N)); Yg = torch.from_numpy(Y[:, cs]); W = Yg > a.wet; Yt = torch.where(W, Yg, torch.zeros_like(Yg)); share[cs] = W.float().mean(0).numpy()
+    todo = [(order[bounds[gk]:bounds[gk + 1]][s0:s0 + a.chunk], gk) for gk in range(ng) for s0 in range(0, bounds[gk + 1] - bounds[gk], a.chunk)]; last = -1; done = 0
+    for nchunk, (cs, gk) in enumerate(todo):
+        if gk != last:
+            cc = cols[cs[0]]; Xd = torch.from_numpy(np.concatenate([np.ones((T, 1)), X[:, cc]], 1).astype(np.float32)); Xs = torch.from_numpy(np.concatenate([np.ones((T, 1)), (X[:, cc] - xmean[cc]) / xstd[cc]], 1).astype(np.float32)); Pinv = proj(Xd, a.noise); last = gk
+        done += len(cs); Yg = torch.from_numpy(Y[:, cs]); W = Yg > a.wet; Yt = torch.where(W, Yg, torch.zeros_like(Yg)); share[cs] = W.float().mean(0).numpy()
         alw = W.all(0).numpy(); nev = (~W.any(0)).numpy(); some = ~alw & ~nev
         if alw.any():
             B1[cs[alw]] = (Pinv @ Yg[:, torch.from_numpy(alw)]).T.numpy(); typ[cs[alw]] = 1; mdl[cs[alw]] = 1
@@ -121,12 +128,12 @@ def main() -> None:
                         sse[k_] += ve[f] * ((p - Ye[te]) ** 2).mean(0).sqrt()
                 cvr = (sse / ve.sum(0)[None, :]).T.numpy(); ide = idx_some[el.numpy()]; cv[ide] = cvr; mdl[ide] = 2 + np.nanargmin(cvr, 1)
                 B1[ide] = lin_wet(Xd, Ye, We, a.ridge, a.noise).numpy(); BL[ide] = logit(Xs, We).numpy(); BT[ide] = tobit(Xd, Ye, We, a.wet, noise=a.noise).numpy()
-        if (s0 // a.chunk) % 10 == 0:
-            print(f"  cells {cs[-1] + 1} of {N}, {time.time() - t00:.0f} s", flush=True)
+        if nchunk % max(1, len(todo) // 20) == 0:
+            print(f"  cells {done} of {N}, {time.time() - t00:.0f} s", flush=True)
     np.savez_compressed(out / "model.npz", jj=jj.astype(np.int32), ii=ii.astype(np.int32), type=typ, model=mdl, cv_rmse=cv, valid_folds=nval, valid_folds_as_in_the_code=nval_code, valid_folds_flooded_and_dry=nval_dry,
-                        flooded_share=share, cols=cols, coef_linear=B1, coef_logit=BL, coef_tobit=BT, xmean=xmean, xstd=xstd, used=np.ones(P, bool), train_runs=np.array([r] + names), hours_of_the_runs=np.array(lens), wet=a.wet, k=P, noise=a.noise, fold_rule=a.fold_rule)
+                        flooded_share=share, cols=cols, coef_linear=B1, coef_logit=BL, coef_tobit=BT, xmean=xmean, xstd=xstd, used=np.ones(P, bool), control_station_id=c["station_id"], train_runs=np.array([r] + names), hours_of_the_runs=np.array(lens), wet=a.wet, k=P, noise=a.noise, fold_rule=a.fold_rule)
     ld = land[jj, ii]; km = lambda m: f"{int(m.sum()) / 100:,.0f} km2"; t2 = typ == 2; some_ = (typ == 2) | (typ == 3)
-    L = [f"training: {r} ({TH} hours, {times[0]} to {times[-1]}) and {len(files)} forecast cycles of the operational model ({T - TH} hours, {first_last[0][0]} to {first_last[-1][1]}; {nbad} hours without values left out); folds = consecutive fifths of every run; grid {NY * NX / 100:,.0f} km2, of it deeper than {a.wet} m at some hour {km(np.ones(N, bool))}; every cell uses all {P} control points; assumed error of the inputs {a.noise} m; folds counted: {a.fold_rule}",
+    L = [f"training: {r} ({TH} hours, {times[0]} to {times[-1]}) and {len(files)} forecast cycles of the operational model ({T - TH} hours, {first_last[0][0]} to {first_last[-1][1]}; {nbad} hours without values left out); folds = consecutive fifths of every run; grid {NY * NX / 100:,.0f} km2, of it deeper than {a.wet} m at some hour {km(np.ones(N, bool))}; every cell uses {'all ' + str(P) if not a.k else 'its ' + str(K) + ' nearest of the ' + str(P)} control points; assumed error of the inputs {a.noise} m; folds counted: {a.fold_rule}",
          f"Type 1 (flooded in every hour, Model-1): {km(typ == 1)}",
          f"Type 2 with a model: {km(t2)} - " + "; ".join(f"{MODELS[k]} {km(mdl == k)} ({100 * (mdl == k).sum() / max(t2.sum(), 1):.0f}%)" for k in (2, 3, 4)),
          f"low flood risk (flooded at times, fewer than two folds count; no model): {km(typ == 3)}", f"never flooded in the training hours (no model): {(NY * NX - N) / 100:,.0f} km2",

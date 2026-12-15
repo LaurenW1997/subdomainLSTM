@@ -1,0 +1,5 @@
+gauges not taken by the first selection: 131
+with a cell within 5 cells that is water in at least 90% of the hours of Harvey (and not near the interface or the edge): 100
+of these, with at least 200 observed hours around both landfalls and forecast now: 88
+and correlation at least 0.8 and standard deviation 0.5 to 2.0 times the observed: 43 added
+control points in all: 61 (18 of the first selection)
