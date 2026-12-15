@@ -3655,6 +3655,14 @@ Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
   - 剩下的红在密西西比河以东，随时效加重：河以东的水面 1 / 3 / 6 h 平均高 0.17 / 0.26 / 0.51 m，水面 6 h 的 RMSE 0.34 m（之前那版 0.23 m）。这是 6 h 预报把东边的峰值报高（见上一条），喂 HRRR 的风和雨时比喂再分析的风更重。
   - 河以东的陆地在两版里都偏深（平均 +0.3 到 +0.5 m），不是这次新出现的。
 
+**东边 6 h 预报峰值偏高的原因（2026-12-15，用户让查；只读已有的预报文件，没有跑任何模型）。** 数据：喂 HRRR 风和雨的预报（`ensemble_v1/floodmap_francine_v1/station_forecasts/control_points_*.npz`，这次 96 张图的输入）、喂再分析风和 HRRR 雨的两年逐小时预报（`p2m/fc_v3/test_years_control_points_hourly.npz`，2024-01-02 到 2025-12-19）、降水系数试验（`ensemble_v1/rain_perturbation_hrrr_factors_0p33_to_3_v1`）。图 `35_floodmap/francine_control_points_east_of_the_mississippi_forecast_1_3_6h_two_winds.png`（程序 `scripts/report/francine_east_peak_fig.py`），表 `francine_control_points_east_of_the_mississippi_6h_peak_minus_observed_peak_by_wind_product_and_rain_factor.csv`、`control_points_high_water_events_2024_2025_forecast_peak_by_event.csv`。
+
+- **是幅度报高，不是时间错位，只在 6 h。** Mississippi Sound 的三个站（Merrill Shell Bank、Bay Waveland、Round Island）和 Lake Pontchartrain，6 h 预报的峰值和实测峰值在同一两个小时（9 月 12 日 07 到 09 时 UTC），但高 0.5 到 0.8 m；1 h 和 3 h 的线贴着实测（东边 12 个站的峰值平均只高 0.03 和 0.09 m）。
+- **只在 Francine 出现。** 两年里 36 个控制点上最大的高水位事件共 326 个（每站最多 12 个，相隔至少 3 天，去掉读数有跳变的）。东边（90.2°W 以东）Francine 以外的 168 个事件里，6 h 预报的峰值平均比实测低 0.05 m，没有一个高出 0.2 m；Francine 的 12 个里 9 个高出 0.2 m，平均高 0.31 m。也就是说平时的大风增水（冬季锋面等）不报高，报高的是这场飓风。这两年东边只有这一场飓风，所以说不了“飓风都这样”。
+- **和喂什么风、什么雨有关，但换哪种都消不掉。** 东边 14 个控制点 6 h 峰值比实测峰值平均高：GFS 0.18 m、RAP 0.25 m、再分析风 0.29 m、HRRR 0.37 m、NAM 0.38 m。雨（再分析风）：×0.33 时 0.21 m，×1 时 0.29 m，×3 时 0.43 m，即喂进去的雨占约 0.08 m。Merrill Shell Bank 这种开阔海岸的站，雨从 ×0.33 到 ×1 峰值也涨 0.2 m，实际的雨不会把海面抬这么多；我的推断是模型把大雨当成了“飓风来了”的信号（训练里大雨和大增水总是一起出现），没有验证。
+- **剩下约 0.2 m 是模型自己在 6 h 的反应**，喂什么都在。原因没有查到底：要看训练期的飓风（Ida、Zeta、Sally 等）在这些站是不是报得准而 Francine 这种在西边登陆、东边增水不大的报高，这需要对训练年份出一遍预报（只是 LSTM 的推算，不是数值模式），没做。
+- **Biloxi Bay 的 +1.25 m 不算数：测站坏了。** 9 月 12 日 06 时读数一小时掉 1.7 m（1.25 到 −0.43 m），之后一直停在 −0.80 m。它的“实测峰值”是坏之前的最后一个高值，6 h 的线是坏之前发出的、还在往上报（到 2.5 m）。坏了以后的读数（−0.8 m）在这次的 96 张图里被当成正常输入用了（上下限 −3 到 8 m 挡不住）。试运行的定时流程在出图前有读数跳变检查（`reading_jump_check_v3.py`），这次按预报文件直接出图没有经过它；它会不会标出这个站我没有跑，是推断。
+
 - 时效越长峰值越偏深：6 h 预报在登陆前后报高（站点图上也看得到），深于 1 m 的面积 1 h 时和数值模式一样，6 h 时多出 85%。
 - 改用映射模型的 853 km²：对数值模式 RMSE 0.17 m（试验里这类地面用湿地水位时是 0.25 m）；但深于 0.5 m 的面积平均多一倍（62 对 31 km²），雨后退水也比数值模式慢。
 - 湿地水位那一半在风暴前比数值模式浅、峰值时比数值模式深（峰值时 5,500 对 3,300 km²）；这一半在湿地站上对实测是 0.10 m，数值模式本身在这一带偏低是已知的。
