@@ -3328,3 +3328,26 @@ Nicholas（没参加训练），有映射模型的格点，喂模式水位 / 喂
 - 用哪种配置（全部 61 个 / 最近 4 个 / 陆地和水域分开用）没定，等作者。
 - 爆掉的那些格点的原因没查。
 - 内陆站实测和模式水位的换算（现在只是一个固定偏移）要不要改，没定。
+
+### 内陆站喂实测为什么对不上（2026-12-15，作者："先查内陆站喂实测为什么对不上"）
+
+逐站比了"实测 + 固定偏移"（映射模型的输入）和数值模式在控制点格点的水位，登陆前后 5 天（`observed_against_model_fig.py`；表 `galveston_observed_input_against_model_level_by_control_point.csv`；图 `galveston_observed_input_against_model_level_at_five_added_control_points.png`）。
+
+| | 原来的 18 个 | 补进来的 43 个 |
+|---|---|---|
+| Harvey：输入和模式水位的 RMSE，中位数 | 0.17 m | 0.74 m |
+| Harvey：RMSE 小于 0.5 m 的站 | 15 个 | 9 个 |
+| Harvey：实测峰值减模式峰值，中位数 | −0.07 m | +0.84 m |
+| Harvey：实测峰值比模式高 1 m 以上的站 | — | 19 个（最多 5.1 m，Village Ck nr Kountze） |
+| Nicholas：输入和模式水位的 RMSE，中位数 | 0.26 m | 0.48 m |
+| Nicholas：实测 + 偏移整段低于河床（输入成了一条平线）的站 | 0 | 14 个 |
+
+**结论：不是输入处理错了，是数值模式在这些内陆河道上本身和实测不一样。**
+- Harvey：涨水的时间对（相关 0.9–0.99），但模式涨得比实测少，43 个里 19 个峰值低 1 m 以上（Neches、Village Ck、Trinity nr Goodrich、W Fk San Jacinto bl Lk Conroe、Buffalo Bayou 上游）。偏移是按这 10 天的平均定的，所以平均对得上，峰值对不上。
+- Nicholas：反过来，很多站实测几乎没涨，模式涨了 1 m 左右；按 Harvey 定的偏移放到低水位时，14 个站的输入落到河床以下，被截成平线。
+- 映射模型是用模式水位训练的，61 个输入一起回归，哪个站的输入差几米，周围格点就跟着差。原来的 18 个站（海湾和 Houston 的 bayou）没有这个问题。
+- 有的站在水库下游（Town Bluff、Goodrich、Lk Conroe 下游），模式里没有水库放水，这可能是一部分原因；**这是我的推断，没核对**。
+
+**每站换成"比例 + 偏移"的线性换算能不能解决：** 按 Harvey 拟合后，补进来的 43 个站 RMSE 中位数 0.74 → 0.49 m（Harvey，本身参加了拟合），Nicholas 0.48 → 0.38 m。只解决一部分，因为不只是幅度不同，过程线的形状也不同。
+
+**要定的**：内陆控制点怎么取舍（只留实测和模式对得上的那些，还是换算后都留），等作者。
