@@ -1,0 +1,9 @@
+training: Harvey (1440 hours, 2017-08-01 00:00:00 to 2017-09-29 23:00:00) and 33 forecast cycles of the operational model (2409 hours, 2026-09-01 00:00:00 to 2026-12-14 00:00:00; 0 hours without values left out); folds = consecutive fifths of every run; grid 68,326 km2, of it deeper than 0.11 m at some hour 39,268 km2; every cell uses its 4 nearest of the 61 control points; assumed error of the inputs 0.12 m; folds counted: as_in_the_code
+Type 1 (flooded in every hour, Model-1): 9,914 km2
+Type 2 with a model: 18,958 km2 - Model-2 linear, flooded hours 1,066 km2 (6%); Model-3 hurdle 9,970 km2 (53%); Model-4 Tobit 7,922 km2 (42%)
+low flood risk (flooded at times, fewer than two folds count; no model): 10,397 km2
+never flooded in the training hours (no model): 29,058 km2
+flooded at times: at least two folds count under 'as_in_the_code' 18,958 km2, under 'flooded_and_dry' 18,944 km2
+land (flooded (deeper than 0.11 m) in fewer than half of the hours of Harvey before 2017-08-21 03:00): 52,616 km2 of the grid; of it Type 1 0 km2, Type 2 with a model 13,161 km2, low flood risk 10,397 km2, never flooded 29,058 km2
+water: 15,710 km2; of it Type 1 9,914 km2, Type 2 with a model 5,796 km2, low flood risk 0 km2
+cross-validation RMSE of the Type 2 cells (m), median: Model-2 linear, flooded hours 0.188, Model-3 hurdle 0.100, Model-4 Tobit 0.098; of the model chosen 0.090; on land 0.069
