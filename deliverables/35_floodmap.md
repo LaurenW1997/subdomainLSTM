@@ -3563,3 +3563,77 @@ Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
 限制：只有 Francine 一场、一个成员；除湿地站以外参照是数值模式，不是实测。
 
 程序 `scripts/p2m/marsh_level_only_on_marsh_trial.py`、`marsh_level_only_on_marsh_trial_fig.py`；sv7 新目录 `p2m/marsh_level_only_on_marsh_trial_v1/`（只读已有文件，`floodmap_trial/` 没有动）。图 `35_floodmap/louisiana_marsh_level_only_on_ground_below_1m_trial_francine.png`，表同名 `_against_numerical_model.csv`、`_at_marsh_gauges.csv`、`_cells_changed.csv`。
+
+### 规则写进出图程序，并用它跑一轮 Francine（Louisiana100m，2026-12-15；产品没有启用）
+
+**写进去的东西**（都是新文件，旧的没动，定时任务没改）
+
+- `floodmap_trial/code/floodmap_cycle_v18.py`（本地 `scripts/p2m/floodmap_cycle.py`）：加一个选项 `--marsh-ground-below 1.0`，湿地水位只用在湿地站附近地面低于 1 m 的格点上，其余格点留给映射模型。不加选项时和原来一样。
+- `floodmap_trial/floodmap_auto_v19.sh`（本地 `scripts/p2m/floodmap_auto.sh`）：调用新程序并带上这个选项。**没有启用**：试运行已在 2026-12-15 00 UTC 按原定时间自己停了，定时任务那一行仍指向旧脚本。要不要带着新规则重新开，等用户定。
+- `floodmap_trial/README_19.txt`：改了什么、核对结果。
+- 影响的面积：湿地站 10 km 内地面在 1 m 以上的 1,726 km²，其中 853 km² 改用映射模型，873 km² 没有图（那里本来就没有映射模型）；湿地水位仍管 10,072 km²。1 m 这个界限是我取的。
+
+**核对**（`floodmap_trial/check_v18/`、`check_auto_v19/`，`scripts/p2m/floodmap_marsh_ground_check.py`）
+
+- Francine 两个时刻（09-11 00、09-12 12，HRRR 成员）：和旧程序的图比，只有那 1,724 km² 的来源变了，别处一个格点都没变；变了的格点水深等于旧图里映射模型的水深；水面水位完全相同。Pearl River 下游深于 0.3 m 的面积 0 → 28、2 → 90 km²（和试验一致）。
+- 2026-12-14 18 UTC 那次定时预报重出一遍：带选项时来源的变化相同，陆地深于 0.3 m 的面积 6,757 → 6,854 km²。不带选项时映射模型、水面、来源和定时出的图完全相同；水深有 20,149 个格点差 0.031 m 以内，是因为一天后能取到的 HRRR 风和当时不一样，不是程序的差别。
+- 新定时脚本整条链手动跑一次（2026-12-15 18 UTC 的预报，输出在 `check_auto_v19/`）：404 站有预报，出图无警告，247 秒。
+
+**用新程序跑一轮：Hurricane Francine，每小时一张图**（sv7 `p2m/francine_hourly_marsh_ground_below_1m_v1/`，4.9 GB；`scripts/p2m/floodmap_storm_score.py`、`floodmap_storm_score_fig.py`）
+
+- 输入：水位模型的预报（HRRR 的风和雨，1 到 6 小时），2024-09-10 00 时到 09-13 23 时每小时起报一次，共 96 次，各出一张全网格的图，全部正常。Francine 没有参加任何拟合（湿地水位用 2016 至 2023 年拟合）。
+- 对实测：湿地站用图上拟合的水位对实测水位；水里的站用图上最近的水面格点（0.5 km 以内）的水位对实测（换到 NAVD88）。有 NAVD88 基准的 224 个水里的站中，165 个在 0.5 km 内没有水面格点（小河比网格窄），不比；实际比了 55 个，加 298 个 CRMS 湿地站。
+
+对实测的 RMSE（m，各站中位数；最后一列是水位模型在这些站自己的 6 h 预报）
+
+| 站点类型 | 站数 | 1 h | 3 h | 6 h | 水位模型自己 6 h |
+|---|---|---|---|---|---|
+| 湿地站 | 300 | 0.086 | 0.088 | 0.098 | — |
+| 潮位站 | 12 | 0.072 | 0.085 | 0.126 | 0.095 |
+| 湖 | 6 | 0.089 | 0.098 | 0.134 | 0.092 |
+| 河口、潮汐水道 | 16 | 0.139 | 0.143 | 0.163 | 0.098 |
+| 河、运河 | 19 | 0.111 | 0.142 | 0.141 | 0.094 |
+| 水里的站，是控制点 | 16 | 0.081 | 0.084 | 0.115 | 0.109 |
+| 水里的站，不是控制点 | 39 | 0.142 | 0.168 | 0.169 | 0.086 |
+| 全部 | 354 | 0.088 | 0.092 | 0.102 | — |
+
+- 湿地站上实测水深（水位减测量的沼泽面）的 RMSE 中位数 0.089 m（6 h）。
+- 是控制点的站，图和水位模型自己几乎一样（0.115 对 0.109 m）：图的误差就是预报的误差。
+- 不是控制点的站，图比水位模型自己差一倍（0.169 对 0.086 m），而且 1 h 时就有 0.14 m：这部分是映射本身的误差，不是预报带来的。
+- 把所有时刻合在一起算，不是控制点的站 RMSE 0.73 m，被三个内陆河站拉高（Calcasieu River near Kinder 3.5 m、Tangipahoa River near Ponchatoula 1.9 m、State Canal near Krotz Springs 1.4 m）：网格里这些河没有河道水位，是已知的限制。
+- 其余偏大的地方：Lake Charles 一带图上水位高 0.3 到 0.6 m（Lake Charles 0.65 m、Bulk Terminal 0.40 m、Calcasieu River at I-10 0.37 m）；密西西比河以东 Caernarvon、Black Bay 一带 6 h 预报的峰值高 1.0 到 1.2 m；Caillou Lake 的峰值低约 1 m（实测有一个 1.7 m 的尖峰，图上没有）。
+- 五个固定站里 Grand Isle（8761724）没有 NAVD88 基准，比不了；图里用旁边的 Barataria Pass at Grand Isle（USGS 073802516）代替。
+
+对数值模式（Francine 的后报，不是实测），陆地上有水深的格点 40,420 km²
+
+| 格点 | 面积（km²） | 逐时水深 RMSE（m），1 / 3 / 6 h | 深于 0.5 m 的面积，各小时平均（km²）：图 6 h / 数值模式 |
+|---|---|---|---|
+| 全部 | 40,420 | 0.246 / 0.247 / 0.250 | 5,031 / 5,552 |
+| 映射模型 | 29,770 | 0.227 / 0.227 / 0.229 | 3,247 / 3,699 |
+| 湿地水位 | 9,998 | 0.296 / 0.300 / 0.305 | 1,779 / 1,785 |
+| 这次改用映射模型的格点 | 853 | 0.171 / 0.172 / 0.177 | 62 / 31 |
+| Atchafalaya 泄洪道 | 652 | 0.221 / 0.218 / 0.214 | 4 / 68 |
+
+整场风暴的峰值水深（图取 96 次预报里的最大值；仿 Bao et al. 的 Table 1）
+
+| 预报时效 | 1 h | 2 h | 3 h | 4 h | 5 h | 6 h |
+|---|---|---|---|---|---|---|
+| RMSE（m） | 0.279 | 0.280 | 0.283 | 0.287 | 0.298 | 0.311 |
+| 平均差（m） | −0.008 | −0.001 | 0.009 | 0.020 | 0.036 | 0.052 |
+| 峰值深于 0.5 m 的面积（km²；数值模式 11,420） | 11,509 | 11,789 | 12,067 | 12,367 | 12,758 | 13,060 |
+| 峰值深于 1.0 m 的面积（km²；数值模式 2,634） | 2,592 | 2,801 | 3,425 | 3,886 | 4,442 | 4,879 |
+
+- 时效越长峰值越偏深：6 h 预报在登陆前后报高（站点图上也看得到），深于 1 m 的面积 1 h 时和数值模式一样，6 h 时多出 85%。
+- 改用映射模型的 853 km²：对数值模式 RMSE 0.17 m（试验里这类地面用湿地水位时是 0.25 m）；但深于 0.5 m 的面积平均多一倍（62 对 31 km²），雨后退水也比数值模式慢。
+- 湿地水位那一半在风暴前比数值模式浅、峰值时比数值模式深（峰值时 5,500 对 3,300 km²）；这一半在湿地站上对实测是 0.10 m，数值模式本身在这一带偏低是已知的。
+
+图和表（`deliverables/35_floodmap/louisiana_francine_hourly_maps_marsh_ground_below_1m_*`）
+
+- `_peak_maps.png`：峰值水深，数值模式、图 1 h、图 6 h、图 6 h 减数值模式
+- `_fixed_stations.png`：四个固定站、Barataria Pass、一个中等的湿地站；左列水位模型在站上的预报，右列图在站上的水位；1、3、6 h 连续线
+- `_gauges_with_the_largest_errors.png`：误差大的几个站（Lake Charles、Caernarvon、Caillou Lake，两个湿地站）
+- `_by_type.png`：按站点类型的 RMSE 随时效
+- `_land_by_time.png`：深于 0.5 m 的面积随时间，按水深来源分
+- `_error_by_type.csv`、`_error_by_gauge.csv`、`_land_against_numerical_model.csv`、`_peak_depth_table.csv`
+
+没做的：只有一场风暴；165 个小河上的站没有比（图上没有水面格点，只能比陆地水深，而它们没有测量的地面）；Lake Charles 一带偏高的原因没有查。

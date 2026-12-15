@@ -42,15 +42,22 @@
 # (forecasts_gauges_not_used/<forecast time>/forecast.csv, made by code/forecast_without_gauges_v1.py from the checked copy), and the
 # map is made from that copy: the map program counts the gauge as missing and takes its value from the other gauges. The
 # water-level model still makes a forecast there. If the step fails, the map is made from the checked copy.
+# Marsh level only on ground below 1 m (floodmap_auto_v19.sh, README_19.txt; decided by the user on 2026-12-15, after the schedule
+# had ended): the map program code/floodmap_cycle_v18.py is called with --marsh-ground-below 1.0. Near the marsh gauges the water
+# level fitted on observations is used only where the ground of the grid lies below 1 m NAVD88; the other cells within 10 km of
+# a marsh gauge (1,726 km2: river valleys such as the lower Pearl River, ridges, high ground) keep the depth of the mapping model
+# (853 km2) or have no map (873 km2 without a mapping model, as dry as before). Before, every cell within 10 km took the marsh
+# level whatever its ground, which left those valleys dry also when the river was up.
 # FLOODMAP_OUT=DIR writes everything (forecasts, maps, logs, status) into DIR instead of floodmap_trial/: a trial by hand.
-# A forecast time that has a forecast or a map already is not made again. The script does nothing after STOP, so the schedule
-# ends by itself even if the crontab line is left in place.
+# A forecast time that has a forecast or a map already is not made again. Started by cron (no FLOODMAP_OUT) the script does
+# nothing after STOP, so the schedule ends by itself even if the crontab line is left in place; a trial by hand with
+# FLOODMAP_OUT runs also after STOP.
 set -u
 R=/data/ywan245/subdomainLSTM; T=$R/floodmap_trial; P=$R/p2m; PY=$R/venv/bin/python
 O=${FLOODMAP_OUT:-$T}                           # where the results go (the programs, tables and caches are always those of $T)
 STOP="2026-12-15 00:00"                         # UTC: two weeks from 30 November 2026, as the user chose
 now=$(date -u +%s)
-[ "$now" -gt "$(date -u -d "$STOP" +%s)" ] && exit 0
+[ -z "${FLOODMAP_OUT:-}" ] && [ "$now" -gt "$(date -u -d "$STOP" +%s)" ] && exit 0
 mkdir -p $O/log $O/forecasts $O/floodmaps $T/forecast_cache
 exec 9> $O/log/lock.auto; flock -n 9 || exit 0  # never two runs at once
 
@@ -86,9 +93,9 @@ if [ -e $X ]; then U=$X; u="$u without the gauges not used"; fi
 
 b=-1; w=""
 if [ -e $F ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
-  timeout 1500 $PY $T/code/floodmap_cycle_v17.py --forecast $U --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
+  timeout 1500 $PY $T/code/floodmap_cycle_v18.py --forecast $U --sums $P/more_v1/sums --offsets $P/obs_v3/stations.csv --table $R/repo/config/operational_stations_grid_datum.csv \
     --model $P/all_control_points_v1/model_whole_grid/model.npz --ida $P/more_v1/runs --land $P/fit_v3/eval_Exp1_fully_coupled.npz \
-    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v3/added_to_the_water_blocks_ocean_cut_at_200m.npz --map-box -94.11 -88.39 28.74 31.15 --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $O/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
+    --marsh-model $P/marsh_v9/model.npz --marsh-cells $P/map_v6/cells.npz --marsh-ground-below 1.0 --bounds-table $T/control_point_bounds.csv --trench-cells $T/trench_cells_beside_levees.npz --wind-cache $T/wind --wind-module $R/repo/scripts/operational --water-tie $P/water_tie_v3/added_to_the_water_blocks_ocean_cut_at_200m.npz --map-box -94.11 -88.39 28.74 31.15 --water-ocean --floodway $P/floodway_v1/floodway_south_of_30N.npz --floodway-min-gauges 6 --out $O/floodmaps 2>&1 | grep -v findfont >> $L; b=${PIPESTATUS[0]}
 elif [ -e $O/floodmaps/$D/floodmap.nc ]; then
   b=skipped
 fi

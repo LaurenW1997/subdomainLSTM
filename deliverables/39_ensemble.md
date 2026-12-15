@@ -185,3 +185,93 @@ RMSE（cm，全部预报合在一起；括号里是各站 6 h RMSE 的中位数�
 可能的改法（没有做，要改产品需用户决定）：湿地水位只用在地面接近湿地面的格点上，其余格点仍用映射模型。代价是降雨以前河谷里又会出现映射模型的“底”。
 
 程序 `scripts/p2m/pearl_river_block_check.py`、`pearl_river_block_fig.py`；sv7 新目录 `p2m/pearl_river_check_v1/`（只读已有文件；`francine_hrrr_member` 是算错的第一遍，把陆地格点的水深当成了水位，以 `francine_hrrr_member_v2` 为准）。图 `39_ensemble/floodmap_francine_lower_pearl_river_block.png`，表同名 `_areas.csv`、`_gauges.csv`、`_against_numerical_model_by_ground.csv`。
+
+## 降水系数加大到 0.33 至 3（2026-12-15）
+
+为什么：±20% 比真实的降水预报误差窄得多（上面量过，喂入值与实测之比的 10% 到 90% 分位约 0.3 到 3）。这次取 0.33、0.5、1、2、3（系数是我取的，照这个量出来的范围）。做法同上，只换系数（sv7 `ensemble_v1/rain_perturbation_hrrr_factors_0p33_to_3_v1`）。
+
+| | Beryl | Francine |
+|---|---|---|
+| 6 h 预报在五个系数之间的差（最大减最小），全部预报平均 | 6.4 cm | 4.6 cm |
+| 各站平均差的中位数 | 4.1 cm | 2.4 cm |
+| 各站最大差的中位数 | 52 cm | 25 cm |
+| 最大差超过 10 cm / 50 cm 的站 | 167 / 109（共 214） | 175 / 64（共 220） |
+| 差的最大值 | 4.8 m | 2.8 m |
+| 6 h RMSE，全部预报合计，×0.33 / ×0.5 / ×1 / ×2 / ×3 | 37.8 / 36.3 / 33.6 / 31.5 / 31.5 cm | 11.7 / 11.6 / 12.2 / 15.0 / 18.1 cm |
+| 同上，只算 6 h 雨量 ≥ 10 mm 的预报 | 99 / 95 / 87 / 81 / 80 cm | 23.5 / 23.1 / 24.5 / 31.6 / 39.1 cm |
+| 这些预报的平均误差 | −40 / −35 / −25 / −9 / +3 cm | −2 / 0 / +5 / +12 / +19 cm |
+
+九个系数合起来看响应（6 h 预报相对原预报的平均变化，cm；`rain_perturbation_hrrr_all_factors_mean_change_of_the_6h_forecast.csv`）
+
+| 喂入的 6 h 雨量 | ×0.33 | ×0.5 | ×0.8 | ×0.9 | ×1.1 | ×1.2 | ×2 | ×3 |
+|---|---|---|---|---|---|---|---|---|
+| Beryl，30 mm 以上 | −25.7 | −17.8 | −6.5 | −3.1 | +3.0 | +5.8 | +25.0 | +43.4 |
+| Beryl，10 到 30 mm | −4.7 | −3.4 | −1.3 | −0.7 | +0.7 | +1.3 | +6.3 | +12.3 |
+| Francine，30 mm 以上 | −9.8 | −7.0 | −2.6 | −1.3 | +1.2 | +2.4 | +10.8 | +19.5 |
+| Francine，10 到 30 mm | −4.2 | −3.0 | −1.2 | −0.6 | +0.6 | +1.1 | +5.2 | +9.6 |
+
+- 响应仍然接近线性：雨翻倍，大雨时 6 h 预报平均升 25 cm（Beryl）、11 cm（Francine）；到 3 倍略微变缓。
+- 范围比 ±20% 宽 5 到 6 倍，但空间分布没变：Beryl 仍是休斯敦的城市小河（按类型，各站最大差的中位数 138 cm）和河口（80 cm），Francine 仍是 Baton Rouge 周围的小河（31 cm）；潮位站 14 到 20 cm，沼泽 12 cm。
+- Beryl：大雨时预报平均偏低 25 cm，雨乘 3 以后偏差没了，但 RMSE 只从 87 降到 80 cm。也就是说休斯敦城市小河的误差主要不是雨的总量不够，而是时间和各条河自己的响应。
+- Francine：雨加大误差变大，减小几乎不变，原预报已经略偏高。
+- 两场风暴方向相反，不能用一个固定的系数去校正雨量；这组系数适合当不确定性范围用。
+
+接到洪水地图（Louisiana，Francine；雨 ×0.5、×1、×2 三个成员，8 个起报时刻，带新规则的出图程序；sv7 `ensemble_v1/floodmap_francine_marsh_ground_below_1m_v1/`）
+
+| 起报时刻（UTC），6 h 预报 | 水深 ≥ 0.5 m 的陆地面积（km²）：×0.5 / ×1 / ×2 | 成员差 > 0.25 m 的面积（km²） |
+|---|---|---|
+| 09-11 12 | 4,487 / 4,673 / 5,055 | 82 |
+| 09-11 18 | 5,493 / 6,020 / 7,000 | 354 |
+| 09-12 00 | 10,292 / 10,841 / 11,712 | 965 |
+| 09-12 06 | 10,345 / 10,373 / 10,412 | 13 |
+
+- 雨翻倍，登陆时刻淹没面积多 8% 到 16%；雨停后三个成员一样。
+- 空间上是整片一起变深或变浅（登陆点以东的沼泽、Pontchartrain 湖西侧和北岸的河谷，平均 0.02 到 0.05 m），没有此消彼长（图 `floodmap_francine_rain_x0p5_and_x2_minus_rain_as_it_is_20240912T00.png`）。
+- 对沼泽站实测水深的 RMSE 三个成员一样（6 h 0.201 到 0.202 m）：沼泽站看的是风暴潮，对雨不敏感。
+- 比四种产品之间的差小得多（09-11 18 时成员差 > 0.25 m 的面积 354 对 5,355 km²）。
+
+图（`deliverables/39_ensemble/`）：`rain_perturbation_hrrr_factors_0p33_to_3_*`（同前一组图，换成新系数），`floodmap_francine_rain_x0p5_and_x2_minus_rain_as_it_is_{20240912T00,peak}.png`；表 `rain_perturbation_hrrr_factors_0p33_to_3_per_station.csv`、`floodmap_francine_rain_x0p5_and_x2_minus_rain_as_it_is_by_band.csv`、`floodmap_francine_marsh_ground_below_1m_rain_factors_area_by_time.csv`。
+
+## 四种产品之间的空间差异（2026-12-15）
+
+问题：四种产品的成员不一样，差在哪里、是雨还是风带来的。
+
+站点上（`scripts/report/ensemble_products_space.py`）：登陆前后各 12 小时起报的预报，每种产品减四种的平均，同时看喂进去的雨（6 h 总量）和风（6 h 平均风速）的差。按相对登陆点的经度分四带。
+
+6 h 预报减四种平均（cm，各带站点平均）
+
+| | 站数 | HRRR | RAP | NAM | GFS |
+|---|---|---|---|---|---|
+| Beryl，登陆点以西 1 度以外 | 51 | 0.0 | +0.2 | −0.2 | 0.0 |
+| Beryl，以西 0 到 1 度 | 38 | −2.8 | −5.4 | +6.9 | +1.3 |
+| Beryl，以东 0 到 1 度（休斯敦） | 95 | −2.4 | −6.7 | +6.2 | +2.9 |
+| Beryl，以东 1 度以外 | 31 | +0.8 | +0.4 | −2.0 | +0.8 |
+| Francine，以西 1 度以外 | 43 | +0.5 | +0.5 | −0.7 | −0.4 |
+| Francine，以西 0 到 1 度 | 34 | −2.3 | −3.2 | −0.3 | +5.9 |
+| Francine，以东 0 到 1 度（Baton Rouge） | 77 | −6.5 | −8.8 | +5.1 | +10.2 |
+| Francine，以东 1 度以外 | 74 | −0.1 | −0.7 | +1.8 | −0.9 |
+
+- 差别只在登陆点两侧各 1 度以内，1 度以外四种产品几乎一样（平均差 2 cm 以内）。
+- 分成两组：HRRR 和 RAP 偏低，NAM 和 GFS 偏高，两场风暴都是。喂进去的风也是这样分的（登陆点附近 NAM、GFS 的风速比 HRRR、RAP 大 1 到 2 m/s）。
+- 雨的落区各不相同：Francine 里 GFS 在登陆点两侧比四种平均多 10 到 14 mm、在以东 1 度以外反而少；HRRR 和 RAP 在 Baton Rouge 一带少。Beryl 里 NAM 在登陆点以西多（21 对 9 到 14 mm），HRRR 和 RAP 在以东 1 度以外多（29 对 15 到 17 mm）。
+- 各站的预报差和喂入差的相关：Beryl 对风 0.66、对雨 0.44；Francine 对风 0.42、对雨 0.53。河口和潮位站跟风（0.5 到 0.8），河上的站两者都跟（0.46 到 0.69）。
+- 哪组更准，两场相反：Francine 在 Baton Rouge 一带 HRRR、RAP 的 6 h RMSE（各站中位数）13.5、12.4 cm，NAM、GFS 18.7、20.9 cm；Beryl 在休斯敦一带 GFS 最好（52 cm），其余 64 到 70 cm。
+
+洪水地图上（`scripts/p2m/ensemble/ensemble_floodmap_space.py`，四个成员各 8 个起报时刻，带新规则的出图程序重出，6 h 预报，每个成员减四个的平均）
+
+| 经度带 | 09-11 18 时：水深 ≥ 0.5 m 的面积（km²）HRRR / RAP / NAM / GFS | 平均水深差（m）HRRR / RAP / NAM / GFS |
+|---|---|---|
+| 92.5°W 以西 | 306 / 289 / 463 / 436 | −0.01 / −0.01 / +0.01 / 0.00 |
+| 92.5 至 91.5°W | 863 / 837 / 1,086 / 1,231 | −0.03 / −0.03 / +0.01 / +0.04 |
+| 91.5 至 90.5°W（登陆点） | 2,023 / 1,825 / 3,032 / 3,414 | −0.05 / −0.06 / +0.04 / +0.06 |
+| 90.5 至 89.5°W | 2,127 / 1,839 / 2,714 / 2,995 | −0.03 / −0.05 / +0.02 / +0.06 |
+| 89.5°W 以东 | 560 / 399 / 614 / 767 | −0.02 / −0.04 / +0.02 / +0.05 |
+
+- 图上也是同样两组：HRRR、RAP 浅，NAM、GFS 深，在登陆点那一带最明显（淹没面积差 1.5 到 1.9 倍）。
+- NAM 多出来的水集中在 Terrebonne 的沿海沼泽；GFS 的更靠内陆，在 Atchafalaya 盆地和 Pontchartrain 湖以西的河谷（我的判断：前者是风带来的风暴潮，后者是雨，和站点上喂入量的差一致）。图 `floodmap_francine_four_products_member_minus_mean_20240911T18.png`。
+- 成员偏离平均超过 0.25 m 的面积（四个成员合计）：09-11 18 时 3,641 km²，09-12 00 时 1,754 km²，其余 6 个时刻 17 到 201 km²。
+- 换成带新规则的出图程序后，ensemble 的数字和原来的几乎一样（09-11 18 时 ≥ 0.5 m：HRRR 6,020 对原来的 5,988；沼泽站 6 h RMSE 0.201 对 0.202 m）。
+
+图和表（`deliverables/39_ensemble/`）：`four_products_space_{beryl,francine}_maps.png`（站点：预报、雨、风三行，每种产品一列），`four_products_space_by_band.csv`、`_by_type.csv`、`_links.csv`；`floodmap_francine_four_products_member_minus_mean_{20240911T18,20240912T00,peak}.png`、`_by_band.csv`，`floodmap_francine_marsh_ground_below_1m_four_products_area_by_time.csv`。
+
+没做的：只有两场风暴，“NAM、GFS 的风偏大”是否是常态没有检验；Galveston 和 Texas 的洪水地图成员没有做。

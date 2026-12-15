@@ -1,4 +1,4 @@
-"""Figures of rain_perturbation.py: the 6 h forecast when the rain forecast of the next 6 h is multiplied by 0.8 ... 1.2.
+"""Figures of rain_perturbation.py: the 6 h forecast when the rain forecast of the next 6 h is multiplied by factors (0.8 ... 1.2, or any other set that holds 1).
 
   time    per storm, the five stations with the largest spread, and per domain its five fixed stations (domain_station_figs.py):
           observed level, forecast with the rain as it is (continuous line for 1, 3 and 6 h lead, one column each) and the
@@ -16,6 +16,7 @@ import cartopy.crs as ccrs
 import cartopy.feature as cf
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.colors
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
@@ -38,20 +39,21 @@ def lines(z, st, names, storm, ids, out, head):
         for q, h in enumerate((1, 3, 6)):
             x = ax[r, q]; t = t0 + pd.Timedelta(hours=h); f = z["forecast"][:, m, h - 1][:, o]; ob = z["observed"][m, h - 1][o]
             x.fill_between(t, f.min(0), f.max(0), color=BLUE, alpha=0.22, lw=0, label=f"range between rain x{min(fac)} and x{max(fac)}")
-            inner = [k for k, v in enumerate(fac) if 0.9 <= v <= 1.1]; x.fill_between(t, f[inner].min(0), f[inner].max(0), color=BLUE, alpha=0.38, lw=0, label="range between rain x0.9 and x1.1")
+            lo_, hi_ = max(v for v in fac if v < 1), min(v for v in fac if v > 1); inner = [k for k, v in enumerate(fac) if lo_ <= v <= hi_]; x.fill_between(t, f[inner].min(0), f[inner].max(0), color=BLUE, alpha=0.38, lw=0, label=f"range between rain x{lo_} and x{hi_}")
             x.plot(t, f[one], color=BLUE, lw=1.3, label="forecast with the rain forecast as it is"); x.plot(t, ob, color="black", lw=1.3, label="observed")
             x.set_title((f"{h} h lead\n" if r == 0 else "") + f"{names.get(sid, sid)} ({sid})", fontsize=10.5); x.grid(alpha=0.3); x.xaxis.set_major_formatter(mdates.DateFormatter("%d %b")); x.xaxis.set_major_locator(mdates.DayLocator())
             if q == 0:
                 x.set_ylabel("water level (m)")
     h_, l_ = ax[0, 0].get_legend_handles_labels(); fig.legend(h_, l_, loc="lower center", ncol=4, frameon=False, fontsize=11)
-    fig.suptitle(f"{TITLE[storm]}: water-level forecast when the rain forecast of the next 6 hours (HRRR) is multiplied by 0.8 to 1.2\n{head}", fontsize=12.5)
+    fig.suptitle(f"{TITLE[storm]}: water-level forecast when the rain forecast of the next 6 hours (HRRR) is multiplied by {min(fac)} to {max(fac)}\n{head}", fontsize=12.5)
     fig.tight_layout(rect=(0, 0.035, 1, 0.955)); fig.savefig(out, dpi=160); plt.close(fig); print("->", out)
 
 
 def diffs(z, st, names, storm, ids, out, head):
     """Difference of the forecast from the one with the rain as it is, for every other factor, by the hour the forecast is for."""
     fac = list(z["factors"]); one = fac.index(1.0); S, W = z["station"], z["storm"]; org = pd.to_datetime(z["origin"]); row = {str(a): k for k, a in zip(st.row, st.station_id)}
-    col = {0.8: "#a6611a", 0.9: "#dfa35a", 1.1: "#6fa8dc", 1.2: "#1f5fa8"}; fig, ax = plt.subplots(len(ids), 3, figsize=(15, 2.3 * len(ids)), squeeze=False, sharex=True)
+    low, high = sorted(v for v in fac if v < 1), sorted(v for v in fac if v > 1); shade = lambda c0, c1, n: [matplotlib.colors.to_hex(c) for c in matplotlib.colors.LinearSegmentedColormap.from_list("s", [c0, c1])(np.linspace(0, 1, max(n, 2)))][:n]
+    col = {round(float(v), 2): c for v, c in list(zip(low, shade("#a6611a", "#dfa35a", len(low)))) + list(zip(high, shade("#6fa8dc", "#1f5fa8", len(high))))}; fig, ax = plt.subplots(len(ids), 3, figsize=(15, 2.3 * len(ids)), squeeze=False, sharex=True)
     for r, sid in enumerate(ids):
         m = (S == row[sid]) & (W == storm); o = np.argsort(org[m]); t0 = org[m][o]; top = 0
         for q, h in enumerate((1, 3, 6)):
