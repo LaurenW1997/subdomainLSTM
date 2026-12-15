@@ -1,0 +1,13 @@
+storm,member,forecasts,rmse_1h_cm,rmse_3h_cm,rmse_6h_cm,rmse_6h_cm_median_over_stations
+Beryl,"reanalysis wind, HRRR rain",20488,5.88,18.09,33.61,14.17
+Beryl,HRRR,20488,5.7,17.61,33.99,15.0
+Beryl,RAP,20488,5.78,18.83,38.11,15.3
+Beryl,NAM,20488,5.93,18.3,34.58,15.88
+Beryl,GFS,20488,5.92,18.5,32.54,13.64
+Beryl,"mean of HRRR, RAP, NAM, GFS",20488,5.79,17.74,33.53,14.33
+Francine,"reanalysis wind, HRRR rain",21317,3.23,6.7,12.2,7.49
+Francine,HRRR,21317,3.28,6.84,12.88,8.02
+Francine,RAP,21317,3.27,6.64,12.46,7.62
+Francine,NAM,21317,3.39,9.01,16.39,8.54
+Francine,GFS,21317,3.35,9.53,18.22,8.64
+Francine,"mean of HRRR, RAP, NAM, GFS",21317,3.27,7.32,13.38,7.91

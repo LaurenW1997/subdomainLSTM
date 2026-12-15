@@ -1,0 +1,9 @@
+storm,product,forecasts,forecasts_without_this_product,rain_6h_mm_mean,rain_6h_mm_mean_observed,rain_6h_mm_mean_hrrr_of_the_test,rain_6h_rmse_against_observed_mm,rain_6h_rmse_against_observed_mm_where_more_than_10_mm,wind_speed_mean_m_s,wind_speed_mean_reanalysis_m_s,wind_vector_difference_from_reanalysis_mean_m_s
+Beryl,HRRR,20488,0,7.264,6.806,6.798,8.811,20.466,4.076,3.592,2.158
+Beryl,RAP,20488,0,6.561,6.806,6.798,10.707,26.08,3.844,3.592,2.243
+Beryl,NAM,20488,0,7.247,6.806,6.798,10.831,25.037,4.462,3.592,2.382
+Beryl,GFS,20488,0,6.283,6.806,6.798,8.456,20.622,4.477,3.592,2.515
+Francine,HRRR,21317,0,7.175,5.428,7.313,11.514,24.2,4.605,3.695,2.048
+Francine,RAP,21317,0,8.615,5.428,7.313,11.504,20.662,4.236,3.695,2.038
+Francine,NAM,21317,0,8.038,5.428,7.313,11.753,23.704,4.483,3.695,2.112
+Francine,GFS,21317,0,10.261,5.428,7.313,17.956,33.852,4.528,3.695,2.33
