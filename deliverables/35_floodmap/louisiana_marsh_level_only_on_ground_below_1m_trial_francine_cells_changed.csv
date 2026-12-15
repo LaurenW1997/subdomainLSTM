@@ -1,0 +1,49 @@
+forecast_time,rule,cells_given_to_the_mapping_model_km2,of_them_without_a_mapping_model_km2,of_them_wet_by_the_marsh_level_km2
+20240911T00,product,0.0,0.0,0.0
+20240911T00,wet by the marsh level,3105.81,907.68,0.0
+20240911T00,ground below 1.0 m,1724.45,871.57,0.01
+20240911T00,ground below 1.5 m,1353.9,769.68,0.0
+20240911T00,within 0.7 m of the marsh surface,1846.3,878.19,0.01
+20240911T00,mapping model alone,11796.18,910.37,8690.37
+20240911T06,product,0.0,0.0,0.0
+20240911T06,wet by the marsh level,2703.72,904.81,0.0
+20240911T06,ground below 1.0 m,1724.45,871.57,0.02
+20240911T06,ground below 1.5 m,1353.9,769.68,0.01
+20240911T06,within 0.7 m of the marsh surface,1846.3,878.19,0.02
+20240911T06,mapping model alone,11796.18,910.37,9092.46
+20240911T12,product,0.0,0.0,0.0
+20240911T12,wet by the marsh level,2635.4,903.9,0.0
+20240911T12,ground below 1.0 m,1724.45,871.57,0.14
+20240911T12,ground below 1.5 m,1353.9,769.68,0.0
+20240911T12,within 0.7 m of the marsh surface,1846.3,878.19,0.01
+20240911T12,mapping model alone,11796.18,910.37,9160.78
+20240911T18,product,0.0,0.0,0.0
+20240911T18,wet by the marsh level,4003.33,903.65,0.0
+20240911T18,ground below 1.0 m,1724.45,871.57,0.26
+20240911T18,ground below 1.5 m,1353.9,769.68,0.0
+20240911T18,within 0.7 m of the marsh surface,1846.3,878.19,1.88
+20240911T18,mapping model alone,11796.18,910.37,7792.85
+20240912T00,product,0.0,0.0,0.0
+20240912T00,wet by the marsh level,3215.52,891.3,0.0
+20240912T00,ground below 1.0 m,1724.45,871.57,43.17
+20240912T00,ground below 1.5 m,1353.9,769.68,0.0
+20240912T00,within 0.7 m of the marsh surface,1846.3,878.19,70.57
+20240912T00,mapping model alone,11796.18,910.37,8580.66
+20240912T06,product,0.0,0.0,0.0
+20240912T06,wet by the marsh level,3010.93,890.55,0.0
+20240912T06,ground below 1.0 m,1724.45,871.57,52.44
+20240912T06,ground below 1.5 m,1353.9,769.68,0.0
+20240912T06,within 0.7 m of the marsh surface,1846.3,878.19,62.99
+20240912T06,mapping model alone,11796.18,910.37,8785.25
+20240912T12,product,0.0,0.0,0.0
+20240912T12,wet by the marsh level,3721.74,894.96,0.0
+20240912T12,ground below 1.0 m,1724.45,871.57,21.57
+20240912T12,ground below 1.5 m,1353.9,769.68,0.0
+20240912T12,within 0.7 m of the marsh surface,1846.3,878.19,31.25
+20240912T12,mapping model alone,11796.18,910.37,8074.44
+20240912T18,product,0.0,0.0,0.0
+20240912T18,wet by the marsh level,5325.97,899.4,0.0
+20240912T18,ground below 1.0 m,1724.45,871.57,4.9
+20240912T18,ground below 1.5 m,1353.9,769.68,0.0
+20240912T18,within 0.7 m of the marsh surface,1846.3,878.19,13.2
+20240912T18,mapping model alone,11796.18,910.37,6470.21

@@ -3520,3 +3520,46 @@ Harvey，标记处峰值水深的 RMSE（m）
 图：`galveston_beryl_flood_map_from_the_water_level_forecast_{gauges_by_lead,stations,peak_maps}.png`；表：同名 `_gauges_by_lead.csv`、`_gauges.csv`、`_metrics.csv`；画图程序 `scripts/p2m/galveston/forecast_map_fig.py`。
 
 服务器上新增的文件（没有改动或删除任何已有文件）：sv7 `p2m/galveston_beryl_v1/`（预报程序、站点表、预报结果，以及用户从 QBD 传来的结果文件夹）；QBD `code/forecast_map_packed.py`、`code/forecast_map_1.sbatch`、`inputs_beryl_27_control_points_v1.npz`、`beryl_lstm_forecast_27_control_points_all_v1/`、`logs/forecast_map_1.out`。
+
+### 试验：湿地水位只用在真湿地上（Louisiana100m，2026-12-15，产品没有改）
+
+起因：Pearl River 下游图上缺一块（见 39_ensemble.md 末尾）。产品规定湿地站周围 10 km 内所有格点都用“从实测学的湿地水位减地面”，把不是湿地的河谷和高地也算了进去。
+
+试的规则：这个范围里，地面低于 1 m（NAVD88）的格点照旧用湿地水位，其余格点改用映射模型。另外试了“地面不高于周围湿地面 0.7 m”（0.7 m 是湿地地面修正已经在用的数），结果几乎一样。两个阈值都是我选的，没有调。
+
+范围（全网格）：用湿地水位的陆地 11,796 km²，其中地面低于 1 m 的 10,072 km²，1 到 2 m 的 559 km²，2 m 以上 1,166 km²。按规则交给映射模型的是 1,724 km²，其中 872 km² 映射模型本来就没有值（照旧是干的），真正会变的约 850 km²。
+
+Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
+
+| | 产品 | 湿地水位只用在地面低于 1 m | 只用映射模型 |
+|---|---|---|---|
+| 湿地站实测的水深（约 160 个站），RMSE | 0.184 m | 0.184 m | 0.278 m |
+| 对数值模式，全范围地面 1 到 2 m，RMSE | 0.252 m | 0.169 m | 0.169 m |
+| 对数值模式，全范围地面 2 m 以上，RMSE | 0.111 m | 0.101 m | 0.101 m |
+| 对数值模式，Pearl River 那一块地面 1 到 2 m，RMSE | 0.367 m | 0.268 m | 0.268 m |
+| 对数值模式，Pearl River 那一块地面 2 m 以上，RMSE | 0.145 m | 0.091 m | 0.091 m |
+
+地面 1 m 以上、水深超过 0.3 m 的面积（km²）
+
+| 有效时刻（UTC） | Pearl River 那一块：数值模式 | 产品 | 新规则 | 全范围：数值模式 | 产品 | 新规则 |
+|---|---|---|---|---|---|---|
+| 9 月 11 日 06 | 2 | 0 | 28 | 12 | 0 | 46 |
+| 9 月 11 日 12 | 3 | 0 | 48 | 16 | 0 | 74 |
+| 9 月 11 日 18 | 7 | 0 | 40 | 46 | 0 | 71 |
+| 9 月 12 日 00 | 20 | 0 | 34 | 118 | 0 | 64 |
+| 9 月 12 日 06 | 73 | 2 | 87 | 171 | 5 | 188 |
+| 9 月 12 日 12 | 82 | 10 | 100 | 160 | 13 | 218 |
+| 9 月 12 日 18 | 83 | 2 | 90 | 144 | 2 | 173 |
+| 9 月 13 日 00 | 77 | 0 | 85 | 125 | 0 | 156 |
+
+读法
+
+- 湿地上没有变：湿地站实测的误差一样（0.184 m），只有 2 个站的格点换了算法。湿地水位比映射模型好（0.184 对 0.278 m）这一点保留。
+- 降雨以后好了：产品在地面 1 m 以上几乎全干，新规则和数值模式接近，Pearl River 那一块 9 月 12 日 12 UTC 起数值模式有水的地方新规则都有水（重合 77 到 83 km²）。
+- 降雨以前差了：数值模式还基本是干的，新规则已经画了水（Pearl River 那一块多 26 到 45 km²，全范围多 30 到 60 km²）。这是映射模型自己的毛病，圆外面本来就有。那几个时刻地面 1 到 2 m 的 RMSE 从 0.10–0.20 m 变成 0.26–0.34 m。
+- 8 个时刻平均下来，地面 1 m 以上的 RMSE 是降的；全范围合计几乎不变（0.311 到 0.308 m），因为 85% 的面积是湿地，不受影响。
+- 图上的缺口没有了，圆内外接上了。
+
+限制：只有 Francine 一场、一个成员；除湿地站以外参照是数值模式，不是实测。
+
+程序 `scripts/p2m/marsh_level_only_on_marsh_trial.py`、`marsh_level_only_on_marsh_trial_fig.py`；sv7 新目录 `p2m/marsh_level_only_on_marsh_trial_v1/`（只读已有文件，`floodmap_trial/` 没有动）。图 `35_floodmap/louisiana_marsh_level_only_on_ground_below_1m_trial_francine.png`，表同名 `_against_numerical_model.csv`、`_at_marsh_gauges.csv`、`_cells_changed.csv`。
