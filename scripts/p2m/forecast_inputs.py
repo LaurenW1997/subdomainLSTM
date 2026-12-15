@@ -6,6 +6,8 @@ Input : --repo DIR (scripts/train and scripts/report of the forecast model), --r
         --stations CSV with columns source, station_id (stations the model does not cover get observations only)
 Output: --out NPZ: t0 [T] (issue times, every --stride hours), observed_at_valid [T, 6, S], forecast [T, 6, S] (NaN where there is no observation at the issue time), valid [T + 6] (hours),
         observed [T + 6, S] (dataset values, station datum), source [S], station_id [S], covered [S]
+--any-period: a period outside the test period is allowed (a storm of the training years). Those forecasts are in sample and
+serve only to see how the model behaves in storms it was trained on; the first line of the output says which period it is.
 Usage (sv7, CPU): python forecast_inputs.py --repo ../repo --run ../runs/v15r_mean5 --dataset ../data/dataset_v6 --stations FILE
                   --start 2024-09-07 --end 2024-09-17 --out FILE
 """
@@ -25,6 +27,7 @@ def main() -> None:
     ap.add_argument("--repo", required=True); ap.add_argument("--run", required=True); ap.add_argument("--dataset", required=True); ap.add_argument("--stations", required=True)
     ap.add_argument("--start", required=True); ap.add_argument("--end", required=True); ap.add_argument("--out", required=True); ap.add_argument("--threads", type=int, default=16); ap.add_argument("--stride", type=int, default=1, help="hours between issue times (long periods)")
     ap.add_argument("--cycles-only", action="store_true", help="only the issue times the training used (00/06/12/18 UTC with forecast rainfall); default: every hour with an observation in hand")
+    ap.add_argument("--any-period", action="store_true", help="allow a period outside the test period of the forecast model, e.g. a storm of the training years: such forecasts are IN SAMPLE (the model has seen the answers), only for diagnosis")
     a = ap.parse_args()
     assert not Path(a.out).exists(), f"{a.out} exists"
     for d in ("train", "report"):
@@ -38,7 +41,10 @@ def main() -> None:
     lo_t, hi_t = sm.split_range("test"); print(f"forecast model: {len(st)} stations; test period {sm.time[lo_t]} .. {sm.time[hi_t - 1]}")
     want = pd.read_csv(a.stations, dtype={"station_id": str})[["source", "station_id"]].drop_duplicates().reset_index(drop=True)
     i0, i1 = int(np.searchsorted(sm.time.values, np.datetime64(a.start))), int(np.searchsorted(sm.time.values, np.datetime64(a.end)))
-    assert lo_t <= i0 and i1 + HORIZON <= hi_t, "the period is not inside the test period of the forecast model"
+    inside = lo_t <= i0 and i1 + HORIZON <= hi_t
+    assert inside or a.any_period, "the period is not inside the test period of the forecast model"
+    if not inside:
+        print(f"NOT in the test period: {sm.time[i0]} .. {sm.time[i1 - 1]} lies in the {'training' if i1 <= sm.t_train_end else 'validation' if i0 >= sm.t_train_end and i1 <= sm.t_val_end else 'training / validation / test (mixed)'} period; forecasts in sample")
     t0 = np.arange(i0, i1, a.stride); T, S = len(t0), len(want)
     F = np.full((T, HORIZON, S), np.nan, np.float32); O = np.full((i1 - i0 + HORIZON, S), np.nan, np.float32); cov = np.zeros(S, bool)
 
