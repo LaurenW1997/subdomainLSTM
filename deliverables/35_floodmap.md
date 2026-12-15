@@ -3701,3 +3701,46 @@ Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
 - `_error_by_type_mean_and_median.csv`（平均数和中位数并列）、`_error_by_type.csv`、`_error_by_gauge.csv`、`_land_against_numerical_model.csv`、`_peak_depth_table.csv`
 
 没做的：只有一场风暴；165 个小河上的站没有比（图上没有水面格点，只能比陆地水深，而它们没有测量的地面）；Lake Charles 一带偏高的原因没有查。
+
+**再跑一轮实时：最近四天，带新规则的整条流程（2026-12-15，用户：“只要产品实时效果好就行 再跑一轮实时 最新可以验证的”）。** 定时运行 15 日 00 UTC 起已经停了（最后一张产品图 14 日 18 UTC），所以这一轮是事后手工补的：12 月 11 日 18 UTC 到 15 日 17 UTC 每小时一个时次，共 96 个，整条流程和 `floodmap_auto_v19.sh` 一样（水位预报 → 读数跳变检查 → 不用的站 → 地图程序 `floodmap_cycle_v18.py --marsh-ground-below 1.0`）。脚本 `scripts/p2m/floodmap_realtime_hourly.sh`，打分 `scripts/p2m/floodmap_realtime_score.py`；sv7 `p2m/realtime_hourly_20261211T18_to_20261215T17_marsh_ground_below_1m_v1/`（新文件夹，4.9 GB，有 README.txt）；试运行的产品文件夹、status.csv、crontab 都没有动。实测是 15 日 23:47 UTC 再取的一份读数。
+
+- **和真正实时的差别**：读数一次取齐，每个时次只用到它自己那一刻为止的读数，但实时里晚到的读数在这里是齐的。所以下面“事后补的”数比真正实时略好，真正实时的数看定时运行那一段。
+- **运行**：96 个预报、96 张图全部成功，地图 0 条警告；跳变检查没有标任何站；20,160 个控制点输入没有一个超出上下限，6 个由其他控制点补（Morgan City 4 个，Texas Point 2 个）。每个时次约 2 分钟。
+- **这四天不是平静天（从测站读数看，没有对天气资料核实）**：14 日沿海有一次高水位（控制点 0.7–1.0 m NAVD88，四天里的变幅 0.9–1.5 m），12–13 日有雨，Baton Rouge 和休斯敦周围的小河涨了 1–2 m（Comite River、Ward Creek、Spring Creek）。这是 11 月 30 日试运行以来最大的一次过程。产品有反应：图上水深超过 0.3 m 的陆地从 11 日 18 UTC 的 1,063 km² 涨到 14 日高水位时的 13,840 km²，15 日回到约 5,000 km²（图 `38_floodmap_trial/realtime_product_map_forecast_of_20261214T08_marsh_ground_below_1m.png`）。
+- **定时运行自己的实时分数，更新到最后一个时次**（59 个时次，11 月 30 日 00 UTC 到 12 月 14 日 18 UTC，不含 Tickfaw River at Holden；表 `35_floodmap/floodmap_trial_forecast_error_20261130_to_20261214T18_without_tickfaw_at_holden_*.csv`，图 `38_floodmap_trial/trial_forecast_rmse_by_forecast_time_to_20261214T18_without_tickfaw_at_holden.png`）。各时次 RMSE 的平均，1 / 3 / 6 h：控制点 2.5 / 4.7 / 6.6 cm，湿地那一半的 145 个站 2.6 / 4.7 / 7.8 cm，三个域所有站 2.6 / 4.7 / 7.6 cm。分三段看（平均，括号里中位数）：
+
+  | 时次 | 30 个控制点 1 / 3 / 6 h (cm) | 三个域所有站 1 / 3 / 6 h (cm) |
+  |---|---|---|
+  | 到 12 月 10 日 06 UTC（41 个） | 2.1 / 3.9 / 5.5（1.9 / 3.5 / 4.6） | 2.1 / 3.9 / 6.3（1.4 / 2.7 / 4.8） |
+  | 10 日 12 UTC 到 12 日 12 UTC（9 个，平静） | 2.4 / 4.1 / 6.2（2.0 / 3.9 / 5.8） | 1.5 / 4.1 / 4.8（1.5 / 2.9 / 3.9） |
+  | 12 日 18 UTC 到 14 日 18 UTC（9 个，这次过程） | 4.7 / 8.8 / 12.4（4.5 / 8.4 / 11.3） | 6.2 / 8.9 / 16.4（3.6 / 7.5 / 15.3） |
+
+  同样的 13 个时次，定时的和事后补的比：控制点 3.8 / 7.1 / 10.1 cm 对 3.0 / 6.3 / 8.9 cm；所有站 4.7 / 6.8 / 12.5 cm 对 2.3 / 5.2 / 9.8 cm。
+- **事后补的逐小时预报对实测**（96 个时次；`35_floodmap/realtime_hourly_20261211T18_to_20261215T17_forecast_error_{summary,by_gauge,by_forecast_time}.csv`）。各站 RMSE 的平均 / 中位数，cm：
+
+  | 站组（站数） | 1 h | 3 h | 6 h |
+  |---|---|---|---|
+  | 所有有预报的站（413） | 1.7 / 1.0 | 4.2 / 3.0 | 7.4 / 5.4 |
+  | 30 个控制点 | 3.0 / 3.0 | 6.3 / 5.8 | 9.3 / 9.6 |
+  | 湿地水位那一半的输入站（141） | 1.6 / 0.9 | 4.3 / 3.1 | 8.0 / 6.2 |
+  | Louisiana100m（201） | 1.7 / 1.0 | 4.5 / 3.2 | 8.2 / 5.8 |
+  | Galveston100m（149） | 1.9 / 1.4 | 5.1 / 4.4 | 8.6 / 7.7 |
+  | Texas100m（80） | 1.1 / 0.5 | 2.2 / 1.1 | 3.3 / 2.1 |
+
+  平均差接近 0（控制点 6 h −1.2 cm）。6 h 按单站：195 个小于 5 cm，107 个 5–10 cm，88 个 10–20 cm，23 个 20 cm 以上，全是涨水的小河（Comite River 50 cm，Ward Creek 47，Dawson Creek 40，Caney Ck 36，Brays Bayou 34）。
+- **14 日的高水位，6 h 预报的峰值**（24 个有读数的控制点，`…_control_points_high_water_of_14_december_peak.csv`）：平均 −0.03 m，中位数 −0.015 m；7 个低 0.1 m 以上，全在密西西比河以西的海岸（Sabine Pass −0.14，Calcasieu Pass −0.21，Freshwater Canal Locks −0.27，Vermilion Bay 两个站 −0.17 和 −0.23，Amerada Pass −0.27，Atchafalaya 河口 −0.17）；2 个高 0.1 m 以上（Baton Rouge 南边的 Bayou Manchac +0.37、Bluff Swamp +0.21）；河东边都在 ±0.1 m 以内。1 h 和 3 h 平均 −0.02 和 −0.03 m。这次是偏低，和 Francine 时河东边偏高相反。
+- **地图在水里的测站上对实测**（Louisiana100m 有 NAVD88 基准的 192 个站里，0.5 km 内地图有水面的 52 个；`…_map_at_gauges_in_the_water_{summary,by_gauge}.csv`）。各站 RMSE 的平均 / 中位数，m：
+
+  | 站组（站数） | 0 h | 1 h | 3 h | 6 h |
+  |---|---|---|---|---|
+  | 控制点（16） | 0.059 / 0.056 | 0.064 / 0.058 | 0.080 / 0.084 | 0.097 / 0.106 |
+  | 不是控制点（36） | 0.385 / 0.143 | 0.386 / 0.145 | 0.390 / 0.149 | 0.397 / 0.157 |
+  | 不是控制点，去掉三个内陆河站（33） | 0.160 / 0.133 | 0.160 / 0.134 | 0.165 / 0.142 | 0.172 / 0.145 |
+  | 全部（52） | 0.285 / 0.108 | 0.287 / 0.108 | 0.294 / 0.112 | 0.305 / 0.125 |
+  | 全部，去掉三个内陆河站（49） | 0.127 / 0.092 | 0.129 / 0.090 | 0.137 / 0.104 | 0.148 / 0.123 |
+
+  按站型 6 h：验潮站（11）0.153 / 0.123，湖（6）0.098 / 0.089，河口和潮汐水道（15）0.173 / 0.145，河和渠（20）0.549 / 0.129。三个内陆河站和 Francine 时是同三个（Calcasieu River near Kinder 差 4.07 m，Tangipahoa River near Ponchatoula 2.52 m，State Canal near Krotz Springs 2.02 m）。和 Francine 的数接近（那次控制点 0.071 / 0.083 / 0.112，不是控制点 0.344 / 0.353 / 0.372）。不是控制点的站上，误差从 0 h 到 6 h 几乎不变，是地图在那个位置的固定偏差，不是预报带来的：Lake Charles +0.39 m，Calcasieu River at Cameron −0.61，Naomi Diversion Canal +0.42，Caernarvon Outfall Channel +0.23，Wilkinson Bayou −0.22。
+- **Vermilion Bay**：高水位时地图在这两个控制点旁边的水面 0 h 就比实测的峰值低 0.18–0.22 m，6 h 低 0.35–0.38 m（测站自己的 6 h 预报低 0.17–0.23 m）。输入没有被上下限卡住。原因没有查。
+- **实时里的一个坏读数**：Pearl River Navigation Canal Lock and Dam No. 2（USGS 02492100，湿地水位那一半的输入站之一）12 日 18 UTC 读数 13.58 m，13 日 00 UTC 9.04 m，13 日 06 UTC 13.59 m，来回跳 4.5 m；定时运行的跳变检查没有标它（状态是 ok）。现在再取的读数里没有这些跳变。它对那几个时次的产品图有多大影响没有查。12 月 9 日记过这个站 1 m 的跳变，当时没有处理。
+- **没有检验的**：陆地上的水深，包括 14 日那 13,840 km²。湿地站（CRMS）没有实时数据；等 12 月的 CRMS 数据发布后可以补这一步。新规则改动的那些格点（湿地站 10 km 内地面 1 m 以上）也没有实时测站可比。和数值模式的对比这一轮没有做（这几天没有后报；业务预报的密西西比河是平的）。
+- **站点图**：`38_floodmap_trial/realtime_hourly_20261211T18_to_20261215T17_marsh_ground_below_1m_stations.png`（Louisiana 五个站，左边测站自己的预报，右边地图在测站处；Grand Isle 没有 NAVD88 基准，用旁边的 Barataria Pass at Grand Isle）；`38_floodmap_trial/realtime_hourly_20261211T18_to_20261215T17_forecast_fixed_stations_three_domains.png`（三个域各五个固定站的预报，`scripts/report/realtime_station_fig.py`）。
