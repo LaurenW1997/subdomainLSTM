@@ -1,0 +1,9 @@
+storm,type,gauges,control_points_of_the_map,rmse_median_m,rmse_largest_m,gauges_over_0_5_m
+Hurricane Harvey (2017),tide gauge,10,10,0.13,0.32,0
+Hurricane Harvey (2017),estuary / tidal channel,9,7,0.46,1.76,4
+Hurricane Harvey (2017),river / canal,12,3,0.65,2.14,9
+Hurricane Harvey (2017),urban creek (Houston),30,7,0.75,2.1,24
+Hurricane Nicholas (2021),tide gauge,10,10,0.18,0.51,1
+Hurricane Nicholas (2021),estuary / tidal channel,9,7,0.39,1.06,1
+Hurricane Nicholas (2021),river / canal,12,3,0.37,1.61,4
+Hurricane Nicholas (2021),urban creek (Houston),30,7,0.52,1.38,16
