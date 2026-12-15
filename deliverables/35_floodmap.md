@@ -3473,3 +3473,50 @@ Harvey，标记处峰值水深的 RMSE（m）
 - 有的站网格里的河道地面比实测水位还高（Brazos at SH 21：地面 68.4 m，Harvey 峰值 65.1 m），这种站规则不起作用。
 
 图：`galveston_level_of_the_gauge_trial_harvey_maps.png`（三个站 3 km 内的峰值水深和标记）；表：`galveston_level_of_the_gauge_trial_harvey_marks_by_distance.csv`、`galveston_level_of_the_gauge_trial_{harvey,nicholas}_gauges.csv`。
+
+### 4. 整条链的检验：LSTM 预报驱动的洪水地图，Hurricane Beryl（Galveston100m，2026-12-15）
+
+用户 2026-12-15 定“做第 4 件”。Beryl（2024 年 7 月 8 日约 09 UTC 在 Matagorda 登陆）在 LSTM 的测试期里，映射模型的训练里没有它，也没有它的数值模式运行，所以只能和实测比。
+
+- 输入：LSTM（5 个随机种子的平均）在 27 个控制点上的预报，登陆前后 5 天（241 小时），每小时起报。7 组输入序列：实测水位，以及提前 1 到 6 小时起报的预报。处理同前（加控制点的固定偏移，缺测按时间插值，共 10 个站时）。sv7 `p2m/galveston_beryl_v1/`（`forecast_inputs.py`），本地 `scripts/p2m/galveston/forecast_inputs_for_the_map.py`。
+- 映射模型：27 个控制点、每格用全部（Harvey 的模拟加 33 个业务预报时次拟合）。QBD `code/forecast_map_packed.py`、`forecast_map_1.sbatch`（作业 1265149，12 分钟），结果 `beryl_lstm_forecast_27_control_points_all_v1`。
+- 检验：没当输入的 34 个站，站所在网格的逐时水位（河床加水深）对“实测加固定偏移”；同时列出 LSTM 自己在这些站上的预报（图没有用它）。USGS 的 Beryl 事件（342）没有高水位标记，所以没有标记检验。
+
+没当输入的 34 个站，逐时水位 RMSE 的中位数（m）
+
+| 站点类型 | 站数 | 图，喂实测 | 图，喂 1 h 预报 | 喂 3 h | 喂 6 h | LSTM 在站上的预报 1 h | 3 h | 6 h |
+|---|---|---|---|---|---|---|---|---|
+| 河口 / 潮汐河道 | 2 | 1.27 | 1.26 | 1.27 | 1.33 | 0.06 | 0.20 | 0.38 |
+| 河流 / 运河 | 9 | 1.18 | 1.18 | 1.18 | 1.20 | 0.01 | 0.03 | 0.07 |
+| 休斯敦城市小河 | 23 | 0.73 | 0.73 | 0.77 | 0.82 | 0.03 | 0.08 | 0.15 |
+| 全部 | 34 | 0.78 | 0.78 | 0.81 | 0.87 | 0.02 | 0.06 | 0.12 |
+
+27 个控制点自己的网格上（图应当还原输入）：喂实测 0.14 m，喂 6 h 预报 0.19 m；LSTM 在这些站上 1 / 3 / 6 h 为 0.04 / 0.10 / 0.16 m。
+
+预报误差传到图上有多少（喂预报的图对喂实测的图；有映射模型的网格）
+
+| | 喂 1 h 预报 | 喂 3 h | 喂 6 h |
+|---|---|---|---|
+| 陆地，峰值水深 RMSE（m） | 0.05 | 0.11 | 0.21 |
+| 陆地，逐时水深 RMSE（m） | 0.05 | 0.08 | 0.11 |
+| 水域，峰值 RMSE（m） | 0.16 | 0.32 | 0.94 |
+| 陆地峰值超过 0.5 m 的面积（km²；喂实测 4,078） | 4,142 | 4,096 | 4,313 |
+| 其中和喂实测的图重合的（km²） | 4,000 | 3,822 | 3,652 |
+
+读法
+
+- 预报误差不是主要问题：换成 6 h 预报，34 个站上的误差只从 0.78 m 增到 0.87 m，陆地峰值水深只差 0.21 m。
+- 主要的误差在映射模型和它学的数值模式本身：喂实测也有 0.78 m，和 Harvey、Nicholas 里的数（0.7 到 0.9 m）一样。
+- 在全部 34 个站上，LSTM 自己在站上的预报都比图在该网格上的水位准得多（6 h：0.12 m 对 0.87 m）。这支持第 3 件的方向：有站的地方直接用站的水位（或它的预报），不经过映射。
+- 图的毛病和之前看到的一样：平时水位有个“底”（Buffalo Bayou at Houston 平时实测 −1.4 m，图上约 2 m），洪峰偏低（34 个站峰值差的中位数 −0.41 m；Buffalo Bayou at Houston 喂实测低 1.0 m，喂 6 h 预报低 2.5 m）。
+- 6 h 预报在沿海有冲高：Galveston Pier 21 峰值实测 1.25 m，6 h 预报 1.9 m；Morgans Point 2.0 m 对 2.7 m。水域峰值 RMSE 0.94 m 主要来自这里。
+- 陆地水深超过 0.5 m 的面积：登陆前的平静日约 840 km²，最大 3,222 km²（7 月 8 日 16 UTC，喂实测）；喂 6 h 预报最大 2,971 km²，晚 5 小时。
+
+不能说明的
+
+- 没有数值模式的 Beryl 运行，也没有高水位标记，所以陆地上（离站远的地方）的水深对不对没有检验；图上 Brazos 河谷那条很深的水带没有站能核对。
+- 34 个检验站是筛选时因为模式和实测对不上而没用的站，偏悲观。
+
+图：`galveston_beryl_flood_map_from_the_water_level_forecast_{gauges_by_lead,stations,peak_maps}.png`；表：同名 `_gauges_by_lead.csv`、`_gauges.csv`、`_metrics.csv`；画图程序 `scripts/p2m/galveston/forecast_map_fig.py`。
+
+服务器上新增的文件（没有改动或删除任何已有文件）：sv7 `p2m/galveston_beryl_v1/`（预报程序、站点表、预报结果，以及用户从 QBD 传来的结果文件夹）；QBD `code/forecast_map_packed.py`、`code/forecast_map_1.sbatch`、`inputs_beryl_27_control_points_v1.npz`、`beryl_lstm_forecast_27_control_points_all_v1/`、`logs/forecast_map_1.out`。
