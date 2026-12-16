@@ -7,6 +7,8 @@ them (floodmap_three_domains_data.py). A click on a gauge draws the forecast of 
 observation, 1 to 6 h ahead, lowest and highest of the five models, the 12 h observed before and, for a forecast time whose 6 h
 have passed, the level observed afterwards); a click anywhere else draws the depth or the water level of the block for the
 last observation and 1 to 6 h ahead. Buttons move the view to one domain or to the whole coast.
+Where the data hold river levels between gauges (river_line_into_page_data.py), the blocks on a river line are coloured by
+the level above the ordinary level of the river, and a click names the two gauges the level comes from.
 Input : --data JSON.gz of floodmap_three_domains_data.py
 Output: --out HTML (new)
 Usage : python floodmap_three_domains_page.py --data FILE.json.gz --out FILE.html
@@ -21,14 +23,16 @@ from pathlib import Path
 
 DEPTH = ["#eaf2fb", "#c6dcf3", "#93bfe8", "#5b9ad9", "#2a78d6", "#1a56a6", "#0d3570"]; DEPTH_B = [0.1, 0.3, 0.5, 1.0, 1.5, 2.0, 3.0]; DRY, SEA = "#f2efe6", "#dde3ec"
 LEVEL = ["#dcefeb", "#c3e4dd", "#a3d5ca", "#7dc2b5", "#55ad9f", "#2f9082", "#177164", "#0b4f47"]; LEVEL_B = [-99, 0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.5]
+RIVER = ["#c9b3e6", "#b294da", "#9a76cb", "#8159b8", "#683f9f", "#4f2a80", "#36195e"]; RIVER_B = [-99, 0.25, 0.5, 1.0, 2.0, 3.0, 5.0]      # rivers between gauges: level above the ordinary level (m)
+RIVER_CHECK = "Between gauges the level is less sure than at a gauge. Check with 108 hidden gauges (each worked out from the gauge above and the gauge below): the ordinary level of the point is off by 0.6 m on average, 0.4 m in the median; in high water the rise carried from the gauges adds about 0.6 to 0.9 m. Lakes and reservoirs on the reach are not treated separately."
 NOTES = {  # what the map of each domain is made of; shown with a point of that domain
     "Louisiana100m": {"short": "trial product: marsh level fitted on observations near the marsh gauges, mapping model elsewhere (trained on the Ida and Francine runs and operational forecast cycles, 30 control points)",
                       "land": "Depth of the trial product of Louisiana100m: near the marsh gauges (ground below 1 m) the water level fitted on observations minus the ground, in the Atchafalaya floodway the level of its gauges, elsewhere the mapping model after Bao et al. (2025) with all 30 control points.",
                       "water": "Water level of the trial product of Louisiana100m (m NAVD88): mapping model after Bao et al. (2025), tied to the gauges standing in the water; in the Atchafalaya floodway the level of its gauges.", "unit": "m NAVD88"},
-    "Galveston100m": {"short": "mapping model trained on the Harvey run and 33 operational forecast cycles, 27 control points; water level tied to the gauges",
+    "Galveston100m": {"short": "mapping model trained on the Harvey run and 33 operational forecast cycles, 27 control points; water level tied to the gauges; rivers between gauges from the gauges along the river",
                       "land": "Depth of the mapping model after Bao et al. (2025) of Galveston100m: trained on the Harvey run and 33 forecast cycles of the operational model, every cell uses all 27 control points. Nothing is added back to the inputs: the sea of the Harvey run lies at the observed level.",
                       "water": "Water level of the mapping model of Galveston100m (m NAVD88): tied to the gauges standing in the water by a fixed amount per 400 m block, as in Louisiana100m (the amounts come from the Harvey run).", "unit": "m NAVD88"},
-    "Texas100m": {"short": "mapping model trained on the Harvey run only, 18 control points; 0.35 m added back at the tide gauges among them; water level tied to the gauges",
+    "Texas100m": {"short": "mapping model trained on the Harvey run only, 18 control points; 0.35 m added back at the tide gauges among them; water level tied to the gauges; rivers between gauges from the gauges along the river",
                   "land": "Depth of the mapping model after Bao et al. (2025) of Texas100m: trained on the Harvey run only (264 hours), every cell uses all 18 control points; 0.35 m is added back to the inputs at the tide gauges among them, as in Louisiana100m.",
                   "water": "Water level of the mapping model of Texas100m (m NAVD88): 0.35 m added back to the inputs at the tide gauges among the control points, and tied to the gauges standing in the water by a fixed amount per 400 m block, as in Louisiana100m (the amounts come from the Harvey run).", "unit": "m NAVD88"},
 }
@@ -58,7 +62,7 @@ button[aria-pressed="true"] { border-color:var(--ink); box-shadow:inset 0 0 0 1p
 table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { padding:2px 10px 2px 0; text-align:left; font-weight:normal; vertical-align:top; } th { color:var(--muted); }
 </style></head><body>
 <h1>Flood map of the three domains from the water-level forecast (demo of the first version)</h1>
-<p class="muted">One forecast of the water level at the gauges (LSTM, 1 to 6 h ahead) drives a flood map in each of the three 100 m domains: Louisiana100m, Galveston100m and Texas100m. On land the map is the water depth, on the water it is the water level. Click a gauge to see its forecast, or any other point to see the map there for the next 6 h. Made by hand for these forecast times; not an operational product.</p>
+<p class="muted">One forecast of the water level at the gauges (LSTM, 1 to 6 h ahead) drives a flood map in each of the three 100 m domains: Louisiana100m, Galveston100m and Texas100m. On land the map is the water depth, on the water it is the water level; on the rivers of Galveston100m and Texas100m between two gauges the level comes from the forecast at the gauge upstream and the gauge downstream. Click a gauge to see its forecast, or any other point to see the map there for the next 6 h. Made by hand for these forecast times; not an operational product.</p>
 <div class="row" id="cases"></div>
 <div class="wrap">
   <div class="panel"><h2 id="maptitle"></h2>
@@ -67,6 +71,7 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
       <div class="zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button></div></div>
     <p class="muted" style="margin:8px 0 0">Land: water depth (m), largest of each 400 m block</p><div class="bar" id="bar" style="margin-top:2px"></div>
     <p class="muted" style="margin:24px 0 0">Water: water level (m), mean of each 400 m block. NAVD88, tied to the gauges standing in the water in the three domains</p><div class="bar" id="bar2" style="margin-top:2px"></div>
+    <div id="riverkey" hidden><p class="muted" style="margin:24px 0 0">Rivers between gauges (Galveston100m, Texas100m): water level above the ordinary level of the river (m)</p><div class="bar" id="bar3" style="margin-top:2px"></div></div>
     <p class="muted" style="margin-top:24px">Dots: gauges with a forecast of the water-level model; black dots are the control points of a mapping model. Dashed lines: the edges of the three grids. Where two grids overlap, a block shows the domain in which it lies farther from the edge of the grid; the two maps are not blended. Pale land without a depth: no mapping model there (never or hardly ever flooded in the training runs). Scroll or use + and &minus; to zoom, drag to move.</p>
     <table id="domtable"></table></div>
   <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
@@ -78,13 +83,14 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
     <div class="read" id="read"></div><p class="muted" id="note"></p></div>
 </div>
 <script type="text/plain" id="main">
-const D = window.__D, NOTES = __NOTES__, DEPTH = __DEPTH__, DEPTH_B = __DEPTH_B__, LEVEL = __LEVEL__, LEVEL_B = __LEVEL_B__, DRY = "__DRY__", SEA = "__SEA__";
+const D = window.__D, NOTES = __NOTES__, DEPTH = __DEPTH__, DEPTH_B = __DEPTH_B__, LEVEL = __LEVEL__, LEVEL_B = __LEVEL_B__, RIVER = __RIVER__, RIVER_B = __RIVER_B__, DRY = "__DRY__", SEA = "__SEA__";
 const NS = "http://www.w3.org/2000/svg", G = D.grid, STEP = D.depth_step_m, NB = G.rows * G.cols, $ = i => document.getElementById(i);
 const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), u32 = s => new Uint32Array(bytes(s).buffer), i16 = s => new Int16Array(bytes(s).buffer), i8 = s => new Int8Array(bytes(s).buffer);
 const OWNER = bytes(D.owner), WBIT = bytes(D.water), LBIT = bytes(D.land_with_a_map), SBIT = bytes(D.water_blocks), bit = (B, b) => (B[b >> 3] >> (7 - (b & 7))) & 1;
 const WPOS = new Int32Array(NB).fill(-1); { let p = 0; for (let b = 0; b < NB; b++) if (bit(SBIT, b)) WPOS[b] = p++; }
-const RGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], PAL = DEPTH.map(RGB), PALW = LEVEL.map(RGB), cDry = RGB(DRY), cSea = RGB(SEA);
+const RGB = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)], PAL = DEPTH.map(RGB), PALW = LEVEL.map(RGB), PALR = RIVER.map(RGB), cDry = RGB(DRY), cSea = RGB(SEA);
 const clsW = v => { if (!isFinite(v)) return -1; for (let i = LEVEL.length - 1; i >= 0; i--) if (v >= LEVEL_B[i]) return i; return 0; };
+const clsR = v => { if (!isFinite(v)) return -1; for (let i = RIVER.length - 1; i >= 0; i--) if (v >= RIVER_B[i]) return i; return 0; };
 const cls = d => { if (!(d >= DEPTH_B[0])) return -1; for (let i = DEPTH.length - 1; i >= 0; i--) if (d >= DEPTH_B[i]) return i; return -1; };
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
 const f2 = v => (v == null || !isFinite(v)) ? "n/a" : v.toFixed(2), MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -95,6 +101,9 @@ function setCase(k) { CASE = k; const c = D.cases[k]; LW = new Int32Array(NB).fi
 function level(b, i) { const p = WPOS[b]; if (p < 0 || REF[p] === -32768) return NaN; const d = DEL[p * 7 + i]; return d === -128 ? NaN : (REF[p] + 2 * d) / 100; }      // water level of a block (m)
 function depth(b, i) { if (!bit(LBIT, b)) return NaN; const p = LW[b]; if (p < 0) return 0; const v = LDEP[p * 7 + i]; return v === 255 ? NaN : v * STEP; }                // depth of a land block (m); NaN: no map
 const asWater = (b, i) => isFinite(level(b, i)) && (bit(WBIT, b) || !bit(LBIT, b));
+// rivers between gauges: blocks on a river line, their ordinary level, their reach and place on it
+const RV = D.river || null, RIV = new Int32Array(NB).fill(-1), RORD = RV ? i16(RV.ordinary_cm) : null, RRCH = RV ? new Uint16Array(bytes(RV.reach).buffer) : null, RKM = RV ? new Uint16Array(bytes(RV.km_x10).buffer) : null; if (RV) u32(RV.block).forEach((b, p) => { RIV[b] = p; });
+const rise = (b, i) => RIV[b] < 0 ? NaN : level(b, i) - RORD[RIV[b]] / 100;
 
 // the map: the whole lattice is painted once per forecast time and lead, the view is a window of it
 const box = $("mapbox"), cv = $("map"), over = $("over"), full = document.createElement("canvas"); full.width = G.cols; full.height = G.rows;
@@ -104,7 +113,7 @@ function paint() {
   const li = D.cases[CASE].leads_h.indexOf(LEAD), ctx = full.getContext("2d"), im = ctx.createImageData(G.cols, G.rows), px = im.data;
   for (let r = 0; r < G.rows; r++) for (let q = 0; q < G.cols; q++) {
     const b = (G.rows - 1 - r) * G.cols + q, o = 4 * (r * G.cols + q); if (!OWNER[b]) continue; let col = bit(WBIT, b) ? cSea : cDry;
-    if (asWater(b, li)) { const i = clsW(level(b, li)); if (i >= 0) col = PALW[i]; } else { const i = cls(depth(b, li)); if (i >= 0) col = PAL[i]; }
+    if (asWater(b, li)) { if (RIV[b] >= 0) { const i = clsR(rise(b, li)); if (i >= 0) col = PALR[i]; } else { const i = clsW(level(b, li)); if (i >= 0) col = PALW[i]; } } else { const i = cls(depth(b, li)); if (i >= 0) col = PAL[i]; }
     px[o] = col[0]; px[o + 1] = col[1]; px[o + 2] = col[2]; px[o + 3] = 255;
   }
   ctx.putImageData(im, 0, 0);
@@ -156,7 +165,8 @@ function drawButtons() {
 function drawTable() { const c = D.cases[CASE]; let h = "<tr><th>Domain</th><th>Gauges with a forecast</th><th>Control points with a value, 6 h ahead</th><th>Flood map</th></tr>";
   D.domains.forEach(n => { const i = c.domains[n], ng = D.gauges.filter((g, k) => c.gauges[k] && g.domains.includes(n)).length; h += `<tr><td>${n}</td><td>${ng}</td><td>${i.control_points - i.filled_from_the_others_6h} of ${i.control_points}</td><td>${NOTES[n].short}</td></tr>`; }); $("domtable").innerHTML = h; }
 function drawBar() { let h = ""; DEPTH.forEach((c, i) => { h += `<span class="t">${DEPTH_B[i]}</span><span class="sw" style="background:${c}"></span>`; }); $("bar").innerHTML = h;
-  h = ""; LEVEL.forEach((c, i) => { h += `<span class="t">${i ? LEVEL_B[i] : ""}</span><span class="sw" style="background:${c}"></span>`; }); $("bar2").innerHTML = h; }
+  h = ""; LEVEL.forEach((c, i) => { h += `<span class="t">${i ? LEVEL_B[i] : ""}</span><span class="sw" style="background:${c}"></span>`; }); $("bar2").innerHTML = h;
+  if (RV) { h = ""; RIVER.forEach((c, i) => { h += `<span class="t">${i ? RIVER_B[i] : ""}</span><span class="sw" style="background:${c}"></span>`; }); $("bar3").innerHTML = h; $("riverkey").hidden = false; } }
 function select(s) { SEL = s; drawOverlay(); drawChart(); }
 
 function drawChart() {
@@ -172,7 +182,10 @@ function drawChart() {
   else { const b = SEL.b, la = G.lat_south_edge + (Math.floor(b / G.cols) + 0.5) * G.dlat, lo_ = G.lon_west_edge + (b % G.cols + 0.5) * G.dlon, dn = OWNER[b] ? D.domains[OWNER[b] - 1] : null; title = "Point " + la.toFixed(3) + "°N, " + (-lo_).toFixed(3) + "°W (400 m block)" + (dn ? ", " + dn : "");
     const li = c.leads_h.indexOf(LEAD), w = dn && (asWater(b, li) || c.leads_h.some((h, i) => asWater(b, i)));
     if (!dn) { $("charttitle").textContent = title; read.textContent = "Outside the three domains."; setLegend("none"); return; }
-    if (w) { mode = "water"; unit = NOTES[dn].unit; line = c.leads_h.map((h, i) => { const v = level(b, i); return isFinite(v) ? v : null; }); txt = NOTES[dn].water; }
+    if (w) { mode = "water"; unit = NOTES[dn].unit; line = c.leads_h.map((h, i) => { const v = level(b, i); return isFinite(v) ? v : null; }); txt = NOTES[dn].water;
+      if (RIV[b] >= 0) { const p = RIV[b], rc = RV.reaches[RRCH[p]], gu = D.gauges[rc.up], gd = D.gauges[rc.down], km = RKM[p] / 10, rs = rise(b, li), nm = x => x.name + " (USGS " + x.id + ")";
+        if (rc.gauge) { title += ", river gauge"; txt = "River gauge " + nm(gu) + " stands in this block: the level here is the forecast at the gauge itself (water-level model, LSTM). Ordinary level of the gauge (median of 2023 to 2026): " + f2(RORD[p] / 100) + " m NAVD88" + (isFinite(rs) ? "; " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " the river stands " + (rs >= 0 ? "+" : "") + rs.toFixed(2) + " m from it." : "."); }
+        else { title += ", river between gauges"; txt = "River between two gauges: " + nm(gu) + ", " + km.toFixed(km < 10 ? 1 : 0) + " km up the river, and " + nm(gd) + ", " + Math.max(0, rc.km - km).toFixed(rc.km - km < 10 ? 1 : 0) + " km down the river. The level is the forecast at the two gauges, each above its own ordinary level, carried along the river by distance and set on the ordinary water line of the river (fine terrain of USGS 3DEP along the river, tied to the ordinary levels of the gauges). Ordinary level here: " + f2(RORD[p] / 100) + " m NAVD88" + (isFinite(rs) ? "; " + (LEAD === 0 ? "at the forecast time" : LEAD + " h ahead") + " the river stands " + (rs >= 0 ? "+" : "") + rs.toFixed(2) + " m from it" : "") + ". __RIVERCHECK__"; } } }
     else if (bit(LBIT, b)) { mode = "depth"; line = c.leads_h.map((h, i) => { const v = depth(b, i); return isFinite(v) ? v : null; }); txt = NOTES[dn].land + " No range here: there are no observations of depth to take one from."; }
     else { $("charttitle").textContent = title; read.textContent = bit(WBIT, b) ? "Water without a level: no mapping model in this block (Louisiana100m: sea beyond the 200 m isobath)." : "No flood map at this point: the cells of this block have no mapping model (never or hardly ever flooded in the training runs)."; setLegend("none"); return; } }
   $("charttitle").textContent = title; note.textContent = txt; const hasObs = !!obs && obs.some(v => v != null), after = hasObs && obsH.some((h, i) => h > 0 && obs[i] != null); setLegend(mode, hasObs, after);
@@ -205,7 +218,7 @@ function setLegend(mode, withObs, after) {
   document.querySelector(".legend .rg").hidden = mode !== "gauge"; document.querySelector(".legend .ob").hidden = !withObs; $("lg-obs").textContent = after ? "observed (after the forecast time: known afterwards)" : "observed up to the forecast time";
   $("lg-line").textContent = mode === "gauge" ? "forecast of the water-level model" : mode === "water" ? "water level of the flood map" : "depth of the flood map";
 }
-setCase(CASE); size(); drawBar(); drawTable(); paint(); fitTo("all");
+setCase(CASE); size(); drawBar(); drawTable(); paint(); { let v = "all"; try { const h = new URLSearchParams(location.hash.slice(1)).get("view"); if (D.domains.includes(h)) v = h; } catch (e) {} fitTo(v); }      // #view=Galveston100m opens on one domain
 { const c = D.cases[CASE]; let n = D.gauges.findIndex((g, k) => g.id === "8771450" && c.gauges[k]); if (n < 0) n = D.gauges.findIndex((g, k) => c.gauges[k]); if (n >= 0) select({type: "gauge", n: n}); }
 </script>
 <script>
@@ -220,7 +233,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--data", required=True); ap.add_argument("--out", required=True); a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"
     packed = Path(a.data).read_bytes(); data = json.loads(gzip.decompress(packed)); assert set(data["domains"]) <= set(NOTES), "a domain without a description"
     page = PAGE
-    for k, v in (("__DATAZ__", base64.b64encode(packed).decode()), ("__NOTES__", json.dumps(NOTES)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__DRY__", DRY), ("__SEA__", SEA)):
+    for k, v in (("__DATAZ__", base64.b64encode(packed).decode()), ("__NOTES__", json.dumps(NOTES)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__RIVER__", json.dumps(RIVER)), ("__RIVER_B__", json.dumps(RIVER_B)), ("__RIVERCHECK__", RIVER_CHECK), ("__DRY__", DRY), ("__SEA__", SEA)):
         assert page.count(k) == 1, k; page = page.replace(k, v)
     out.write_text(page, encoding="utf-8", newline="\n"); print("forecast times:", ", ".join(f"{c['issue_utc']} UTC" + (" (observed afterwards)" if c.get("observed_after_from") else "") for c in data["cases"].values()))
     print("->", out, f"{len(page) / 1e6:.2f} MB")
