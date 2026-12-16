@@ -4279,3 +4279,7 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 表：`river_line_between_gauges_hidden_gauges.csv`、`river_line_between_gauges_gauges_against_the_terrain_line.csv`。
 - 本地数据 `data/p2m_three_domains_v1/river_line_v1/`；sv7 副本 `three_domains_demo_v1/river_line_v1/`（新建，约 10 MB）和 `README_7.txt`，原有文件未改未删。
 - 以后每轮预报：照旧做页面数据，再跑第 4 步和页面脚本（第 1–3 步只做一次）。
+
+## 三个 domain 的 demo：地图下面的图例说明写清楚（2026-12-16）
+
+作者看页面后问："黑点是控制点吗？网站的细节你具体写清楚"。黑点是控制点。原来地图下面只有一句话带过，现在改成一张"How to read the map"的说明表，每种符号一行：黑点（控制点，映射模型的输入；Louisiana 30、Galveston 27、Texas 18 个）、白点（有预报但不是映射模型输入的站；在水里的用来把水面水位对到站上，Galveston 和 Texas 的河流站用来给站与站之间的河段定水位）、红圈和红框（点中的站或格子，右边面板显示什么）、蓝色（陆地水深）、绿色（水面水位）、紫色线（站与站之间的河段）、浅色陆地（没有预报的水或没有映射模型）、虚线（三个网格的边）；再加一句讲地图上方三排按钮和下面的表。只改了页面的说明文字（`scripts/p2m/floodmap_three_domains_page.py`），地图数据没有变；私有 Artifact 已更新。
