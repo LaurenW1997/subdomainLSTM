@@ -3771,3 +3771,15 @@ Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
   - Caney Ck：喂进去的水位从 8.54 m 变成 6.90 m，对主传感器的 RMSE 1 / 3 / 6 h 为 0.003 / 0.035 / 0.095 m（之前约 1.4 m）。Cole Ck at I-10 nr Orange（08031020，之前把 5 分钟的雷达水位平均进去了）0.018 / 0.090 / 0.200 m，之前 0.129 / 0.181 / 0.294 m。其余 24 个站在这个检查里不变：事后取的读数两条都是齐的，船闸站那种情况只在实时里出现，事后重现不了，只能靠假返回那一项检查。
   - 整条流程手工跑一遍（`floodmap_auto_v20.sh`，`FLOODMAP_OUT=floodmap_trial/check_auto_v20`，16 日 00 UTC 的时次）：403 个站有预报，跳变检查和“不用的站”正常，地图无警告，共 410 秒；26 个站的读数里没有重复时刻；2 号船闸 13.60 m，Caney Ck 用的是主传感器。
   - 这次运行的日志提示还有第 27 个站报两条序列：USGS 08040600（Neches Rv nr Town Bluff, TX，Galveston100m），前几天的返回里它只有一条有数据，所以不在表里。按规则它留的是第一条，和数据集一致；表没有再改（sv7 上的表是今天新建的文件，不覆盖），以后再整理表时加上。
+
+**和数值模式比：抬高的是数值模式，不是把产品降下来（2026-12-15，用户纠正）。** 上面“产品不加 0.35 m 重出一遍”的做法方向反了：产品就是加了 0.35 m 的那一版，不该为了对比去改它。数值模式的海面比实际低约 0.35 m，所以对比时把数值模式的水位抬高 0.35 m。做法（`floodmap_product_paper_format.py --numerical-add 0.35`）：数值模式在水面格点上、有水的时刻水深加 0.35 m；陆地格点上数值模式的水深不动（海面高 0.35 m 时会多淹多少陆地，不重跑模式无法知道，也不重跑）。产品的 96 张图是原来那一套（`p2m/francine_hourly_marsh_ground_below_1m_v1/maps`），只是重新读了一遍；没有跑模式、没有重出图。sv7：`p2m/francine_hourly_marsh_ground_below_1m_v1/as_in_the_paper_numerical_model_raised_by_0p35m_on_water/`（新文件夹）、`code/floodmap_product_paper_format_numerical_add.py`（新文件名）。图和表（文章版式）：`35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_{peak_maps,peak_differences,table}.png`、`_table.csv`。峰值的 RMSE（m）和平均差（m），1 / 3 / 6 h，91 小时：
+
+| | RMSE | 平均差（产品减数值模式） |
+|---|---|---|
+| 整个范围（103,231 km²） | 0.22 / 0.23 / 0.31 | −0.01 / +0.03 / +0.14 |
+| 陆地（40,530 km²） | 0.28 / 0.28 / 0.31 | −0.00 / +0.01 / +0.05 |
+| 水面（62,701 km²） | 0.18 / 0.20 / 0.31 | −0.01 / +0.04 / +0.20 |
+
+- 1 h 时水面平均差 −0.01 m：抬高 0.35 m 之后两边的水面对上了，西边的水面是白的。
+- 剩下的红色在密西西比河以东，随时效加重，是 6 h 预报把东边的峰值报高（见上）。
+- 2026-12-15 给组里的邮件用这一组数（整个范围 0.22 / 0.23 / 0.31 m），附图是这三张加 ensemble 的站点图。

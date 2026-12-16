@@ -10,7 +10,7 @@ Attached are the results of the flood map product of Louisiana100m driven by the
 
 - Product: LSTM forecast 1 to 6 h ahead at the gauges, then P2M, for the whole Louisiana100m grid; a new map from every hour.
 - Hurricane Francine (2024): 96 forecast times, 10 to 13 September. Francine is outside the training years of the LSTM, but its hindcast is in the training of the mapping model.
-- The product adds 0.35 m to the water levels it is fed, because the sea level of the numerical model lies about 0.35 m below the observed one. For the comparison with the numerical model this step is left out, so that both are on the level zero of the numerical model.
+- The sea level of the numerical model lies about 0.35 m below the observed one, so the product adds 0.35 m to the water levels it is fed. For the comparison with the numerical model, the water level of the numerical model is raised by the same 0.35 m.
 - Ensemble: following Daoyang's approach, the members take the wind and rain of the next 6 h from different atmospheric forecast products (HRRR, RAP, NAM, GFS); the LSTM is the same.
 - Real time: 96 forecast times, 11 to 15 December 2026, the largest event since the trial began on 30 November.
 
@@ -19,9 +19,9 @@ Attached are the results of the flood map product of Louisiana100m driven by the
 | | 1 h | 3 h | 6 h |
 |---|---|---|---|
 | Against observations: RMSE of the water level at 353 gauges, mean / median (m) | 0.13 / 0.09 | 0.14 / 0.09 | 0.15 / 0.10 |
-| Against the numerical model: RMSE of the peak depth, entire area (m) | 0.23 | 0.24 | 0.32 |
+| Against the numerical model: RMSE of the peak depth, entire area (m) | 0.22 | 0.23 | 0.31 |
 
-The paper reports 0.26 to 0.29 m for the entire area (432 km²); ours is 103,224 km².
+The paper reports 0.26 to 0.29 m for the entire area (432 km²); ours is 103,231 km².
 
 **Ensemble: RMSE of the 6 h LSTM forecast, mean / median of the stations (cm)**
 
@@ -59,11 +59,14 @@ Add Ziyan's West Texas domain once his data are ready (I have asked him and he i
 **Attachments**
 
 1. Francine: peak maps of the numerical model and of the product for lead 1 to 6 h
-2. Francine: table
-3. Ensemble: station forecasts of the four members, Francine
-4. Ensemble: flood map of Francine
-5. Real time: station forecasts of the three domains
-6. Real time: flood map of 14 December
+2. Francine: differences of the peak, product minus numerical model
+3. Francine: table
+4. Ensemble, station forecasts of the four members: Louisiana100m (Francine)
+5. Ensemble, station forecasts of the four members: Galveston100m (Beryl)
+6. Ensemble, station forecasts of the four members: Texas100m (Beryl)
+7. Ensemble in real time, station forecasts of the three members: Louisiana100m
+8. Ensemble in real time, station forecasts of the three members: Galveston100m
+9. Ensemble in real time, station forecasts of the three members: Texas100m
 
 Comments are welcome.
 
@@ -74,9 +77,12 @@ Yixuan
 
 Attachment files (paths in the repository):
 
-1. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_without_the_0p35m_added_to_the_inputs_whole_grid_peak_maps.png`
-2. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_without_the_0p35m_added_to_the_inputs_whole_grid_table.png`
-3. `deliverables/39_ensemble/four_products_Louisiana100m_five_fixed_stations_members.png`
-4. `deliverables/39_ensemble/floodmap_francine_peak.png`
-5. `deliverables/38_floodmap_trial/realtime_hourly_20261211T18_to_20261215T17_forecast_fixed_stations_three_domains.png`
-6. `deliverables/38_floodmap_trial/realtime_product_map_forecast_of_20261214T08_marsh_ground_below_1m.png`
+1. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_peak_maps.png`
+2. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_peak_differences.png`
+3. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_table.png`
+4. `deliverables/39_ensemble/four_products_Louisiana100m_five_fixed_stations_members.png`
+5. `deliverables/39_ensemble/four_products_Galveston100m_five_fixed_stations_members.png`
+6. `deliverables/39_ensemble/four_products_Texas100m_five_fixed_stations_members.png`
+7. `deliverables/39_ensemble/realtime_december_2026_three_products_Louisiana100m_five_fixed_stations_members.png`
+8. `deliverables/39_ensemble/realtime_december_2026_three_products_Galveston100m_five_fixed_stations_members.png`
+9. `deliverables/39_ensemble/realtime_december_2026_three_products_Texas100m_five_fixed_stations_members.png`

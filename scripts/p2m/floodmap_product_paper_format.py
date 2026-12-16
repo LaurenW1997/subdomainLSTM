@@ -15,6 +15,7 @@ model, marsh level fitted on observations, water tied to the gauges, floodway fr
 Nothing is fitted, no numerical model is run, the maps are only read.
 Usage (sv7): python floodmap_product_paper_format.py --maps DIR --ida p2m/more_v1/runs --run Francine_landfall_10_days --model model.npz
                  --land fit_v3/eval_Exp1_fully_coupled.npz --isobath 200 --code p2m/code_v14 --out DIR [--workers 12]
+                 [--numerical-add 0.35]   the numerical model raised to the level zero of the observations on the water cells
 """
 from __future__ import annotations
 
@@ -56,6 +57,8 @@ def work(tags):
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--maps", required=True); ap.add_argument("--ida", required=True); ap.add_argument("--run", required=True); ap.add_argument("--model", required=True); ap.add_argument("--land", required=True)
     ap.add_argument("--isobath", type=float, default=0.0); ap.add_argument("--code", required=True, help="folder with mapping_fit.py and p2m_paper.py"); ap.add_argument("--step", type=int, default=4); ap.add_argument("--workers", type=int, default=12); ap.add_argument("--out", required=True)
+    ap.add_argument("--numerical-add", type=float, default=0.0, help="metres added to the water level of the numerical model on the water cells, where it has water (0.35: its sea level lies about 0.35 m below the observed one, "
+                    "and the product adds the same to its inputs); its depth on land is kept, because the land a higher sea would flood is not known without a new run")
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; t00 = time.time(); sys.path.insert(0, a.code)
     from mapping_fit import grid
     from p2m_paper import load_depth
@@ -67,7 +70,11 @@ def main() -> None:
     d = netCDF4.Dataset(Path(a.maps) / tags[0] / "floodmap.nc"); src = np.asarray(d["source"][:])[jj, ii]; d.close(); has = np.isin(src, [1, 2, 4, 5, 6, 7])
     land = (np.load(a.land)["dmax_no_storm"] <= 0.1)[jj, ii]; area = ~(rm & (hc > a.isobath)) if a.isobath > 0 else np.ones(N, bool)
     print(f"cells in the area {area.sum()}, with a value of the product {(area & has).sum()}; land {(area & land).sum()}, of it with a value {(area & land & has).sum()}", flush=True)
-    Y = load_depth(ida, a.run, h, roms, jj, ii)[keep]; Y[Y <= wet] = 0; print(f"numerical model read, {time.time() - t00:.0f} s", flush=True)
+    Y = load_depth(ida, a.run, h, roms, jj, ii)[keep]; Y[Y <= wet] = 0
+    if a.numerical_add:      # the level zero of the observations: the water of the numerical model stands this much higher on the water cells
+        w = ~land; Yw = Y[:, w]; Yw[Yw > 0] += np.float32(a.numerical_add); Y[:, w] = Yw; del Yw
+        print(f"numerical model: {a.numerical_add} m added to its water level on the {int(w.sum())} water cells, where it has water", flush=True)
+    print(f"numerical model read, {time.time() - t00:.0f} s", flush=True)
     G = {"entire area (land and water)": area, "land": area & land, "water": area & ~land}; keys = [(g, c) for g in G for c in ("all cells", "cells with a mapping model")]; masks = [G[g] if c == "all cells" else G[g] & has for g, c in keys]
     S.update(maps=a.maps, jj=jj, ii=ii, hc=hc, wet=wet, Y=Y, hour={t: k for k, t in enumerate(hours)}, masks=masks, has=has)
     with Pool(a.workers) as pool:
