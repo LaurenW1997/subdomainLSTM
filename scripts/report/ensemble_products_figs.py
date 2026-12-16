@@ -4,6 +4,7 @@
   range     the same stations, one column per lead: observed, mean of the products and the range between them
   maps      per storm: mean and largest spread of the 6 h forecast between the products, 6 h RMSE of the mean of the products minus HRRR alone
 Usage : python ensemble_products_figs.py --dir data/ensemble_v1/members_four_products_v1 --out deliverables/39_ensemble/four_products
+        [--storm December2026 --storm-title "11 to 15 December 2026, in real time"]   a period of ensemble_realtime.py
 """
 from __future__ import annotations
 
@@ -24,7 +25,7 @@ from rain_perturbation_figs import EXTENT, FIXED, TITLE
 
 plt.rcParams["font.family"] = "Times New Roman"; plt.rcParams["mathtext.fontset"] = "stix"
 REPO = Path(__file__).resolve().parents[2]
-LEAD_COL = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; INK = "#111111"
+LEAD_COL = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; INK = "#111111"; WORD = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 
 def pick(z, st, storm, sid):
@@ -50,7 +51,7 @@ def members_fig(z, st, names, storm, ids, cols, out, head):
             if q == 0:
                 x.set_ylabel(f"{names.get(sid, sid)}\n({sid})\nwater level (m)", fontsize=8.5, linespacing=1.25)
     fig.legend([Line2D([], [], color=INK, lw=1.1)] + [Line2D([], [], color=LEAD_COL[h], lw=1.3) for h in (1, 3, 6)], ["observed"] + [f"forecast issued {h} h earlier" for h in (1, 3, 6)], loc="lower center", ncol=4, frameon=False, bbox_to_anchor=(0.5, 0.035), fontsize=10)
-    fig.suptitle(f"{TITLE[storm]}: 6 h water-level forecast with the wind and rain of the target hours from four forecast products\n{head}", x=0.012, ha="left", fontsize=11.5, y=0.965)
+    fig.suptitle(f"{TITLE[storm]}: 6 h water-level forecast with the wind and rain of the target hours from {WORD[len(cols) - 1]} forecast products\n{head}", x=0.012, ha="left", fontsize=11.5, y=0.965)
     fig.savefig(out, dpi=170, bbox_inches="tight", pad_inches=0.08); plt.close(fig); print("->", out)
 
 
@@ -61,12 +62,12 @@ def range_fig(z, st, names, storm, ids, prods, out, head):
         for q, h in enumerate((1, 3, 6)):
             x = ax[r, q]; t = t0 + pd.Timedelta(hours=h)
             x.fill_between(t, f[K, :, h - 1].min(0), f[K, :, h - 1].max(0), color="#ee9468", alpha=0.45, lw=0, label=f"range between {', '.join(prods)}")
-            x.plot(t, f[km, :, h - 1], color="#d6450c", lw=1.2, label="mean of the four"); x.plot(t, ob[:, h - 1], color=INK, lw=1.2, label="observed")
+            x.plot(t, f[km, :, h - 1], color="#d6450c", lw=1.2, label=f"mean of the {WORD[len(prods)]}"); x.plot(t, ob[:, h - 1], color=INK, lw=1.2, label="observed")
             x.set_title((f"{h} h lead\n" if r == 0 else "") + f"{names.get(sid, sid)} ({sid})", fontsize=10.5); x.grid(alpha=0.3); x.xaxis.set_major_formatter(mdates.DateFormatter("%d %b")); x.xaxis.set_major_locator(mdates.DayLocator())
             if q == 0:
                 x.set_ylabel("water level (m)")
     h_, l_ = ax[0, 0].get_legend_handles_labels(); fig.legend(h_, l_, loc="lower center", ncol=3, frameon=False, fontsize=11)
-    fig.suptitle(f"{TITLE[storm]}: range of the water-level forecast between four forecast products of wind and rain\n{head}", fontsize=12.5)
+    fig.suptitle(f"{TITLE[storm]}: range of the water-level forecast between {WORD[len(prods)]} forecast products of wind and rain\n{head}", fontsize=12.5)
     fig.tight_layout(rect=(0, 0.035, 1, 0.955)); fig.savefig(out, dpi=160); plt.close(fig); print("->", out)
 
 
@@ -74,7 +75,7 @@ def maps(P, storm, prods, out):
     q = P[P.storm == storm]; pc = ccrs.PlateCarree(); d = q[f"rmse_6h_cm | mean of {', '.join(prods)}"] - q["rmse_6h_cm | HRRR"]; lim = float(np.ceil(np.nanpercentile(np.abs(d), 97)))
     panels = [("(a) mean spread of the 6 h forecast (cm)", q.spread_6h_mean_cm, "Oranges", 0, float(np.ceil(np.nanpercentile(q.spread_6h_mean_cm, 97)))),
               ("(b) largest spread of the 6 h forecast (cm)", q.spread_6h_largest_cm, "Oranges", 0, float(np.ceil(np.nanpercentile(q.spread_6h_largest_cm, 97) / 10) * 10)),
-              ("(c) 6 h RMSE, mean of the four minus HRRR alone (cm)", d, "RdBu_r", -lim, lim)]
+              (f"(c) 6 h RMSE, mean of the {WORD[len(prods)]} minus HRRR alone (cm)", d, "RdBu_r", -lim, lim)]
     ex = EXTENT[storm]; fig = plt.figure(figsize=(17, 17 / 3 * (ex[3] - ex[2]) / (ex[1] - ex[0]) / np.cos(np.deg2rad(28.5)) + 1.5))
     for k, (ttl, v, cm, lo, hi) in enumerate(panels):
         ax = fig.add_subplot(1, 3, k + 1, projection=pc); ax.set_extent(ex, crs=pc)
@@ -83,15 +84,21 @@ def maps(P, storm, prods, out):
         o = np.argsort(np.abs(v.to_numpy())); sc = ax.scatter(q.lon.to_numpy()[o], q.lat.to_numpy()[o], c=v.to_numpy()[o], s=26, cmap=cm, vmin=lo, vmax=hi, edgecolor="#555555", linewidth=0.3, transform=pc, zorder=3)
         ax.set_title(ttl, fontsize=12); cb = fig.colorbar(sc, ax=ax, orientation="horizontal", pad=0.03, fraction=0.05, extend="max" if k < 2 else "both"); cb.ax.tick_params(labelsize=10)
     fig.suptitle(f"{TITLE[storm]}: where the 6 h water-level forecast differs between {', '.join(prods)} ({len(q)} stations with real-time data)\n"
-                 "Spread: largest minus smallest forecast among the four products; a forecast from every hour of the four days.", fontsize=13)
+                 f"Spread: largest minus smallest forecast among the {WORD[len(prods)]} products; a forecast from every hour of the four days.", fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.92)); fig.savefig(out, dpi=160); plt.close(fig); print("->", out)
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--out", required=True); a = ap.parse_args(); D = Path(a.dir); Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--storm", help="another period than the hurricanes: its name in forecasts.npz (ensemble_realtime.py); the five fixed stations of every domain are drawn for it"); ap.add_argument("--storm-title"); ap.add_argument("--extent", type=float, nargs=4, default=[-99.2, -88.3, 25.7, 31.3])
+    a = ap.parse_args(); D = Path(a.dir)
+    if a.storm:
+        for dom in FIXED:
+            FIXED[dom] = (a.storm, FIXED[dom][1])
+        TITLE[a.storm] = a.storm_title or a.storm; EXTENT[a.storm] = a.extent; Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     z = np.load(D / "forecasts.npz", allow_pickle=True); st = pd.read_csv(D / "stations.csv", dtype={"station_id": str}); P = pd.read_csv(D / "per_station.csv", dtype={"station_id": str})
     c = pd.read_csv(REPO / "config" / "stations_census.csv", dtype={"station_id": str}); names = dict(zip(c.station_id, c.name.str.replace(", TX", "").str.replace(", LA", "").str.replace(", MS", "")))
-    mem = list(z["members"]); prods = mem[1:-1]; cols = [(p, f"wind and rain from {p}") for p in prods] + [(mem[-1], "mean of the four")]
+    mem = list(z["members"]); prods = mem[1:-1]; cols = [(p, f"wind and rain from {p}") for p in prods] + [(mem[-1], f"mean of the {WORD[len(prods)]}")]
     for dom, (storm, ids) in FIXED.items():
         members_fig(z, st, names, storm, ids, cols, f"{a.out}_{dom}_five_fixed_stations_members.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")
         range_fig(z, st, names, storm, ids, prods, f"{a.out}_{dom}_five_fixed_stations_range.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")

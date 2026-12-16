@@ -83,11 +83,15 @@ def main() -> None:
         print(tag, "done", flush=True)
     A = pd.DataFrame(area_rows); A.to_csv(out / "area_by_time.csv", index=False); G = pd.DataFrame(g_rows); G.to_csv(out / "marsh_gauges.csv", index=False)
     cols = [c for c in G.columns if c.startswith("depth_m | ")]; rr = []
-    for L in sorted(G.lead_h.unique()):
+    if not len(G):
+        print("no observations at the marsh gauges in the dataset for these forecast times: the maps are not scored there", flush=True)
+    for L in (sorted(G.lead_h.unique()) if len(G) else []):
         g = G[G.lead_h == L]; q = g[["observed_depth_m"] + [c for c in cols if c.split("| ")[1] in names + ["mean of the members"]]].notna().all(1)
         for c in cols:
             qq = q & g[c].notna(); e = (g[c] - g.observed_depth_m)[qq]; rr.append({"lead_h": L, "depth_from": c.split("| ")[1], "pairs": int(qq.sum()), "forecast_times": int(g.forecast_time_utc[qq].nunique()), "observed_mean_depth_m": float(g.observed_depth_m[qq].mean()), "mean_error_m": float(e.mean()), "rmse_m": float(np.sqrt((e ** 2).mean()))})
-    Rm = pd.DataFrame(rr); Rm.to_csv(out / "marsh_gauges_rmse.csv", index=False); pd.set_option("display.width", 250); print(Rm[Rm.lead_h.isin([1, 3, 6])].round(3).to_string(index=False))
+    Rm = pd.DataFrame(rr); Rm.to_csv(out / "marsh_gauges_rmse.csv", index=False); pd.set_option("display.width", 250)
+    if len(Rm):
+        print(Rm[Rm.lead_h.isin([1, 3, 6])].round(3).to_string(index=False))
     P = np.stack(peak); ok = np.isfinite(P)
     with np.errstate(all="ignore"):
         pm = np.where(ok.any(0), np.where(ok, P, 0).sum(0) / np.maximum(ok.sum(0), 1), np.nan).astype(np.float32); sp = (np.nanmax(P, 0) - np.nanmin(P, 0)).astype(np.float32)

@@ -275,3 +275,71 @@ RMSE（cm，全部预报合在一起；括号里是各站 6 h RMSE 的中位数�
 图和表（`deliverables/39_ensemble/`）：`four_products_space_{beryl,francine}_maps.png`（站点：预报、雨、风三行，每种产品一列），`four_products_space_by_band.csv`、`_by_type.csv`、`_links.csv`；`floodmap_francine_four_products_member_minus_mean_{20240911T18,20240912T00,peak}.png`、`_by_band.csv`，`floodmap_francine_marsh_ground_below_1m_four_products_area_by_time.csv`。
 
 没做的：只有两场风暴，“NAM、GFS 的风偏大”是否是常态没有检验；Galveston 和 Texas 的洪水地图成员没有做。
+
+## Ensemble 接到实时流程：2026 年 12 月 11–15 日（2026-12-15，用户：“之前 ensemble 能不能放进去看一下”）
+
+做法（sv7 `ensemble_v1/realtime_20261211T18_to_20261215T17_hrrr_rap_gfs_v1/`，2.1 GB，都是新文件；试运行的产品、crontab 没有动）
+
+- 之前的成员是用数据集回放做的，数据集只到 2026 年 11 月 7 日，12 月用不了。这次改成走实时预报程序：`scripts/operational/forecast.py` 加选项 `--future-products 名字=文件`，同一个时次、同样的模型和过去输入，把未来 6 小时的风和雨总量换成某种产品的，再各出一份 `forecast_<产品>.csv`；原来的 `forecast.csv` 不变。产品的风雨仍由 `scripts/data/forecast_products.py` 取（加了 `--period`，可以取任意时段）。
+- **NAM 取不到**：NOAA 在 AWS 的公开存档里 NAM 只到 2026 年 11 月 3 日，NOAA 自己的服务器上 NAM 目录也不在了（原因没有查）。所以这次是三个成员：HRRR、RAP、GFS。用三个是我在取不到 NAM 以后定的，之前定的是四种。
+- 时段同上一轮实时检验：2026-12-11 18 时到 12-15 17 时（UTC），每小时一个时次，共 96 个，事后补做（读数是齐的）。读数用新的取数（每个 USGS 站一条序列）。
+- 地图：事件期间 9 个时次（12 日 18 时到 14 日 18 时，每 6 小时），三个成员各出一张，流程同产品（跳变检查、不用的站、出图程序带“沼泽水位只用在 1 m 以下的地面”），27 张全部正常、无警告。合成同 Francine 那次（`ensemble_floodmap.py`）。
+- 程序：`scripts/p2m/ensemble/realtime_members.sh`（整条流程）、`scripts/report/ensemble_realtime.py`（成员预报对读数打分）；画图用原来的 `ensemble_products_figs.py`（加了 `--storm`）和 `ensemble_floodmap_figs.py`（成员数不再写死为 4）。
+
+站点预报对读数的 RMSE（cm，各站 RMSE 的平均 / 中位数；409 个站，96 个时次）
+
+| 成员 | 1 h | 3 h | 6 h |
+|---|---|---|---|
+| 流程自己的预报（实时取的 HRRR） | 1.6 / 1.1 | 4.2 / 3.1 | 7.4 / 5.5 |
+| HRRR | 1.6 / 1.1 | 4.2 / 3.1 | 7.4 / 5.5 |
+| RAP | 1.6 / 1.1 | 4.2 / 3.0 | 7.6 / 5.6 |
+| GFS | 1.6 / 1.0 | 3.9 / 2.9 | 6.7 / 5.2 |
+| 三个的平均 | 1.6 / 1.1 | 4.0 / 2.9 | 6.8 / 5.4 |
+
+6 h，按范围（平均 / 中位数，cm）
+
+| | HRRR | RAP | GFS | 三个的平均 |
+|---|---|---|---|---|
+| Louisiana100m（198 站） | 8.3 / 6.0 | 8.2 / 6.2 | 7.6 / 5.7 | 7.5 / 5.6 |
+| Galveston100m（148 站） | 8.4 / 7.9 | 8.9 / 7.8 | 7.3 / 6.4 | 7.8 / 6.8 |
+| Texas100m（80 站） | 3.0 / 2.1 | 3.1 / 2.1 | 3.0 / 1.9 | 3.0 / 2.0 |
+| 30 个控制点，96 个时次 | 9.1 / 9.9 | 9.1 / 9.3 | 9.6 / 10.6 | 8.9 / 9.3 |
+| 30 个控制点，事件期间 | 11.2 / 11.8 | 11.1 / 10.6 | 11.8 / 12.9 | 10.9 / 11.4 |
+| 全部站，事件期间（412 站） | 9.2 / 6.2 | 9.6 / 6.3 | 8.3 / 5.8 | 8.6 / 6.2 |
+
+- 三个的平均比 HRRR 单独略好：全部站 6 h 平均 6.8 对 7.4 cm，409 个站里 289 个更好。好处主要来自 GFS（这几天 GFS 的雨对小河更准）；控制点上三者几乎一样，GFS 略差。和飓风里的结论一样：没有哪种产品一直最好。
+- **成员之间的差比误差小**：6 h 预报，成员差（最大减最小）平均 2.9 cm，平均值的绝对误差平均 4.2 cm；实测落在三个成员范围内的只占 13%（控制点 18%，事件期间控制点 21%）。也就是三种产品的范围盖不住实测，不能当作误差范围用。
+- 差最大的仍是 Baton Rouge 和休斯敦的小河（Ward Creek 最大差 2.2 m，Dawson Creek 1.9 m，Comite River 1.5 m，Brays Bayou 1.1 m）；按类型，各站最大差的中位数：休斯敦城市小河 33 cm，河口 11 cm，河 / 渠 9 cm，潮位站 7 cm。
+
+14 日高水位（30 个控制点，6 h 预报的峰值减实测峰值）
+
+- 平均：流程自己的预报 -0.03 m，HRRR -0.05，RAP -0.06，GFS -0.08 m；低 0.1 m 以上的控制点：8、9、10、12 个。
+- 密西西比河以西沿海偏低的问题换产品解决不了：Vermilion Bay 两个站三个成员都低 0.19 到 0.31 m，Amerada Pass 低 0.23 到 0.30 m，Freshwater Canal Locks 低 0.26 到 0.31 m，Calcasieu Pass 低 0.26 到 0.28 m；成员之间只差 0.02 到 0.07 m。实测峰值落在三个成员范围内的只有 4 / 30 个站。说明这个偏低不是风雨产品造成的。
+
+洪水地图（Louisiana，9 个时次，6 h 预报）
+
+| 起报时刻（UTC） | 水深 ≥ 0.5 m 的陆地面积（km²）：HRRR / RAP / GFS | 三个成员都 ≥ 0.5 m | 至少一个 ≥ 0.5 m | 成员差 > 0.25 m 的面积（km²） |
+|---|---|---|---|---|
+| 12-12 18 | 1,326 / 924 / 903 | 820 | 1,408 | 923 |
+| 12-13 00 | 1,965 / 2,349 / 1,852 | 1,794 | 2,413 | 374 |
+| 12-13 06 | 2,385 / 2,394 / 2,544 | 2,289 | 2,590 | 159 |
+| 12-13 12 | 1,987 / 1,996 / 1,877 | 1,853 | 2,040 | 146 |
+| 12-13 18 | 2,299 / 2,189 / 2,253 | 2,137 | 2,352 | 111 |
+| 12-14 00 | 3,537 / 3,460 / 3,254 | 3,206 | 3,678 | 165 |
+| 12-14 06 | 3,476 / 3,338 / 3,485 | 3,273 | 3,627 | 88 |
+| 12-14 12 | 2,726 / 2,776 / 2,629 | 2,611 | 2,797 | 82 |
+| 12-14 18 | 2,526 / 2,476 / 2,517 | 2,429 | 2,592 | 66 |
+
+- 成员只在下雨那两次预报（12 日 18 时、13 日 00 时）差得明显，差在 Baton Rouge 以南到 Barataria 一带的内陆低地；之后三张图几乎一样（14 日高水位时成员差 > 0.25 m 的面积不到 170 km²）。1 h 预报三个成员没有差别（最多 29 km²）。
+- 9 个时次的峰值水深 ≥ 0.5 m：HRRR 5,542、RAP 5,492、GFS 5,448 km²；三个都到 5,367，至少一个到 5,641 km²。
+- 这几天沼泽站没有实时观测，图没有对实测水深打分。
+
+图和表（`deliverables/39_ensemble/`）
+
+- `realtime_december_2026_three_products_{Louisiana100m,Galveston100m,Texas100m}_five_fixed_stations_members.png`：每个域固定的五个站，每个成员一列，1、3、6 h 连续线
+- `realtime_december_2026_three_products_{...}_five_fixed_stations_range.png`：同五站，成员之间的范围和平均
+- `realtime_december_2026_three_products_december2026_maps.png`：各站成员差、三个平均相对 HRRR 单独的 RMSE 变化
+- `floodmap_realtime_december_2026_{peak,peak_members,area,lead6_20261212T18,lead6_20261214T06}.png`
+- `realtime_december_2026_three_products_{summary,by_group,per_station,control_points_peak_of_14_december}.csv`、`floodmap_realtime_december_2026_area_by_time.csv`
+
+没做的：没有接进定时脚本（试运行是停的）；Galveston 和 Texas 没有图；NAM 的替代产品没有找；“实测落在范围内的比例”是我这次顺带算的，是否作为正式指标待定。

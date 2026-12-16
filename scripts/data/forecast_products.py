@@ -14,6 +14,7 @@ read, by byte range through the .idx files, decoded in memory; nothing but the s
 Output in --out (new files only): <product>_<storm>.npz  origin [n], cycle [n], u, v [n, S, 6] (m/s), rain_6h_mm [n, S]; S = rows of --stations
                                   <product>_cells.csv     the cell of every station
 Usage (sv7): python forecast_products.py --stations RUNS/v15r_mean5/stations.csv --out DIR [--products HRRR RAP NAM GFS] [--procs 24]
+             [--period NAME START END]   another period, e.g. --period December2026 2026-12-11T18 2026-12-15T18
 """
 from __future__ import annotations
 
@@ -133,9 +134,14 @@ def init(c):
 
 
 def main() -> None:
-    from eval_stale_origin import STORMS
     ap = argparse.ArgumentParser(); ap.add_argument("--stations", required=True); ap.add_argument("--out", required=True); ap.add_argument("--products", nargs="+", default=list(P)); ap.add_argument("--procs", type=int, default=24)
-    a = ap.parse_args(); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); st = pd.read_csv(a.stations, dtype={"station_id": str}); S = len(st)
+    ap.add_argument("--period", nargs=3, metavar=("NAME", "START", "END"), help="another period than the hurricane periods: a forecast time from every hour of START (included) to END (not included), files <product>_<NAME>.npz")
+    a = ap.parse_args()
+    if a.period:
+        STORMS = [(a.period[0], a.period[1], a.period[2], None)]
+    else:
+        from eval_stale_origin import STORMS
+    out = Path(a.out); out.mkdir(parents=True, exist_ok=True); st = pd.read_csv(a.stations, dtype={"station_id": str}); S = len(st)
     for name in a.products:
         CELLS[name] = cells_of(name, st, pd.Timestamp(STORMS[0][1]), out)
     plan, tasks = {}, set()

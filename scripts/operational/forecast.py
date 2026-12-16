@@ -267,6 +267,8 @@ def main() -> None:
     ap.add_argument("--inputs-from", help="TEST: out dir of another run; its saved water levels and discharge of this cycle are used instead of the services")
     ap.add_argument("--levels-all", help="TEST: pickle of water-level readings covering many forecast times (one fetch); this run takes the readings up to its own forecast time")
     ap.add_argument("--usgs-late", type=int, default=0, help="TEST: drop the newest H hours of every USGS gauge (data that had not arrived yet)")
+    ap.add_argument("--future-products", nargs="*", default=[], metavar="NAME=FILE", help="TEST, members of the ensemble: after the forecast, one more forecast per NAME with the wind and the rain total of the "
+                    "six target hours taken from FILE (npz of scripts/data/forecast_products.py, stations in the order of stations.csv); written as forecast_<NAME>.csv next to forecast.csv, which is not changed")
     ap.add_argument("--despike", choices=["on", "off"], default="on", help="remove single readings that stand more than 0.5 m apart from both neighbours (off: use every reading, as before 2026-11-18)")
     a = ap.parse_args()
 
@@ -516,6 +518,30 @@ def main() -> None:
                 df.loc[rows_idx, f"member_max_{h+1}h_m"] = each[:, :, h].max(0)
     df["valid_time_6h_utc"] = cycle + pd.Timedelta(hours=HORIZON)
     df.to_csv(out / "forecast.csv", index=False)
+    for item in a.future_products:                  # members of the ensemble: the same model and past inputs, other wind and rain of the target hours
+        pname, pfile = item.split("=", 1)
+        assert feats and use_future and use_future_rain and rain_form != "hourly" and ck.get("n_future", 0) == 2 * HORIZON + 1, "layout of the target-hour inputs is not wind (6 + 6) then one rain total"
+        z = np.load(pfile); org = [str(pd.Timestamp(str(o_))) for o_ in z["origin"]]
+        assert str(cycle) in org, f"{pfile} has no forecast time {cycle}"
+        k_ = org.index(str(cycle)); assert z["u"].shape[1] == len(st), f"{pfile} is for another station list"
+        ri = np.array(rows_idx); up, vp, rp = z["u"][k_][ri], z["v"][k_][ri], z["rain_6h_mm"][k_][ri]; off = wind_off[ri]
+        good = np.isfinite(rp) & (off | (np.isfinite(up).all(1) & np.isfinite(vp).all(1)))
+        on = (~off)[:, None]
+        fu2 = np.concatenate([np.nan_to_num(up) / WIND_SCALE * on, np.nan_to_num(vp) / WIND_SCALE * on, np.log1p(np.nan_to_num(np.clip(rp, 0, None)))[:, None]], 1).astype(np.float32)
+        assert fu2.shape == np.stack(futs).shape
+        with torch.no_grad():
+            e2 = np.stack([m_(f, sidx, torch.from_numpy(fu2)).numpy() for m_ in models]) * std[None, :, None] + mean[None, :, None]
+        d2 = df.copy(); p2 = e2.mean(0); p2[~good] = np.nan
+        for h in range(HORIZON):
+            d2.loc[rows_idx, f"fcst_{h+1}h_m"] = p2[:, h]
+            if len(models) > 1:
+                d2.loc[rows_idx, f"member_min_{h+1}h_m"] = np.where(good, e2[:, :, h].min(0), np.nan); d2.loc[rows_idx, f"member_max_{h+1}h_m"] = np.where(good, e2[:, :, h].max(0), np.nan)
+        d2.loc[rows_idx, "rain_next6h_mm"] = np.where(good, np.clip(rp, 0, None), np.nan)
+        d2.loc[ri[~good], "status"] = "no_wind_or_rain_of_the_product"
+        d2["wind_and_rain_of_the_target_hours"] = f"{pname}, cycle {z['cycle'][k_]}"
+        d2.to_csv(out / f"forecast_{pname}.csv", index=False)
+        manifest_extra.setdefault("future_products", {})[pname] = {"file": str(pfile), "cycle": str(z["cycle"][k_]), "stations_with_a_forecast": int(good.sum())}
+        log.info("member %s (cycle %s): forecast at %d stations -> forecast_%s.csv", pname, z["cycle"][k_], good.sum(), pname)
     manifest = {"cycle_utc": str(cycle), "model": str(run_dir), "members": ["best.pt"] + [f.name for f in member_files], "checkpoint_args": args, "lookback_h": lookback,
                 "horizon_h": HORIZON, "n_feat": ck.get("n_feat", 6), "n_future": ck.get("n_future", 0),
                 "n_stations": int(len(df)), "status_counts": df.status.value_counts().to_dict(),

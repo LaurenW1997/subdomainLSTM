@@ -1,0 +1,21 @@
+gauges_and_forecast_times,member,rmse_1h_cm_mean_of_the_gauges,rmse_1h_cm_median_of_the_gauges,rmse_3h_cm_mean_of_the_gauges,rmse_3h_cm_median_of_the_gauges,rmse_6h_cm_mean_of_the_gauges,rmse_6h_cm_median_of_the_gauges,gauges,spread_6h_cm_mean_of_all_forecasts,absolute_error_6h_cm_of_the_mean_of_the_members_mean_of_all_forecasts,observed_inside_the_range_of_the_members_6h_share
+"all stations, 96 forecast times",forecast of the chain,1.63,1.05,4.18,3.07,7.32,5.48,414,,,
+"all stations, 96 forecast times",HRRR,1.62,1.05,4.16,3.08,7.31,5.48,414,,,
+"all stations, 96 forecast times",RAP,1.62,1.03,4.18,2.96,7.5,5.53,414,,,
+"all stations, 96 forecast times",GFS,1.6,1.03,3.92,2.86,6.61,5.18,414,,,
+"all stations, 96 forecast times","mean of HRRR, RAP, GFS",1.6,1.03,3.97,2.88,6.76,5.22,414,2.86,4.22,0.13
+"all stations, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",forecast of the chain,1.99,1.28,5.23,3.45,9.25,6.25,412,,,
+"all stations, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",HRRR,1.98,1.28,5.21,3.46,9.23,6.2,412,,,
+"all stations, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",RAP,1.98,1.3,5.28,3.39,9.64,6.27,412,,,
+"all stations, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",GFS,1.95,1.27,4.9,3.36,8.31,5.83,412,,,
+"all stations, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC","mean of HRRR, RAP, GFS",1.96,1.27,4.97,3.39,8.56,6.21,412,4.58,5.99,0.15
+"30 control points of the flood map, 96 forecast times",forecast of the chain,3.0,3.03,6.31,5.98,9.26,9.61,30,,,
+"30 control points of the flood map, 96 forecast times",HRRR,3.01,3.04,6.3,6.03,9.14,9.89,30,,,
+"30 control points of the flood map, 96 forecast times",RAP,2.97,2.94,6.15,5.83,9.08,9.26,30,,,
+"30 control points of the flood map, 96 forecast times",GFS,3.01,3.03,6.4,6.07,9.61,10.62,30,,,
+"30 control points of the flood map, 96 forecast times","mean of HRRR, RAP, GFS",2.97,2.98,6.15,5.86,8.92,9.27,30,4.26,6.37,0.18
+"30 control points of the flood map, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",forecast of the chain,3.68,3.84,7.65,7.39,11.32,11.76,30,,,
+"30 control points of the flood map, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",HRRR,3.69,3.82,7.65,7.46,11.16,11.76,30,,,
+"30 control points of the flood map, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",RAP,3.64,3.71,7.44,7.27,11.05,10.59,30,,,
+"30 control points of the flood map, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC",GFS,3.71,3.83,7.85,7.93,11.81,12.92,30,,,
+"30 control points of the flood map, forecast times 12 Dec 18 UTC to 14 Dec 18 UTC","mean of HRRR, RAP, GFS",3.65,3.78,7.47,7.48,10.91,11.44,30,5.73,8.2,0.21

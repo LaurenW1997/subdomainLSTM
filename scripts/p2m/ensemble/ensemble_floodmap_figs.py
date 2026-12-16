@@ -33,7 +33,7 @@ def panel(ax, lat, lon, f, cmap, bounds, title, ticks=None, ticklabels=None, lab
     norm = BoundaryNorm(bounds, cmap.N); g = np.where(np.nan_to_num(f, nan=-1) >= bounds[0], f, np.nan); im = ax.pcolormesh(lon, lat, g, cmap=cmap, norm=norm, shading="nearest", transform=pc, zorder=2, rasterized=True)
     ax.add_feature(cf.NaturalEarthFeature("physical", "coastline", "10m"), facecolor="none", edgecolor="#555555", linewidth=0.35, zorder=3); ax.add_feature(cf.NaturalEarthFeature("physical", "lakes", "10m"), facecolor="none", edgecolor="#555555", linewidth=0.3, zorder=3)
     ax.add_feature(cf.STATES, linewidth=0.3, edgecolor="#a3a39c", zorder=3); ax.set_title(title, fontsize=11.5, loc="left")
-    cb = plt.colorbar(im, ax=ax, orientation="horizontal", pad=0.03, fraction=0.05, extend="max" if cmap is not SHARE[0] else "neither", ticks=ticks if ticks is not None else bounds); cb.ax.tick_params(labelsize=9); cb.set_label(label, fontsize=10)
+    cb = plt.colorbar(im, ax=ax, orientation="horizontal", pad=0.03, fraction=0.05, extend="max" if ticklabels is None else "neither", ticks=ticks if ticks is not None else bounds); cb.ax.tick_params(labelsize=9); cb.set_label(label, fontsize=10)
     if ticklabels:
         cb.ax.set_xticklabels(ticklabels)
 
@@ -42,8 +42,10 @@ def three(z, keys, titles, sup, out, M):
     lat, lon = z["lat"], z["lon"]; fig = plt.figure(figsize=(18, 4.9))
     for k, (key, ttl, (cm, b), lab) in enumerate(zip(keys, titles, (DEPTH, SPREAD, SHARE), ("depth (m)", "largest minus smallest member (m)", "members"))):
         ax = fig.add_subplot(1, 3, k + 1, projection=ccrs.PlateCarree())
-        if cm is SHARE[0]:
-            panel(ax, lat, lon, z[key], cm, b, ttl, ticks=[0.25, 0.5, 0.75, 0.94], ticklabels=[f"{i} of {M}" for i in range(1, M + 1)], label=lab)
+        if cm is SHARE[0]:      # one colour per number of members, whatever the number of members
+            if M != 4:
+                cm = ListedColormap({2: ["#e9a57f", "#9c3208"], 3: ["#f3d9c9", "#d6693b", "#9c3208"]}[M]); b = [(i + 0.5) / M for i in range(M)] + [1.01]
+            panel(ax, lat, lon, z[key], cm, b, ttl, ticks=[(i + 1) / M - (0.06 if i == M - 1 else 0) for i in range(M)], ticklabels=[f"{i} of {M}" for i in range(1, M + 1)], label=lab)
         else:
             panel(ax, lat, lon, z[key], cm, b, ttl, label=lab)
     fig.suptitle(sup, fontsize=13, x=0.01, ha="left"); fig.tight_layout(rect=(0, 0, 1, 0.93)); fig.savefig(out, dpi=170); plt.close(fig); print("->", out)
