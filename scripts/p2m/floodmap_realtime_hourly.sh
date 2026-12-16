@@ -8,9 +8,11 @@
 # is complete here. The wind and rain are the HRRR cycles each forecast time would have had.
 # Everything is written into the new folder OUT; the trial product (floodmap_trial/floodmaps, forecasts*, status.csv, crontab) is
 # not written to. The caches of the trial (forecast_cache, wind) get the new hours, as in every run.
+# The round of 11 to 15 December 2026 was run with forecast.py of repo_despike_20261118 (two series per gauge read one after the
+# other); since then forecast.py of repo_one_usgs_series_20261215 (one series per USGS gauge).
 # Usage: bash floodmap_realtime_hourly.sh OUT "YYYY-MM-DD HH:00" N [PARALLEL]      (first forecast time, UTC)
 set -u
-R=/data/ywan245/subdomainLSTM; T=$R/floodmap_trial; P=$R/p2m; PY=$R/venv/bin/python; OP=$R/repo_despike_20261118/scripts/operational
+R=/data/ywan245/subdomainLSTM; T=$R/floodmap_trial; P=$R/p2m; PY=$R/venv/bin/python; OP=$R/repo_one_usgs_series_20261215/scripts/operational
 O=$1; FIRST=$2; N=$3; PAR=${4:-8}
 mkdir -p $O/log $O/levels $O/forecasts $O/floodmaps
 f=$(date -u -d "$FIRST UTC" +%s); l=$((f + (N - 1) * 3600))

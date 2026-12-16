@@ -64,6 +64,7 @@ USGS_URL = "https://waterservices.usgs.gov/nwis/iv/"
 NOAA_URL = "https://api.tidesandcurrents.noaa.gov/api/prod/datagetter"
 NOAA_PAUSE = 0.6
 USGS_PAD_H = 2            # hours added on both sides of a USGS request (see fetch_usgs)
+USGS_SERIES = REPO / "config" / "usgs_series_in_use.csv"      # gauges that report two series of the water level: the one to use
 
 
 # ----------------------------------------------------------------------------- live data
@@ -74,9 +75,20 @@ def fetch_usgs(sites: list[str], begin: pd.Timestamp, end: pd.Timestamp, raw_dir
     returns data from one hour before `begin` to one hour before `end` (seen 2024-07: endDT 12:59Z -> last reading
     11:45Z). The newest hour would then be averaged from the first half of its readings only. So the request is padded
     by USGS_PAD_H on both sides and the readings, whose own time stamps carry the correct offset, are cut to
-    [begin, end] here."""
+    [begin, end] here.
+
+    A gauge at a lock, gate or barrier, or with a second sensor, reports two series of the gauge height at the same times
+    (inside and outside the lock chamber, protected and flood side, primary and secondary sensor), up to several metres
+    apart. Only one of them is taken: the one config/usgs_series_in_use.csv names (the series the dataset of the model
+    holds). If that series has no reading in the window the gauge has none; the other series is never used in its place.
+    Before 2026-12-15 both were read one after the other and the first reading of each time was kept, so the newest hour
+    fell to the other series whenever only that one had arrived. A gauge that reports several series and is not in the
+    table keeps the first one, with a warning."""
     out: dict[str, pd.Series] = {}
     pad = pd.Timedelta(hours=USGS_PAD_H)
+    use = {}
+    if param == "00065" and USGS_SERIES.exists():
+        t_ = pd.read_csv(USGS_SERIES, dtype=str); use = dict(zip(t_.station_id, t_.method_id_in_use))
     for i in range(0, len(sites), 80):
         chunk = sites[i:i + 80]
         r = get(USGS_URL, {"format": "json", "sites": ",".join(chunk), "parameterCd": param,
@@ -89,7 +101,15 @@ def fetch_usgs(sites: list[str], begin: pd.Timestamp, end: pd.Timestamp, raw_dir
             site = ts["sourceInfo"]["siteCode"][0]["value"]
             nodata = ts.get("variable", {}).get("noDataValue")
             parts = []
-            for block in ts.get("values", []):
+            blocks = [b_ for b_ in ts.get("values", []) if b_.get("value")]
+            if param == "00065":
+                ids = [str((b_.get("method") or [{}])[0].get("methodID")) for b_ in blocks]
+                if site in use:
+                    blocks = [b_ for b_, m_ in zip(blocks, ids) if m_ == use[site]]
+                elif len(blocks) > 1:
+                    log.warning("USGS %s reports %d series of the gauge height (methods %s) and is not in %s: the first one is used", site, len(blocks), ", ".join(ids), USGS_SERIES.name)
+                    blocks = blocks[:1]
+            for block in blocks:
                 vals = block.get("value", [])
                 if not vals:
                     continue

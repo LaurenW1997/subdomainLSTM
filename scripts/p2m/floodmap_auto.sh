@@ -48,6 +48,12 @@
 # a marsh gauge (1,726 km2: river valleys such as the lower Pearl River, ridges, high ground) keep the depth of the mapping model
 # (853 km2) or have no map (873 km2 without a mapping model, as dry as before). Before, every cell within 10 km took the marsh
 # level whatever its ground, which left those valleys dry also when the river was up.
+# One series per USGS gauge (floodmap_auto_v20.sh, README_20.txt; decided by the user on 2026-12-15, after the schedule had ended):
+# forecast.py is taken from repo_one_usgs_series_20261215 (repo_despike_20261118 with a changed forecast.py and the table
+# config/usgs_series_in_use.csv). 26 USGS gauges (locks, gates, barriers, second sensors) report two series of the water level at
+# the same times; both were read one after the other and the first reading of each time kept, so the newest hour fell to the
+# other series when only that one had arrived (Pearl River Navigation Canal Lock and Dam No. 2: 13.58 m and 9.04 m, used on
+# 13 December 2026 00 UTC). Now only the series the table names is read, the one the dataset of the model holds.
 # FLOODMAP_OUT=DIR writes everything (forecasts, maps, logs, status) into DIR instead of floodmap_trial/: a trial by hand.
 # A forecast time that has a forecast or a map already is not made again. Started by cron (no FLOODMAP_OUT) the script does
 # nothing after STOP, so the schedule ends by itself even if the crontab line is left in place; a trial by hand with
@@ -68,7 +74,7 @@ echo "=== forecast time $C, started $(date -u '+%Y-%m-%d %H:%M:%S') UTC" >> $L
 
 a=skipped
 if [ ! -e $O/forecasts/$D/forecast.csv ]; then
-  cd $R/repo_despike_20261118/scripts/operational
+  cd $R/repo_one_usgs_series_20261215/scripts/operational
   timeout 2400 $PY forecast.py --model $R/runs/v15r_mean5 --cycle $C --out $O/forecasts --wind-cache $T/forecast_cache/wind --rain-cache $T/forecast_cache/rain >> $L 2>&1; a=$?
 fi
 F=$O/forecasts/$D/forecast.csv                 # the forecast as the model made it
@@ -77,7 +83,7 @@ n=0; [ -e $F ] && n=$($PY -c "import pandas as pd, sys; print(int((pd.read_csv(s
 J=$O/forecasts_jump_checked/$D/forecast.csv; j=skipped; k=""      # the copy the map is made from
 if [ -e $F ] && [ ! -e $J ] && [ ! -e $O/floodmaps/$D/floodmap.nc ]; then
   echo "--- jump check of the readings" >> $L
-  timeout 300 $PY $T/code/reading_jump_check_v3.py --levels $O/forecasts/$D/levels.pkl --limits $T/reading_jump_limits_from_records_2010_2023.csv --forecast $F --out $J --factor 2.0 --floor 0.5 --hours 72 --despike on --common $R/repo_despike_20261118/scripts/data >> $L 2>&1; j=$?
+  timeout 300 $PY $T/code/reading_jump_check_v3.py --levels $O/forecasts/$D/levels.pkl --limits $T/reading_jump_limits_from_records_2010_2023.csv --forecast $F --out $J --factor 2.0 --floor 0.5 --hours 72 --despike on --common $R/repo_one_usgs_series_20261215/scripts/data >> $L 2>&1; j=$?
   [ "$j" != 0 ] && echo "jump check failed (exit $j): the map is made from the forecast as it is" >> $L
 fi
 U=$F; u="forecast as it is"
