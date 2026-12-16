@@ -4199,3 +4199,27 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 仍然没有解决的：没有上下游站的河段；河边陆地水深还要减地面（细地形可以同时提供更好的地面，但那等于在河谷里不用 100 m 网格的地面）。
 
 图表：`deliverables/35_floodmap/river_low_water_line_test.png`、`.csv`、`_at_the_gauges.csv`。
+
+## Galveston100m 和 Texas100m：河流新做法套到今天的实时预报上，和对站后的地图比（2026-12-16）
+
+作者："这样 你先用这个版本跑一轮实时 和上一轮比较"。我的理解（已告诉作者）：把前两节检验的河流做法用到今天的实时预报上，和今天 demo 里对站后的地图在河流站上比。只在站上比（只有站上有实测）；没有做成地图，demo 和产品没有改动，没有新的预报，没有跑模式。脚本 `scripts/p2m/river_between_gauges_realtime.py`。
+
+**做法**：47 个有上下游站的河流站，逐个当作"没有站的点"。它的水位 = 细地形给的平时水位（3DEP 150 m 内最低点，平移形式）+ 上下游两站 LSTM 预报（1–6 h）各自高出平时水位的部分按沿河距离传过来。这个站自己的任何数据都没有用。对比：demo 地图（水面水位对到站上）在该站所在 400 m 格子里的水位。都和该站事后的实测比（NAVD88）。12 UTC 那一轮有事后 6 小时实测；18 UTC 那一轮事后实测还没到，和 18 UTC 时刻的实测比。
+
+**结果：每站 6 小时 RMSE 的平均 / 中位数**
+
+| | 12 UTC 预报 | 18 UTC 预报 |
+|---|---|---|
+| demo 地图（47 个站里 28 / 27 个所在格子有水位） | 5.77 / 4.80 m | 5.46 / 4.36 m |
+| 河流新做法（47 个站） | 1.60 / 0.58 m | 1.61 / 0.60 m |
+| 河流新做法，两站之间没有水库的 38 个站 | 0.78 / 0.53 m | 0.78 / 0.55 m |
+| 同上，但平时水面线完全准（上限） | 0.16 / 0.09 m | 0.18 / 0.10 m |
+| LSTM 在该站自己的预报（只有有站的地方才有） | 0.01 / 0.00 m | 0.01 / 0.00 m |
+
+- 地图有水位的 28 个站里，新做法比地图更接近实测的有 23 个（18 UTC：27 个里 21 个）。不如地图的 5 个里，3 个是水库或坝下（Humble、Coleto Ck、Porter），2 个地图本来就准（Cypress Ck at Grant Rd、Greens Bayou nr Houston，后者是对站的点）。
+- 新做法 47 个站里 19 个在 0.5 m 以内、30 个在 1 m 以内、8 个差 2 m 以上（Nueces nr Three Rivers −21 m 基准可疑，Lake Houston −7.3 m，Coleto Ck −6.7 m，Nueces nr Mathis +5.1 m，Humble +3.4 m，Guadalupe nr Bloomington −3.0 m，Neches at Evadale +2.3 m，Guadalupe at Victoria +2.2 m）。地图 28 个里 5 个在 0.5 m 以内、8 个在 1 m 以内。
+- 按河（12 UTC，新做法 / 地图）：Brazos 1.10 / 11.45 m，Colorado 0.12 / 10.76 m，Trinity 0.32 / 3.78 m，Cypress Ck 0.43 / 3.12 m，Buffalo Bayou 0.31 / 1.00 m，Neches 1.25 / 4.75 m，San Bernard 1.37 / 10.75 m；Greens Bayou 0.96 / 0.16 m（地图在对站的点上）。
+- 今天是平静天气，邻站传来的涨落只有 −0.6 到 +0.6 m（中位数 −0.04 m），所以今天的误差几乎全是平时水面线的误差；洪水时还要加上涨落传递的误差（前面检验：高水位 0.6–0.9 m，Harvey 峰值 1 m 左右）。
+- 误差的大头在平时水面线：水面线完全准时只有 0.1–0.2 m。
+
+图表：`deliverables/35_floodmap/river_level_between_gauges_realtime_20261216.png`、`.csv`。
