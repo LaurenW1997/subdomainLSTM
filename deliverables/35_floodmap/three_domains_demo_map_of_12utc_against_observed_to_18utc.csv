@@ -1,0 +1,131 @@
+domain,kind,id,name,map_rmse,map_diff,map6,lstm_rmse
+Louisiana100m,tide,8747437,Bay Waveland Yacht Club,0.0598,0.0507,0.083,0.09
+Louisiana100m,tide,8761305,Shell Beach,0.057,0.0217,0.089,0.0933
+Louisiana100m,tide,8761927,New Canal Station,0.031,0.0292,0.012,0.021
+Louisiana100m,tide,8762482,"West Bank 1, Bayou Gauche",0.151,0.151,0.157,0.0049
+Louisiana100m,tide,8764044,"Berwick, Atchafalaya River",0.099,-0.098,-0.094,0.0348
+Louisiana100m,tide,8767961,Bulk Terminal,0.2411,0.2387,0.191,0.0462
+Louisiana100m,tide,8768094,Calcasieu Pass,0.0309,-0.0283,-0.035,0.0188
+Louisiana100m,tide,8770475,Port Arthur,0.1206,0.1203,0.123,0.03
+Louisiana100m,tide,8770520,Rainbow Bridge,0.1723,0.1715,0.181,0.0767
+Galveston100m,tide,8770613,"Morgans Point, Barbours Cut",0.1164,0.1107,0.127,0.0671
+Galveston100m,tide,8770808,High Island,0.0415,0.0207,0.078,0.0732
+Louisiana100m,tide,8770822,"Texas Point, Sabine Pass",0.0533,-0.0475,,0.0673
+Galveston100m,tide,8771341,"Galveston Bay Entrance, North Jetty",0.0551,-0.0525,-0.08,0.0254
+Galveston100m,tide,8771450,Galveston Pier 21,0.0169,0.0113,0.002,0.0184
+Galveston100m,tide,8771486,Galveston Railroad Bridge,0.0159,-0.0117,-0.001,0.0066
+Galveston100m,tide,8772471,Freeport Harbor,0.0571,-0.052,-0.086,0.0415
+Texas100m,tide,8772985,Sargent,0.5807,-0.5805,-0.571,0.0235
+Texas100m,tide,8773037,Seadrift,0.0265,-0.0203,0.009,0.0137
+Texas100m,tide,8773146,Matagorda City,0.2347,0.2343,0.253,0.0226
+Texas100m,tide,8773701,Port O'Connor,0.1125,0.1093,0.147,0.0305
+Texas100m,tide,8773767,Matagorda Bay Entrance Channel,0.2697,0.2693,0.282,0.0206
+Texas100m,tide,8774230,Aransas Wildlife Refuge,0.0706,-0.0703,-0.073,0.0145
+Texas100m,tide,8774513,Copano Bay,0.0913,0.0887,0.123,0.0145
+Texas100m,tide,8774770,Rockport,0.0864,0.085,0.113,0.0036
+Texas100m,tide,8775237,Port Aransas,0.0152,-0.013,-0.024,0.0201
+Texas100m,tide,8775241,"Aransas, Aransas Pass",0.0499,-0.0488,-0.049,0.0185
+Texas100m,tide,8775296,"USS Lexington, Corpus Christi Bay",0.0754,0.0725,0.093,0.01
+Texas100m,tide,8775792,Packery Channel,0.2477,-0.2475,-0.236,0.0085
+Texas100m,tide,8776604,Baffin Bay,0.1394,-0.1393,-0.138,0.0096
+Texas100m,tide,8777812,Rincon Del San Jose,0.0675,0.0672,0.07,0.007
+Texas100m,tide,8778490,Port Mansfield,0.2452,0.2448,0.259,0.0194
+Texas100m,tide,8779748,South Padre Island CG Station,0.1101,0.1073,0.149,0.0109
+Texas100m,tide,8779749,SPI Brazos Santiago,0.1323,0.1302,0.16,0.0222
+Texas100m,tide,8779770,Port Isabel,0.146,0.1443,0.18,0.0145
+Louisiana100m,river,07374000,"Mississippi River at Baton Rouge, LA",0.0296,-0.029,-0.033,0.0168
+Louisiana100m,river,07374525,"Mississippi River at Belle Chasse, LA",0.0448,0.0447,0.039,0.0046
+Louisiana100m,river,073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,0.0735,0.072,0.089,0.0127
+Louisiana100m,river,07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",0.1041,0.1015,0.122,0.0374
+Louisiana100m,river,07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",0.0312,-0.0198,0.004,0.0218
+Louisiana100m,river,073802332,Inner Harbor Navigation Canal nr Seabrook bridge,0.0245,-0.0038,0.003,0.018
+Louisiana100m,river,07380249,"Caminada Pass NW of Grand Isle, LA",0.0424,0.0377,0.074,0.0458
+Louisiana100m,river,073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",0.048,0.0447,0.068,0.0168
+Louisiana100m,river,073802512,"Hackberry Bay NW of Grand Isle, LA",0.018,-0.0027,0.023,0.0189
+Louisiana100m,river,073802516,"Barataria Pass at Grand Isle, LA",0.0256,-0.0173,0.003,0.0557
+Louisiana100m,river,07380260,"Empire Waterway south of Empire, LA",0.067,0.0647,0.093,0.0384
+Louisiana100m,river,07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",0.078,0.0708,0.125,0.028
+Louisiana100m,river,07381355,"Company Canal at Salt Barrier near Lockport, LA",0.0661,0.0658,0.056,0.0012
+Louisiana100m,river,073815450,"Chicot Pass near Myette Point near Charenton, LA",0.0177,-0.0117,-0.035,0.0156
+Louisiana100m,river,07381600,"Lower Atchafalaya River at Morgan City, LA",0.0721,-0.0718,-0.077,0.0262
+Louisiana100m,river,073816525,Mouth of Atchafalaya River at Atchafalaya Bay,0.0727,-0.0612,-0.019,0.0666
+Louisiana100m,river,07387040,"Vermilion Bay near Cypremort Point, LA",0.056,-0.0348,-0.097,0.0944
+Louisiana100m,river,08015500,"Calcasieu River near Kinder, LA",3.9028,3.9028,3.912,0.0072
+Louisiana100m,river,08017118,"Calcasieu River at Cameron, LA",0.5948,-0.5947,-0.592,0.0843
+Louisiana100m,river,08030530,"Sabine Rv at I-10 nr Orange, TX",0.1316,0.1283,0.144,0.075
+Louisiana100m,river,08030540,"Sabine Rv (at Navy Pier) at Orange, TX",0.1434,0.1415,0.151,0.0899
+Galveston100m,river,08033350,"Piney Ck at US 59 nr Corrigan, TX",2.6732,2.673,2.62,0.0296
+Galveston100m,river,08041000,"Neches Rv at Evadale, TX",3.5652,3.5652,3.59,0.0068
+Galveston100m,river,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",1.742,1.7417,1.765,0.0391
+Galveston100m,river,08041700,"Pine Island Bayou nr Sour Lake, TX",4.34,4.34,4.349,0.0057
+Galveston100m,river,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",3.0632,3.0632,3.074,0.0121
+Galveston100m,river,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",1.4816,1.4815,1.509,0.014
+Galveston100m,river,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",0.1963,0.1918,0.226,0.0906
+Galveston100m,river,08066000,"Trinity Rv at Riverside, TX",1.568,1.568,1.573,0.0018
+Galveston100m,river,08066300,"Menard Ck nr Rye, TX",6.1177,6.1177,6.087,0.0117
+Galveston100m,river,08066500,"Trinity Rv at Romayor, TX",3.7005,3.7005,3.713,0.0103
+Galveston100m,river,08067000,"Trinity Rv at Liberty, TX",0.7862,0.7862,0.801,0.0024
+Galveston100m,river,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",0.72,0.72,0.719,0.005
+Galveston100m,river,08067500,"Cedar Bayou nr Crosby, TX",5.6168,5.6168,5.614,0.003
+Galveston100m,river,08067525,"Goose Ck at Baytown, TX",5.0177,5.0177,5.02,0.0025
+Galveston100m,river,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",0.0064,0.0055,0.012,0.0023
+Galveston100m,river,08068275,"Spring Ck nr Tomball, TX",3.6375,3.6375,3.608,0.0035
+Galveston100m,river,08068325,"Willow Ck nr Tomball, TX",5.8137,5.8137,5.832,0.0093
+Galveston100m,river,08068390,"Bear Br at Research Blvd, The Woodlands, TX",2.908,2.908,2.91,0.0091
+Galveston100m,river,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",2.3209,2.3207,2.285,0.0421
+Galveston100m,river,08068450,"Panther Br nr Spring, TX",4.1017,4.1017,4.108,0.0062
+Galveston100m,river,08068500,"Spring Ck nr Spring, TX",0.3129,-0.3128,-0.326,0.0088
+Galveston100m,river,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",3.5873,3.5873,3.583,0.0102
+Galveston100m,river,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",3.9528,3.9528,3.955,0.0016
+Galveston100m,river,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",5.0473,5.0473,5.039,0.006
+Galveston100m,river,08068780,"Little Cypress Ck nr Cypress, TX",4.8655,4.8655,4.865,0.0039
+Galveston100m,river,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",0.3718,-0.3717,-0.349,0.0036
+Galveston100m,river,08069000,"Cypress Ck nr Westfield, TX",0.2501,-0.2495,-0.217,0.0091
+Galveston100m,river,08069500,"W Fk San Jacinto Rv nr Humble, TX",0.0222,0.0218,0.024,0.0042
+Galveston100m,river,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",3.0897,3.0897,3.075,0.001
+Galveston100m,river,08072000,"Lk Houston nr Sheldon, TX",10.596,-10.596,-10.583,0.0101
+Galveston100m,river,08072050,"San Jacinto Rv nr Sheldon, TX",0.1283,0.1168,0.176,0.0884
+Galveston100m,river,08072350,"Buffalo Bayou nr Fulshear, TX",1.7265,-1.7265,-1.732,0.0029
+Galveston100m,river,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",4.5543,4.5543,4.56,0.0078
+Galveston100m,river,08072730,"Bear Ck nr Barker, TX",5.2062,5.2062,5.22,0.0126
+Galveston100m,river,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",4.688,4.688,4.696,0.007
+Galveston100m,river,08072800,"Langham Ck nr Addicks, TX",4.5818,4.5818,4.587,0.0132
+Galveston100m,river,08073700,"Buffalo Bayou at Piney Point, TX",0.631,0.6307,0.655,0.0124
+Galveston100m,river,08074000,"Buffalo Bayou at Houston, TX",0.65,0.6478,0.727,0.0539
+Galveston100m,river,08074598,"Whiteoak Bayou at Main St, Houston, TX",0.9975,0.9963,1.066,0.1032
+Galveston100m,river,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",0.145,0.1372,0.205,0.0961
+Galveston100m,river,08074810,"Brays Bayou at Gessner Dr, Houston, TX",0.2419,0.2418,0.236,0.0136
+Galveston100m,river,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",0.1157,0.1003,0.181,0.1178
+Galveston100m,river,08075500,"Sims Bayou at Houston, TX",0.1155,0.1045,0.172,0.1029
+Galveston100m,river,08075763,"Hunting Bayou at Hoffman St, Houston, TX",5.5237,5.5237,5.525,0.0033
+Galveston100m,river,08075770,"Hunting Bayou at IH 610, Houston, TX",5.7382,5.7382,5.737,0.0039
+Galveston100m,river,08076000,"Greens Bayou nr Houston, TX",0.1559,-0.1558,-0.151,0.002
+Galveston100m,river,08076700,"Greens Bayou at Ley Rd, Houston, TX",0.2555,0.2515,0.312,0.067
+Galveston100m,river,08076997,"Clear Ck at Mykawa St nr Pearland, TX",4.0162,4.0162,4.021,0.006
+Galveston100m,river,08078000,"Chocolate Bayou nr Alvin, TX",4.7413,4.7413,4.747,0.0069
+Galveston100m,river,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",3.5856,3.5855,3.605,0.0462
+Galveston100m,river,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",0.08,0.08,0.082,0.0028
+Galveston100m,river,08110200,"Brazos Rv at Washington, TX",11.4925,11.4925,11.531,0.0048
+Galveston100m,river,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",0.0442,0.0442,0.044,0.0013
+Galveston100m,river,08111500,"Brazos Rv nr Hempstead, TX",11.9337,11.9337,11.93,0.004
+Galveston100m,river,08111850,"Brazos Rv at San Felipe, TX",7.1645,7.1645,7.179,0.009
+Galveston100m,river,08114000,"Brazos Rv at Richmond, TX",12.1472,12.1445,12.499,0.0025
+Galveston100m,river,08115000,"Big Ck nr Needville, TX",5.0538,5.0538,5.055,0.0106
+Galveston100m,river,08116650,"Brazos Rv nr Rosharon, TX",13.2307,13.2305,13.355,0.0096
+Galveston100m,river,08116850,"Brazos Rv nr West Columbia, TX",7.9314,7.9313,7.991,0.0194
+Galveston100m,river,08117370,"San Bernard Rv nr Chesterville, TX",0.1632,-0.1628,-0.182,0.002
+Galveston100m,river,08117705,"San Bernard Rv nr Sweeny, TX",6.5357,6.5357,6.519,0.0322
+Galveston100m,river,08164450,"Sandy Ck nr Ganado, TX",3.8917,3.8917,3.87,0.0022
+Texas100m,river,08176550,"Fifteenmile Ck nr Weser, TX",5.3807,5.3807,5.379,0.0019
+Texas100m,river,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",1.7898,1.7898,1.788,0.001
+Texas100m,river,08183200,"San Antonio Rv nr Floresville, TX",11.8128,11.8128,11.827,0.0028
+Texas100m,river,08206910,"Choke Canyon Res OWC nr Three Rivers, TX",11.5258,11.5258,11.505,0.0013
+Texas100m,river,08208000,"Atascosa Rv at Whitsett, TX",10.4613,10.4613,10.459,0.0015
+Texas100m,river,08211000,"Nueces Rv nr Mathis, TX",9.7648,9.7648,9.778,0.0014
+Texas100m,river,08211900,"San Fernando Ck at Alice, TX",0.1654,-0.1653,-0.175,0.0065
+Louisiana100m,river,291929089562600,"Barataria Bay near Grand Terre Island, LA",0.0791,0.0767,0.111,0.0391
+Louisiana100m,river,292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",0.0105,0.0045,0.02,0.0026
+Louisiana100m,river,292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",0.2185,-0.2175,-0.192,0.0099
+Louisiana100m,river,2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",0.2289,0.2288,,0.0155
+Louisiana100m,river,301001089442600,"Rigolets at Hwy 90 near Slidell, LA",0.0421,-0.0353,0.004,0.0197
+Louisiana100m,river,301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",0.0221,0.021,0.009,0.0364

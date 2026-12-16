@@ -4068,3 +4068,28 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 读数的合理范围检查和跳变检查，Galveston 和 Texas 都还没有。
 
 图表：`deliverables/35_floodmap/galveston_water_level_tied_to_the_gauges_beryl_gauges.png`（五个站：固定五站里能画的三个 Galveston Pier 21、Morgans Point、San Jacinto Rv nr Sheldon，加 High Island 和 Buffalo Bayou at Turning Basin；Brazos Rv at Richmond 在 Beryl 没有观测，Spring Ck 不在水面块里）、`…_amounts.png`、`galveston_water_level_tied_to_the_gauges_summary.txt` 等。sv7（都是新建）：`three_domains_demo_v1/galveston_water_tie_inputs_v1/`、`galveston_water_tie_v1/`、`galveston100m_tied/20261216T12/`、`page_data/three_domains_20261216T12_galveston_and_texas_tied.json.gz`，说明在 `README_5.txt`；第一版的 `galveston100m/` 还在。
+
+## 三个 domain 的 demo：加上 18 UTC 的预报（2026-12-16）
+
+作者问："有最新的预测结果了吗"。之前只有 12 UTC；18 UTC 试过两次都因 USGS 服务断开失败。19:20 UTC 第三次做成了（中途重试了 3 次连接）。
+
+- 水位预报 18 UTC：403 个站有预报（Louisiana 197、Galveston 142、Texas 80），读数跳变检查标出 0 个。
+- 三张地图都做了，没有警告；控制点 30/30、27/27、18/18（Louisiana 预报时刻那张是 29/30）。Galveston 和 Texas 用的是今天对站后的做法。
+- 页面现在有两个时次：18 UTC（最新，之后的实测还没有）和 12 UTC（带之后 6 小时的实测）。私有页面已更新（同一个链接）。
+
+**12 UTC 的预报和地图对之后的实测（真实的提前量，平静天气，没有风暴）**
+
+- 水位预报本身，403 个站合在一起的 RMSE：提前 1 / 3 / 6 h 为 0.008 / 0.028 / 0.052 m。
+- 地图在站所在 400 m 水面块的水位（提前 1–6 h）对实测（NAVD88，只算有基准、站在有水位的水面块里的站），每站 RMSE 的平均 / 中位数：
+
+| | 潮位站 | 河流渠道站 |
+|---|---|---|
+| Louisiana100m | 0.10 / 0.08 m（10 个） | 0.23 / 0.07 m（27 个） |
+| Galveston100m | 0.05 / 0.05 m（6 个） | 3.53 / 3.58 m（62 个） |
+| Texas100m | 0.15 / 0.11 m（18 个） | 7.27 / 9.77 m（7 个） |
+| 三个合计 | 0.12 / 0.09 m（34 个） | 2.88 / 1.24 m（96 个） |
+
+  同样这些潮位站上 LSTM 自己的预报是 0.03 / 0.02 m。Texas 潮位站里最差的是 Sargent（地图低 0.58 m；它不站在水面块里，没有当对站点），其余都在 0.27 m 以内。
+- 这只是一个时次、平静天气，说明的是海面水位的基准对了；不说明风暴时的表现，也不说明陆地水深。河流站的数字再次说明 Galveston 和 Texas 的内陆河道水位不能用。
+
+表：`deliverables/35_floodmap/three_domains_demo_map_of_12utc_against_observed_to_18utc.csv`。sv7（都是新建）：`three_domains_demo_v1/louisiana_18utc_third_try/`（预报和 Louisiana 地图）、`galveston100m_tied/20261216T18/`、`texas100m_level_added_back_and_tied/20261216T18/`、`louisiana_two_forecast_times/`（只有指向两个时次的链接）、`page_data/three_domains_20261216T18_and_T12_galveston_and_texas_tied.json.gz`，说明在 `README_6.txt`。没有定时任务，没有进组里的系统，没有跑数值模式。
