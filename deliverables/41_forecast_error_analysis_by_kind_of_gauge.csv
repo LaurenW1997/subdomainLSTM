@@ -1,0 +1,7 @@
+kind_of_gauge,stations,all_forecasts_6h_mean,all_forecasts_6h_median,largest_1pct_of_changes_6h_mean,largest_1pct_of_changes_6h_median,rises_among_them_6h_mean,rises_among_them_6h_median,falls_among_them_6h_mean,falls_among_them_6h_median,hurricane_6h_mean,hurricane_6h_median,bias_in_rises_6h_mean,bias_in_rises_6h_median,lag_of_the_rise_h_mean,lag_of_the_rise_h_median,share_of_the_observed_rise_forecast
+tide gauge,51,4.5,4.2,9.1,8.2,8.0,6.8,11.2,8.7,11.3,9.0,-5.4,-4.5,0.8,1.0,0.91
+lake,12,3.0,2.6,7.2,7.4,7.6,7.6,6.7,5.8,5.8,6.0,-5.1,-4.5,1.7,1.5,0.86
+estuary / tidal channel,44,7.2,5.8,28.2,13.8,31.9,15.9,17.3,12.2,24.7,10.8,-22.5,-9.8,1.2,1.0,0.81
+river / canal,256,6.2,5.2,46.0,38.7,50.4,40.0,21.8,12.3,9.4,6.8,-35.3,-25.2,2.6,2.0,0.64
+urban creek (Houston),71,11.8,10.7,83.7,85.6,90.1,86.1,26.4,21.1,45.6,37.0,-66.6,-58.6,3.8,4.0,0.53
+marsh,9,1.8,1.6,5.3,4.7,5.4,4.7,5.4,4.5,3.6,2.6,-4.2,-3.2,2.7,2.0,0.74
