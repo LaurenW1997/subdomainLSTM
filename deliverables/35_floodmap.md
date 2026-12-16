@@ -4283,3 +4283,14 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 ## 三个 domain 的 demo：地图下面的图例说明写清楚（2026-12-16）
 
 作者看页面后问："黑点是控制点吗？网站的细节你具体写清楚"。黑点是控制点。原来地图下面只有一句话带过，现在改成一张"How to read the map"的说明表，每种符号一行：黑点（控制点，映射模型的输入；Louisiana 30、Galveston 27、Texas 18 个）、白点（有预报但不是映射模型输入的站；在水里的用来把水面水位对到站上，Galveston 和 Texas 的河流站用来给站与站之间的河段定水位）、红圈和红框（点中的站或格子，右边面板显示什么）、蓝色（陆地水深）、绿色（水面水位）、紫色线（站与站之间的河段）、浅色陆地（没有预报的水或没有映射模型）、虚线（三个网格的边）；再加一句讲地图上方三排按钮和下面的表。只改了页面的说明文字（`scripts/p2m/floodmap_three_domains_page.py`），地图数据没有变；私有 Artifact 已更新。
+
+## 三个 domain 的 demo：加上三种天气产品的成员（2026-12-16）
+
+用户：“之后要加各种天气产品的 ensemble，加完再优化”。详细记录在 `deliverables/39_ensemble.md` 最后一节，这里只记页面的变化。
+
+- 地图上方多一行按钮：产品自己的预报 / HRRR / RAP / GFS / 三个的平均 / 三个之间的差。前五个画的是那一个（或平均）的水深和水位，最后一个画成员之间最大减最小（橙色，0.05 m 起），下面一行字写当前时刻差 0.05 m、0.25 m 以上的格子数和最大差。
+- 选了成员、平均或差以后，右边曲线图每个成员一条线、灰色范围、虚线平均、圆点实测；读数表列出每个成员的值、平均、最大减最小。选“产品自己的预报”时曲线图和以前一样。
+- 页面地址可以带状态：`#view=Galveston100m&time=20261216T12&show=range&gauge=8770971`（域、预报时刻、显示哪个成员、选哪个站），截图用。
+- 页面数据：`data/p2m_three_domains_v1/three_domains_20261216T18_and_T12_with_rivers_and_ensemble_hrrr_rap_gfs.json.gz`（5.6 MB）；页面 7.5 MB。成员存成和产品预报的差，页面读入时加回去；有水的陆地格子、有水位的水面格子取产品和三个成员的并集。
+- 检查：页面打开无报错；按钮、标题、图例、读数表、差值图的计数都核对过；Galveston Pier 21 上产品 6 h 预报 0.186 m，三个成员 0.185 / 0.186 / 0.187 m。
+- 截图：`floodmap_three_domains_demo_page_ensemble_members_at_a_gauge.png`、`floodmap_three_domains_demo_page_ensemble_difference_galveston.png`。

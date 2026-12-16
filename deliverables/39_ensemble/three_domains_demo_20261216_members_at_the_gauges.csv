@@ -1,0 +1,807 @@
+forecast_time,source,station_id,name,domains,control_point,HRRR_6h_m,RAP_6h_m,GFS_6h_m,mean_6h_m,largest_minus_smallest_6h_m,product_6h_m,observed_6h_m,rmse_HRRR_m,rmse_RAP_m,rmse_GFS_m,rmse_mean_m,rmse_product_m,observed_within_the_members_hours_of_6
+20261216T18,NOAA_COOPS,8741533,Pascagoula NOAA Lab,Louisiana100m,True,0.082,0.094,0.127,0.101,0.045,0.087,,,,,,,
+20261216T18,NOAA_COOPS,8747437,Bay Waveland Yacht Club,Louisiana100m,True,0.148,0.133,0.134,0.138,0.015,0.155,,,,,,,
+20261216T18,NOAA_COOPS,8760721,Pilottown,Louisiana100m,True,-0.186,-0.191,-0.185,-0.187,0.006,-0.187,,,,,,,
+20261216T18,NOAA_COOPS,8760922,"Pilots Station East, S.W. Pass",Louisiana100m,True,0.262,0.257,0.26,0.26,0.005,0.261,,,,,,,
+20261216T18,NOAA_COOPS,8761305,Shell Beach,Louisiana100m,True,-0.027,-0.05,-0.032,-0.036,0.023,-0.035,,,,,,,
+20261216T18,NOAA_COOPS,8761724,Grand Isle,Louisiana100m,True,-0.023,-0.023,-0.018,-0.021,0.005,-0.022,,,,,,,
+20261216T18,NOAA_COOPS,8761927,New Canal Station,Louisiana100m,True,0.015,0.015,0.016,0.015,0.001,0.016,,,,,,,
+20261216T18,NOAA_COOPS,8762075,"Port Fourchon, Belle Pass",Louisiana100m,False,0.024,0.027,0.037,0.029,0.013,0.023,,,,,,,
+20261216T18,NOAA_COOPS,8762482,"West Bank 1, Bayou Gauche",Louisiana100m,False,0.117,0.116,0.117,0.117,0.001,0.117,,,,,,,
+20261216T18,NOAA_COOPS,8764044,"Berwick, Atchafalaya River",Louisiana100m,False,0.366,0.366,0.369,0.367,0.003,0.366,,,,,,,
+20261216T18,NOAA_COOPS,8764227,"LAWMA, Amerada Pass",Louisiana100m,True,0.236,0.237,0.214,0.229,0.023,0.24,,,,,,,
+20261216T18,NOAA_COOPS,8766072,Freshwater Canal Locks,Louisiana100m,True,0.265,0.224,0.245,0.245,0.041,0.272,,,,,,,
+20261216T18,NOAA_COOPS,8767816,Lake Charles,Louisiana100m,False,0.045,0.038,0.049,0.044,0.011,0.05,,,,,,,
+20261216T18,NOAA_COOPS,8767961,Bulk Terminal,Louisiana100m,False,0.051,0.049,0.056,0.052,0.007,0.054,,,,,,,
+20261216T18,NOAA_COOPS,8768094,Calcasieu Pass,Louisiana100m,True,0.108,0.069,0.068,0.082,0.04,0.116,,,,,,,
+20261216T18,NOAA_COOPS,8770475,Port Arthur,Louisiana100m,True,0.116,0.103,0.104,0.108,0.013,0.117,,,,,,,
+20261216T18,NOAA_COOPS,8770520,Rainbow Bridge,Louisiana100m,False,0.048,0.024,0.029,0.034,0.024,0.047,,,,,,,
+20261216T18,NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",Galveston100m,True,0.123,0.104,0.106,0.111,0.019,0.125,,,,,,,
+20261216T18,NOAA_COOPS,8770777,Manchester,Galveston100m,True,0.092,0.087,0.086,0.088,0.006,0.093,,,,,,,
+20261216T18,NOAA_COOPS,8770808,High Island,Galveston100m,True,0.07,0.078,0.078,0.075,0.008,0.068,,,,,,,
+20261216T18,NOAA_COOPS,8770822,"Texas Point, Sabine Pass",Louisiana100m,True,0.135,0.131,0.132,0.133,0.004,0.138,,,,,,,
+20261216T18,NOAA_COOPS,8770971,Rollover Pass,Galveston100m,True,0.068,0.05,0.057,0.058,0.018,0.058,,,,,,,
+20261216T18,NOAA_COOPS,8771013,"Eagle Point, Galveston Bay",Galveston100m,True,-0.047,-0.049,-0.048,-0.048,0.002,-0.044,,,,,,,
+20261216T18,NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",Galveston100m,True,0.237,0.235,0.234,0.235,0.003,0.239,,,,,,,
+20261216T18,NOAA_COOPS,8771450,Galveston Pier 21,Galveston100m,True,0.185,0.186,0.187,0.186,0.002,0.186,,,,,,,
+20261216T18,NOAA_COOPS,8771486,Galveston Railroad Bridge,Galveston100m,True,0.132,0.133,0.134,0.133,0.002,0.134,,,,,,,
+20261216T18,NOAA_COOPS,8771972,San Luis Pass,Galveston100m,True,0.227,0.226,0.227,0.227,0.001,0.226,,,,,,,
+20261216T18,NOAA_COOPS,8772471,Freeport Harbor,Galveston100m Texas100m,True,0.249,0.242,0.239,0.243,0.01,0.245,,,,,,,
+20261216T18,NOAA_COOPS,8772985,Sargent,Galveston100m Texas100m,False,0.272,0.277,0.274,0.274,0.005,0.273,,,,,,,
+20261216T18,NOAA_COOPS,8773037,Seadrift,Texas100m,True,0.313,0.303,0.314,0.31,0.011,0.315,,,,,,,
+20261216T18,NOAA_COOPS,8773146,Matagorda City,Texas100m,True,0.206,0.207,0.21,0.208,0.004,0.206,,,,,,,
+20261216T18,NOAA_COOPS,8773259,Port Lavaca,Texas100m,True,-0.131,-0.14,-0.136,-0.136,0.009,-0.129,,,,,,,
+20261216T18,NOAA_COOPS,8773701,Port O'Connor,Texas100m,True,0.166,0.163,0.166,0.165,0.003,0.166,,,,,,,
+20261216T18,NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,Texas100m,False,0.193,0.186,0.194,0.191,0.008,0.193,,,,,,,
+20261216T18,NOAA_COOPS,8774230,Aransas Wildlife Refuge,Texas100m,True,0.272,0.277,0.272,0.274,0.005,0.272,,,,,,,
+20261216T18,NOAA_COOPS,8774513,Copano Bay,Texas100m,False,0.231,0.225,0.228,0.228,0.006,0.23,,,,,,,
+20261216T18,NOAA_COOPS,8774770,Rockport,Texas100m,False,0.334,0.333,0.334,0.334,0.001,0.334,,,,,,,
+20261216T18,NOAA_COOPS,8775222,Viola Turning Basin,Texas100m,False,-0.017,-0.017,-0.009,-0.014,0.008,-0.016,,,,,,,
+20261216T18,NOAA_COOPS,8775237,Port Aransas,Texas100m,True,0.223,0.223,0.23,0.225,0.007,0.223,,,,,,,
+20261216T18,NOAA_COOPS,8775241,"Aransas, Aransas Pass",Texas100m,False,0.181,0.183,0.192,0.185,0.011,0.181,,,,,,,
+20261216T18,NOAA_COOPS,8775283,"Enbridge, Ingleside",Texas100m,False,-0.043,-0.043,-0.042,-0.043,0.001,-0.043,,,,,,,
+20261216T18,NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",Texas100m,False,0.195,0.188,0.195,0.193,0.007,0.196,,,,,,,
+20261216T18,NOAA_COOPS,8775792,Packery Channel,Texas100m,True,0.192,0.189,0.19,0.19,0.003,0.191,,,,,,,
+20261216T18,NOAA_COOPS,8776139,S. Bird Island,Texas100m,True,0.235,0.236,0.234,0.235,0.002,0.234,,,,,,,
+20261216T18,NOAA_COOPS,8776604,Baffin Bay,Texas100m,True,0.214,0.222,0.214,0.217,0.008,0.213,,,,,,,
+20261216T18,NOAA_COOPS,8777812,Rincon Del San Jose,Texas100m,False,0.217,0.185,0.217,0.206,0.032,0.218,,,,,,,
+20261216T18,NOAA_COOPS,8778490,Port Mansfield,Texas100m,False,0.102,0.109,0.108,0.106,0.007,0.101,,,,,,,
+20261216T18,NOAA_COOPS,8779280,Realitos Peninsula,Texas100m,False,0.099,0.093,0.099,0.097,0.006,0.096,,,,,,,
+20261216T18,NOAA_COOPS,8779748,South Padre Island CG Station,Texas100m,False,0.054,0.05,0.057,0.054,0.007,0.052,,,,,,,
+20261216T18,NOAA_COOPS,8779749,SPI Brazos Santiago,Texas100m,False,-0.026,-0.031,-0.024,-0.027,0.007,-0.027,,,,,,,
+20261216T18,NOAA_COOPS,8779770,Port Isabel,Texas100m,False,0.071,0.067,0.075,0.071,0.008,0.068,,,,,,,
+20261216T18,USGS,02475000,"LEAF RIVER NR MCLAIN, MS",Louisiana100m,False,13.731,13.73,13.73,13.73,0.001,13.731,,,,,,,
+20261216T18,USGS,02479000,"PASCAGOULA RIVER AT MERRILL, MS",Louisiana100m,False,8.91,8.909,8.909,8.909,0.001,8.909,,,,,,,
+20261216T18,USGS,02479130,"BLACK CREEK NR BROOKLYN, MS",Louisiana100m,False,40.268,40.268,40.268,40.268,0.0,40.268,,,,,,,
+20261216T18,USGS,02479155,"CYPRESS CREEK NR JANICE, MS",Louisiana100m,False,1.694,1.694,1.693,1.694,0.001,1.694,,,,,,,
+20261216T18,USGS,02479300,"RED CREEK AT VESTRY, MS",Louisiana100m,False,7.984,7.983,7.983,7.983,0.001,7.984,,,,,,,
+20261216T18,USGS,02479310,"PASCAGOULA RIVER AT GRAHAM FERRY, MS",Louisiana100m,False,1.151,1.151,1.151,1.151,0.0,1.151,,,,,,,
+20261216T18,USGS,02479500,"ESCATAWPA RIVER NEAR WILMER, AL",Louisiana100m,False,17.592,17.591,17.591,17.591,0.001,17.592,,,,,,,
+20261216T18,USGS,0248018020,"ESCATAWPA RIVER AT I-10 NR ORANGE GROVE, MS",Louisiana100m,False,0.393,0.407,0.391,0.397,0.016,0.392,,,,,,,
+20261216T18,USGS,02480590,"TCHOUTACABOUFFA RIVER NR D'IBERVILLE, MS",Louisiana100m,False,0.243,0.268,0.239,0.25,0.029,0.242,,,,,,,
+20261216T18,USGS,02481000,"BILOXI RIVER AT WORTHAM, MS",Louisiana100m,False,5.697,5.697,5.697,5.697,0.0,5.697,,,,,,,
+20261216T18,USGS,02481130,"BILOXI RIVER NR LYMAN, MS",Louisiana100m,False,1.752,1.75,1.749,1.75,0.003,1.751,,,,,,,
+20261216T18,USGS,02481299,"OLD FORT BAYOU AT OCEAN SPRINGS, MS",Louisiana100m,True,0.171,0.181,0.155,0.169,0.026,0.174,,,,,,,
+20261216T18,USGS,02481510,"WOLF RIVER NR LANDON, MS",Louisiana100m,False,1.844,1.842,1.843,1.843,0.002,1.844,,,,,,,
+20261216T18,USGS,02481521,"WOLF RIVER AT BELLE FERRY ROAD NEAR LONG BEACH, MS",Louisiana100m,False,0.767,0.776,0.759,0.767,0.017,0.768,,,,,,,
+20261216T18,USGS,02481660,"JOURDAN RIVER NR BAY ST LOUIS, MS",Louisiana100m,False,0.382,0.388,0.371,0.38,0.017,0.381,,,,,,,
+20261216T18,USGS,02489500,"Pearl River near Bogalusa, LA",Louisiana100m,False,18.628,18.629,18.628,18.628,0.001,18.629,,,,,,,
+20261216T18,USGS,02490200,Pearl River Navigation Canal Lock and Dam No. 3,Louisiana100m,False,17.238,17.238,17.238,17.238,0.0,17.238,,,,,,,
+20261216T18,USGS,02492000,"Bogue Chitto River near Bush, LA",Louisiana100m,False,14.13,14.13,14.13,14.13,0.0,14.131,,,,,,,
+20261216T18,USGS,02492100,Pearl River Navigation Canal Lock and Dam No. 2,Louisiana100m,False,13.585,13.586,13.586,13.586,0.001,13.585,,,,,,,
+20261216T18,USGS,02492343,"EAST HOBOLOCHITTO CREEK NR CAESAR, MS",Louisiana100m,False,20.228,20.228,20.228,20.228,0.0,20.228,,,,,,,
+20261216T18,USGS,02492360,"WEST HOBOLOCHITTO CREEK NR MCNEILL, MS",Louisiana100m,False,18.875,18.875,18.874,18.875,0.001,18.875,,,,,,,
+20261216T18,USGS,02492519,Pearl River Navigation Canal Lock and Dam No. 1,Louisiana100m,False,9.004,9.003,9.004,9.004,0.001,9.003,,,,,,,
+20261216T18,USGS,02492600,"Pearl River at Pearl River, LA",Louisiana100m,False,1.639,1.639,1.639,1.639,0.0,1.639,,,,,,,
+20261216T18,USGS,02492700,"Pearl River at I-10 near Slidell, LA",Louisiana100m,False,1.152,1.152,1.152,1.152,0.0,1.152,,,,,,,
+20261216T18,USGS,07374000,"Mississippi River at Baton Rouge, LA",Louisiana100m,True,5.0,5.0,5.0,5.0,0.0,5.0,,,,,,,
+20261216T18,USGS,073745235,"Bayou Dupre Sector Gate near Violet, LA",Louisiana100m,False,0.091,0.081,0.102,0.091,0.021,0.092,,,,,,,
+20261216T18,USGS,073745245,"Caernarvon Canal Sector Gate at Caernarvon, La",Louisiana100m,False,0.256,0.254,0.256,0.255,0.002,0.257,,,,,,,
+20261216T18,USGS,07374525,"Mississippi River at Belle Chasse, LA",Louisiana100m,True,0.66,0.658,0.661,0.66,0.003,0.661,,,,,,,
+20261216T18,USGS,073745253,"Reggio Canal near Wills Point, LA",Louisiana100m,False,0.162,0.16,0.162,0.161,0.002,0.163,,,,,,,
+20261216T18,USGS,073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,Louisiana100m,False,0.207,0.206,0.219,0.211,0.013,0.207,,,,,,,
+20261216T18,USGS,07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",Louisiana100m,False,0.19,0.151,0.174,0.172,0.039,0.185,,,,,,,
+20261216T18,USGS,07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",Louisiana100m,False,0.103,0.07,0.102,0.092,0.033,0.1,,,,,,,
+20261216T18,USGS,073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",Louisiana100m,False,0.222,0.189,0.216,0.209,0.033,0.218,,,,,,,
+20261216T18,USGS,07374581,"Bayou Liberty near Slidell,LA",Louisiana100m,False,0.276,0.275,0.281,0.277,0.006,0.277,,,,,,,
+20261216T18,USGS,07375000,"Tchefuncte River near Folsom, LA",Louisiana100m,False,20.153,20.153,20.152,20.153,0.001,20.153,,,,,,,
+20261216T18,USGS,07375050,"Tchefuncte River near Covington, LA",Louisiana100m,False,2.751,2.75,2.751,2.751,0.001,2.751,,,,,,,
+20261216T18,USGS,07375105,Bogue Falaya River near Camp Covington,Louisiana100m,False,10.536,10.536,10.536,10.536,0.0,10.536,,,,,,,
+20261216T18,USGS,07375170,"Bogue Falaya at Covington, LA",Louisiana100m,False,1.233,1.233,1.233,1.233,0.0,1.233,,,,,,,
+20261216T18,USGS,07375175,"Bogue Falaya River at Boston St. at Covington, LA",Louisiana100m,False,0.416,0.414,0.415,0.415,0.002,0.417,,,,,,,
+20261216T18,USGS,07375222,"Abita River north of Abita Springs, LA",Louisiana100m,False,2.119,2.119,2.118,2.119,0.001,2.119,,,,,,,
+20261216T18,USGS,07375230,"Tchefuncte River at Madisonville, LA",Louisiana100m,True,0.181,0.169,0.17,0.173,0.012,0.184,,,,,,,
+20261216T18,USGS,07375280,"TANGIPAHOA RIVER AT OSYKA, MS",Louisiana100m,False,2.465,2.465,2.465,2.465,0.0,2.466,,,,,,,
+20261216T18,USGS,07375300,"Tangipahoa River near Kentwood, LA",Louisiana100m,False,55.135,55.135,55.135,55.135,0.0,55.135,,,,,,,
+20261216T18,USGS,07375430,"Tangipahoa River near Amite, LA",Louisiana100m,False,25.938,25.938,25.938,25.938,0.0,25.938,,,,,,,
+20261216T18,USGS,07375500,"Tangipahoa River at Robert, LA",Louisiana100m,False,4.031,4.03,4.031,4.031,0.001,4.031,,,,,,,
+20261216T18,USGS,07375650,"Tangipahoa River near Ponchatoula, LA",Louisiana100m,False,0.683,0.683,0.683,0.683,0.0,0.683,,,,,,,
+20261216T18,USGS,07375800,"Tickfaw River at Liverpool, LA",Louisiana100m,False,62.646,62.646,62.646,62.646,0.0,62.646,,,,,,,
+20261216T18,USGS,07375960,"Tickfaw River at Montpelier, LA",Louisiana100m,False,27.277,27.277,27.277,27.277,0.0,27.278,,,,,,,
+20261216T18,USGS,07376500,"Natalbany River at Baptist, LA",Louisiana100m,False,4.442,4.442,4.442,4.442,0.0,4.442,,,,,,,
+20261216T18,USGS,07377000,"Amite River near Darlington, LA",Louisiana100m,False,43.943,43.943,43.943,43.943,0.0,43.944,,,,,,,
+20261216T18,USGS,07377150,"Amite River at Grangeville, LA",Louisiana100m,False,27.14,27.14,27.14,27.14,0.0,27.14,,,,,,,
+20261216T18,USGS,07377300,"Amite River at Magnolia, LA",Louisiana100m,False,7.812,7.812,7.812,7.812,0.0,7.812,,,,,,,
+20261216T18,USGS,07377500,"Comite River near Olive Branch, LA",Louisiana100m,False,34.022,34.022,34.022,34.022,0.0,34.023,,,,,,,
+20261216T18,USGS,07377600,"Comite R. at Pt. Hudson-Pride Rd near Milldale, LA",Louisiana100m,False,28.341,28.341,28.341,28.341,0.0,28.341,,,,,,,
+20261216T18,USGS,07377750,"Comite River near Zachary, LA",Louisiana100m,False,18.539,18.538,18.538,18.538,0.001,18.539,,,,,,,
+20261216T18,USGS,07377760,"Comite River at Comite Dr near Baton Rouge, LA",Louisiana100m,False,11.345,11.345,11.344,11.345,0.001,11.345,,,,,,,
+20261216T18,USGS,07378000,"Comite River near Comite, LA",Louisiana100m,False,6.683,6.684,6.683,6.683,0.001,6.683,,,,,,,
+20261216T18,USGS,07378008,"Hurricane Creek at Baton Rouge, LA",Louisiana100m,False,9.616,9.615,9.612,9.614,0.004,9.616,,,,,,,
+20261216T18,USGS,07378050,"Comite R. at Greenwell Spg Rd near Baton Rouge, LA",Louisiana100m,False,5.225,5.225,5.224,5.225,0.001,5.225,,,,,,,
+20261216T18,USGS,07378075,"Beaver Bayou at Denham Road nr Baton Rouge, LA",Louisiana100m,False,18.627,18.626,18.626,18.626,0.001,18.627,,,,,,,
+20261216T18,USGS,07378100,"Beaver Bayou at Wax Rd near Baton Rouge, LA",Louisiana100m,False,14.471,14.471,14.47,14.471,0.001,14.471,,,,,,,
+20261216T18,USGS,07378500,"Amite River near Denham Springs, LA",Louisiana100m,False,2.595,2.595,2.595,2.595,0.0,2.595,,,,,,,
+20261216T18,USGS,07378745,"Alligator Bayou near Kleinpeter, LA",Louisiana100m,True,0.562,0.562,0.561,0.562,0.001,0.562,,,,,,,
+20261216T18,USGS,07378746,"Bayou Manchac at Alligator B. near Kleinpeter, LA",Louisiana100m,True,0.55,0.55,0.549,0.55,0.001,0.55,,,,,,,
+20261216T18,USGS,07378748,"Bluff Swamp near Kleinpeter, LA",Louisiana100m,True,0.623,0.623,0.622,0.623,0.001,0.623,,,,,,,
+20261216T18,USGS,07378810,"Bayou Fountain at Bluebonnet Blvd near  B.R., LA",Louisiana100m,False,0.825,0.825,0.824,0.825,0.001,0.825,,,,,,,
+20261216T18,USGS,07379050,"Ward Creek at Essen Lane near Baton Rouge, LA",Louisiana100m,False,2.443,2.443,2.441,2.442,0.002,2.443,,,,,,,
+20261216T18,USGS,07379075,Old Ward Crk Div. at Highland Rd. nr Baton Rouge,Louisiana100m,False,0.398,0.399,0.398,0.398,0.001,0.398,,,,,,,
+20261216T18,USGS,07379100,"North Branch Ward Creek at Baton Rouge, LA",Louisiana100m,False,4.261,4.26,4.259,4.26,0.002,4.26,,,,,,,
+20261216T18,USGS,07379960,"Dawson Cr. at Bluebonnet Blvd near Baton Rouge, LA",Louisiana100m,False,1.593,1.592,1.59,1.592,0.003,1.593,,,,,,,
+20261216T18,USGS,07380101,"Bayou Manchac near Little Prairie, LA",Louisiana100m,False,0.255,0.255,0.254,0.255,0.001,0.255,,,,,,,
+20261216T18,USGS,07380102,"Welsh Gully at J. Broussard Rd nr Prairieville, LA",Louisiana100m,False,0.265,0.264,0.262,0.264,0.003,0.265,,,,,,,
+20261216T18,USGS,07380120,"Amite River at Port Vincent, LA",Louisiana100m,False,0.155,0.156,0.156,0.156,0.001,0.155,,,,,,,
+20261216T18,USGS,07380126,"Henderson Bayou near Port Vincent, LA",Louisiana100m,False,0.334,0.334,0.333,0.334,0.001,0.334,,,,,,,
+20261216T18,USGS,07380127,"Henderson Bayou Pump Station near Port Vincent, LA",Louisiana100m,False,0.162,0.163,0.162,0.162,0.001,0.162,,,,,,,
+20261216T18,USGS,07380200,"Amite River near French Settlement, LA",Louisiana100m,False,0.082,0.083,0.083,0.083,0.001,0.083,,,,,,,
+20261216T18,USGS,07380212,"Airline Canal at Blind River near Gramercy, LA",Louisiana100m,False,0.359,0.359,0.358,0.359,0.001,0.359,,,,,,,
+20261216T18,USGS,07380215,"Amite River at Hwy 22 near Maurepas, LA",Louisiana100m,False,0.176,0.177,0.179,0.177,0.003,0.177,,,,,,,
+20261216T18,USGS,073802220,"Panama Canal at Hwy 44 near Gonzales, LA",Louisiana100m,False,0.607,0.607,0.607,0.607,0.0,0.607,,,,,,,
+20261216T18,USGS,073802225,"Bayou Conway near Sorrento, LA",Louisiana100m,False,-0.597,-0.596,-0.597,-0.597,0.001,-0.597,,,,,,,
+20261216T18,USGS,0738022295,"Grand Goudine at Babin Rd Near Duplessis, LA",Louisiana100m,False,0.542,0.542,0.541,0.542,0.001,0.542,,,,,,,
+20261216T18,USGS,0738022395,"Black Bayou at Hwy 621 near Prairieville, LA",Louisiana100m,False,0.446,0.447,0.445,0.446,0.002,0.446,,,,,,,
+20261216T18,USGS,073802245,"Black Bayou E of Gonzales, LA",Louisiana100m,False,0.415,0.415,0.414,0.415,0.001,0.415,,,,,,,
+20261216T18,USGS,073802273,"Bayou Francois at Hwy 61 Near Gonzales, LA",Louisiana100m,False,0.372,0.373,0.372,0.372,0.001,0.372,,,,,,,
+20261216T18,USGS,073802280,"New River north of Sorrento, La",Louisiana100m,False,0.409,0.409,0.408,0.409,0.001,0.409,,,,,,,
+20261216T18,USGS,073802282,"New River Canal near Sorrento, LA",Louisiana100m,False,0.417,0.418,0.417,0.417,0.001,0.417,,,,,,,
+20261216T18,USGS,073802284,"New River Canal east of Sorrento, LA",Louisiana100m,False,0.431,0.432,0.431,0.431,0.001,0.431,,,,,,,
+20261216T18,USGS,073802332,Inner Harbor Navigation Canal nr Seabrook bridge,Louisiana100m,False,0.098,0.095,0.103,0.099,0.008,0.098,,,,,,,
+20261216T18,USGS,073802339,"GIWW East Storm Surge Barrier at New Orleans, LA",Louisiana100m,False,0.05,0.043,0.057,0.05,0.014,0.051,,,,,,,
+20261216T18,USGS,07380238,"Naomi Diversion Canal near Naomi, LA",Louisiana100m,False,0.071,0.071,0.074,0.072,0.003,0.071,,,,,,,
+20261216T18,USGS,07380249,"Caminada Pass NW of Grand Isle, LA",Louisiana100m,True,0.257,0.256,0.259,0.257,0.003,0.257,,,,,,,
+20261216T18,USGS,073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",Louisiana100m,False,0.062,0.067,0.074,0.068,0.012,0.064,,,,,,,
+20261216T18,USGS,073802512,"Hackberry Bay NW of Grand Isle, LA",Louisiana100m,False,0.042,0.043,0.045,0.043,0.003,0.044,,,,,,,
+20261216T18,USGS,073802516,"Barataria Pass at Grand Isle, LA",Louisiana100m,False,0.225,0.225,0.23,0.227,0.005,0.226,,,,,,,
+20261216T18,USGS,07380260,"Empire Waterway south of Empire, LA",Louisiana100m,True,0.206,0.212,0.214,0.211,0.008,0.207,,,,,,,
+20261216T18,USGS,07380330,"Bayou Perot at Point Legard near Cutoff, LA",Louisiana100m,False,0.115,0.112,0.119,0.115,0.007,0.116,,,,,,,
+20261216T18,USGS,07380401,"Bayou Lafourche SW of Donaldsonville, LA",Louisiana100m,False,1.939,1.939,1.939,1.939,0.0,1.939,,,,,,,
+20261216T18,USGS,07380500,"Bayou Lafourche at Napoleonville, LA",Louisiana100m,False,1.625,1.624,1.624,1.624,0.001,1.625,,,,,,,
+20261216T18,USGS,07381000,"Bayou Lafourche at Thibodaux, LA",Louisiana100m,False,0.617,0.617,0.616,0.617,0.001,0.617,,,,,,,
+20261216T18,USGS,07381150,"Bayou Lafourche at Lockport, LA",Louisiana100m,False,0.261,0.261,0.261,0.261,0.0,0.261,,,,,,,
+20261216T18,USGS,07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",Louisiana100m,False,0.171,0.15,0.16,0.16,0.021,0.172,,,,,,,
+20261216T18,USGS,07381350,"Company Canal at Hwy 1 at Lockport, LA",Louisiana100m,False,0.254,0.254,0.254,0.254,0.0,0.254,,,,,,,
+20261216T18,USGS,07381355,"Company Canal at Salt Barrier near Lockport, LA",Louisiana100m,False,0.295,0.295,0.295,0.295,0.0,0.295,,,,,,,
+20261216T18,USGS,07381427,"Bayou Grosse Tete S. of I10 at Grosse Tete, LA",Louisiana100m,False,0.723,0.723,0.722,0.723,0.001,0.723,,,,,,,
+20261216T18,USGS,07381429,"Choctaw Bayou at I-10 east of Grosse Tete, LA",Louisiana100m,False,0.809,0.809,0.809,0.809,0.0,0.809,,,,,,,
+20261216T18,USGS,07381450,"Lower Grand River at Bayou Sorrel, LA",Louisiana100m,False,0.674,0.674,0.674,0.674,0.0,0.673,,,,,,,
+20261216T18,USGS,07381452,"Choctaw Bayou at Hwy 404 W of White Castle, LA",Louisiana100m,False,0.523,0.523,0.523,0.523,0.0,0.523,,,,,,,
+20261216T18,USGS,07381454,"Belle River at Hwy 70 near Pierre Part, LA",Louisiana100m,False,0.355,0.355,0.355,0.355,0.0,0.355,,,,,,,
+20261216T18,USGS,07381460,"Bayou Milhomme near Stephensville, LA",Louisiana100m,False,0.27,0.27,0.271,0.27,0.001,0.27,,,,,,,
+20261216T18,USGS,07381482,Old River Outflow Channel below Hydropower Channel,Louisiana100m,False,5.236,5.236,5.243,5.238,0.007,5.238,,,,,,,
+20261216T18,USGS,07381490,"Atchafalaya River at Simmesport, LA",Louisiana100m,False,4.068,4.068,4.068,4.068,0.0,4.068,,,,,,,
+20261216T18,USGS,07381515,"Atchafalaya River at Butte La Rose, LA",Louisiana100m,False,1.431,1.431,1.431,1.431,0.0,1.431,,,,,,,
+20261216T18,USGS,073815450,"Chicot Pass near Myette Point near Charenton, LA",Louisiana100m,False,0.924,0.924,0.926,0.925,0.002,0.924,,,,,,,
+20261216T18,USGS,07381567,"Buffalo Cove at Round Island near Charenton, LA",Louisiana100m,False,1.13,1.13,1.13,1.13,0.0,1.13,,,,,,,
+20261216T18,USGS,07381590,"Wax Lake Outlet at Calumet, LA",Louisiana100m,False,0.355,0.358,0.359,0.357,0.004,0.356,,,,,,,
+20261216T18,USGS,073815945,"Bayou Teche E of Calumet Flood Gate at Calumet, LA",Louisiana100m,False,0.29,0.289,0.29,0.29,0.001,0.29,,,,,,,
+20261216T18,USGS,073815963,"Murphy Lake near Bayou Sorrel, LA",Louisiana100m,False,2.982,2.981,2.981,2.981,0.001,2.982,,,,,,,
+20261216T18,USGS,07381600,"Lower Atchafalaya River at Morgan City, LA",Louisiana100m,True,0.431,0.428,0.431,0.43,0.003,0.43,,,,,,,
+20261216T18,USGS,073816525,Mouth of Atchafalaya River at Atchafalaya Bay,Louisiana100m,True,0.345,0.34,0.32,0.335,0.025,0.347,,,,,,,
+20261216T18,USGS,07381670,"GIWW at Bayou Sale Ridge near Franklin, LA",Louisiana100m,False,0.394,0.402,0.399,0.398,0.008,0.396,,,,,,,
+20261216T18,USGS,07382000,"Bayou Cocodrie near Clearwater, LA",Louisiana100m,False,14.176,14.176,14.176,14.176,0.0,14.176,,,,,,,
+20261216T18,USGS,07382500,"Bayou Courtableau at Washington, LA",Louisiana100m,False,5.144,5.144,5.144,5.144,0.0,5.144,,,,,,,
+20261216T18,USGS,07383500,"Bayou Des Glaises Diversion Ch. at Moreauville, LA",Louisiana100m,False,8.502,8.5,8.499,8.5,0.003,8.501,,,,,,,
+20261216T18,USGS,07384400,"State Canal near Krotz Springs, LA",Louisiana100m,False,3.599,3.599,3.599,3.599,0.0,3.599,,,,,,,
+20261216T18,USGS,07385700,"Bayou Teche at Keystone L&D nr St. Martinville, LA",Louisiana100m,False,2.401,2.402,2.402,2.402,0.001,2.401,,,,,,,
+20261216T18,USGS,07385702,Bayou Teche below Keystone L&D nr St. Martinville,Louisiana100m,False,0.304,0.305,0.306,0.305,0.002,0.304,,,,,,,
+20261216T18,USGS,07385765,"Bayou Teche at Adeline Bridge near Jeanerette, LA",Louisiana100m,False,0.531,0.53,0.531,0.531,0.001,0.532,,,,,,,
+20261216T18,USGS,07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",Louisiana100m,False,0.201,0.2,0.202,0.201,0.002,0.201,,,,,,,
+20261216T18,USGS,07386600,"Vermilion River (B. Vermilion) near Carencro, LA",Louisiana100m,False,1.706,1.706,1.706,1.706,0.0,1.706,,,,,,,
+20261216T18,USGS,07386850,"Vermilion River near Lafayette, LA",Louisiana100m,False,0.847,0.849,0.848,0.848,0.002,0.847,,,,,,,
+20261216T18,USGS,07386880,"Vermilion River at Surrey St. at Lafayette, LA",Louisiana100m,False,0.709,0.709,0.708,0.709,0.001,0.709,,,,,,,
+20261216T18,USGS,07386940,"Vermilion River at Hwy 733 near Lafayette, LA",Louisiana100m,False,0.973,0.969,0.976,0.973,0.007,0.973,,,,,,,
+20261216T18,USGS,07387040,"Vermilion Bay near Cypremort Point, LA",Louisiana100m,True,0.225,0.193,0.194,0.204,0.032,0.234,,,,,,,
+20261216T18,USGS,07387050,"Vermilion Bay(B. Fearman) nr Intracoastal City, LA",Louisiana100m,True,0.311,0.287,0.234,0.277,0.077,0.325,,,,,,,
+20261216T18,USGS,08010000,"Bayou Des Cannes near Eunice, LA",Louisiana100m,False,4.454,4.454,4.451,4.453,0.003,4.453,,,,,,,
+20261216T18,USGS,08012000,"Bayou Nezpique near Basile, LA",Louisiana100m,False,2.587,2.587,2.586,2.587,0.001,2.587,,,,,,,
+20261216T18,USGS,08012150,"Mermentau River At Mermentau, LA",Louisiana100m,False,0.373,0.367,0.373,0.371,0.006,0.373,,,,,,,
+20261216T18,USGS,08013000,"Calcasieu River nr Glenmora, LA",Louisiana100m,False,35.115,35.114,35.114,35.114,0.001,35.115,,,,,,,
+20261216T18,USGS,08013250,"Calcasieu River near Oakdale, LA",Louisiana100m,False,29.927,29.927,29.927,29.927,0.0,29.927,,,,,,,
+20261216T18,USGS,08013500,"Calcasieu River near Oberlin, LA",Louisiana100m,False,0.478,0.478,0.478,0.478,0.0,0.478,,,,,,,
+20261216T18,USGS,08014500,"Ouiska Chitto Creek Near Oberlin, LA",Louisiana100m,False,0.996,0.995,0.995,0.995,0.001,0.996,,,,,,,
+20261216T18,USGS,08014800,"Bundick Creek near DeRidder, LA",Louisiana100m,False,35.547,35.547,35.546,35.547,0.001,35.548,,,,,,,
+20261216T18,USGS,08014881,"Bundick Lake at Spillway near DeRidder, LA",Louisiana100m,False,28.919,28.919,28.919,28.919,0.0,28.919,,,,,,,
+20261216T18,USGS,08015500,"Calcasieu River near Kinder, LA",Louisiana100m,False,4.292,4.292,4.291,4.292,0.001,4.293,,,,,,,
+20261216T18,USGS,08017118,"Calcasieu River at Cameron, LA",Louisiana100m,False,0.739,0.743,0.741,0.741,0.004,0.741,,,,,,,
+20261216T18,USGS,08026000,"Sabine Rv nr Burkeville, TX",Louisiana100m,False,21.881,21.881,21.881,21.881,0.0,21.881,,,,,,,
+20261216T18,USGS,08028000,"Bayou Anacoco near Rosepine, LA",Louisiana100m,False,37.425,37.425,37.424,37.425,0.001,37.425,,,,,,,
+20261216T18,USGS,08028500,"Sabine Rv nr Bon Wier, TX",Louisiana100m,False,4.134,4.134,4.134,4.134,0.0,4.134,,,,,,,
+20261216T18,USGS,08029500,"Big Cow Ck nr Newton, TX",Louisiana100m,False,42.749,42.748,42.748,42.748,0.001,42.749,,,,,,,
+20261216T18,USGS,08030500,"Sabine Rv nr Ruliff, TX",Louisiana100m,False,2.363,2.362,2.362,2.362,0.001,2.363,,,,,,,
+20261216T18,USGS,08030530,"Sabine Rv at I-10 nr Orange, TX",Louisiana100m,False,0.084,0.079,0.085,0.083,0.006,0.086,,,,,,,
+20261216T18,USGS,08030540,"Sabine Rv (at Navy Pier) at Orange, TX",Louisiana100m,False,0.078,0.073,0.085,0.079,0.012,0.079,,,,,,,
+20261216T18,USGS,08030730,"Adams Bayou at FM 3247 nr Orange, TX",Louisiana100m,False,0.004,-0.001,0.002,0.002,0.005,0.005,,,,,,,
+20261216T18,USGS,08030800,"Adams Bayou at SH87 nr Orange, TX",Louisiana100m,False,0.104,0.099,0.11,0.104,0.011,0.105,,,,,,,
+20261216T18,USGS,08031000,"Cow Bayou nr Mauriceville, TX",Louisiana100m,False,0.699,0.699,0.699,0.699,0.0,0.699,,,,,,,
+20261216T18,USGS,08031010,"Cow Bayou at FM 1442 nr Orangefield, TX",Louisiana100m,False,-0.007,-0.009,0.0,-0.005,0.009,-0.005,,,,,,,
+20261216T18,USGS,08031020,"Cole Ck at I-10 nr Orange, TX",Louisiana100m,False,0.449,0.45,0.449,0.449,0.001,0.449,,,,,,,
+20261216T18,USGS,08031050,"Cow Bayou at SH 87 nr Bridge City, TX",Louisiana100m,False,-0.001,-0.005,0.003,-0.001,0.008,-0.0,,,,,,,
+20261216T18,USGS,08033000,"Neches Rv nr Diboll, TX",Galveston100m,False,42.892,42.892,42.892,42.892,0.0,42.892,,,,,,,
+20261216T18,USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",Galveston100m,False,49.912,49.912,49.911,49.912,0.001,49.913,,,,,,,
+20261216T18,USGS,08033500,"Neches Rv nr Rockland, TX",Galveston100m,False,1.665,1.665,1.665,1.665,0.0,1.666,,,,,,,
+20261216T18,USGS,08040600,"Neches Rv nr Town Bluff, TX",Galveston100m,False,14.172,14.171,14.171,14.171,0.001,14.172,,,,,,,
+20261216T18,USGS,08041000,"Neches Rv at Evadale, TX",Louisiana100m Galveston100m,False,3.257,3.257,3.257,3.257,0.0,3.257,,,,,,,
+20261216T18,USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",Galveston100m,False,19.16,19.161,19.16,19.16,0.001,19.161,,,,,,,
+20261216T18,USGS,08041500,"Village Ck nr Kountze, TX",Galveston100m,False,8.253,8.254,8.253,8.253,0.001,8.254,,,,,,,
+20261216T18,USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",Galveston100m,False,3.247,3.248,3.247,3.247,0.001,3.247,,,,,,,
+20261216T18,USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",Galveston100m,False,1.074,1.074,1.073,1.074,0.001,1.074,,,,,,,
+20261216T18,USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",Galveston100m,False,1.096,1.096,1.094,1.095,0.002,1.096,,,,,,,
+20261216T18,USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",Galveston100m,True,0.062,0.055,0.065,0.061,0.01,0.062,,,,,,,
+20261216T18,USGS,08065800,"Bedias Ck nr Madisonville, TX",Galveston100m,False,0.6,0.601,0.6,0.6,0.001,0.6,,,,,,,
+20261216T18,USGS,08066000,"Trinity Rv at Riverside, TX",Galveston100m,False,39.131,39.131,39.13,39.131,0.001,39.131,,,,,,,
+20261216T18,USGS,08066087,"Gail Ck at FM 1280 nr Lovelady, TX",Galveston100m,False,56.069,56.07,56.069,56.069,0.001,56.069,,,,,,,
+20261216T18,USGS,08066175,"Kickapoo Ck at Onalaska, TX",Galveston100m,False,40.568,40.568,40.568,40.568,0.0,40.568,,,,,,,
+20261216T18,USGS,08066200,"Long King Ck at Livingston, TX",Galveston100m,False,31.208,31.208,31.209,31.208,0.001,31.208,,,,,,,
+20261216T18,USGS,08066250,"Trinity Rv nr Goodrich, TX",Galveston100m,False,1.37,1.37,1.369,1.37,0.001,1.371,,,,,,,
+20261216T18,USGS,08066300,"Menard Ck nr Rye, TX",Galveston100m,False,20.72,20.72,20.719,20.72,0.001,20.72,,,,,,,
+20261216T18,USGS,08066500,"Trinity Rv at Romayor, TX",Galveston100m,False,10.971,10.971,10.971,10.971,0.0,10.972,,,,,,,
+20261216T18,USGS,08067000,"Trinity Rv at Liberty, TX",Galveston100m,False,1.209,1.209,1.209,1.209,0.0,1.21,,,,,,,
+20261216T18,USGS,08067070,"CWA Canal nr Dayton, TX",Galveston100m,False,0.797,0.796,0.796,0.796,0.001,0.797,,,,,,,
+20261216T18,USGS,08067100,"Trinity Rv nr Moss Bluff, TX",Galveston100m,True,0.976,0.976,0.977,0.976,0.001,0.976,,,,,,,
+20261216T18,USGS,08067118,"Lk Charlotte nr Anahuac, TX",Galveston100m,True,0.932,0.932,0.932,0.932,0.0,0.932,,,,,,,
+20261216T18,USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",Galveston100m,False,0.909,0.91,0.909,0.909,0.001,0.91,,,,,,,
+20261216T18,USGS,08067500,"Cedar Bayou nr Crosby, TX",Galveston100m,False,11.155,11.155,11.155,11.155,0.0,11.156,,,,,,,
+20261216T18,USGS,08067525,"Goose Ck at Baytown, TX",Galveston100m,False,1.488,1.488,1.487,1.488,0.001,1.488,,,,,,,
+20261216T18,USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",Galveston100m,False,4.352,4.352,4.351,4.352,0.001,4.354,,,,,,,
+20261216T18,USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",Galveston100m,False,37.047,37.047,37.046,37.047,0.001,37.047,,,,,,,
+20261216T18,USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",Galveston100m,False,28.647,28.647,28.645,28.646,0.002,28.649,,,,,,,
+20261216T18,USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",Galveston100m,False,17.349,17.349,17.348,17.349,0.001,17.349,,,,,,,
+20261216T18,USGS,08068275,"Spring Ck nr Tomball, TX",Galveston100m,False,42.326,42.327,42.326,42.326,0.001,42.327,,,,,,,
+20261216T18,USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",Galveston100m,False,33.473,33.474,33.473,33.473,0.001,33.475,,,,,,,
+20261216T18,USGS,08068325,"Willow Ck nr Tomball, TX",Galveston100m,False,34.124,34.125,34.123,34.124,0.002,34.126,,,,,,,
+20261216T18,USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",Galveston100m,True,39.884,39.882,39.881,39.882,0.003,39.887,,,,,,,
+20261216T18,USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",Galveston100m,False,38.799,38.799,38.798,38.799,0.001,38.802,,,,,,,
+20261216T18,USGS,08068450,"Panther Br nr Spring, TX",Galveston100m,False,29.975,29.974,29.974,29.974,0.001,29.977,,,,,,,
+20261216T18,USGS,08068500,"Spring Ck nr Spring, TX",Galveston100m,False,22.514,22.513,22.511,22.513,0.003,22.516,,,,,,,
+20261216T18,USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",Galveston100m,False,47.066,47.067,47.065,47.066,0.002,47.067,,,,,,,
+20261216T18,USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",Galveston100m,False,44.376,44.376,44.375,44.376,0.001,44.376,,,,,,,
+20261216T18,USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",Galveston100m,False,39.547,39.548,39.547,39.547,0.001,39.548,,,,,,,
+20261216T18,USGS,08068780,"Little Cypress Ck nr Cypress, TX",Galveston100m,False,43.769,43.769,43.769,43.769,0.0,43.77,,,,,,,
+20261216T18,USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",Galveston100m,False,31.264,31.265,31.263,31.264,0.002,31.265,,,,,,,
+20261216T18,USGS,08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",Galveston100m,False,24.506,24.507,24.503,24.505,0.004,24.511,,,,,,,
+20261216T18,USGS,08069000,"Cypress Ck nr Westfield, TX",Galveston100m,False,19.667,19.666,19.665,19.666,0.002,19.671,,,,,,,
+20261216T18,USGS,08069500,"W Fk San Jacinto Rv nr Humble, TX",Galveston100m,False,13.016,13.017,13.016,13.016,0.001,13.017,,,,,,,
+20261216T18,USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",Galveston100m,False,34.022,34.022,34.022,34.022,0.0,34.023,,,,,,,
+20261216T18,USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",Galveston100m,False,14.074,14.073,14.073,14.073,0.001,14.074,,,,,,,
+20261216T18,USGS,08070500,"Caney Ck nr Splendora, TX",Galveston100m,False,0.99,0.989,0.988,0.989,0.002,0.991,,,,,,,
+20261216T18,USGS,08071000,"Peach Ck at Splendora, TX",Galveston100m,False,1.109,1.108,1.107,1.108,0.002,1.109,,,,,,,
+20261216T18,USGS,08072000,"Lk Houston nr Sheldon, TX",Galveston100m,False,12.894,12.894,12.894,12.894,0.0,12.894,,,,,,,
+20261216T18,USGS,08072050,"San Jacinto Rv nr Sheldon, TX",Galveston100m,True,0.126,0.129,0.131,0.129,0.005,0.132,,,,,,,
+20261216T18,USGS,08072300,"Buffalo Bayou nr Katy, TX",Galveston100m,False,29.682,29.68,29.681,29.681,0.002,29.683,,,,,,,
+20261216T18,USGS,08072350,"Buffalo Bayou nr Fulshear, TX",Galveston100m,False,26.991,26.99,26.99,26.99,0.001,26.993,,,,,,,
+20261216T18,USGS,08072470,"Mason Ck at Prince Ck Court nr Houston, TX",Galveston100m,False,28.531,28.531,28.531,28.531,0.0,28.532,,,,,,,
+20261216T18,USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",Galveston100m,False,20.888,20.889,20.889,20.889,0.001,20.889,,,,,,,
+20261216T18,USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",Galveston100m,False,17.42,17.42,17.42,17.42,0.0,17.422,,,,,,,
+20261216T18,USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",Galveston100m,False,29.859,29.859,29.859,29.859,0.0,29.861,,,,,,,
+20261216T18,USGS,08072730,"Bear Ck nr Barker, TX",Galveston100m,False,29.503,29.502,29.501,29.502,0.002,29.505,,,,,,,
+20261216T18,USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",Galveston100m,False,29.444,29.442,29.442,29.443,0.002,29.446,,,,,,,
+20261216T18,USGS,08072800,"Langham Ck nr Addicks, TX",Galveston100m,False,27.073,27.074,27.074,27.074,0.001,27.075,,,,,,,
+20261216T18,USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",Galveston100m,False,17.18,17.18,17.177,17.179,0.003,17.182,,,,,,,
+20261216T18,USGS,08073500,"Buffalo Bayou nr Addicks, TX",Galveston100m,False,14.229,14.23,14.228,14.229,0.002,14.233,,,,,,,
+20261216T18,USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",Galveston100m,False,11.035,11.034,11.032,11.034,0.003,11.042,,,,,,,
+20261216T18,USGS,08073700,"Buffalo Bayou at Piney Point, TX",Galveston100m,False,8.861,8.86,8.861,8.861,0.001,8.865,,,,,,,
+20261216T18,USGS,08074000,"Buffalo Bayou at Houston, TX",Galveston100m,False,0.606,0.609,0.608,0.608,0.003,0.608,,,,,,,
+20261216T18,USGS,08074020,"Whiteoak Bayou at Alabonson Rd, Houston, TX",Galveston100m,False,18.256,18.258,18.257,18.257,0.002,18.257,,,,,,,
+20261216T18,USGS,08074150,"Cole Ck at Deihl Rd, Houston, TX",Galveston100m,False,18.834,18.831,18.831,18.832,0.003,18.835,,,,,,,
+20261216T18,USGS,08074250,"Brickhouse Gully at Costa Rica St, Houston, TX",Galveston100m,False,14.466,14.465,14.464,14.465,0.002,14.467,,,,,,,
+20261216T18,USGS,08074500,"Whiteoak Bayou at Houston, TX",Galveston100m,False,2.411,2.416,2.413,2.413,0.005,2.41,,,,,,,
+20261216T18,USGS,08074540,"Little Whiteoak Bayou at Trimble St, Houston, TX",Galveston100m,True,5.978,5.978,5.977,5.978,0.001,5.977,,,,,,,
+20261216T18,USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",Galveston100m,True,0.16,0.164,0.168,0.164,0.008,0.162,,,,,,,
+20261216T18,USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",Galveston100m,True,0.217,0.208,0.208,0.211,0.009,0.216,,,,,,,
+20261216T18,USGS,08074760,"Brays Bayou at Alief, TX",Galveston100m,True,15.971,15.971,15.971,15.971,0.0,15.972,,,,,,,
+20261216T18,USGS,08074800,"Keegans Bayou at Roark Rd nr Houston, TX",Galveston100m,False,18.369,18.368,18.369,18.369,0.001,18.371,,,,,,,
+20261216T18,USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",Galveston100m,False,11.755,11.755,11.756,11.755,0.001,11.757,,,,,,,
+20261216T18,USGS,08075000,"Brays Bayou at Houston, TX",Galveston100m,False,5.091,5.091,5.09,5.091,0.001,5.09,,,,,,,
+20261216T18,USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",Galveston100m,True,0.139,0.14,0.139,0.139,0.001,0.142,,,,,,,
+20261216T18,USGS,08075400,"Sims Bayou at Hiram Clarke St, Houston, TX",Galveston100m,False,8.041,8.043,8.043,8.042,0.002,8.041,,,,,,,
+20261216T18,USGS,08075500,"Sims Bayou at Houston, TX",Galveston100m,True,0.091,0.089,0.088,0.089,0.003,0.092,,,,,,,
+20261216T18,USGS,08075605,"Berry Bayou at Nevada St, Houston, TX",Galveston100m,False,4.71,4.711,4.711,4.711,0.001,4.71,,,,,,,
+20261216T18,USGS,08075730,"Vince Bayou at Pasadena, TX",Galveston100m,False,1.443,1.444,1.444,1.444,0.001,1.444,,,,,,,
+20261216T18,USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",Galveston100m,False,7.794,7.796,7.796,7.795,0.002,7.795,,,,,,,
+20261216T18,USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",Galveston100m,False,5.299,5.3,5.301,5.3,0.002,5.3,,,,,,,
+20261216T18,USGS,08075780,"Greens Bayou at Cutten Rd nr Houston, TX",Galveston100m,True,30.796,30.796,30.795,30.796,0.001,30.798,,,,,,,
+20261216T18,USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",Galveston100m,True,20.007,20.007,20.006,20.007,0.001,20.009,,,,,,,
+20261216T18,USGS,08076000,"Greens Bayou nr Houston, TX",Galveston100m,True,11.897,11.898,11.897,11.897,0.001,11.897,,,,,,,
+20261216T18,USGS,08076180,"Garners Bayou nr Humble, TX",Galveston100m,False,10.262,10.263,10.262,10.262,0.001,10.264,,,,,,,
+20261216T18,USGS,08076500,"Halls Bayou at Houston, TX",Galveston100m,False,12.039,12.04,12.039,12.039,0.001,12.039,,,,,,,
+20261216T18,USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",Galveston100m,False,0.092,0.094,0.092,0.093,0.002,0.096,,,,,,,
+20261216T18,USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",Galveston100m,False,9.526,9.526,9.526,9.526,0.0,9.526,,,,,,,
+20261216T18,USGS,08077600,"Clear Ck nr Friendswood, TX",Galveston100m,False,0.051,0.057,0.055,0.054,0.006,0.052,,,,,,,
+20261216T18,USGS,08078000,"Chocolate Bayou nr Alvin, TX",Galveston100m,False,3.101,3.101,3.104,3.102,0.003,3.101,,,,,,,
+20261216T18,USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",Galveston100m Texas100m,False,0.27,0.271,0.269,0.27,0.002,0.272,,,,,,,
+20261216T18,USGS,08078930,"Oyster Ck at CR 42 nr Rosharon, TX",Galveston100m,False,9.986,9.986,9.986,9.986,0.0,9.986,,,,,,,
+20261216T18,USGS,08078940,"Oyster Ck at CR 34 nr Angleton, TX",Galveston100m,False,4.836,4.836,4.836,4.836,0.0,4.835,,,,,,,
+20261216T18,USGS,08079005,"Oyster Ck at CR 290 nr Angleton, TX",Galveston100m Texas100m,False,1.787,1.786,1.787,1.787,0.001,1.786,,,,,,,
+20261216T18,USGS,08079010,"Oyster Ck at FM 2004 nr Lake Jackson, TX",Galveston100m Texas100m,False,0.351,0.352,0.352,0.352,0.001,0.352,,,,,,,
+20261216T18,USGS,08079120,"Old Brazos Rv nr Freeport, TX",Galveston100m Texas100m,True,0.462,0.47,0.466,0.466,0.008,0.461,,,,,,,
+20261216T18,USGS,08098450,"Brazos Rv at FM 485 near Hearne, TX",Galveston100m,False,68.61,68.61,68.61,68.61,0.0,68.61,,,,,,,
+20261216T18,USGS,08108700,"Brazos Rv at SH 21 nr Bryan, TX",Galveston100m,False,59.804,59.804,59.801,59.803,0.003,59.804,,,,,,,
+20261216T18,USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",Galveston100m,True,77.724,77.725,77.723,77.724,0.002,77.724,,,,,,,
+20261216T18,USGS,08110000,"Yegua Ck nr Somerville, TX",Galveston100m,False,59.5,59.499,59.499,59.499,0.001,59.5,,,,,,,
+20261216T18,USGS,08110100,"Davidson Ck nr Lyons, TX",Galveston100m,False,67.852,67.852,67.852,67.852,0.0,67.852,,,,,,,
+20261216T18,USGS,08110200,"Brazos Rv at Washington, TX",Galveston100m,False,42.32,42.319,42.319,42.319,0.001,42.319,,,,,,,
+20261216T18,USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",Galveston100m,True,74.583,74.584,74.583,74.583,0.001,74.583,,,,,,,
+20261216T18,USGS,08111085,"New Year Ck at SH 105 nr Brenham, TX",Galveston100m,False,60.961,60.96,60.961,60.961,0.001,60.961,,,,,,,
+20261216T18,USGS,08111500,"Brazos Rv nr Hempstead, TX",Galveston100m,False,35.834,35.834,35.834,35.834,0.0,35.834,,,,,,,
+20261216T18,USGS,08111700,"Mill Ck nr Bellville, TX",Galveston100m,True,0.953,0.954,0.953,0.953,0.001,0.953,,,,,,,
+20261216T18,USGS,08111850,"Brazos Rv at San Felipe, TX",Galveston100m,False,28.368,28.368,28.368,28.368,0.0,28.368,,,,,,,
+20261216T18,USGS,08114000,"Brazos Rv at Richmond, TX",Galveston100m,False,10.708,10.708,10.708,10.708,0.0,10.708,,,,,,,
+20261216T18,USGS,08114100,"Brazos Rv nr Sugar Land, TX",Galveston100m,False,8.455,8.455,8.455,8.455,0.0,8.455,,,,,,,
+20261216T18,USGS,08115000,"Big Ck nr Needville, TX",Galveston100m,False,18.552,18.553,18.554,18.553,0.002,18.552,,,,,,,
+20261216T18,USGS,08116400,"Dry Ck nr Rosenberg, TX",Galveston100m,False,20.426,20.425,20.426,20.426,0.001,20.428,,,,,,,
+20261216T18,USGS,08116650,"Brazos Rv nr Rosharon, TX",Galveston100m,False,1.004,1.004,1.004,1.004,0.0,1.004,,,,,,,
+20261216T18,USGS,08116850,"Brazos Rv nr West Columbia, TX",Galveston100m,False,0.198,0.206,0.208,0.204,0.01,0.199,,,,,,,
+20261216T18,USGS,08117370,"San Bernard Rv nr Chesterville, TX",Galveston100m,False,47.411,47.411,47.411,47.411,0.0,47.411,,,,,,,
+20261216T18,USGS,08117500,"San Bernard Rv nr Boling, TX",Galveston100m,False,1.039,1.039,1.039,1.039,0.0,1.039,,,,,,,
+20261216T18,USGS,08117705,"San Bernard Rv nr Sweeny, TX",Galveston100m Texas100m,False,0.192,0.197,0.195,0.195,0.005,0.193,,,,,,,
+20261216T18,USGS,08117855,"Caney Ck at SH 35 nr Van Vleck, TX",Galveston100m Texas100m,False,7.853,7.854,7.853,7.853,0.001,7.853,,,,,,,
+20261216T18,USGS,08160800,"Redgate Ck nr Columbus, TX",Galveston100m,False,3.173,3.173,3.173,3.173,0.0,3.173,,,,,,,
+20261216T18,USGS,08161000,"Colorado Rv at Columbus, TX",Galveston100m,False,47.339,47.339,47.339,47.339,0.0,47.34,,,,,,,
+20261216T18,USGS,08162000,"Colorado Rv at Wharton, TX",Galveston100m,False,2.669,2.67,2.671,2.67,0.002,2.67,,,,,,,
+20261216T18,USGS,08162500,"Colorado Rv nr Bay City, TX",Galveston100m Texas100m,False,0.582,0.587,0.586,0.585,0.005,0.581,,,,,,,
+20261216T18,USGS,08162501,"Colorado Rv nr Wadsworth, TX",Galveston100m Texas100m,True,0.256,0.258,0.264,0.259,0.008,0.255,,,,,,,
+20261216T18,USGS,08162600,"Tres Palacios Rv nr Midfield, TX",Galveston100m Texas100m,False,2.154,2.156,2.154,2.155,0.002,2.154,,,,,,,
+20261216T18,USGS,08164000,"Lavaca Rv nr Edna, TX",Galveston100m Texas100m,False,5.503,5.503,5.503,5.503,0.0,5.503,,,,,,,
+20261216T18,USGS,08164350,"Navidad Rv nr Speaks, TX",Galveston100m,False,37.407,37.407,37.408,37.407,0.001,37.407,,,,,,,
+20261216T18,USGS,08164390,"Navidad Rv at Strane Pk nr Edna, TX",Galveston100m Texas100m,False,14.319,14.319,14.321,14.32,0.002,14.319,,,,,,,
+20261216T18,USGS,08164450,"Sandy Ck nr Ganado, TX",Galveston100m,False,19.33,19.33,19.33,19.33,0.0,19.33,,,,,,,
+20261216T18,USGS,08164503,"W Mustang Ck nr Ganado, TX",Galveston100m Texas100m,False,13.172,13.172,13.173,13.172,0.001,13.172,,,,,,,
+20261216T18,USGS,08164504,"E Mustang Ck nr Louise, TX",Galveston100m Texas100m,False,14.375,14.375,14.374,14.375,0.001,14.375,,,,,,,
+20261216T18,USGS,08164600,"Garcitas Ck nr Inez, TX",Texas100m,False,10.505,10.505,10.505,10.505,0.0,10.505,,,,,,,
+20261216T18,USGS,08164800,"Placedo Ck nr Placedo, TX",Texas100m,False,2.732,2.733,2.733,2.733,0.001,2.733,,,,,,,
+20261216T18,USGS,08175800,"Guadalupe Rv at Cuero, TX",Texas100m,False,41.435,41.436,41.436,41.436,0.001,41.436,,,,,,,
+20261216T18,USGS,08176500,"Guadalupe Rv at Victoria, TX",Texas100m,False,10.381,10.382,10.382,10.382,0.001,10.381,,,,,,,
+20261216T18,USGS,08176550,"Fifteenmile Ck nr Weser, TX",Texas100m,True,50.121,50.121,50.121,50.121,0.0,50.122,,,,,,,
+20261216T18,USGS,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",Texas100m,True,39.143,39.143,39.143,39.143,0.0,39.143,,,,,,,
+20261216T18,USGS,08177300,"Perdido Ck at FM 622 nr Fannin, TX",Texas100m,True,41.271,41.271,41.271,41.271,0.0,41.271,,,,,,,
+20261216T18,USGS,08177500,"Coleto Ck nr Victoria, TX",Texas100m,True,14.769,14.769,14.769,14.769,0.0,14.769,,,,,,,
+20261216T18,USGS,08177520,"Guadalupe Rv nr Bloomington, TX",Texas100m,True,2.696,2.695,2.696,2.696,0.001,2.697,,,,,,,
+20261216T18,USGS,08183200,"San Antonio Rv nr Floresville, TX",Texas100m,False,101.091,101.091,101.091,101.091,0.0,101.092,,,,,,,
+20261216T18,USGS,08183500,"San Antonio Rv nr Falls City, TX",Texas100m,False,87.273,87.273,87.273,87.273,0.0,87.273,,,,,,,
+20261216T18,USGS,08186000,"Cibolo Ck nr Falls City, TX",Texas100m,False,80.738,80.738,80.739,80.738,0.001,80.739,,,,,,,
+20261216T18,USGS,08186500,"Ecleto Ck nr Runge, TX",Texas100m,False,65.741,65.741,65.742,65.741,0.001,65.741,,,,,,,
+20261216T18,USGS,08187500,"Escondido Ck at Kenedy, TX",Texas100m,False,76.384,76.384,76.384,76.384,0.0,76.384,,,,,,,
+20261216T18,USGS,08188060,"San Antonio Rv at SH 72 nr Runge, TX",Texas100m,False,54.761,54.76,54.761,54.761,0.001,54.761,,,,,,,
+20261216T18,USGS,08188500,"San Antonio Rv at Goliad, TX",Texas100m,False,28.457,28.457,28.457,28.457,0.0,28.458,,,,,,,
+20261216T18,USGS,08188570,"San Antonio Rv nr McFaddin, TX",Texas100m,False,4.697,4.696,4.696,4.696,0.001,4.697,,,,,,,
+20261216T18,USGS,08188590,"North end of GBRA Calhoun Canal nr Long Mott,TX",Texas100m,False,9.466,9.463,9.462,9.464,0.004,9.466,,,,,,,
+20261216T18,USGS,08188800,"Guadalupe Rv nr Tivoli, TX",Texas100m,False,0.336,0.34,0.351,0.342,0.015,0.336,,,,,,,
+20261216T18,USGS,08188810,"Guadalupe Rv at SH 35 nr Tivoli, TX",Texas100m,False,0.248,0.253,0.261,0.254,0.013,0.25,,,,,,,
+20261216T18,USGS,08189200,"Copano Ck nr Refugio, TX",Texas100m,True,5.567,5.567,5.567,5.567,0.0,5.568,,,,,,,
+20261216T18,USGS,08189300,"Medio Ck nr Beeville, TX",Texas100m,False,50.927,50.926,50.927,50.927,0.001,50.927,,,,,,,
+20261216T18,USGS,08189500,"Mission Rv at Refugio, TX",Texas100m,False,0.603,0.603,0.603,0.603,0.0,0.604,,,,,,,
+20261216T18,USGS,08189700,"Aransas Rv nr Skidmore, TX",Texas100m,False,22.144,22.143,22.142,22.143,0.002,22.144,,,,,,,
+20261216T18,USGS,08194200,"San Casimiro Ck nr Freer, TX",Texas100m,False,91.821,91.821,91.822,91.821,0.001,91.821,,,,,,,
+20261216T18,USGS,08194500,"Nueces Rv nr Tilden, TX",Texas100m,False,57.454,57.453,57.455,57.454,0.002,57.454,,,,,,,
+20261216T18,USGS,08206600,"Frio Rv at Tilden, TX",Texas100m,False,65.196,65.196,65.197,65.196,0.001,65.196,,,,,,,
+20261216T18,USGS,08206700,"San Miguel Ck nr Tilden, TX",Texas100m,False,74.276,74.275,74.276,74.276,0.001,74.276,,,,,,,
+20261216T18,USGS,08206910,"Choke Canyon Res OWC nr Three Rivers, TX",Texas100m,False,38.188,38.187,38.188,38.188,0.001,38.188,,,,,,,
+20261216T18,USGS,08207500,"Atascosa Rv nr McCoy, TX",Texas100m,False,77.066,77.065,77.066,77.066,0.001,77.066,,,,,,,
+20261216T18,USGS,08208000,"Atascosa Rv at Whitsett, TX",Texas100m,False,48.917,48.916,48.918,48.917,0.002,48.918,,,,,,,
+20261216T18,USGS,08210000,"Nueces Rv nr Three Rivers, TX",Texas100m,False,51.584,51.582,51.585,51.584,0.003,51.585,,,,,,,
+20261216T18,USGS,08210400,"Lagarto Ck nr George West, TX",Texas100m,False,41.18,41.18,41.18,41.18,0.0,41.18,,,,,,,
+20261216T18,USGS,08211000,"Nueces Rv nr Mathis, TX",Texas100m,False,7.952,7.951,7.949,7.951,0.003,7.952,,,,,,,
+20261216T18,USGS,08211200,"Nueces Rv at Bluntzer, TX",Texas100m,False,1.783,1.783,1.783,1.783,0.0,1.783,,,,,,,
+20261216T18,USGS,08211500,"Nueces Rv at Calallen, TX",Texas100m,False,1.336,1.336,1.336,1.336,0.0,1.336,,,,,,,
+20261216T18,USGS,08211502,"Nueces Rv nr Odem, TX",Texas100m,False,0.119,0.12,0.135,0.125,0.016,0.12,,,,,,,
+20261216T18,USGS,08211520,"Oso Ck at Corpus Christi, TX",Texas100m,False,1.108,1.106,1.105,1.106,0.003,1.107,,,,,,,
+20261216T18,USGS,08211900,"San Fernando Ck at Alice, TX",Texas100m,False,49.301,49.301,49.302,49.301,0.001,49.301,,,,,,,
+20261216T18,USGS,08212300,"Tranquitas Ck at Kingsville, TX",Texas100m,False,14.495,14.495,14.493,14.494,0.002,14.495,,,,,,,
+20261216T18,USGS,08212400,"Los Olmos Ck nr Falfurrias, TX",Texas100m,False,35.255,35.254,35.254,35.254,0.001,35.255,,,,,,,
+20261216T18,USGS,08474118,"Cameron Co Ditch 2 at FM 1847 nr Los Fresnos, TX",Texas100m,False,0.425,0.425,0.425,0.425,0.0,0.425,,,,,,,
+20261216T18,USGS,08474300,"Old Main Drain No 2 at SH 4, Brownsville, TX",Texas100m,False,0.478,0.477,0.477,0.477,0.001,0.477,,,,,,,
+20261216T18,USGS,291929089562600,"Barataria Bay near Grand Terre Island, LA",Louisiana100m,False,-0.004,-0.001,0.003,-0.001,0.007,-0.002,,,,,,,
+20261216T18,USGS,292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",Louisiana100m,False,0.06,0.062,0.066,0.063,0.006,0.061,,,,,,,
+20261216T18,USGS,292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",Louisiana100m,False,0.237,0.255,0.264,0.252,0.027,0.239,,,,,,,
+20261216T18,USGS,294925089532101,"Delacroix Canal near Caernarvon, LA",Louisiana100m,False,0.105,0.102,0.105,0.104,0.003,0.106,,,,,,,
+20261216T18,USGS,295011091184300,"Little Bayou Long North of Duck Lake, LA",Louisiana100m,False,0.858,0.858,0.859,0.858,0.001,0.858,,,,,,,
+20261216T18,USGS,2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",Louisiana100m,False,0.122,0.118,0.125,0.122,0.007,0.122,,,,,,,
+20261216T18,USGS,295124089542100,"Caernarvon Outfall Channel at Caernarvon, LA",Louisiana100m,False,0.165,0.163,0.164,0.164,0.002,0.165,,,,,,,
+20261216T18,USGS,295447091191500,Middle Fork Bayou Long at Bayou Long,Louisiana100m,False,0.996,0.996,0.996,0.996,0.0,0.995,,,,,,,
+20261216T18,USGS,295501090190400,"Davis Pond Freshwater Diversion near Boutte, LA",Louisiana100m,False,0.783,0.783,0.783,0.783,0.0,0.783,,,,,,,
+20261216T18,USGS,300312091320000,Arm of Grand Lake near Crook Chene Cove,Louisiana100m,False,0.982,0.982,0.982,0.982,0.0,0.982,,,,,,,
+20261216T18,USGS,300507091355600,Bayou Darby near Lake Fausse Point Cut,Louisiana100m,False,0.966,0.966,0.966,0.966,0.0,0.966,,,,,,,
+20261216T18,USGS,300703089522700,"Y-Pipeline Cnl in Byu Sauvage NWR at N.O. East, LA",Louisiana100m,False,-0.079,-0.079,-0.08,-0.079,0.001,-0.079,,,,,,,
+20261216T18,USGS,301001089442600,"Rigolets at Hwy 90 near Slidell, LA",Louisiana100m,False,0.063,0.062,0.068,0.064,0.006,0.064,,,,,,,
+20261216T18,USGS,301141089320300,"EAST PEARL RIVER AT CSX RAILROAD NR CLAIBORNE, MS",Louisiana100m,True,0.133,0.117,0.116,0.122,0.017,0.136,,,,,,,
+20261216T18,USGS,301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",Louisiana100m,True,-0.011,-0.017,-0.004,-0.011,0.013,-0.01,,,,,,,
+20261216T18,USGS,301429089145600,MISSISSIPPI SOUND AT USGS MERRILL SHELL BANK LIGHT,Louisiana100m,True,0.926,0.928,0.918,0.924,0.01,0.934,,,,,,,
+20261216T18,USGS,301655091440800,"Pontoon Bridge Canal near Butte Larose, LA",Louisiana100m,False,3.291,3.291,3.291,3.291,0.0,3.291,,,,,,,
+20261216T18,USGS,301849088350000,"MISSISSIPPI SOUND AT USGS ROUND ISLAND LIGHT, MS",Louisiana100m,True,0.63,0.62,0.622,0.624,0.01,0.63,,,,,,,
+20261216T18,USGS,302020091435700,"Lake Pelba at I-10 near Henderson, LA",Louisiana100m,False,2.498,2.498,2.498,2.498,0.0,2.498,,,,,,,
+20261216T18,USGS,302318088512600,"BILOXI BAY AT POINT CADET HARBOR AT BILOXI, MS",Louisiana100m,True,0.153,0.126,0.103,0.127,0.05,0.158,,,,,,,
+20261216T12,NOAA_COOPS,8741533,Pascagoula NOAA Lab,Louisiana100m,True,-0.007,-0.008,0.011,-0.001,0.019,-0.013,-0.126,0.0787,0.0784,0.0884,0.0818,0.075,0.0
+20261216T12,NOAA_COOPS,8747437,Bay Waveland Yacht Club,Louisiana100m,True,-0.01,-0.034,-0.015,-0.02,0.024,-0.023,-0.153,0.0989,0.0845,0.0955,0.0929,0.09,0.0
+20261216T12,NOAA_COOPS,8760721,Pilottown,Louisiana100m,True,-0.236,-0.235,-0.23,-0.234,0.006,-0.236,-0.288,0.0347,0.0351,0.0379,0.0359,0.0347,0.0
+20261216T12,NOAA_COOPS,8760922,"Pilots Station East, S.W. Pass",Louisiana100m,True,0.206,0.207,0.209,0.207,0.003,0.205,0.151,0.0474,0.0478,0.0491,0.0481,0.0466,0.0
+20261216T12,NOAA_COOPS,8761305,Shell Beach,Louisiana100m,True,0.004,-0.009,0.009,0.001,0.018,0.009,-0.119,0.0905,0.0833,0.0948,0.0895,0.0933,0.0
+20261216T12,NOAA_COOPS,8761724,Grand Isle,Louisiana100m,True,-0.075,-0.08,-0.069,-0.075,0.011,-0.078,-0.145,0.0437,0.0405,0.0465,0.0435,0.042,0.0
+20261216T12,NOAA_COOPS,8761927,New Canal Station,Louisiana100m,True,-0.014,-0.015,-0.013,-0.014,0.002,-0.013,0.018,0.0217,0.0225,0.0209,0.0217,0.021,0.0
+20261216T12,NOAA_COOPS,8762075,"Port Fourchon, Belle Pass",Louisiana100m,False,-0.048,-0.052,-0.041,-0.047,0.011,-0.054,-0.127,0.0456,0.0437,0.0497,0.0463,0.0425,1.0
+20261216T12,NOAA_COOPS,8762482,"West Bank 1, Bayou Gauche",Louisiana100m,False,0.131,0.13,0.133,0.131,0.003,0.13,0.133,0.0048,0.0051,0.0039,0.0046,0.0049,1.0
+20261216T12,NOAA_COOPS,8764044,"Berwick, Atchafalaya River",Louisiana100m,False,0.232,0.229,0.233,0.231,0.004,0.23,0.274,0.0338,0.0352,0.0336,0.0342,0.0348,0.0
+20261216T12,NOAA_COOPS,8764227,"LAWMA, Amerada Pass",Louisiana100m,True,-0.082,-0.088,-0.074,-0.081,0.014,-0.092,-0.056,0.0646,0.0672,0.0623,0.0646,0.0692,0.0
+20261216T12,NOAA_COOPS,8766072,Freshwater Canal Locks,Louisiana100m,True,0.001,-0.019,0.015,-0.001,0.034,-0.011,-0.023,0.054,0.059,0.0488,0.0534,0.0552,0.0
+20261216T12,NOAA_COOPS,8767816,Lake Charles,Louisiana100m,False,0.13,0.122,0.146,0.133,0.024,0.131,0.06,0.0725,0.068,0.0798,0.0734,0.0717,0.0
+20261216T12,NOAA_COOPS,8767961,Bulk Terminal,Louisiana100m,False,0.111,0.1,0.12,0.11,0.02,0.103,0.079,0.0502,0.0457,0.0542,0.0499,0.0462,0.0
+20261216T12,NOAA_COOPS,8768094,Calcasieu Pass,Louisiana100m,True,-0.087,-0.102,-0.104,-0.098,0.017,-0.103,-0.095,0.0153,0.0197,0.0214,0.0176,0.0188,1.0
+20261216T12,NOAA_COOPS,8770475,Port Arthur,Louisiana100m,True,0.118,0.101,0.098,0.106,0.02,0.107,0.067,0.0382,0.0295,0.0266,0.0314,0.03,0.0
+20261216T12,NOAA_COOPS,8770520,Rainbow Bridge,Louisiana100m,False,0.152,0.116,0.118,0.129,0.036,0.143,0.029,0.0844,0.0642,0.0644,0.071,0.0767,0.0
+20261216T12,NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",Galveston100m,True,0.265,0.256,0.249,0.257,0.016,0.248,0.183,0.076,0.0709,0.0661,0.071,0.0671,0.0
+20261216T12,NOAA_COOPS,8770777,Manchester,Galveston100m,True,0.382,0.392,0.377,0.384,0.015,0.375,0.21,0.1085,0.1149,0.1069,0.1101,0.1048,0.0
+20261216T12,NOAA_COOPS,8770808,High Island,Galveston100m,True,0.219,0.222,0.235,0.225,0.016,0.21,0.072,0.0791,0.0814,0.0892,0.0832,0.0732,0.0
+20261216T12,NOAA_COOPS,8770822,"Texas Point, Sabine Pass",Louisiana100m,True,-0.073,-0.089,-0.085,-0.082,0.016,-0.076,,,,,,,
+20261216T12,NOAA_COOPS,8770971,Rollover Pass,Galveston100m,True,0.215,0.174,0.193,0.194,0.041,0.204,0.065,0.0962,0.0739,0.0844,0.0848,0.0892,0.0
+20261216T12,NOAA_COOPS,8771013,"Eagle Point, Galveston Bay",Galveston100m,True,0.129,0.13,0.12,0.126,0.01,0.123,0.009,0.0758,0.0754,0.0689,0.0734,0.0724,0.0
+20261216T12,NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",Galveston100m,True,0.081,0.076,0.07,0.076,0.011,0.082,0.12,0.0229,0.0297,0.0312,0.0278,0.0254,2.0
+20261216T12,NOAA_COOPS,8771450,Galveston Pier 21,Galveston100m,True,0.127,0.133,0.131,0.13,0.006,0.125,0.128,0.0207,0.0195,0.0208,0.0203,0.0184,1.0
+20261216T12,NOAA_COOPS,8771486,Galveston Railroad Bridge,Galveston100m,True,0.124,0.13,0.123,0.126,0.007,0.124,0.111,0.0071,0.009,0.0061,0.0073,0.0066,2.0
+20261216T12,NOAA_COOPS,8771972,San Luis Pass,Galveston100m,True,0.087,0.1,0.093,0.093,0.013,0.086,0.129,0.0207,0.0158,0.0183,0.0181,0.0224,0.0
+20261216T12,NOAA_COOPS,8772471,Freeport Harbor,Galveston100m Texas100m,True,0.026,0.033,0.024,0.028,0.009,0.028,0.096,0.0402,0.0345,0.0407,0.0384,0.0415,1.0
+20261216T12,NOAA_COOPS,8772985,Sargent,Galveston100m Texas100m,False,0.144,0.148,0.144,0.145,0.004,0.148,0.191,0.025,0.0214,0.0239,0.0234,0.0235,0.0
+20261216T12,NOAA_COOPS,8773037,Seadrift,Texas100m,True,0.361,0.343,0.36,0.355,0.018,0.357,0.331,0.016,0.0111,0.0148,0.0132,0.0137,3.0
+20261216T12,NOAA_COOPS,8773146,Matagorda City,Texas100m,True,0.239,0.245,0.245,0.243,0.006,0.243,0.207,0.0213,0.0262,0.0266,0.0247,0.0226,0.0
+20261216T12,NOAA_COOPS,8773259,Port Lavaca,Texas100m,True,-0.033,-0.033,-0.018,-0.028,0.015,-0.035,-0.108,0.047,0.0485,0.0556,0.0503,0.0455,0.0
+20261216T12,NOAA_COOPS,8773701,Port O'Connor,Texas100m,True,0.188,0.189,0.189,0.189,0.001,0.186,0.133,0.0317,0.0322,0.0324,0.0321,0.0305,0.0
+20261216T12,NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,Texas100m,False,0.059,0.062,0.066,0.062,0.007,0.06,0.088,0.02,0.0194,0.0169,0.0187,0.0206,1.0
+20261216T12,NOAA_COOPS,8774230,Aransas Wildlife Refuge,Texas100m,True,0.286,0.291,0.283,0.287,0.008,0.285,0.293,0.0164,0.0138,0.0173,0.0157,0.0145,0.0
+20261216T12,NOAA_COOPS,8774513,Copano Bay,Texas100m,False,0.261,0.256,0.263,0.26,0.007,0.261,0.247,0.0145,0.0117,0.0159,0.014,0.0145,0.0
+20261216T12,NOAA_COOPS,8774770,Rockport,Texas100m,False,0.335,0.334,0.336,0.335,0.002,0.335,0.327,0.0038,0.0034,0.004,0.0037,0.0036,2.0
+20261216T12,NOAA_COOPS,8775222,Viola Turning Basin,Texas100m,False,-0.038,-0.041,-0.033,-0.037,0.008,-0.038,-0.028,0.0162,0.0175,0.0139,0.0158,0.0162,0.0
+20261216T12,NOAA_COOPS,8775237,Port Aransas,Texas100m,True,0.084,0.079,0.083,0.082,0.005,0.084,0.124,0.0201,0.0227,0.0206,0.0211,0.0201,1.0
+20261216T12,NOAA_COOPS,8775241,"Aransas, Aransas Pass",Texas100m,False,-0.02,-0.023,-0.019,-0.021,0.004,-0.019,0.009,0.019,0.0203,0.0179,0.0191,0.0185,0.0
+20261216T12,NOAA_COOPS,8775283,"Enbridge, Ingleside",Texas100m,False,-0.062,-0.064,-0.065,-0.064,0.003,-0.062,-0.057,0.0058,0.0068,0.0076,0.0067,0.0057,1.0
+20261216T12,NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",Texas100m,False,0.16,0.158,0.164,0.161,0.006,0.16,0.177,0.0101,0.0104,0.0095,0.0099,0.01,2.0
+20261216T12,NOAA_COOPS,8775792,Packery Channel,Texas100m,True,0.211,0.209,0.208,0.209,0.003,0.212,0.206,0.0077,0.0064,0.0057,0.0066,0.0085,1.0
+20261216T12,NOAA_COOPS,8776139,S. Bird Island,Texas100m,True,0.273,0.274,0.272,0.273,0.002,0.273,0.263,0.0054,0.0061,0.0051,0.0055,0.0058,2.0
+20261216T12,NOAA_COOPS,8776604,Baffin Bay,Texas100m,True,0.258,0.258,0.254,0.257,0.004,0.257,0.238,0.0101,0.0101,0.0078,0.0093,0.0096,0.0
+20261216T12,NOAA_COOPS,8777812,Rincon Del San Jose,Texas100m,False,0.15,0.159,0.191,0.167,0.041,0.156,0.16,0.0091,0.0069,0.0208,0.0079,0.007,4.0
+20261216T12,NOAA_COOPS,8778490,Port Mansfield,Texas100m,False,0.126,0.125,0.12,0.124,0.006,0.124,0.101,0.0207,0.02,0.0171,0.0193,0.0194,1.0
+20261216T12,NOAA_COOPS,8779280,Realitos Peninsula,Texas100m,False,0.072,0.073,0.088,0.078,0.016,0.072,0.069,0.0043,0.0054,0.0142,0.0079,0.0048,1.0
+20261216T12,NOAA_COOPS,8779748,South Padre Island CG Station,Texas100m,False,-0.072,-0.076,-0.081,-0.076,0.009,-0.073,-0.089,0.0121,0.0091,0.0069,0.0092,0.0109,2.0
+20261216T12,NOAA_COOPS,8779749,SPI Brazos Santiago,Texas100m,False,-0.166,-0.171,-0.175,-0.171,0.009,-0.169,-0.19,0.0243,0.0202,0.018,0.0208,0.0222,0.0
+20261216T12,NOAA_COOPS,8779770,Port Isabel,Texas100m,False,-0.052,-0.056,-0.062,-0.057,0.01,-0.054,-0.07,0.0167,0.0132,0.0102,0.0133,0.0145,0.0
+20261216T12,USGS,02475000,"LEAF RIVER NR MCLAIN, MS",Louisiana100m,False,13.752,13.752,13.752,13.752,0.0,13.752,13.735,0.0082,0.0082,0.0082,0.0082,0.0082,0.0
+20261216T12,USGS,02479000,"PASCAGOULA RIVER AT MERRILL, MS",Louisiana100m,False,8.926,8.926,8.926,8.926,0.0,8.926,8.918,0.0041,0.004,0.004,0.0041,0.0041,0.0
+20261216T12,USGS,02479130,"BLACK CREEK NR BROOKLYN, MS",Louisiana100m,False,40.278,40.278,40.278,40.278,0.0,40.278,40.271,0.0084,0.0084,0.0084,0.0084,0.0083,0.0
+20261216T12,USGS,02479155,"CYPRESS CREEK NR JANICE, MS",Louisiana100m,False,1.694,1.694,1.694,1.694,0.0,1.694,1.693,0.0011,0.0011,0.0014,0.0011,0.0014,3.0
+20261216T12,USGS,02479300,"RED CREEK AT VESTRY, MS",Louisiana100m,False,8.024,8.024,8.024,8.024,0.0,8.025,8.016,0.0051,0.0051,0.0051,0.0051,0.0053,0.0
+20261216T12,USGS,02479310,"PASCAGOULA RIVER AT GRAHAM FERRY, MS",Louisiana100m,False,1.235,1.235,1.235,1.235,0.0,1.235,1.206,0.0149,0.0146,0.0149,0.0148,0.0149,0.0
+20261216T12,USGS,02479500,"ESCATAWPA RIVER NEAR WILMER, AL",Louisiana100m,False,17.619,17.618,17.618,17.618,0.001,17.619,17.604,0.0092,0.0085,0.0088,0.0088,0.0092,1.0
+20261216T12,USGS,0248018020,"ESCATAWPA RIVER AT I-10 NR ORANGE GROVE, MS",Louisiana100m,False,0.256,0.257,0.259,0.257,0.003,0.251,0.108,0.0926,0.0928,0.094,0.0932,0.0901,0.0
+20261216T12,USGS,02480590,"TCHOUTACABOUFFA RIVER NR D'IBERVILLE, MS",Louisiana100m,False,-0.01,-0.004,-0.008,-0.007,0.006,-0.013,-0.199,0.1441,0.1479,0.1452,0.1457,0.1424,0.0
+20261216T12,USGS,02481000,"BILOXI RIVER AT WORTHAM, MS",Louisiana100m,False,5.702,5.701,5.701,5.701,0.001,5.702,5.713,0.0072,0.0075,0.0074,0.0074,0.0072,0.0
+20261216T12,USGS,02481130,"BILOXI RIVER NR LYMAN, MS",Louisiana100m,False,1.851,1.85,1.85,1.85,0.001,1.852,1.737,0.076,0.0758,0.0755,0.0758,0.0769,0.0
+20261216T12,USGS,02481299,"OLD FORT BAYOU AT OCEAN SPRINGS, MS",Louisiana100m,True,0.001,-0.002,-0.0,-0.0,0.003,-0.006,-0.133,0.114,0.113,0.1129,0.1133,0.1089,0.0
+20261216T12,USGS,02481510,"WOLF RIVER NR LANDON, MS",Louisiana100m,False,1.869,1.869,1.868,1.869,0.001,1.869,1.868,0.0007,0.0008,0.0004,0.0006,0.0007,5.0
+20261216T12,USGS,02481521,"WOLF RIVER AT BELLE FERRY ROAD NEAR LONG BEACH, MS",Louisiana100m,False,0.62,0.62,0.621,0.62,0.001,0.616,0.522,0.066,0.0661,0.0662,0.0661,0.0632,0.0
+20261216T12,USGS,02481660,"JOURDAN RIVER NR BAY ST LOUIS, MS",Louisiana100m,False,0.177,0.173,0.17,0.173,0.007,0.165,0.053,0.0897,0.0882,0.0877,0.0885,0.082,0.0
+20261216T12,USGS,02489500,"Pearl River near Bogalusa, LA",Louisiana100m,False,18.64,18.64,18.64,18.64,0.0,18.64,18.632,0.0038,0.0038,0.004,0.0039,0.0038,2.0
+20261216T12,USGS,02490200,Pearl River Navigation Canal Lock and Dam No. 3,Louisiana100m,False,17.244,17.244,17.244,17.244,0.0,17.244,17.242,0.0009,0.001,0.001,0.001,0.0011,4.0
+20261216T12,USGS,02492000,"Bogue Chitto River near Bush, LA",Louisiana100m,False,14.14,14.139,14.14,14.14,0.001,14.14,14.134,0.0028,0.0025,0.0028,0.0027,0.0028,1.0
+20261216T12,USGS,02492100,Pearl River Navigation Canal Lock and Dam No. 2,Louisiana100m,False,13.592,13.591,13.592,13.592,0.001,13.592,13.588,0.0021,0.0016,0.0021,0.0019,0.002,1.0
+20261216T12,USGS,02492343,"EAST HOBOLOCHITTO CREEK NR CAESAR, MS",Louisiana100m,False,20.262,20.262,20.262,20.262,0.0,20.263,20.245,0.0123,0.0123,0.0123,0.0123,0.0125,0.0
+20261216T12,USGS,02492360,"WEST HOBOLOCHITTO CREEK NR MCNEILL, MS",Louisiana100m,False,18.889,18.889,18.889,18.889,0.0,18.889,18.882,0.0047,0.0047,0.0049,0.0048,0.0046,0.0
+20261216T12,USGS,02492519,Pearl River Navigation Canal Lock and Dam No. 1,Louisiana100m,False,9.01,9.009,9.009,9.009,0.001,9.01,9.012,0.0027,0.0029,0.0029,0.0028,0.0027,0.0
+20261216T12,USGS,02492600,"Pearl River at Pearl River, LA",Louisiana100m,False,1.653,1.653,1.652,1.653,0.001,1.653,1.656,0.0015,0.0015,0.0018,0.0016,0.0015,1.0
+20261216T12,USGS,02492700,"Pearl River at I-10 near Slidell, LA",Louisiana100m,False,1.194,1.193,1.194,1.194,0.001,1.194,1.179,0.0077,0.0072,0.0077,0.0076,0.0077,1.0
+20261216T12,USGS,07374000,"Mississippi River at Baton Rouge, LA",Louisiana100m,True,4.907,4.907,4.907,4.907,0.0,4.907,4.933,0.0168,0.0168,0.0168,0.0168,0.0168,0.0
+20261216T12,USGS,073745235,"Bayou Dupre Sector Gate near Violet, LA",Louisiana100m,False,0.123,0.117,0.142,0.127,0.025,0.129,0.034,0.0525,0.0492,0.0649,0.0555,0.056,1.0
+20261216T12,USGS,073745245,"Caernarvon Canal Sector Gate at Caernarvon, La",Louisiana100m,False,0.269,0.267,0.273,0.27,0.006,0.269,0.288,0.0141,0.0151,0.0115,0.0136,0.0141,0.0
+20261216T12,USGS,07374525,"Mississippi River at Belle Chasse, LA",Louisiana100m,True,0.633,0.632,0.634,0.633,0.002,0.635,0.631,0.0041,0.0038,0.0045,0.0041,0.0046,1.0
+20261216T12,USGS,073745253,"Reggio Canal near Wills Point, LA",Louisiana100m,False,0.225,0.223,0.233,0.227,0.01,0.225,0.213,0.0057,0.0045,0.0106,0.0068,0.0058,2.0
+20261216T12,USGS,073745257,Crooked B. NW of L. Cuatro Caballo near Delacroix,Louisiana100m,False,0.153,0.149,0.162,0.155,0.013,0.153,0.171,0.0127,0.0149,0.0069,0.0115,0.0127,0.0
+20261216T12,USGS,07374526,"Black Bay nr Snake Island nr Pointe-A-La-Hache, LA",Louisiana100m,False,0.05,0.034,0.07,0.051,0.036,0.056,-0.012,0.0344,0.0254,0.0462,0.0352,0.0374,1.0
+20261216T12,USGS,07374527,"Northeast Bay Gardene near Point-A-LA-Hache, LA",Louisiana100m,False,-0.028,-0.049,-0.008,-0.028,0.041,-0.025,-0.064,0.0207,0.0105,0.0331,0.0207,0.0218,4.0
+20261216T12,USGS,073745275,"Black Bay nr Stone Island nr Pointe-A-La-Hache, LA",Louisiana100m,False,0.026,0.009,0.041,0.025,0.032,0.03,0.03,0.0081,0.014,0.0118,0.0081,0.0084,4.0
+20261216T12,USGS,07374581,"Bayou Liberty near Slidell,LA",Louisiana100m,False,0.269,0.268,0.275,0.271,0.007,0.269,0.287,0.0191,0.0196,0.0165,0.0183,0.0195,0.0
+20261216T12,USGS,07375000,"Tchefuncte River near Folsom, LA",Louisiana100m,False,20.16,20.16,20.16,20.16,0.0,20.16,20.159,0.001,0.0014,0.001,0.0011,0.0011,3.0
+20261216T12,USGS,07375050,"Tchefuncte River near Covington, LA",Louisiana100m,False,2.763,2.763,2.763,2.763,0.0,2.763,2.755,0.0054,0.0054,0.0054,0.0054,0.0054,0.0
+20261216T12,USGS,07375105,Bogue Falaya River near Camp Covington,Louisiana100m,False,10.538,10.538,10.538,10.538,0.0,10.538,10.537,0.0011,0.0011,0.0012,0.0011,0.0011,3.0
+20261216T12,USGS,07375170,"Bogue Falaya at Covington, LA",Louisiana100m,False,1.243,1.243,1.243,1.243,0.0,1.243,1.241,0.0023,0.002,0.002,0.0021,0.0023,1.0
+20261216T12,USGS,07375175,"Bogue Falaya River at Boston St. at Covington, LA",Louisiana100m,False,0.433,0.43,0.43,0.431,0.003,0.431,0.451,0.0138,0.0149,0.0154,0.0147,0.0145,0.0
+20261216T12,USGS,07375222,"Abita River north of Abita Springs, LA",Louisiana100m,False,2.138,2.137,2.138,2.138,0.001,2.137,2.137,0.0014,0.0014,0.0014,0.0013,0.0013,2.0
+20261216T12,USGS,07375230,"Tchefuncte River at Madisonville, LA",Louisiana100m,True,0.188,0.176,0.179,0.181,0.012,0.182,0.203,0.0154,0.0202,0.0185,0.018,0.0184,0.0
+20261216T12,USGS,07375280,"TANGIPAHOA RIVER AT OSYKA, MS",Louisiana100m,False,2.468,2.468,2.468,2.468,0.0,2.468,2.466,0.0015,0.0013,0.0015,0.0014,0.0014,2.0
+20261216T12,USGS,07375300,"Tangipahoa River near Kentwood, LA",Louisiana100m,False,55.137,55.136,55.137,55.137,0.001,55.137,55.134,0.0019,0.0016,0.0019,0.0018,0.0019,2.0
+20261216T12,USGS,07375430,"Tangipahoa River near Amite, LA",Louisiana100m,False,25.942,25.942,25.942,25.942,0.0,25.942,25.939,0.0016,0.0016,0.0016,0.0016,0.0016,2.0
+20261216T12,USGS,07375500,"Tangipahoa River at Robert, LA",Louisiana100m,False,4.036,4.036,4.036,4.036,0.0,4.036,4.036,0.0011,0.001,0.001,0.001,0.0011,3.0
+20261216T12,USGS,07375650,"Tangipahoa River near Ponchatoula, LA",Louisiana100m,False,0.696,0.696,0.696,0.696,0.0,0.696,0.698,0.0013,0.0013,0.0017,0.0014,0.0017,2.0
+20261216T12,USGS,07375800,"Tickfaw River at Liverpool, LA",Louisiana100m,False,62.654,62.654,62.655,62.654,0.001,62.654,62.649,0.0032,0.003,0.0035,0.0032,0.0032,0.0
+20261216T12,USGS,07375960,"Tickfaw River at Montpelier, LA",Louisiana100m,False,27.277,27.277,27.277,27.277,0.0,27.277,27.28,0.0031,0.0031,0.003,0.003,0.0031,1.0
+20261216T12,USGS,07376500,"Natalbany River at Baptist, LA",Louisiana100m,False,4.446,4.446,4.446,4.446,0.0,4.446,4.446,0.0007,0.0008,0.0008,0.0008,0.001,3.0
+20261216T12,USGS,07377000,"Amite River near Darlington, LA",Louisiana100m,False,43.946,43.946,43.946,43.946,0.0,43.946,43.945,0.0016,0.0016,0.0016,0.0016,0.0016,0.0
+20261216T12,USGS,07377150,"Amite River at Grangeville, LA",Louisiana100m,False,27.14,27.14,27.14,27.14,0.0,27.14,27.139,0.0008,0.0008,0.0011,0.0009,0.0008,2.0
+20261216T12,USGS,07377300,"Amite River at Magnolia, LA",Louisiana100m,False,7.823,7.823,7.823,7.823,0.0,7.823,7.817,0.0066,0.0066,0.0066,0.0066,0.0066,2.0
+20261216T12,USGS,07377500,"Comite River near Olive Branch, LA",Louisiana100m,False,34.034,34.034,34.034,34.034,0.0,34.034,34.023,0.0072,0.0072,0.0072,0.0072,0.0072,0.0
+20261216T12,USGS,07377600,"Comite R. at Pt. Hudson-Pride Rd near Milldale, LA",Louisiana100m,False,28.347,28.347,28.347,28.347,0.0,28.347,28.342,0.0029,0.0029,0.0029,0.0029,0.0029,0.0
+20261216T12,USGS,07377750,"Comite River near Zachary, LA",Louisiana100m,False,18.554,18.554,18.554,18.554,0.0,18.554,18.539,0.0074,0.0074,0.0074,0.0074,0.0074,1.0
+20261216T12,USGS,07377760,"Comite River at Comite Dr near Baton Rouge, LA",Louisiana100m,False,11.353,11.353,11.353,11.353,0.0,11.353,11.348,0.0043,0.0043,0.0043,0.0043,0.0043,0.0
+20261216T12,USGS,07378000,"Comite River near Comite, LA",Louisiana100m,False,6.679,6.679,6.679,6.679,0.0,6.679,6.69,0.0072,0.0072,0.0072,0.0072,0.0068,0.0
+20261216T12,USGS,07378008,"Hurricane Creek at Baton Rouge, LA",Louisiana100m,False,9.636,9.636,9.635,9.636,0.001,9.636,9.635,0.0018,0.0018,0.0013,0.0016,0.0018,3.0
+20261216T12,USGS,07378050,"Comite R. at Greenwell Spg Rd near Baton Rouge, LA",Louisiana100m,False,5.23,5.23,5.23,5.23,0.0,5.23,5.233,0.0018,0.0019,0.0019,0.0019,0.0016,1.0
+20261216T12,USGS,07378075,"Beaver Bayou at Denham Road nr Baton Rouge, LA",Louisiana100m,False,18.627,18.627,18.627,18.627,0.0,18.627,18.623,0.0018,0.0018,0.0018,0.0018,0.0018,2.0
+20261216T12,USGS,07378100,"Beaver Bayou at Wax Rd near Baton Rouge, LA",Louisiana100m,False,14.477,14.478,14.478,14.478,0.001,14.477,14.47,0.0062,0.0064,0.0064,0.0063,0.0062,0.0
+20261216T12,USGS,07378500,"Amite River near Denham Springs, LA",Louisiana100m,False,2.612,2.612,2.612,2.612,0.0,2.612,2.609,0.0015,0.0015,0.0015,0.0015,0.0015,3.0
+20261216T12,USGS,07378745,"Alligator Bayou near Kleinpeter, LA",Louisiana100m,True,0.54,0.54,0.54,0.54,0.0,0.54,0.591,0.0338,0.0338,0.0338,0.0338,0.0336,0.0
+20261216T12,USGS,07378746,"Bayou Manchac at Alligator B. near Kleinpeter, LA",Louisiana100m,True,0.561,0.562,0.563,0.562,0.002,0.561,0.577,0.0228,0.0225,0.022,0.0225,0.0227,0.0
+20261216T12,USGS,07378748,"Bluff Swamp near Kleinpeter, LA",Louisiana100m,True,0.814,0.814,0.814,0.814,0.0,0.814,0.618,0.1474,0.1474,0.1472,0.1473,0.1474,0.0
+20261216T12,USGS,07378810,"Bayou Fountain at Bluebonnet Blvd near  B.R., LA",Louisiana100m,False,0.888,0.888,0.888,0.888,0.0,0.888,0.864,0.0151,0.0149,0.0146,0.0149,0.0149,0.0
+20261216T12,USGS,07379050,"Ward Creek at Essen Lane near Baton Rouge, LA",Louisiana100m,False,2.439,2.439,2.439,2.439,0.0,2.438,2.429,0.0055,0.0054,0.0056,0.0055,0.0052,1.0
+20261216T12,USGS,07379075,Old Ward Crk Div. at Highland Rd. nr Baton Rouge,Louisiana100m,False,0.443,0.443,0.442,0.443,0.001,0.443,0.432,0.0107,0.0107,0.0105,0.0107,0.0111,0.0
+20261216T12,USGS,07379100,"North Branch Ward Creek at Baton Rouge, LA",Louisiana100m,False,4.249,4.249,4.249,4.249,0.0,4.249,4.243,0.0035,0.0035,0.0035,0.0035,0.0037,1.0
+20261216T12,USGS,07379960,"Dawson Cr. at Bluebonnet Blvd near Baton Rouge, LA",Louisiana100m,False,1.603,1.603,1.604,1.603,0.001,1.602,1.594,0.0069,0.0065,0.0073,0.0069,0.0063,0.0
+20261216T12,USGS,07380101,"Bayou Manchac near Little Prairie, LA",Louisiana100m,False,0.229,0.229,0.229,0.229,0.0,0.229,0.259,0.0168,0.0168,0.0169,0.0168,0.0168,1.0
+20261216T12,USGS,07380102,"Welsh Gully at J. Broussard Rd nr Prairieville, LA",Louisiana100m,False,0.268,0.268,0.266,0.267,0.002,0.268,0.28,0.0064,0.0064,0.0072,0.0067,0.0064,0.0
+20261216T12,USGS,07380120,"Amite River at Port Vincent, LA",Louisiana100m,False,0.194,0.194,0.196,0.195,0.002,0.195,0.183,0.0084,0.0084,0.0092,0.0087,0.0087,1.0
+20261216T12,USGS,07380126,"Henderson Bayou near Port Vincent, LA",Louisiana100m,False,0.373,0.374,0.373,0.373,0.001,0.374,0.368,0.004,0.0042,0.0038,0.004,0.0042,0.0
+20261216T12,USGS,07380127,"Henderson Bayou Pump Station near Port Vincent, LA",Louisiana100m,False,0.197,0.197,0.198,0.197,0.001,0.197,0.187,0.0071,0.0074,0.0076,0.0074,0.0074,0.0
+20261216T12,USGS,07380200,"Amite River near French Settlement, LA",Louisiana100m,False,0.149,0.15,0.152,0.15,0.003,0.15,0.123,0.0179,0.0184,0.0195,0.0186,0.0184,0.0
+20261216T12,USGS,07380212,"Airline Canal at Blind River near Gramercy, LA",Louisiana100m,False,0.407,0.407,0.407,0.407,0.0,0.407,0.396,0.006,0.006,0.0061,0.006,0.0061,0.0
+20261216T12,USGS,07380215,"Amite River at Hwy 22 near Maurepas, LA",Louisiana100m,False,0.194,0.195,0.202,0.197,0.008,0.194,0.194,0.0049,0.0057,0.0089,0.0064,0.0051,1.0
+20261216T12,USGS,073802220,"Panama Canal at Hwy 44 near Gonzales, LA",Louisiana100m,False,0.621,0.621,0.621,0.621,0.0,0.621,0.618,0.0016,0.0015,0.0016,0.0016,0.0015,3.0
+20261216T12,USGS,073802225,"Bayou Conway near Sorrento, LA",Louisiana100m,False,-0.602,-0.602,-0.602,-0.602,0.0,-0.601,-0.594,0.0052,0.0052,0.0055,0.0053,0.0047,0.0
+20261216T12,USGS,0738022295,"Grand Goudine at Babin Rd Near Duplessis, LA",Louisiana100m,False,0.593,0.593,0.594,0.593,0.001,0.593,0.562,0.0176,0.0179,0.0181,0.0179,0.0178,0.0
+20261216T12,USGS,0738022395,"Black Bayou at Hwy 621 near Prairieville, LA",Louisiana100m,False,0.519,0.519,0.518,0.519,0.001,0.519,0.499,0.0117,0.0119,0.0112,0.0116,0.0119,0.0
+20261216T12,USGS,073802245,"Black Bayou E of Gonzales, LA",Louisiana100m,False,0.497,0.498,0.497,0.497,0.001,0.498,0.482,0.0078,0.0082,0.0078,0.0079,0.0082,1.0
+20261216T12,USGS,073802273,"Bayou Francois at Hwy 61 Near Gonzales, LA",Louisiana100m,False,0.45,0.45,0.45,0.45,0.0,0.451,0.433,0.0097,0.0099,0.0096,0.0097,0.0102,0.0
+20261216T12,USGS,073802280,"New River north of Sorrento, La",Louisiana100m,False,0.482,0.482,0.482,0.482,0.0,0.482,0.474,0.0044,0.0044,0.0044,0.0044,0.0044,2.0
+20261216T12,USGS,073802282,"New River Canal near Sorrento, LA",Louisiana100m,False,0.495,0.495,0.495,0.495,0.0,0.496,0.477,0.011,0.0113,0.0113,0.0112,0.0118,0.0
+20261216T12,USGS,073802284,"New River Canal east of Sorrento, LA",Louisiana100m,False,0.516,0.517,0.517,0.517,0.001,0.517,0.492,0.0142,0.0145,0.0145,0.0144,0.0145,0.0
+20261216T12,USGS,073802332,Inner Harbor Navigation Canal nr Seabrook bridge,Louisiana100m,False,0.124,0.121,0.128,0.124,0.007,0.125,0.117,0.0178,0.017,0.0187,0.0177,0.018,0.0
+20261216T12,USGS,073802339,"GIWW East Storm Surge Barrier at New Orleans, LA",Louisiana100m,False,0.1,0.095,0.108,0.101,0.013,0.102,0.046,0.0349,0.0319,0.0401,0.0356,0.0358,0.0
+20261216T12,USGS,07380238,"Naomi Diversion Canal near Naomi, LA",Louisiana100m,False,0.129,0.128,0.131,0.129,0.003,0.128,0.105,0.0148,0.0142,0.0163,0.0151,0.0142,0.0
+20261216T12,USGS,07380249,"Caminada Pass NW of Grand Isle, LA",Louisiana100m,True,0.221,0.215,0.223,0.22,0.008,0.22,0.146,0.0462,0.0423,0.0469,0.0452,0.0458,0.0
+20261216T12,USGS,073802511,"Barataria Waterway at Mud Lake S of Lafitte, LA",Louisiana100m,False,-0.033,-0.037,-0.025,-0.032,0.012,-0.039,-0.068,0.0203,0.0182,0.0243,0.0209,0.0168,0.0
+20261216T12,USGS,073802512,"Hackberry Bay NW of Grand Isle, LA",Louisiana100m,False,-0.006,-0.014,-0.005,-0.008,0.009,-0.009,-0.043,0.0207,0.0163,0.0208,0.0193,0.0189,0.0
+20261216T12,USGS,073802516,"Barataria Pass at Grand Isle, LA",Louisiana100m,False,0.194,0.188,0.203,0.195,0.015,0.191,0.107,0.0575,0.0538,0.0621,0.0578,0.0557,1.0
+20261216T12,USGS,07380260,"Empire Waterway south of Empire, LA",Louisiana100m,True,0.111,0.112,0.117,0.113,0.006,0.108,0.047,0.0394,0.0408,0.0429,0.041,0.0384,0.0
+20261216T12,USGS,07380330,"Bayou Perot at Point Legard near Cutoff, LA",Louisiana100m,False,0.089,0.083,0.09,0.087,0.007,0.087,,,,,,,
+20261216T12,USGS,07380401,"Bayou Lafourche SW of Donaldsonville, LA",Louisiana100m,False,1.952,1.952,1.952,1.952,0.0,1.952,1.948,0.0033,0.0033,0.0033,0.0033,0.0033,0.0
+20261216T12,USGS,07380500,"Bayou Lafourche at Napoleonville, LA",Louisiana100m,False,1.631,1.632,1.631,1.631,0.001,1.632,1.623,0.009,0.0091,0.009,0.009,0.0091,1.0
+20261216T12,USGS,07381000,"Bayou Lafourche at Thibodaux, LA",Louisiana100m,False,0.65,0.65,0.65,0.65,0.0,0.65,0.632,0.0112,0.0112,0.0116,0.0113,0.0112,1.0
+20261216T12,USGS,07381150,"Bayou Lafourche at Lockport, LA",Louisiana100m,False,0.291,0.29,0.292,0.291,0.002,0.291,0.282,0.007,0.0065,0.0076,0.007,0.0067,0.0
+20261216T12,USGS,07381349,"Caillou Lake (Sister Lake) SW of Dulac, LA",Louisiana100m,False,-0.013,-0.031,-0.009,-0.018,0.022,-0.024,-0.085,0.0342,0.0245,0.0357,0.0314,0.028,1.0
+20261216T12,USGS,07381350,"Company Canal at Hwy 1 at Lockport, LA",Louisiana100m,False,0.265,0.264,0.266,0.265,0.002,0.265,0.268,0.0022,0.0024,0.0022,0.0022,0.0022,1.0
+20261216T12,USGS,07381355,"Company Canal at Salt Barrier near Lockport, LA",Louisiana100m,False,0.314,0.314,0.314,0.314,0.0,0.314,0.314,0.0012,0.0012,0.0015,0.0013,0.0012,3.0
+20261216T12,USGS,07381427,"Bayou Grosse Tete S. of I10 at Grosse Tete, LA",Louisiana100m,False,0.755,0.756,0.755,0.755,0.001,0.755,0.726,0.0242,0.0246,0.024,0.0243,0.0244,0.0
+20261216T12,USGS,07381429,"Choctaw Bayou at I-10 east of Grosse Tete, LA",Louisiana100m,False,0.821,0.821,0.821,0.821,0.0,0.821,0.815,0.0286,0.0286,0.0286,0.0286,0.0286,0.0
+20261216T12,USGS,07381450,"Lower Grand River at Bayou Sorrel, LA",Louisiana100m,False,0.689,0.69,0.688,0.689,0.002,0.689,0.676,0.0227,0.0226,0.0223,0.0225,0.0227,1.0
+20261216T12,USGS,07381452,"Choctaw Bayou at Hwy 404 W of White Castle, LA",Louisiana100m,False,0.531,0.531,0.531,0.531,0.0,0.531,0.53,0.0014,0.0014,0.0015,0.0014,0.0014,1.0
+20261216T12,USGS,07381454,"Belle River at Hwy 70 near Pierre Part, LA",Louisiana100m,False,0.373,0.372,0.373,0.373,0.001,0.373,0.363,0.0051,0.0048,0.0051,0.005,0.0051,1.0
+20261216T12,USGS,07381460,"Bayou Milhomme near Stephensville, LA",Louisiana100m,False,0.287,0.287,0.287,0.287,0.0,0.287,0.278,0.0062,0.0062,0.0062,0.0062,0.0062,1.0
+20261216T12,USGS,07381482,Old River Outflow Channel below Hydropower Channel,Louisiana100m,False,5.137,5.136,5.137,5.137,0.001,5.138,5.182,0.0395,0.0393,0.0393,0.0394,0.0395,0.0
+20261216T12,USGS,07381490,"Atchafalaya River at Simmesport, LA",Louisiana100m,False,4.037,4.037,4.037,4.037,0.0,4.037,4.045,0.0057,0.0057,0.0057,0.0057,0.0057,0.0
+20261216T12,USGS,07381515,"Atchafalaya River at Butte La Rose, LA",Louisiana100m,False,1.451,1.451,1.451,1.451,0.0,1.451,1.45,0.0039,0.0039,0.004,0.0039,0.004,0.0
+20261216T12,USGS,073815450,"Chicot Pass near Myette Point near Charenton, LA",Louisiana100m,False,0.873,0.873,0.872,0.873,0.001,0.873,0.905,0.0158,0.0158,0.0161,0.0159,0.0156,0.0
+20261216T12,USGS,07381567,"Buffalo Cove at Round Island near Charenton, LA",Louisiana100m,False,1.145,1.144,1.145,1.145,0.001,1.145,1.149,0.0021,0.0028,0.0023,0.0024,0.0021,0.0
+20261216T12,USGS,07381590,"Wax Lake Outlet at Calumet, LA",Louisiana100m,False,0.137,0.136,0.142,0.138,0.006,0.135,0.203,0.0492,0.0491,0.0468,0.0484,0.0498,1.0
+20261216T12,USGS,073815945,"Bayou Teche E of Calumet Flood Gate at Calumet, LA",Louisiana100m,False,0.294,0.294,0.293,0.294,0.001,0.294,0.296,0.0018,0.0018,0.002,0.0018,0.0018,1.0
+20261216T12,USGS,073815963,"Murphy Lake near Bayou Sorrel, LA",Louisiana100m,False,2.979,2.978,2.978,2.978,0.001,2.978,2.982,0.0021,0.0025,0.0022,0.0022,0.0023,2.0
+20261216T12,USGS,07381600,"Lower Atchafalaya River at Morgan City, LA",Louisiana100m,True,0.287,0.286,0.288,0.287,0.002,0.286,,,,,,,
+20261216T12,USGS,073816525,Mouth of Atchafalaya River at Atchafalaya Bay,Louisiana100m,True,0.052,0.044,0.057,0.051,0.013,0.042,0.059,0.0618,0.0648,0.0613,0.0626,0.0666,0.0
+20261216T12,USGS,07381670,"GIWW at Bayou Sale Ridge near Franklin, LA",Louisiana100m,False,0.142,0.14,0.15,0.144,0.01,0.138,0.232,0.0551,0.0558,0.0511,0.054,0.0571,0.0
+20261216T12,USGS,07382000,"Bayou Cocodrie near Clearwater, LA",Louisiana100m,False,14.184,14.184,14.184,14.184,0.0,14.184,14.182,0.0033,0.0031,0.0031,0.0032,0.0031,0.0
+20261216T12,USGS,07382500,"Bayou Courtableau at Washington, LA",Louisiana100m,False,5.122,5.121,5.121,5.121,0.001,5.122,5.132,0.0073,0.0075,0.0075,0.0074,0.007,0.0
+20261216T12,USGS,07383500,"Bayou Des Glaises Diversion Ch. at Moreauville, LA",Louisiana100m,False,8.513,8.513,8.512,8.513,0.001,8.513,8.512,0.0018,0.0018,0.0017,0.0018,0.0021,2.0
+20261216T12,USGS,07384400,"State Canal near Krotz Springs, LA",Louisiana100m,False,3.592,3.592,3.592,3.592,0.0,3.592,3.597,0.0034,0.0034,0.0034,0.0034,0.0034,2.0
+20261216T12,USGS,07385700,"Bayou Teche at Keystone L&D nr St. Martinville, LA",Louisiana100m,False,2.404,2.404,2.404,2.404,0.0,2.404,2.404,0.0006,0.0006,0.0006,0.0006,0.0009,4.0
+20261216T12,USGS,07385702,Bayou Teche below Keystone L&D nr St. Martinville,Louisiana100m,False,0.347,0.346,0.347,0.347,0.001,0.347,0.322,0.0159,0.0152,0.0159,0.0157,0.0159,0.0
+20261216T12,USGS,07385765,"Bayou Teche at Adeline Bridge near Jeanerette, LA",Louisiana100m,False,0.457,0.457,0.457,0.457,0.0,0.456,0.46,0.0068,0.0068,0.0068,0.0068,0.0071,0.0
+20261216T12,USGS,07385820,"Bayou Teche W of Calumet Flood Gate at Calumet, LA",Louisiana100m,False,0.224,0.224,0.224,0.224,0.0,0.224,0.191,0.0237,0.0242,0.0237,0.0239,0.024,0.0
+20261216T12,USGS,07386600,"Vermilion River (B. Vermilion) near Carencro, LA",Louisiana100m,False,1.742,1.741,1.739,1.741,0.003,1.742,1.741,0.0012,0.0011,0.0011,0.0008,0.0012,5.0
+20261216T12,USGS,07386850,"Vermilion River near Lafayette, LA",Louisiana100m,False,0.895,0.894,0.896,0.895,0.002,0.896,0.887,0.005,0.0047,0.0057,0.0051,0.0058,0.0
+20261216T12,USGS,07386880,"Vermilion River at Surrey St. at Lafayette, LA",Louisiana100m,False,0.746,0.746,0.748,0.747,0.002,0.747,0.757,0.0077,0.0077,0.0064,0.0073,0.0071,0.0
+20261216T12,USGS,07386940,"Vermilion River at Hwy 733 near Lafayette, LA",Louisiana100m,False,0.991,0.988,0.998,0.992,0.01,0.992,0.683,0.2092,0.2072,0.2123,0.2096,0.2099,0.0
+20261216T12,USGS,07387040,"Vermilion Bay near Cypremort Point, LA",Louisiana100m,True,-0.069,-0.091,-0.072,-0.077,0.022,-0.081,0.067,0.0883,0.0997,0.0903,0.0927,0.0944,0.0
+20261216T12,USGS,07387050,"Vermilion Bay(B. Fearman) nr Intracoastal City, LA",Louisiana100m,True,-0.079,-0.115,-0.131,-0.108,0.052,-0.087,0.059,0.0804,0.1013,0.1133,0.0983,0.0847,0.0
+20261216T12,USGS,08010000,"Bayou Des Cannes near Eunice, LA",Louisiana100m,False,4.522,4.523,4.521,4.522,0.002,4.522,4.506,0.0122,0.0131,0.0118,0.0124,0.0116,0.0
+20261216T12,USGS,08012000,"Bayou Nezpique near Basile, LA",Louisiana100m,False,2.627,2.627,2.627,2.627,0.0,2.627,2.623,0.0032,0.0032,0.0029,0.0031,0.0027,1.0
+20261216T12,USGS,08012150,"Mermentau River At Mermentau, LA",Louisiana100m,False,0.367,0.366,0.372,0.368,0.006,0.367,0.368,0.0011,0.0012,0.0031,0.0013,0.001,4.0
+20261216T12,USGS,08013000,"Calcasieu River nr Glenmora, LA",Louisiana100m,False,35.111,35.111,35.111,35.111,0.0,35.111,35.113,0.002,0.002,0.002,0.002,0.002,0.0
+20261216T12,USGS,08013250,"Calcasieu River near Oakdale, LA",Louisiana100m,False,29.931,29.931,29.931,29.931,0.0,29.931,29.928,0.0025,0.0025,0.0025,0.0025,0.0025,0.0
+20261216T12,USGS,08013500,"Calcasieu River near Oberlin, LA",Louisiana100m,False,0.474,0.474,0.474,0.474,0.0,0.474,0.475,0.0032,0.0032,0.0032,0.0032,0.0032,0.0
+20261216T12,USGS,08014500,"Ouiska Chitto Creek Near Oberlin, LA",Louisiana100m,False,0.982,0.982,0.982,0.982,0.0,0.982,0.986,0.0024,0.0024,0.0024,0.0024,0.0024,1.0
+20261216T12,USGS,08014800,"Bundick Creek near DeRidder, LA",Louisiana100m,False,35.611,35.611,35.612,35.611,0.001,35.611,35.599,0.0069,0.0074,0.0079,0.0074,0.0069,0.0
+20261216T12,USGS,08014881,"Bundick Lake at Spillway near DeRidder, LA",Louisiana100m,False,28.936,28.936,28.936,28.936,0.0,28.936,28.922,0.0077,0.0077,0.0077,0.0077,0.0077,1.0
+20261216T12,USGS,08015500,"Calcasieu River near Kinder, LA",Louisiana100m,False,4.306,4.306,4.306,4.306,0.0,4.306,4.298,0.0072,0.0072,0.007,0.0071,0.0072,0.0
+20261216T12,USGS,08017118,"Calcasieu River at Cameron, LA",Louisiana100m,False,0.543,0.544,0.544,0.544,0.001,0.54,0.652,0.0828,0.0823,0.0829,0.0827,0.0843,0.0
+20261216T12,USGS,08026000,"Sabine Rv nr Burkeville, TX",Louisiana100m,False,21.918,21.918,21.918,21.918,0.0,21.918,21.888,0.0179,0.0179,0.0179,0.0179,0.0179,0.0
+20261216T12,USGS,08028000,"Bayou Anacoco near Rosepine, LA",Louisiana100m,False,37.448,37.448,37.448,37.448,0.0,37.448,37.449,0.001,0.001,0.001,0.001,0.0006,3.0
+20261216T12,USGS,08028500,"Sabine Rv nr Bon Wier, TX",Louisiana100m,False,4.159,4.159,4.159,4.159,0.0,4.159,4.154,0.0029,0.0029,0.0029,0.0029,0.0029,1.0
+20261216T12,USGS,08029500,"Big Cow Ck nr Newton, TX",Louisiana100m,False,42.795,42.795,42.796,42.795,0.001,42.794,42.797,0.0036,0.0032,0.0028,0.0032,0.0035,0.0
+20261216T12,USGS,08030500,"Sabine Rv nr Ruliff, TX",Louisiana100m,False,2.309,2.31,2.31,2.31,0.001,2.309,2.336,0.0201,0.0198,0.0198,0.0199,0.0203,0.0
+20261216T12,USGS,08030530,"Sabine Rv at I-10 nr Orange, TX",Louisiana100m,False,0.199,0.189,0.192,0.193,0.01,0.191,0.086,0.0797,0.0751,0.0778,0.0775,0.075,0.0
+20261216T12,USGS,08030540,"Sabine Rv (at Navy Pier) at Orange, TX",Louisiana100m,False,0.188,0.182,0.19,0.187,0.008,0.181,0.049,0.0944,0.0922,0.0972,0.0946,0.0899,0.0
+20261216T12,USGS,08030730,"Adams Bayou at FM 3247 nr Orange, TX",Louisiana100m,False,0.128,0.116,0.121,0.122,0.012,0.119,0.043,0.0609,0.0548,0.0582,0.0579,0.0556,0.0
+20261216T12,USGS,08030800,"Adams Bayou at SH87 nr Orange, TX",Louisiana100m,False,0.21,0.204,0.211,0.208,0.007,0.203,0.108,0.0709,0.0686,0.0735,0.071,0.0667,1.0
+20261216T12,USGS,08031000,"Cow Bayou nr Mauriceville, TX",Louisiana100m,False,0.708,0.707,0.707,0.707,0.001,0.708,0.704,0.0048,0.0045,0.0045,0.0046,0.0046,0.0
+20261216T12,USGS,08031010,"Cow Bayou at FM 1442 nr Orangefield, TX",Louisiana100m,False,0.096,0.086,0.093,0.092,0.01,0.086,0.028,0.0456,0.0412,0.0448,0.0439,0.0399,0.0
+20261216T12,USGS,08031020,"Cole Ck at I-10 nr Orange, TX",Louisiana100m,False,0.45,0.45,0.45,0.45,0.0,0.45,0.451,0.0015,0.0015,0.0014,0.0015,0.0015,1.0
+20261216T12,USGS,08031050,"Cow Bayou at SH 87 nr Bridge City, TX",Louisiana100m,False,0.123,0.108,0.115,0.115,0.015,0.118,0.01,0.0765,0.0699,0.074,0.0735,0.0729,0.0
+20261216T12,USGS,08033000,"Neches Rv nr Diboll, TX",Galveston100m,False,42.974,42.973,42.973,42.973,0.001,42.975,42.932,0.0278,0.0273,0.0272,0.0275,0.0282,0.0
+20261216T12,USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",Galveston100m,False,49.776,49.775,49.774,49.775,0.002,49.777,49.83,0.0302,0.031,0.0316,0.031,0.0296,0.0
+20261216T12,USGS,08033500,"Neches Rv nr Rockland, TX",Galveston100m,False,1.66,1.658,1.658,1.659,0.002,1.659,1.66,0.0012,0.002,0.002,0.0017,0.0011,4.0
+20261216T12,USGS,08040600,"Neches Rv nr Town Bluff, TX",Galveston100m,False,14.172,14.173,14.173,14.173,0.001,14.172,14.17,0.0017,0.0024,0.0023,0.0021,0.0017,0.0
+20261216T12,USGS,08041000,"Neches Rv at Evadale, TX",Louisiana100m Galveston100m,False,3.273,3.273,3.273,3.273,0.0,3.273,3.26,0.0068,0.007,0.0068,0.0069,0.0068,1.0
+20261216T12,USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",Galveston100m,False,19.199,19.199,19.199,19.199,0.0,19.198,19.155,0.0393,0.0393,0.0393,0.0393,0.0391,1.0
+20261216T12,USGS,08041500,"Village Ck nr Kountze, TX",Galveston100m,False,8.244,8.245,8.245,8.245,0.001,8.244,8.251,0.0047,0.0039,0.0043,0.0043,0.0045,1.0
+20261216T12,USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",Galveston100m,False,3.27,3.27,3.268,3.269,0.002,3.269,3.261,0.0062,0.0061,0.0053,0.0059,0.0057,0.0
+20261216T12,USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",Galveston100m,False,1.098,1.097,1.097,1.097,0.001,1.097,1.076,0.0129,0.0122,0.0122,0.0124,0.0121,0.0
+20261216T12,USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",Galveston100m,False,1.096,1.096,1.095,1.096,0.001,1.096,1.081,0.014,0.0137,0.0135,0.0137,0.014,0.0
+20261216T12,USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",Galveston100m,True,0.238,0.229,0.238,0.235,0.009,0.235,0.114,0.0921,0.0896,0.0943,0.092,0.0906,0.0
+20261216T12,USGS,08065800,"Bedias Ck nr Madisonville, TX",Galveston100m,False,0.602,0.601,0.6,0.601,0.002,0.602,0.618,0.009,0.0097,0.0099,0.0095,0.009,2.0
+20261216T12,USGS,08066000,"Trinity Rv at Riverside, TX",Galveston100m,False,39.141,39.141,39.141,39.141,0.0,39.141,39.137,0.0018,0.0018,0.0018,0.0018,0.0018,1.0
+20261216T12,USGS,08066087,"Gail Ck at FM 1280 nr Lovelady, TX",Galveston100m,False,56.09,56.089,56.089,56.089,0.001,56.089,56.097,0.0047,0.0049,0.0049,0.0048,0.0049,0.0
+20261216T12,USGS,08066175,"Kickapoo Ck at Onalaska, TX",Galveston100m,False,40.563,40.563,40.563,40.563,0.0,40.563,40.575,0.0072,0.0074,0.0072,0.0072,0.0072,0.0
+20261216T12,USGS,08066200,"Long King Ck at Livingston, TX",Galveston100m,False,31.222,31.223,31.222,31.222,0.001,31.222,31.221,0.0012,0.0017,0.0014,0.0014,0.0014,1.0
+20261216T12,USGS,08066250,"Trinity Rv nr Goodrich, TX",Galveston100m,False,1.377,1.377,1.377,1.377,0.0,1.377,1.369,0.0059,0.0061,0.0061,0.006,0.0063,0.0
+20261216T12,USGS,08066300,"Menard Ck nr Rye, TX",Galveston100m,False,20.691,20.691,20.691,20.691,0.0,20.691,20.713,0.0117,0.0117,0.0117,0.0117,0.0117,1.0
+20261216T12,USGS,08066500,"Trinity Rv at Romayor, TX",Galveston100m,False,10.993,10.994,10.994,10.994,0.001,10.994,10.977,0.0097,0.0102,0.0102,0.01,0.0103,2.0
+20261216T12,USGS,08067000,"Trinity Rv at Liberty, TX",Galveston100m,False,1.206,1.205,1.206,1.206,0.001,1.205,1.209,0.0024,0.0024,0.0021,0.0023,0.0024,4.0
+20261216T12,USGS,08067070,"CWA Canal nr Dayton, TX",Galveston100m,False,0.811,0.81,0.811,0.811,0.001,0.811,0.796,0.0126,0.0131,0.0134,0.013,0.0131,0.0
+20261216T12,USGS,08067100,"Trinity Rv nr Moss Bluff, TX",Galveston100m,True,0.973,0.972,0.972,0.972,0.001,0.972,0.975,0.003,0.003,0.0028,0.0029,0.0032,0.0
+20261216T12,USGS,08067118,"Lk Charlotte nr Anahuac, TX",Galveston100m,True,0.943,0.943,0.943,0.943,0.0,0.943,0.931,0.0067,0.0065,0.0065,0.0066,0.0065,1.0
+20261216T12,USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",Galveston100m,False,0.907,0.906,0.906,0.906,0.001,0.906,0.911,0.0045,0.0047,0.005,0.0047,0.005,1.0
+20261216T12,USGS,08067500,"Cedar Bayou nr Crosby, TX",Galveston100m,False,11.151,11.15,11.15,11.15,0.001,11.15,11.156,0.0025,0.0029,0.0032,0.0029,0.003,3.0
+20261216T12,USGS,08067525,"Goose Ck at Baytown, TX",Galveston100m,False,1.489,1.488,1.487,1.488,0.002,1.488,1.49,0.0025,0.0025,0.0028,0.0026,0.0025,0.0
+20261216T12,USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",Galveston100m,False,4.354,4.353,4.353,4.353,0.001,4.353,4.349,0.0025,0.0022,0.002,0.0023,0.0023,2.0
+20261216T12,USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",Galveston100m,False,37.061,37.061,37.061,37.061,0.0,37.06,37.051,0.0057,0.0057,0.0057,0.0057,0.0054,0.0
+20261216T12,USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",Galveston100m,False,28.667,28.665,28.665,28.666,0.002,28.665,28.657,0.0064,0.0054,0.0053,0.0057,0.0056,0.0
+20261216T12,USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",Galveston100m,False,17.368,17.366,17.367,17.367,0.002,17.367,17.368,0.0022,0.0028,0.0027,0.0025,0.0023,2.0
+20261216T12,USGS,08068275,"Spring Ck nr Tomball, TX",Galveston100m,False,42.339,42.339,42.338,42.339,0.001,42.338,42.332,0.004,0.004,0.0033,0.0038,0.0035,1.0
+20261216T12,USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",Galveston100m,False,33.5,33.499,33.499,33.499,0.001,33.498,33.504,0.0022,0.0026,0.0028,0.0025,0.003,1.0
+20261216T12,USGS,08068325,"Willow Ck nr Tomball, TX",Galveston100m,False,34.155,34.155,34.154,34.155,0.001,34.154,34.138,0.0097,0.0095,0.0092,0.0095,0.0093,0.0
+20261216T12,USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",Galveston100m,True,39.921,39.92,39.918,39.92,0.003,39.917,39.92,0.0103,0.0094,0.0084,0.0093,0.0091,1.0
+20261216T12,USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",Galveston100m,False,38.768,38.768,38.767,38.768,0.001,38.766,38.835,0.0409,0.0407,0.0416,0.041,0.0421,1.0
+20261216T12,USGS,08068450,"Panther Br nr Spring, TX",Galveston100m,False,29.98,29.98,29.98,29.98,0.0,29.979,29.982,0.0062,0.0058,0.006,0.006,0.0062,0.0
+20261216T12,USGS,08068500,"Spring Ck nr Spring, TX",Galveston100m,False,22.52,22.519,22.519,22.519,0.001,22.519,22.536,0.0081,0.0085,0.0088,0.0085,0.0088,1.0
+20261216T12,USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",Galveston100m,False,47.053,47.053,47.051,47.052,0.002,47.051,47.067,0.0093,0.0093,0.0106,0.0097,0.0102,0.0
+20261216T12,USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",Galveston100m,False,44.385,44.384,44.382,44.384,0.003,44.383,44.385,0.0016,0.0014,0.0018,0.0015,0.0016,3.0
+20261216T12,USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",Galveston100m,False,39.538,39.538,39.536,39.537,0.002,39.537,39.551,0.0057,0.0057,0.0063,0.0059,0.006,2.0
+20261216T12,USGS,08068780,"Little Cypress Ck nr Cypress, TX",Galveston100m,False,43.768,43.767,43.767,43.767,0.001,43.768,43.775,0.0039,0.0044,0.0045,0.0043,0.0039,1.0
+20261216T12,USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",Galveston100m,False,31.273,31.274,31.272,31.273,0.002,31.273,31.279,0.0032,0.0029,0.0041,0.0034,0.0036,3.0
+20261216T12,USGS,08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",Galveston100m,False,24.529,24.525,24.524,24.526,0.005,24.526,24.54,0.0092,0.0114,0.0126,0.0111,0.0106,0.0
+20261216T12,USGS,08069000,"Cypress Ck nr Westfield, TX",Galveston100m,False,19.66,19.659,19.658,19.659,0.002,19.658,19.667,0.0085,0.0087,0.009,0.0087,0.0091,0.0
+20261216T12,USGS,08069500,"W Fk San Jacinto Rv nr Humble, TX",Galveston100m,False,13.012,13.01,13.01,13.011,0.002,13.011,13.016,0.0038,0.0044,0.0044,0.0042,0.0042,0.0
+20261216T12,USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",Galveston100m,False,34.027,34.026,34.026,34.026,0.001,34.026,34.025,0.0012,0.001,0.001,0.0011,0.001,3.0
+20261216T12,USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",Galveston100m,False,14.067,14.067,14.067,14.067,0.0,14.067,14.073,0.0035,0.0035,0.0035,0.0035,0.0035,0.0
+20261216T12,USGS,08070500,"Caney Ck nr Splendora, TX",Galveston100m,False,1.011,1.01,1.01,1.01,0.001,1.01,1.012,0.0015,0.0016,0.0016,0.0016,0.0018,1.0
+20261216T12,USGS,08071000,"Peach Ck at Splendora, TX",Galveston100m,False,1.129,1.128,1.128,1.128,0.001,1.128,1.114,0.0067,0.0063,0.0063,0.0064,0.0063,2.0
+20261216T12,USGS,08072000,"Lk Houston nr Sheldon, TX",Galveston100m,False,12.912,12.912,12.912,12.912,0.0,12.912,12.893,0.0103,0.0103,0.0101,0.0102,0.0101,2.0
+20261216T12,USGS,08072050,"San Jacinto Rv nr Sheldon, TX",Galveston100m,True,0.394,0.405,0.409,0.403,0.015,0.39,0.254,0.0901,0.0973,0.0993,0.0956,0.0884,0.0
+20261216T12,USGS,08072300,"Buffalo Bayou nr Katy, TX",Galveston100m,False,29.678,29.678,29.678,29.678,0.0,29.678,29.68,0.0024,0.0024,0.0024,0.0024,0.0024,1.0
+20261216T12,USGS,08072350,"Buffalo Bayou nr Fulshear, TX",Galveston100m,False,26.997,26.996,26.994,26.996,0.003,26.997,26.992,0.0032,0.0029,0.002,0.0026,0.0029,3.0
+20261216T12,USGS,08072470,"Mason Ck at Prince Ck Court nr Houston, TX",Galveston100m,False,28.524,28.523,28.523,28.523,0.001,28.524,28.522,0.0031,0.0028,0.0028,0.0029,0.0031,0.0
+20261216T12,USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",Galveston100m,False,20.9,20.899,20.899,20.899,0.001,20.899,20.9,0.001,0.0007,0.0007,0.0007,0.001,4.0
+20261216T12,USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",Galveston100m,False,17.45,17.445,17.443,17.446,0.007,17.449,17.452,0.0024,0.0048,0.0058,0.0042,0.003,1.0
+20261216T12,USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",Galveston100m,False,29.855,29.856,29.855,29.855,0.001,29.855,29.85,0.0084,0.0085,0.0078,0.0082,0.0078,0.0
+20261216T12,USGS,08072730,"Bear Ck nr Barker, TX",Galveston100m,False,29.518,29.518,29.517,29.518,0.001,29.518,29.5,0.0131,0.0126,0.0117,0.0125,0.0126,0.0
+20261216T12,USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",Galveston100m,False,29.435,29.433,29.433,29.434,0.002,29.434,29.444,0.0063,0.0073,0.0078,0.0071,0.007,1.0
+20261216T12,USGS,08072800,"Langham Ck nr Addicks, TX",Galveston100m,False,27.135,27.134,27.131,27.133,0.004,27.134,27.113,0.0143,0.0138,0.0117,0.0133,0.0132,0.0
+20261216T12,USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",Galveston100m,False,17.256,17.255,17.252,17.254,0.004,17.255,17.212,0.0253,0.0246,0.0233,0.0244,0.0245,0.0
+20261216T12,USGS,08073500,"Buffalo Bayou nr Addicks, TX",Galveston100m,False,14.29,14.288,14.284,14.287,0.006,14.288,14.277,0.0085,0.0073,0.0056,0.0071,0.0073,0.0
+20261216T12,USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",Galveston100m,False,11.037,11.032,11.028,11.032,0.009,11.034,11.086,0.0327,0.0359,0.0387,0.0358,0.0349,0.0
+20261216T12,USGS,08073700,"Buffalo Bayou at Piney Point, TX",Galveston100m,False,8.893,8.89,8.887,8.89,0.006,8.89,8.915,0.011,0.0123,0.0142,0.0124,0.0124,1.0
+20261216T12,USGS,08074000,"Buffalo Bayou at Houston, TX",Galveston100m,False,0.768,0.767,0.764,0.766,0.004,0.766,0.683,0.0555,0.0549,0.0531,0.0545,0.0539,0.0
+20261216T12,USGS,08074020,"Whiteoak Bayou at Alabonson Rd, Houston, TX",Galveston100m,False,18.267,18.268,18.267,18.267,0.001,18.267,18.263,0.002,0.0025,0.002,0.0021,0.002,1.0
+20261216T12,USGS,08074150,"Cole Ck at Deihl Rd, Houston, TX",Galveston100m,False,18.824,18.821,18.821,18.822,0.003,18.823,18.825,0.0027,0.0038,0.0038,0.0034,0.003,1.0
+20261216T12,USGS,08074250,"Brickhouse Gully at Costa Rica St, Houston, TX",Galveston100m,False,14.461,14.46,14.46,14.46,0.001,14.461,14.46,0.0018,0.0018,0.0015,0.0016,0.0015,2.0
+20261216T12,USGS,08074500,"Whiteoak Bayou at Houston, TX",Galveston100m,False,2.518,2.509,2.508,2.512,0.01,2.518,2.371,0.0854,0.0803,0.08,0.0819,0.0855,1.0
+20261216T12,USGS,08074540,"Little Whiteoak Bayou at Trimble St, Houston, TX",Galveston100m,True,5.971,5.967,5.966,5.968,0.005,5.97,5.965,0.0035,0.0015,0.0012,0.002,0.0031,2.0
+20261216T12,USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",Galveston100m,True,0.45,0.46,0.455,0.455,0.01,0.451,0.284,0.1023,0.1076,0.1051,0.105,0.1032,0.0
+20261216T12,USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",Galveston100m,True,0.483,0.488,0.478,0.483,0.01,0.477,0.325,0.0988,0.1023,0.0971,0.0994,0.0961,1.0
+20261216T12,USGS,08074760,"Brays Bayou at Alief, TX",Galveston100m,True,15.957,15.955,15.955,15.956,0.002,15.956,15.964,0.0057,0.0066,0.0064,0.0062,0.0059,1.0
+20261216T12,USGS,08074800,"Keegans Bayou at Roark Rd nr Houston, TX",Galveston100m,False,18.361,18.359,18.359,18.36,0.002,18.36,18.355,0.0076,0.0074,0.0069,0.0073,0.0073,0.0
+20261216T12,USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",Galveston100m,False,11.754,11.753,11.752,11.753,0.002,11.753,11.734,0.0139,0.0136,0.0132,0.0136,0.0136,0.0
+20261216T12,USGS,08075000,"Brays Bayou at Houston, TX",Galveston100m,False,5.078,5.076,5.076,5.077,0.002,5.076,5.08,0.006,0.0061,0.0062,0.0061,0.0059,0.0
+20261216T12,USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",Galveston100m,True,0.416,0.42,0.411,0.416,0.009,0.412,0.219,0.119,0.1226,0.1179,0.1198,0.1178,0.0
+20261216T12,USGS,08075400,"Sims Bayou at Hiram Clarke St, Houston, TX",Galveston100m,False,8.039,8.039,8.035,8.038,0.004,8.037,8.028,0.0104,0.0104,0.0082,0.0097,0.0093,0.0
+20261216T12,USGS,08075500,"Sims Bayou at Houston, TX",Galveston100m,True,0.374,0.381,0.371,0.375,0.01,0.368,0.208,0.1061,0.1102,0.1051,0.1071,0.1029,0.0
+20261216T12,USGS,08075605,"Berry Bayou at Nevada St, Houston, TX",Galveston100m,False,4.706,4.705,4.704,4.705,0.002,4.705,4.707,0.0048,0.0054,0.0057,0.0053,0.0054,0.0
+20261216T12,USGS,08075730,"Vince Bayou at Pasadena, TX",Galveston100m,False,1.434,1.432,1.432,1.433,0.002,1.433,1.437,0.0026,0.0029,0.0026,0.0027,0.0022,1.0
+20261216T12,USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",Galveston100m,False,7.778,7.776,7.775,7.776,0.003,7.777,7.775,0.0038,0.0033,0.0025,0.0032,0.0033,2.0
+20261216T12,USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",Galveston100m,False,5.297,5.294,5.293,5.295,0.004,5.294,5.293,0.0049,0.0037,0.0033,0.0039,0.0039,1.0
+20261216T12,USGS,08075780,"Greens Bayou at Cutten Rd nr Houston, TX",Galveston100m,True,30.778,30.778,30.778,30.778,0.0,30.778,30.797,0.0109,0.0109,0.0109,0.0109,0.0109,1.0
+20261216T12,USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",Galveston100m,True,20.009,20.008,20.007,20.008,0.002,20.007,20.008,0.004,0.0035,0.003,0.0035,0.0035,2.0
+20261216T12,USGS,08076000,"Greens Bayou nr Houston, TX",Galveston100m,True,11.895,11.893,11.894,11.894,0.002,11.893,11.891,0.0033,0.0023,0.0023,0.0026,0.002,0.0
+20261216T12,USGS,08076180,"Garners Bayou nr Humble, TX",Galveston100m,False,10.247,10.246,10.247,10.247,0.001,10.246,10.253,0.0039,0.004,0.0037,0.0038,0.0039,0.0
+20261216T12,USGS,08076500,"Halls Bayou at Houston, TX",Galveston100m,False,12.035,12.035,12.034,12.035,0.001,12.034,12.038,0.0022,0.0022,0.0026,0.0024,0.0027,2.0
+20261216T12,USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",Galveston100m,False,0.362,0.359,0.353,0.358,0.009,0.356,0.248,0.0698,0.0689,0.0657,0.0681,0.067,0.0
+20261216T12,USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",Galveston100m,False,9.538,9.537,9.537,9.537,0.001,9.537,9.529,0.0065,0.006,0.006,0.0062,0.006,0.0
+20261216T12,USGS,08077600,"Clear Ck nr Friendswood, TX",Galveston100m,False,0.275,0.277,0.271,0.274,0.006,0.269,0.159,0.0743,0.0759,0.0721,0.0741,0.0709,0.0
+20261216T12,USGS,08078000,"Chocolate Bayou nr Alvin, TX",Galveston100m,False,3.114,3.113,3.111,3.113,0.003,3.113,3.123,0.0059,0.0067,0.0079,0.0068,0.0069,0.0
+20261216T12,USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",Galveston100m Texas100m,False,0.359,0.364,0.359,0.361,0.005,0.359,0.315,0.0462,0.0501,0.047,0.0478,0.0462,0.0
+20261216T12,USGS,08078930,"Oyster Ck at CR 42 nr Rosharon, TX",Galveston100m,False,9.992,9.992,9.991,9.992,0.001,9.992,9.997,0.0027,0.0028,0.0034,0.003,0.0028,3.0
+20261216T12,USGS,08078940,"Oyster Ck at CR 34 nr Angleton, TX",Galveston100m,False,4.867,4.867,4.866,4.867,0.001,4.867,4.839,0.0121,0.0122,0.0117,0.012,0.0122,2.0
+20261216T12,USGS,08079005,"Oyster Ck at CR 290 nr Angleton, TX",Galveston100m Texas100m,False,1.762,1.761,1.76,1.761,0.002,1.761,1.778,0.0084,0.0085,0.0092,0.0087,0.0087,1.0
+20261216T12,USGS,08079010,"Oyster Ck at FM 2004 nr Lake Jackson, TX",Galveston100m Texas100m,False,0.419,0.426,0.426,0.424,0.007,0.417,0.457,0.0276,0.0234,0.0236,0.0249,0.0284,0.0
+20261216T12,USGS,08079120,"Old Brazos Rv nr Freeport, TX",Galveston100m Texas100m,True,0.237,0.258,0.244,0.246,0.021,0.235,0.33,0.057,0.0398,0.0496,0.0487,0.0587,1.0
+20261216T12,USGS,08098450,"Brazos Rv at FM 485 near Hearne, TX",Galveston100m,False,68.639,68.639,68.639,68.639,0.0,68.639,68.617,0.0125,0.0125,0.0125,0.0125,0.0125,0.0
+20261216T12,USGS,08108700,"Brazos Rv at SH 21 nr Bryan, TX",Galveston100m,False,59.826,59.825,59.824,59.825,0.002,59.825,59.811,0.0067,0.0063,0.0058,0.0062,0.0063,1.0
+20261216T12,USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",Galveston100m,True,77.734,77.732,77.731,77.732,0.003,77.733,77.738,0.0024,0.003,0.0035,0.0029,0.0028,1.0
+20261216T12,USGS,08110000,"Yegua Ck nr Somerville, TX",Galveston100m,False,59.506,59.507,59.507,59.507,0.001,59.506,59.503,0.0016,0.0021,0.002,0.0019,0.0016,2.0
+20261216T12,USGS,08110100,"Davidson Ck nr Lyons, TX",Galveston100m,False,67.852,67.852,67.85,67.851,0.002,67.851,67.856,0.0033,0.0033,0.004,0.0035,0.0035,1.0
+20261216T12,USGS,08110200,"Brazos Rv at Washington, TX",Galveston100m,False,42.315,42.316,42.315,42.315,0.001,42.314,42.319,0.0045,0.0038,0.0046,0.0043,0.0048,1.0
+20261216T12,USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",Galveston100m,True,74.586,74.586,74.586,74.586,0.0,74.586,74.586,0.001,0.0012,0.0012,0.0011,0.0013,4.0
+20261216T12,USGS,08111085,"New Year Ck at SH 105 nr Brenham, TX",Galveston100m,False,60.952,60.952,60.951,60.952,0.001,60.951,60.957,0.004,0.0039,0.0044,0.0041,0.0044,1.0
+20261216T12,USGS,08111500,"Brazos Rv nr Hempstead, TX",Galveston100m,False,35.823,35.823,35.823,35.823,0.0,35.823,35.83,0.004,0.004,0.004,0.004,0.004,0.0
+20261216T12,USGS,08111700,"Mill Ck nr Bellville, TX",Galveston100m,True,0.954,0.954,0.953,0.954,0.001,0.954,0.956,0.0017,0.0019,0.0023,0.0019,0.0017,1.0
+20261216T12,USGS,08111850,"Brazos Rv at San Felipe, TX",Galveston100m,False,28.39,28.39,28.39,28.39,0.0,28.39,28.371,0.009,0.009,0.009,0.009,0.009,2.0
+20261216T12,USGS,08114000,"Brazos Rv at Richmond, TX",Galveston100m,False,10.712,10.712,10.712,10.712,0.0,10.712,10.711,0.0025,0.0025,0.0025,0.0025,0.0025,1.0
+20261216T12,USGS,08114100,"Brazos Rv nr Sugar Land, TX",Galveston100m,False,8.466,8.466,8.466,8.466,0.0,8.466,8.462,0.0025,0.0025,0.0025,0.0025,0.0025,2.0
+20261216T12,USGS,08115000,"Big Ck nr Needville, TX",Galveston100m,False,18.548,18.548,18.546,18.547,0.002,18.548,18.565,0.0106,0.0106,0.0119,0.011,0.0106,0.0
+20261216T12,USGS,08116400,"Dry Ck nr Rosenberg, TX",Galveston100m,False,20.418,20.418,20.414,20.417,0.004,20.417,20.39,0.0162,0.0163,0.014,0.0155,0.016,1.0
+20261216T12,USGS,08116650,"Brazos Rv nr Rosharon, TX",Galveston100m,False,1.033,1.033,1.033,1.033,0.0,1.033,1.015,0.0096,0.0096,0.0096,0.0096,0.0096,0.0
+20261216T12,USGS,08116850,"Brazos Rv nr West Columbia, TX",Galveston100m,False,0.189,0.208,0.21,0.202,0.021,0.197,0.239,0.0232,0.0149,0.0144,0.0171,0.0194,0.0
+20261216T12,USGS,08117370,"San Bernard Rv nr Chesterville, TX",Galveston100m,False,47.41,47.41,47.41,47.41,0.0,47.411,47.412,0.0021,0.002,0.0025,0.0022,0.002,2.0
+20261216T12,USGS,08117500,"San Bernard Rv nr Boling, TX",Galveston100m,False,1.063,1.063,1.063,1.063,0.0,1.063,1.068,0.0036,0.0036,0.0036,0.0036,0.0036,2.0
+20261216T12,USGS,08117705,"San Bernard Rv nr Sweeny, TX",Galveston100m Texas100m,False,0.265,0.272,0.279,0.272,0.014,0.271,0.251,0.0299,0.0346,0.0369,0.0337,0.0322,0.0
+20261216T12,USGS,08117855,"Caney Ck at SH 35 nr Van Vleck, TX",Galveston100m Texas100m,False,7.871,7.87,7.868,7.87,0.003,7.871,7.871,0.0018,0.0017,0.0025,0.0018,0.0021,2.0
+20261216T12,USGS,08160800,"Redgate Ck nr Columbus, TX",Galveston100m,False,3.171,3.171,3.171,3.171,0.0,3.171,3.173,0.0012,0.0012,0.0012,0.0012,0.0012,1.0
+20261216T12,USGS,08161000,"Colorado Rv at Columbus, TX",Galveston100m,False,47.305,47.304,47.303,47.304,0.002,47.305,47.334,0.0173,0.0176,0.0182,0.0177,0.0173,0.0
+20261216T12,USGS,08162000,"Colorado Rv at Wharton, TX",Galveston100m,False,2.659,2.659,2.659,2.659,0.0,2.659,2.668,0.0058,0.0061,0.0061,0.006,0.0058,0.0
+20261216T12,USGS,08162500,"Colorado Rv nr Bay City, TX",Galveston100m Texas100m,False,0.872,0.874,0.868,0.871,0.006,0.87,0.576,0.2233,0.2239,0.2202,0.2225,0.2226,0.0
+20261216T12,USGS,08162501,"Colorado Rv nr Wadsworth, TX",Galveston100m Texas100m,True,0.322,0.33,0.334,0.329,0.012,0.319,0.284,0.0551,0.059,0.0627,0.0589,0.0538,0.0
+20261216T12,USGS,08162600,"Tres Palacios Rv nr Midfield, TX",Galveston100m Texas100m,False,2.168,2.168,2.165,2.167,0.003,2.168,2.174,0.0036,0.0035,0.0057,0.0042,0.0038,2.0
+20261216T12,USGS,08164000,"Lavaca Rv nr Edna, TX",Galveston100m Texas100m,False,5.509,5.509,5.508,5.509,0.001,5.509,5.506,0.002,0.0019,0.0013,0.0017,0.002,2.0
+20261216T12,USGS,08164350,"Navidad Rv nr Speaks, TX",Galveston100m,False,37.412,37.412,37.411,37.412,0.001,37.412,37.41,0.002,0.0015,0.0009,0.0014,0.002,2.0
+20261216T12,USGS,08164390,"Navidad Rv at Strane Pk nr Edna, TX",Galveston100m Texas100m,False,14.266,14.265,14.263,14.265,0.003,14.265,14.298,0.0142,0.0146,0.0154,0.0147,0.0146,1.0
+20261216T12,USGS,08164450,"Sandy Ck nr Ganado, TX",Galveston100m,False,19.326,19.327,19.326,19.326,0.001,19.326,19.33,0.0021,0.0018,0.0022,0.002,0.0022,2.0
+20261216T12,USGS,08164503,"W Mustang Ck nr Ganado, TX",Galveston100m Texas100m,False,13.174,13.174,13.173,13.174,0.001,13.174,13.173,0.0014,0.0014,0.0013,0.0013,0.0014,2.0
+20261216T12,USGS,08164504,"E Mustang Ck nr Louise, TX",Galveston100m Texas100m,False,14.365,14.365,14.363,14.364,0.002,14.364,14.395,0.0215,0.0213,0.0229,0.0219,0.0218,0.0
+20261216T12,USGS,08164600,"Garcitas Ck nr Inez, TX",Texas100m,False,10.505,10.505,10.504,10.505,0.001,10.505,10.506,0.0008,0.0009,0.0014,0.001,0.0008,2.0
+20261216T12,USGS,08164800,"Placedo Ck nr Placedo, TX",Texas100m,False,2.727,2.726,2.726,2.726,0.001,2.727,2.731,0.0029,0.003,0.0032,0.003,0.003,2.0
+20261216T12,USGS,08175800,"Guadalupe Rv at Cuero, TX",Texas100m,False,41.483,41.482,41.48,41.482,0.003,41.483,41.457,0.0156,0.0149,0.0136,0.0147,0.0156,0.0
+20261216T12,USGS,08176500,"Guadalupe Rv at Victoria, TX",Texas100m,False,10.373,10.373,10.372,10.373,0.001,10.373,10.378,0.0022,0.0023,0.0029,0.0024,0.0022,3.0
+20261216T12,USGS,08176550,"Fifteenmile Ck nr Weser, TX",Texas100m,True,50.118,50.118,50.118,50.118,0.0,50.118,50.121,0.0019,0.002,0.0019,0.0019,0.0019,3.0
+20261216T12,USGS,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",Texas100m,True,39.14,39.14,39.14,39.14,0.0,39.141,39.142,0.0013,0.0013,0.0013,0.0013,0.001,2.0
+20261216T12,USGS,08177300,"Perdido Ck at FM 622 nr Fannin, TX",Texas100m,True,41.275,41.275,41.274,41.275,0.001,41.275,41.268,0.0113,0.0113,0.0108,0.0112,0.0113,1.0
+20261216T12,USGS,08177500,"Coleto Ck nr Victoria, TX",Texas100m,True,14.762,14.762,14.761,14.762,0.001,14.762,14.768,0.0028,0.0029,0.0034,0.003,0.0028,0.0
+20261216T12,USGS,08177520,"Guadalupe Rv nr Bloomington, TX",Texas100m,True,2.682,2.682,2.682,2.682,0.0,2.683,2.692,0.0056,0.0056,0.0059,0.0057,0.0053,0.0
+20261216T12,USGS,08183200,"San Antonio Rv nr Floresville, TX",Texas100m,False,101.039,101.039,101.034,101.037,0.005,101.04,101.043,0.0029,0.0029,0.005,0.0034,0.0028,2.0
+20261216T12,USGS,08183500,"San Antonio Rv nr Falls City, TX",Texas100m,False,87.286,87.286,87.285,87.286,0.001,87.287,87.272,0.0099,0.0097,0.0095,0.0097,0.0101,1.0
+20261216T12,USGS,08186000,"Cibolo Ck nr Falls City, TX",Texas100m,False,80.738,80.738,80.736,80.737,0.002,80.738,80.739,0.0017,0.0016,0.0019,0.0016,0.0016,1.0
+20261216T12,USGS,08186500,"Ecleto Ck nr Runge, TX",Texas100m,False,65.743,65.742,65.741,65.742,0.002,65.742,65.757,0.0085,0.0091,0.0096,0.0091,0.0089,0.0
+20261216T12,USGS,08187500,"Escondido Ck at Kenedy, TX",Texas100m,False,76.379,76.379,76.378,76.379,0.001,76.379,76.383,0.0024,0.0024,0.0031,0.0027,0.0024,0.0
+20261216T12,USGS,08188060,"San Antonio Rv at SH 72 nr Runge, TX",Texas100m,False,54.782,54.783,54.779,54.781,0.004,54.781,54.782,0.0038,0.0039,0.0052,0.0042,0.004,1.0
+20261216T12,USGS,08188500,"San Antonio Rv at Goliad, TX",Texas100m,False,28.432,28.433,28.43,28.432,0.003,28.433,28.442,0.0078,0.0069,0.0085,0.0077,0.0072,0.0
+20261216T12,USGS,08188570,"San Antonio Rv nr McFaddin, TX",Texas100m,False,4.701,4.701,4.701,4.701,0.0,4.702,4.696,0.0029,0.003,0.0027,0.0029,0.0032,1.0
+20261216T12,USGS,08188590,"North end of GBRA Calhoun Canal nr Long Mott,TX",Texas100m,False,9.294,9.293,9.295,9.294,0.002,9.293,9.512,0.1746,0.1749,0.1732,0.1742,0.1749,0.0
+20261216T12,USGS,08188800,"Guadalupe Rv nr Tivoli, TX",Texas100m,False,0.351,0.354,0.37,0.358,0.019,0.354,0.378,0.0318,0.0294,0.0211,0.0272,0.031,2.0
+20261216T12,USGS,08188810,"Guadalupe Rv at SH 35 nr Tivoli, TX",Texas100m,False,0.259,0.26,0.283,0.267,0.024,0.262,0.276,0.0233,0.0208,0.0105,0.0175,0.0223,2.0
+20261216T12,USGS,08189200,"Copano Ck nr Refugio, TX",Texas100m,True,5.563,5.563,5.563,5.563,0.0,5.563,5.568,0.0024,0.0024,0.0027,0.0025,0.0024,0.0
+20261216T12,USGS,08189300,"Medio Ck nr Beeville, TX",Texas100m,False,50.929,50.929,50.928,50.929,0.001,50.929,50.926,0.0022,0.0022,0.0017,0.002,0.0022,2.0
+20261216T12,USGS,08189500,"Mission Rv at Refugio, TX",Texas100m,False,0.605,0.605,0.603,0.604,0.002,0.605,0.602,0.0016,0.0016,0.0007,0.0012,0.0016,5.0
+20261216T12,USGS,08189700,"Aransas Rv nr Skidmore, TX",Texas100m,False,22.13,22.13,22.129,22.13,0.001,22.131,22.139,0.0071,0.0072,0.0078,0.0073,0.0069,0.0
+20261216T12,USGS,08194200,"San Casimiro Ck nr Freer, TX",Texas100m,False,91.813,91.813,91.811,91.812,0.002,91.814,91.819,0.0042,0.0042,0.0054,0.0046,0.004,1.0
+20261216T12,USGS,08194500,"Nueces Rv nr Tilden, TX",Texas100m,False,57.456,57.456,57.453,57.455,0.003,57.457,57.456,0.0021,0.0018,0.0031,0.0022,0.002,1.0
+20261216T12,USGS,08206600,"Frio Rv at Tilden, TX",Texas100m,False,65.184,65.184,65.183,65.184,0.001,65.184,65.189,0.003,0.0032,0.0034,0.0032,0.003,0.0
+20261216T12,USGS,08206700,"San Miguel Ck nr Tilden, TX",Texas100m,False,74.272,74.272,74.27,74.271,0.002,74.272,74.274,0.0015,0.0016,0.0026,0.0019,0.0015,2.0
+20261216T12,USGS,08206910,"Choke Canyon Res OWC nr Three Rivers, TX",Texas100m,False,38.185,38.185,38.184,38.185,0.001,38.186,38.185,0.0012,0.001,0.0014,0.0012,0.0013,3.0
+20261216T12,USGS,08207500,"Atascosa Rv nr McCoy, TX",Texas100m,False,77.056,77.056,77.054,77.055,0.002,77.056,77.063,0.0037,0.0034,0.0045,0.0039,0.0037,2.0
+20261216T12,USGS,08208000,"Atascosa Rv at Whitsett, TX",Texas100m,False,48.908,48.907,48.906,48.907,0.002,48.908,48.911,0.0015,0.0019,0.0024,0.0019,0.0015,4.0
+20261216T12,USGS,08210000,"Nueces Rv nr Three Rivers, TX",Texas100m,False,51.583,51.583,51.581,51.582,0.002,51.583,51.582,0.0015,0.0015,0.0012,0.0013,0.0015,3.0
+20261216T12,USGS,08210400,"Lagarto Ck nr George West, TX",Texas100m,False,41.18,41.181,41.18,41.18,0.001,41.181,41.182,0.0017,0.0014,0.0017,0.0016,0.0014,0.0
+20261216T12,USGS,08211000,"Nueces Rv nr Mathis, TX",Texas100m,False,7.951,7.951,7.949,7.95,0.002,7.952,7.952,0.0014,0.0012,0.0025,0.0017,0.0014,1.0
+20261216T12,USGS,08211200,"Nueces Rv at Bluntzer, TX",Texas100m,False,1.79,1.79,1.79,1.79,0.0,1.79,1.789,0.0007,0.0007,0.0007,0.0007,0.0007,3.0
+20261216T12,USGS,08211500,"Nueces Rv at Calallen, TX",Texas100m,False,1.342,1.342,1.342,1.342,0.0,1.342,1.335,0.0053,0.0053,0.0051,0.0052,0.0053,0.0
+20261216T12,USGS,08211502,"Nueces Rv nr Odem, TX",Texas100m,False,0.122,0.124,0.138,0.128,0.016,0.125,0.155,0.0148,0.0141,0.0128,0.0128,0.0136,1.0
+20261216T12,USGS,08211520,"Oso Ck at Corpus Christi, TX",Texas100m,False,1.161,1.161,1.16,1.161,0.001,1.161,1.1,0.0475,0.0476,0.0471,0.0474,0.0476,0.0
+20261216T12,USGS,08211900,"San Fernando Ck at Alice, TX",Texas100m,False,49.282,49.283,49.282,49.282,0.001,49.283,49.295,0.0068,0.0065,0.0071,0.0068,0.0065,2.0
+20261216T12,USGS,08212300,"Tranquitas Ck at Kingsville, TX",Texas100m,False,14.493,14.493,14.492,14.493,0.001,14.493,14.489,0.0065,0.0062,0.006,0.0062,0.0065,0.0
+20261216T12,USGS,08212400,"Los Olmos Ck nr Falfurrias, TX",Texas100m,False,35.25,35.25,35.25,35.25,0.0,35.25,35.253,0.0022,0.0022,0.0022,0.0022,0.0022,2.0
+20261216T12,USGS,08474118,"Cameron Co Ditch 2 at FM 1847 nr Los Fresnos, TX",Texas100m,False,0.426,0.426,0.425,0.426,0.001,0.426,0.424,0.0016,0.0016,0.0014,0.0015,0.0016,0.0
+20261216T12,USGS,08474300,"Old Main Drain No 2 at SH 4, Brownsville, TX",Texas100m,False,0.478,0.478,0.476,0.477,0.002,0.478,0.476,0.0039,0.0038,0.003,0.0035,0.0038,1.0
+20261216T12,USGS,291929089562600,"Barataria Bay near Grand Terre Island, LA",Louisiana100m,False,-0.08,-0.084,-0.074,-0.079,0.01,-0.084,-0.151,0.0412,0.0388,0.0442,0.0414,0.0391,0.0
+20261216T12,USGS,292800090060000,"Little Lake near Bay Dosgris E of Galliano, LA",Louisiana100m,False,-0.006,-0.009,-0.004,-0.006,0.005,-0.008,-0.01,0.0027,0.0026,0.0033,0.0027,0.0026,1.0
+20261216T12,USGS,292939089544400,"Wilkinson Bayou cutoff north of Wilkinson Bay, LA",Louisiana100m,False,0.109,0.112,0.13,0.117,0.021,0.101,0.092,0.0116,0.0124,0.0201,0.0144,0.0099,0.0
+20261216T12,USGS,294925089532101,"Delacroix Canal near Caernarvon, LA",Louisiana100m,False,0.135,0.132,0.142,0.136,0.01,0.135,0.135,0.0032,0.0044,0.0037,0.0027,0.0032,4.0
+20261216T12,USGS,295011091184300,"Little Bayou Long North of Duck Lake, LA",Louisiana100m,False,0.867,0.867,0.867,0.867,0.0,0.867,0.875,0.0047,0.0046,0.0047,0.0047,0.0047,0.0
+20261216T12,USGS,2951190901217,"L. Cataouatche at Whiskey Canal S of Waggaman, LA",Louisiana100m,False,0.138,0.133,0.138,0.136,0.005,0.136,,,,,,,
+20261216T12,USGS,295124089542100,"Caernarvon Outfall Channel at Caernarvon, LA",Louisiana100m,False,0.193,0.192,0.197,0.194,0.005,0.194,0.198,0.0058,0.0062,0.0034,0.0051,0.0052,1.0
+20261216T12,USGS,295447091191500,Middle Fork Bayou Long at Bayou Long,Louisiana100m,False,1.007,1.007,1.007,1.007,0.0,1.007,1.007,0.0008,0.0008,0.0009,0.0008,0.0008,2.0
+20261216T12,USGS,295501090190400,"Davis Pond Freshwater Diversion near Boutte, LA",Louisiana100m,False,0.794,0.794,0.794,0.794,0.0,0.794,0.789,0.0026,0.0026,0.0026,0.0026,0.0026,0.0
+20261216T12,USGS,300312091320000,Arm of Grand Lake near Crook Chene Cove,Louisiana100m,False,0.987,0.987,0.987,0.987,0.0,0.988,0.983,0.0025,0.0024,0.0025,0.0025,0.0028,1.0
+20261216T12,USGS,300507091355600,Bayou Darby near Lake Fausse Point Cut,Louisiana100m,False,0.976,0.975,0.975,0.975,0.001,0.976,0.987,0.0079,0.0082,0.0082,0.0081,0.0074,1.0
+20261216T12,USGS,300703089522700,"Y-Pipeline Cnl in Byu Sauvage NWR at N.O. East, LA",Louisiana100m,False,-0.078,-0.078,-0.078,-0.078,0.0,-0.078,-0.078,0.0008,0.0008,0.0008,0.0008,0.0008,5.0
+20261216T12,USGS,301001089442600,"Rigolets at Hwy 90 near Slidell, LA",Louisiana100m,False,0.066,0.064,0.069,0.066,0.005,0.064,0.026,0.0206,0.0198,0.0224,0.0209,0.0197,0.0
+20261216T12,USGS,301141089320300,"EAST PEARL RIVER AT CSX RAILROAD NR CLAIBORNE, MS",Louisiana100m,True,0.034,0.025,0.043,0.034,0.018,0.038,-0.065,0.0632,0.0588,0.0697,0.0639,0.0651,0.0
+20261216T12,USGS,301200090072400,"L Pontchartrain at Crossover 4 near Mandeville, LA",Louisiana100m,True,-0.036,-0.037,-0.032,-0.035,0.005,-0.035,0.011,0.0371,0.037,0.0341,0.0361,0.0364,0.0
+20261216T12,USGS,301429089145600,MISSISSIPPI SOUND AT USGS MERRILL SHELL BANK LIGHT,Louisiana100m,True,0.759,0.743,0.756,0.753,0.016,0.758,0.67,0.0606,0.0511,0.0575,0.0564,0.059,0.0
+20261216T12,USGS,301655091440800,"Pontoon Bridge Canal near Butte Larose, LA",Louisiana100m,False,3.3,3.301,3.3,3.3,0.001,3.301,3.291,0.0087,0.0089,0.0087,0.0088,0.0089,0.0
+20261216T12,USGS,301849088350000,"MISSISSIPPI SOUND AT USGS ROUND ISLAND LIGHT, MS",Louisiana100m,True,0.528,0.517,0.53,0.525,0.013,0.521,0.395,0.0985,0.0934,0.0994,0.0971,0.0937,0.0
+20261216T12,USGS,302020091435700,"Lake Pelba at I-10 near Henderson, LA",Louisiana100m,False,2.504,2.504,2.504,2.504,0.0,2.504,2.499,0.0031,0.0031,0.0031,0.0031,0.0031,2.0
+20261216T12,USGS,302318088512600,"BILOXI BAY AT POINT CADET HARBOR AT BILOXI, MS",Louisiana100m,True,0.003,-0.013,-0.013,-0.008,0.016,-0.004,-0.141,0.1109,0.1021,0.1012,0.1047,0.1049,0.0

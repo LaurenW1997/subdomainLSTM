@@ -1,0 +1,16 @@
+domain,station_id,name,forecasts,hours_with_the_observed_level,rmse_HRRR_cm,rmse_RAP_cm,rmse_GFS_cm,rmse_mean_of_the_members_cm,mean_largest_minus_smallest_cm,largest_largest_minus_smallest_cm
+Louisiana100m,8761724,Grand Isle,7,4,5.03,4.81,5.82,5.22,0.93,1.09
+Louisiana100m,8761927,New Canal Station,7,4,1.85,1.97,1.83,1.88,0.27,0.42
+Louisiana100m,07387050,"Vermilion Bay(B. Fearman) nr Intracoastal City, LA",7,4,8.88,11.45,13.7,11.25,6.24,7.61
+Louisiana100m,07381590,"Wax Lake Outlet at Calumet, LA",7,4,5.29,5.25,5.65,5.38,0.94,1.49
+Louisiana100m,07374000,"Mississippi River at Baton Rouge, LA",7,4,1.43,1.43,1.43,1.43,0.0,0.0
+Galveston100m,8771450,Galveston Pier 21,7,4,4.92,4.55,4.95,4.81,0.49,0.89
+Galveston100m,8770613,"Morgans Point, Barbours Cut",7,4,6.33,6.22,5.81,6.11,1.28,2.12
+Galveston100m,08072050,"San Jacinto Rv nr Sheldon, TX",7,4,10.4,11.2,11.31,10.96,0.95,1.59
+Galveston100m,08114000,"Brazos Rv at Richmond, TX",7,4,0.23,0.23,0.23,0.23,0.0,0.0
+Galveston100m,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",7,4,1.07,1.05,0.92,1.01,0.18,0.31
+Texas100m,8774770,Rockport,7,4,1.02,1.0,1.21,1.08,0.23,0.36
+Texas100m,8773259,Port Lavaca,7,4,4.61,4.51,5.59,4.9,0.94,1.52
+Texas100m,08188810,"Guadalupe Rv at SH 35 nr Tivoli, TX",7,4,1.32,0.95,1.27,0.65,1.89,2.44
+Texas100m,08211500,"Nueces Rv at Calallen, TX",7,4,0.85,0.86,0.86,0.86,0.05,0.1
+Texas100m,08176500,"Guadalupe Rv at Victoria, TX",7,4,0.54,0.55,0.67,0.59,0.11,0.19

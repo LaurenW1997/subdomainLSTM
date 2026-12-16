@@ -350,3 +350,65 @@ RMSE（cm，全部预报合在一起；括号里是各站 6 h RMSE 的中位数�
 - `realtime_december_2026_three_products_{Louisiana100m,Galveston100m,Texas100m}_five_fixed_stations_member_lines_6h.png`
 
 给组里的邮件附这一种，不附“每个成员一列”的那种。
+
+## 三种天气产品的成员放进三个 domain 的 demo（2026-12-16，用户：“之后要加各种天气产品的 ensemble，加完再优化”）
+
+“现在就做”是我对这句话的理解。没有跑数值模型，没有重新拟合映射模型，没有排程，业务系统没有动。
+
+做法（思路同 Daoyang 的稿子：同一个水位预报，未来 6 小时的风和雨换成不同大气产品的）
+
+- 产品：HRRR、RAP、GFS。NAM 仍然取不到（公开存档只到 2026-11-03），用什么替它还没有问用户。
+- 预报时刻：demo 的两个，2026-12-16 12 时和 18 时（UTC）。读数用 demo 那两次预报存下的同一份（`--inputs-from`），所以成员之间只有未来 6 小时的风雨不同。HRRR、RAP 用预报时刻前一小时起报的那一轮（11 时、17 时），GFS 用前 6 小时的那一轮（06 时、12 时），即实时能拿到的最新一轮。
+- 每个成员、每个预报时刻各出三张洪水地图（Louisiana100m、Galveston100m、Texas100m），流程和 demo 完全一样（Louisiana：跳变检查、不用的站、沼泽水位只用在 1 m 以下的地面；Galveston、Texas：水面水位对齐到站）；共 18 张，全部正常。再各加上“两个站之间的河流水位”。
+- 页面：地图上方多一行按钮“Wind and rain of the next 6 h from”：产品自己的预报 / HRRR / RAP / GFS / 三个的平均 / 三个之间的差（最大减最小）。选了成员以后，右边的曲线图改成每个成员一条线、灰色范围、虚线平均、圆点实测；点站看站的预报，点格子看格子的水深或水位。差值图下面有一行字写当前时刻有多少格子差 0.05 m 以上。
+- 程序：`scripts/p2m/ensemble/three_domains_members.sh`（sv7 上整条流程）、`members_into_page_data.py`（成员并进页面数据：成员存成和产品预报的差，页面里加回去）、`members_hourly_forecast_times.sh` 和 `members_station_fig.py`（固定站位图）、`scripts/p2m/floodmap_three_domains_page.py`（页面）。
+
+今天的结果：三个成员几乎一样
+
+- 原因：今天三个 domain 无雨，三种产品未来 6 小时的雨都是 0 mm，成员之间只差风（各站平均风速 HRRR 3.5、RAP 3.3、GFS 4.1 m/s）。
+- 站上（403 个站，6 h 预报）：成员之间最大减最小，平均 0.4 cm，中位数 0.1 cm；最大 5 cm（12 时）和 8 cm（18 时），都在 Vermilion Bay。
+- 12 时那次对事后实测（399 个站，1 到 6 h 的 RMSE，各站平均 / 中位数）：HRRR 2.0 / 0.7 cm，RAP 2.0 / 0.7，GFS 2.0 / 0.7，三个的平均 2.0 / 0.7，产品自己的预报 2.0 / 0.7。实测落在三个成员范围内的小时只占 14%：成员的范围比误差小，不能当误差范围用（和 12 月 11–15 日的结论一样）。
+- 产品自己的预报和 HRRR 成员在站上最多差 1.7 cm：前者用的是预报时刻那一轮 HRRR，后者用前一小时那一轮。
+
+地图上（6 h 预报，三个成员之间最大减最小）
+
+| | 12 时 | 18 时 |
+|---|---|---|
+| 水面水位：95% 分位 / 最大（m） | 0.02 / 0.65 | 0.03 / 0.36 |
+| 水面格子差 > 0.05 / 0.10 / 0.25 m（个，共约 86 万） | 136 / 37 / 4 | 365 / 20 / 3 |
+| 陆地水深：95% 分位 / 最大（m） | 0.02 / 3.22 | 0.02 / 3.98 |
+| 陆地差 > 0.05 / 0.10 / 0.25 m 的面积（km²） | 293 / 160 / 44 | 468 / 302 / 79 |
+
+水深 ≥ 0.5 m 的陆地面积（km²，6 h 预报；产品 / HRRR / RAP / GFS）
+
+| | 12 时 | 18 时 |
+|---|---|---|
+| Louisiana100m | 2,340 / 2,352 / 2,360 / 2,353 | 2,222 / 2,228 / 2,254 / 2,242 |
+| Galveston100m | 431 / 439 / 455 / 453 | 268 / 276 / 306 / 311 |
+| Texas100m | 420 / 421 / 423 / 423 | 404 / 404 / 404 / 405 |
+
+**顺带查出的一个映射模型的问题（留到“优化”里处理）**
+
+- 陆地上有少数格子成员之间差几米，而控制点输入只差不到 2 cm。在 sv7 上重算了 Galveston 的映射模型（只读）：这些格子全部是“先判干湿、湿了再用线性关系算水深”的那一类（Galveston 有模型的格子里 115 万个是这一类）。干湿判别值正好在 0 附近时，输入动 1 cm 就从 0 跳到“湿”时的水深。例：29.373°N、95.575°W 一个格子，判别值 −0.017 时水深 0，+0.010 时水深 3.95 m。
+- 18 时 6 h 预报，三个成员之间水深差 > 0.25 m 的 100 m 格子 1,262 个（12.6 km²），差 > 1 m 的 498 个，全部是这一类；其余三类一个也没有。产品自己的预报和 HRRR 成员之间（输入最多差 1.0 cm）也有 396 个格子差 > 0.25 m。
+- 含义：这不是天气产品带来的不确定性，是映射模型在干湿边界上不连续。平静天气里这些格子会在相邻两次预报之间忽干忽深，成员差值图上零星的深色格子就是它们。页面的差值图下面已写明这一点。怎么改（例如判别值接近 0 时水深连续过渡）还没有做，要先问是否算偏离 Bao 等的做法。
+
+没有解决的 / 要用户定的
+
+- 只有三个成员；替代 NAM 的产品待定。五个随机种子算不算成员、要不要在 RMSE 旁边报范围覆盖率，仍未定。
+- 今天是平静天气，看不出成员在下雨时的差别；12 月 11–15 日的结果（上一节）才说明下雨时差在哪里。
+- 页面由 3.5 MB 变成 7.5 MB（三个成员的两次预报）。
+- sv7 新增 `three_domains_demo_v1/ensemble_hrrr_rap_gfs_v1/`（0.63 GB，全是新文件，有 README.txt；另有 `README_8.txt` 和 `code/` 里两个新脚本；原有文件未改未删）。
+
+固定站位图（每个域固定的五个站，6 h 预报，每个成员一条线）
+
+- 为了画连续的 6 h 线，补做了 13 到 17 时每小时一次的成员预报（只是水位预报，不出图），加上 12 时和 18 时共 7 个预报时刻，对应 16 日 18 时到 17 日 00 时；实测取到 16 日 21 时（4 个小时有实测，22 时那一小时读数只有一半，没有用）。13 到 17 时的读数是这次重新取的，12 时和 18 时用 demo 存下的。
+- 15 个站里成员之间的差：Vermilion Bay 平均 6.2 cm（最大 7.6 cm），其余 14 个站平均都在 2 cm 以下，Baton Rouge 和 Brazos River at Richmond 为 0。
+- 4 个小时的 RMSE（cm；HRRR / RAP / GFS / 三个的平均）：Grand Isle 5.0 / 4.8 / 5.8 / 5.2；New Canal 1.9 / 2.0 / 1.8 / 1.9；Vermilion Bay 8.9 / 11.5 / 13.7 / 11.3；Wax Lake Outlet 5.3 / 5.3 / 5.7 / 5.4；Baton Rouge 1.4（四个一样）；Galveston Pier 21 4.9 / 4.6 / 5.0 / 4.8；Morgans Point 6.3 / 6.2 / 5.8 / 6.1；San Jacinto Rv nr Sheldon 10.4 / 11.2 / 11.3 / 11.0；Brazos Rv at Richmond 0.2；Spring Ck 1.1 / 1.1 / 0.9 / 1.0；Rockport 1.0 / 1.0 / 1.2 / 1.1；Port Lavaca 4.6 / 4.5 / 5.6 / 4.9；Guadalupe Rv nr Tivoli 1.3 / 1.0 / 1.3 / 0.7；Nueces Rv at Calallen 0.9（四个一样）；Guadalupe Rv at Victoria 0.5 / 0.6 / 0.7 / 0.6。只有 4 个小时，只能看个大概。
+- 误差大的站（Vermilion Bay、San Jacinto、Morgans Point）三个成员错得一样，换产品不解决。
+
+图和表
+
+- `deliverables/39_ensemble/three_domains_demo_20261216_three_products_{Louisiana100m,Galveston100m,Texas100m}_five_fixed_stations_member_lines_6h.png`、`..._five_fixed_stations.csv`：固定站位图和对应的表。
+- `deliverables/35_floodmap/floodmap_three_domains_demo_page_ensemble_members_at_a_gauge.png`、`floodmap_three_domains_demo_page_ensemble_difference_galveston.png`：页面截图。
+- `deliverables/39_ensemble/three_domains_demo_20261216_members_at_the_gauges.csv`：每个站每个成员的 6 h 预报、成员差、对实测的 RMSE。
