@@ -3904,3 +3904,48 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 图：`texas_beryl_flood_map_from_the_water_level_forecast_{18,12}_control_points_{gauges_by_lead,stations,peak_maps}.png`；表：同名 `_gauges_by_lead.csv`、`_gauges.csv`、`_metrics.csv`。画图程序 `galveston/forecast_map_fig.py`（加了 `--domain`）。
 
 服务器上新增的（没有改动或删除任何已有文件）：sv7 `p2m/texas_beryl_v1/`（站点表、预报结果 0.5 MB）；QBD `p2m_texas_v1/` 下 `control_points_{18,12}_control_points_v1/`、`fit_harvey_{18,12}_control_points/`、`harvey_training_storm_{18,12}_control_points/`、`beryl_lstm_forecast_{18,12}_control_points/`、输入文件和日志。又用了约 35 SU。
+
+## 三个 domain 合在一起的 demo（第一版，2026-12-16）
+
+作者的要求："现在要把这三个domain做到一起 先把第一个版本的产品做出一个demo"。问过以后定的：一个网页放三个 domain；只要实时时刻；Texas 用 18 个控制点。
+
+**做了什么**
+
+- 一次 LSTM 预报（5 个种子的平均，`forecast.py`）同时给三个 domain 的站出 1–6 h 预报，再各出一张洪水地图，同一个预报时刻：**2026-12-16 12 UTC**。
+  - Louisiana100m：试运行产品原样（`floodmap_auto_v20.sh`，手动，新文件夹）。
+  - Galveston100m、Texas100m：新写的 `scripts/p2m/floodmap_cycle_packed.py`，把这两个 domain 的映射模型接到实时预报上（之前只做过风暴回放）。输入的处理和 Beryl 检验一样（加控制点的固定偏移）。Galveston 用 27 个控制点（Harvey 加 33 个业务预报时次），Texas 用 18 个控制点（只有 Harvey）。
+- 三张图放到同一张 400 m 的格子上（`floodmap_three_domains_data.py`），做成一个网页（`floodmap_three_domains_page.py`）：陆地画水深，水面画水位；点站看 LSTM 的预报（前 12 小时实测、1–6 h 预报、5 个模型的范围），点别处看那一格 0–6 h 的水深或水位；按钮切到单个 domain。
+- 网页：`deliverables/35_floodmap/floodmap_three_domains_demo.html`（1.8 MB，单文件），截图 `floodmap_three_domains_demo_page.png`；私有页面 https://claude.ai/artifact/M7ug2GdqLHU6kXikbufySE （只有作者能看）。
+
+**12 UTC 这一时刻（平静天）**
+
+| | 有预报的站 | 控制点有值 | 有映射模型的陆地 | 陆地水深超过 0.1 / 0.3 / 0.5 m（提前 6 h） |
+|---|---|---|---|---|
+| Louisiana100m | 197 | 30 / 30 | 40,376 km² | 8,812 / 3,373 / 1,312 km² |
+| Galveston100m | 142 | 27 / 27 | 13,161 km² | 633 / 161 / 82 km² |
+| Texas100m | 80 | 18 / 18 | 7,882 km² | 1,367 / 364 / 145 km² |
+
+三个 domain 都没有报警告。Galveston 和 Texas 出一张图各约半分钟。
+
+**我自己定的（没有问过，可以改）**
+
+- 两个 domain 重叠的地方（Galveston 和 Texas 之间约 4.5 万格，Galveston 和 Louisiana 之间约 0.9 万格）：一格只画一个 domain，取这一格离自己网格边界更远的那个，两张图不做融合。
+- Galveston、Texas 的控制点缺值时：用别的控制点推它（训练里控制点之间的协方差），和 Louisiana 一样；有值的不到一半就不出图。今天没有缺的。
+- 水面的最浅一档颜色调深了一点，好和干的陆地分开（Texas 的海面在最低一档）。
+
+**第一版里 Galveston、Texas 没有的（Louisiana 有）**
+
+- 水面水位没有系到站上，也没有换到 NAVD88，是数值模式自己的水位。Texas 的潮位站上数值模式比实测低 0.2–0.6 m（和 Louisiana 的 0.35 m 是同一类问题），所以 Texas 的海面比旁边两个 domain 低一档；要不要像 Louisiana 那样给输入加回一个固定值，没有定。
+- 没有读数的合理范围检查，没有读数跳变检查。
+- 平静天里陆地上也有水：Texas 只用 Harvey 训练，没见过平静天，今天陆地上有 364 km² 超过 0.3 m（多在南边离控制点远的地方），这些是 Harvey 里雨水积水被回归带出来的，没有观测可以检验。
+- Texas 南部有一片常年有水的小格子（数值模式里开始就有水的洼地），按"水面"画了水位。
+
+**没做成的**
+
+- 18 UTC 这一时刻试了两次都没有预报：USGS 的数据接口一直断开连接。所以页面只有 12 UTC 一个时刻，也没有"之后实测"的对比。没有循环重试。
+- 没有定时运行，没有动试运行产品的任何文件和 crontab，没有往组里的业务系统放任何东西。
+
+**服务器上新增的（没有改动或删除任何已有文件）**
+
+- sv7 `three_domains_demo_v1/`（123 MB；`README.txt`、`README_2.txt` 说明哪些在用）；`p2m/galveston_texas_mapping_models_from_qbd_v1/`（两个映射模型，从 QBD 拷来，1.4 GB）。
+- QBD 上只读，没有新增。没有跑数值模式。
