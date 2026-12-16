@@ -1,0 +1,1373 @@
+source,station_id,name,control_point,tie_point,version,map fed with,hours,mean_difference_m,rmse_m,peak_map_minus_observed_m
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",observed,241,-0.0623,0.1122,-0.4944
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_1h,241,-0.0606,0.1077,-0.4374
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_2h,241,-0.0582,0.1068,-0.42
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_3h,241,-0.0548,0.1013,-0.3919
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_4h,241,-0.0522,0.096,-0.339
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_5h,241,-0.0498,0.0928,-0.2296
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",lead_6h,241,-0.0483,0.1003,-0.1171
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",observed,241,-0.0623,0.1122,-0.4944
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_1h,241,-0.0606,0.1077,-0.4374
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_2h,241,-0.0582,0.1068,-0.42
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_3h,241,-0.0548,0.1013,-0.3919
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_4h,241,-0.0522,0.096,-0.339
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_5h,241,-0.0498,0.0928,-0.2296
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",lead_6h,241,-0.0483,0.1003,-0.1171
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),observed,241,-0.0155,0.0947,-0.4477
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_1h,241,-0.0139,0.0901,-0.3907
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_2h,241,-0.0114,0.0903,-0.3732
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_3h,241,-0.0081,0.0855,-0.3452
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_4h,241,-0.0055,0.0807,-0.2923
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_5h,241,-0.003,0.0783,-0.1829
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),lead_6h,241,-0.0015,0.088,-0.0704
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.0642,0.1133,-0.4964
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.0626,0.1088,-0.4394
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.0602,0.1079,-0.4219
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.0568,0.1024,-0.3939
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.0542,0.0971,-0.341
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.0517,0.0938,-0.2316
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.0502,0.1013,-0.1191
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",observed,241,-0.1049,0.1405,-0.1361
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_1h,241,-0.1121,0.1477,-0.1152
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_2h,241,-0.1201,0.1671,-0.175
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_3h,241,-0.1271,0.1867,-0.2738
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_4h,241,-0.134,0.2045,-0.396
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_5h,241,-0.1392,0.2191,-0.5355
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",lead_6h,241,-0.1435,0.2365,-0.4241
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",observed,241,-0.1049,0.1405,-0.1361
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_1h,241,-0.1121,0.1477,-0.1152
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_2h,241,-0.1201,0.1671,-0.175
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_3h,241,-0.1271,0.1867,-0.2738
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_4h,241,-0.134,0.2045,-0.396
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_5h,241,-0.1392,0.2191,-0.5355
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",lead_6h,241,-0.1435,0.2365,-0.4241
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),observed,241,0.0267,0.0972,-0.0045
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_1h,241,0.0195,0.098,0.0165
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_2h,241,0.0115,0.1168,-0.0434
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_3h,241,0.0045,0.1368,-0.1422
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_4h,241,-0.0024,0.1544,-0.2644
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_5h,241,-0.0076,0.1694,-0.4039
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),lead_6h,241,-0.0119,0.1884,-0.2925
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.1224,0.154,-0.1536
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.1296,0.1613,-0.1327
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.1376,0.1801,-0.1925
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.1446,0.199,-0.2913
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.1515,0.2163,-0.4135
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.1568,0.2307,-0.553
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.161,0.2475,-0.4416
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",observed,241,0.7258,0.7353,0.5655
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_1h,241,0.731,0.7415,0.6141
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_2h,241,0.7358,0.7471,0.6506
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_3h,241,0.7408,0.7533,0.6786
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_4h,241,0.7451,0.7587,0.7035
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_5h,241,0.7485,0.7631,0.7272
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",lead_6h,241,0.7508,0.7661,0.8347
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",observed,241,0.7258,0.7353,0.5655
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_1h,241,0.731,0.7415,0.6141
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_2h,241,0.7358,0.7471,0.6506
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_3h,241,0.7408,0.7533,0.6786
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_4h,241,0.7451,0.7587,0.7035
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_5h,241,0.7485,0.7631,0.7272
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",lead_6h,241,0.7508,0.7661,0.8347
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),observed,241,0.1936,0.2268,0.0333
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_1h,241,0.1988,0.2344,0.0819
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_2h,241,0.2036,0.2412,0.1184
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_3h,241,0.2086,0.2492,0.1464
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_4h,241,0.2129,0.2565,0.1712
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_5h,241,0.2163,0.2625,0.195
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),lead_6h,241,0.2186,0.2665,0.3025
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",observed,241,0.3862,0.4038,0.2259
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,0.3914,0.4106,0.2745
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,0.3962,0.4168,0.311
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,0.4012,0.4237,0.339
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,0.4055,0.43,0.3638
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,0.4088,0.4351,0.3876
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,0.4111,0.4385,0.495
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",observed,241,-0.0672,0.0802,-0.2839
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_1h,241,-0.0645,0.0781,-0.2019
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_2h,241,-0.0613,0.0784,-0.1206
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_3h,241,-0.0573,0.0786,-0.0363
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_4h,241,-0.0543,0.0809,0.0847
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_5h,241,-0.052,0.0888,0.244
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",lead_6h,241,-0.0512,0.1015,0.3747
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",observed,241,-0.0672,0.0802,-0.2839
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_1h,241,-0.0645,0.0781,-0.2019
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_2h,241,-0.0613,0.0784,-0.1206
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_3h,241,-0.0573,0.0786,-0.0363
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_4h,241,-0.0543,0.0809,0.0847
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_5h,241,-0.052,0.0888,0.244
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",lead_6h,241,-0.0512,0.1015,0.3747
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),observed,241,-0.0418,0.0605,-0.2585
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_1h,241,-0.039,0.0588,-0.1764
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_2h,241,-0.0358,0.0606,-0.0952
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_3h,241,-0.0319,0.0626,-0.0108
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_4h,241,-0.0289,0.0665,0.1101
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_5h,241,-0.0266,0.0768,0.2695
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),lead_6h,241,-0.0258,0.0913,0.4001
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.0517,0.0677,-0.2683
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.0489,0.0658,-0.1863
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.0457,0.0669,-0.105
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.0417,0.0681,-0.0207
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.0387,0.0714,0.1002
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.0364,0.0807,0.2596
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.0356,0.0945,0.3903
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",observed,241,-0.011,0.0275,0.0046
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_1h,241,-0.0085,0.0376,0.1239
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_2h,241,-0.0055,0.048,0.1496
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_3h,241,-0.0019,0.0569,0.2144
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_4h,241,0.0009,0.0667,0.3377
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_5h,241,0.0031,0.0798,0.5292
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",lead_6h,241,0.004,0.0942,0.6596
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",observed,241,-0.011,0.0275,0.0046
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_1h,241,-0.0085,0.0376,0.1239
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_2h,241,-0.0055,0.048,0.1496
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_3h,241,-0.0019,0.0569,0.2144
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_4h,241,0.0009,0.0667,0.3377
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_5h,241,0.0031,0.0798,0.5292
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",lead_6h,241,0.004,0.0942,0.6596
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),observed,241,0.0314,0.0403,0.0471
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_1h,241,0.034,0.05,0.1663
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_2h,241,0.037,0.0603,0.1921
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_3h,241,0.0406,0.0699,0.2569
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_4h,241,0.0434,0.0795,0.3802
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_5h,241,0.0456,0.0919,0.5717
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),lead_6h,241,0.0465,0.105,0.702
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.017,0.0303,-0.0013
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.0144,0.0394,0.1179
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.0114,0.049,0.1437
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.0078,0.0574,0.2085
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.005,0.0668,0.3318
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.0028,0.0798,0.5233
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.0019,0.0942,0.6536
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",observed,241,-0.0167,0.0359,-0.1015
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_1h,241,-0.0143,0.0351,-0.0048
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_2h,241,-0.0113,0.0423,0.0496
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_3h,241,-0.0077,0.0504,0.0948
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_4h,241,-0.0048,0.0588,0.157
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_5h,241,-0.0024,0.07,0.3451
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",lead_6h,241,-0.0012,0.0836,0.5133
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",observed,241,-0.0167,0.0359,-0.1015
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_1h,241,-0.0143,0.0351,-0.0048
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_2h,241,-0.0113,0.0423,0.0496
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_3h,241,-0.0077,0.0504,0.0948
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_4h,241,-0.0048,0.0588,0.157
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_5h,241,-0.0024,0.07,0.3451
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",lead_6h,241,-0.0012,0.0836,0.5133
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),observed,241,-0.0404,0.0514,-0.1253
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_1h,241,-0.0381,0.0498,-0.0285
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_2h,241,-0.0351,0.0537,0.0258
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_3h,241,-0.0314,0.0589,0.071
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_4h,241,-0.0286,0.0652,0.1332
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_5h,241,-0.0262,0.0747,0.3213
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),lead_6h,241,-0.025,0.0873,0.4896
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",observed,241,0.0063,0.0324,-0.0785
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,0.0087,0.0332,0.0183
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,0.0117,0.0424,0.0726
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,0.0154,0.0522,0.1178
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,0.0182,0.0614,0.18
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,0.0206,0.0729,0.3681
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,0.0218,0.0864,0.5363
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",observed,241,0.0556,0.1581,-0.2122
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_1h,241,0.0569,0.1588,-0.1721
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_2h,241,0.0595,0.1606,-0.1122
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_3h,241,0.0625,0.1606,-0.0748
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_4h,241,0.0649,0.1623,-0.0126
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_5h,241,0.0669,0.1686,0.1332
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",lead_6h,241,0.0679,0.1789,0.283
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",observed,241,0.0556,0.1581,-0.2122
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_1h,241,0.0569,0.1588,-0.1721
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_2h,241,0.0595,0.1606,-0.1122
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_3h,241,0.0625,0.1606,-0.0748
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_4h,241,0.0649,0.1623,-0.0126
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_5h,241,0.0669,0.1686,0.1332
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",lead_6h,241,0.0679,0.1789,0.283
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),observed,241,0.0126,0.1485,-0.2552
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_1h,241,0.0139,0.1489,-0.2152
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_2h,241,0.0165,0.1501,-0.1553
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_3h,241,0.0194,0.1492,-0.1178
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_4h,241,0.0218,0.1504,-0.0556
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_5h,241,0.0238,0.1566,0.0901
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),lead_6h,241,0.0249,0.1673,0.24
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",observed,241,0.0458,0.1549,-0.222
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,0.0471,0.1555,-0.182
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,0.0496,0.1572,-0.1221
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,0.0526,0.157,-0.0847
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,0.055,0.1586,-0.0225
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,0.057,0.1649,0.1233
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,0.0581,0.1754,0.2731
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",observed,222,0.0258,0.055,0.1931
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_1h,221,0.0308,0.0774,0.3712
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_2h,220,0.0359,0.0934,0.482
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_3h,221,0.0419,0.1142,0.5432
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_4h,221,0.0466,0.1364,0.7408
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_5h,220,0.0503,0.1617,1.0218
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",lead_6h,220,0.0525,0.1842,1.2333
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",observed,222,0.0258,0.055,0.1931
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_1h,221,0.0308,0.0774,0.3712
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_2h,220,0.0359,0.0934,0.482
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_3h,221,0.0419,0.1142,0.5432
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_4h,221,0.0466,0.1364,0.7408
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_5h,220,0.0503,0.1617,1.0218
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",lead_6h,220,0.0525,0.1842,1.2333
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),observed,222,0.0195,0.0523,0.1868
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_1h,221,0.0245,0.0751,0.3648
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_2h,220,0.0295,0.0911,0.4757
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_3h,221,0.0356,0.112,0.5369
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_4h,221,0.0402,0.1343,0.7345
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_5h,220,0.0439,0.1598,1.0155
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),lead_6h,220,0.0462,0.1825,1.2269
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",observed,222,-0.0069,0.049,0.1604
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_1h,221,-0.0018,0.071,0.3385
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_2h,220,0.0032,0.0862,0.4494
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_3h,221,0.0093,0.1066,0.5106
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_4h,221,0.0139,0.1289,0.7081
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_5h,220,0.0176,0.1547,0.9891
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",lead_6h,220,0.0198,0.1777,1.2006
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",observed,241,4.6429,4.6946,5.8959
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,4.6486,4.7018,6.1528
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,4.6553,4.7101,6.3436
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,4.6625,4.7205,6.5078
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,4.6679,4.7297,6.5777
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,4.6714,4.7367,6.7677
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,4.6718,4.7396,7.1492
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",observed,241,4.6429,4.6946,5.8959
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_1h,241,4.6486,4.7018,6.1528
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_2h,241,4.6553,4.7101,6.3436
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_3h,241,4.6625,4.7205,6.5078
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_4h,241,4.6679,4.7297,6.5777
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_5h,241,4.6714,4.7367,6.7677
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",lead_6h,241,4.6718,4.7396,7.1492
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),observed,241,4.5533,4.6061,5.8063
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_1h,241,4.559,4.6132,6.0632
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_2h,241,4.5657,4.6216,6.254
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_3h,241,4.5729,4.632,6.4183
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_4h,241,4.5784,4.6413,6.4882
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_5h,241,4.5818,4.6484,6.6781
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),lead_6h,241,4.5822,4.6513,7.0596
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,4.5533,4.6061,5.8063
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,4.559,4.6132,6.0632
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,4.5657,4.6216,6.254
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,4.5729,4.632,6.4183
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,4.5784,4.6413,6.4882
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,4.5818,4.6484,6.6781
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,4.5822,4.6513,7.0596
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",observed,241,1.3912,1.7005,1.9698
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,1.3995,1.711,2.2058
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,1.4101,1.7225,2.3938
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,1.4221,1.737,2.5438
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,1.4323,1.7524,2.6697
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,1.44,1.767,3.117
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,1.4443,1.7784,3.5189
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",observed,241,1.3912,1.7005,1.9698
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_1h,241,1.3995,1.711,2.2058
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_2h,241,1.4101,1.7225,2.3938
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_3h,241,1.4221,1.737,2.5438
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_4h,241,1.4323,1.7524,2.6697
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_5h,241,1.44,1.767,3.117
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",lead_6h,241,1.4443,1.7784,3.5189
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),observed,241,1.2766,1.6081,1.8553
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_1h,241,1.285,1.6187,2.0912
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_2h,241,1.2955,1.6301,2.2793
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_3h,241,1.3075,1.6445,2.4292
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_4h,241,1.3178,1.6601,2.5552
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_5h,241,1.3255,1.675,3.0024
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),lead_6h,241,1.3297,1.6866,3.4043
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,1.2766,1.6081,1.8553
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,1.285,1.6187,2.0912
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,1.2955,1.6301,2.2793
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,1.3075,1.6445,2.4292
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,1.3178,1.6601,2.5552
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,1.3255,1.675,3.0024
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,1.3297,1.6866,3.4043
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",observed,238,-0.2583,0.289,-0.1757
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_1h,238,-0.2584,0.288,-0.1752
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_2h,239,-0.2601,0.2895,-0.1736
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_3h,238,-0.2577,0.2848,-0.171
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_4h,238,-0.2574,0.2839,-0.1687
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_5h,239,-0.2586,0.2855,-0.1674
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",lead_6h,239,-0.2579,0.2843,-0.1617
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",observed,238,-0.2583,0.289,-0.1757
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_1h,238,-0.2584,0.288,-0.1752
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_2h,239,-0.2601,0.2895,-0.1736
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_3h,238,-0.2577,0.2848,-0.171
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_4h,238,-0.2574,0.2839,-0.1687
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_5h,239,-0.2586,0.2855,-0.1674
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",lead_6h,239,-0.2579,0.2843,-0.1617
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),observed,238,-0.2813,0.3097,-0.1987
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_1h,238,-0.2814,0.3088,-0.1981
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_2h,239,-0.2831,0.3103,-0.1966
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_3h,238,-0.2807,0.3057,-0.194
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_4h,238,-0.2803,0.3048,-0.1916
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_5h,239,-0.2815,0.3064,-0.1904
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),lead_6h,239,-0.2809,0.3053,-0.1847
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",observed,238,-0.2813,0.3097,-0.1987
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,238,-0.2814,0.3088,-0.1981
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,239,-0.2831,0.3103,-0.1966
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,238,-0.2807,0.3057,-0.194
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,238,-0.2803,0.3048,-0.1916
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,239,-0.2815,0.3064,-0.1904
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,239,-0.2809,0.3053,-0.1847
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",observed,241,2.3932,2.4446,3.0219
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,2.4043,2.4541,3.0291
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,2.4152,2.4636,3.0683
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,2.4267,2.4752,3.2229
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,2.4366,2.4871,3.3442
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,2.4431,2.4968,3.8853
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,2.4464,2.5032,4.3072
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",observed,241,2.3932,2.4446,3.0219
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_1h,241,2.4043,2.4541,3.0291
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_2h,241,2.4152,2.4636,3.0683
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_3h,241,2.4267,2.4752,3.2229
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_4h,241,2.4366,2.4871,3.3442
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_5h,241,2.4431,2.4968,3.8853
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",lead_6h,241,2.4464,2.5032,4.3072
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),observed,241,2.3707,2.4225,2.9994
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_1h,241,2.3818,2.432,3.0065
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_2h,241,2.3927,2.4415,3.0458
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_3h,241,2.4042,2.4531,3.2004
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_4h,241,2.4141,2.4651,3.3217
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_5h,241,2.4206,2.4748,3.8627
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),lead_6h,241,2.4239,2.4812,4.2847
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,2.3707,2.4225,2.9994
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,2.3818,2.432,3.0065
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,2.3927,2.4415,3.0458
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,2.4042,2.4531,3.2004
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,2.4141,2.4651,3.3217
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,2.4206,2.4748,3.8627
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,2.4239,2.4812,4.2847
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",observed,241,0.3363,0.3504,-0.1837
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,0.3386,0.352,-0.1644
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,0.3419,0.3551,-0.1267
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,0.3456,0.3595,-0.1155
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,0.3484,0.3629,-0.1171
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,0.3511,0.3656,-0.1173
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,0.3525,0.3657,-0.0594
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",observed,241,0.3363,0.3504,-0.1837
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_1h,241,0.3386,0.352,-0.1644
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_2h,241,0.3419,0.3551,-0.1267
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_3h,241,0.3456,0.3595,-0.1155
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_4h,241,0.3484,0.3629,-0.1171
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_5h,241,0.3511,0.3656,-0.1173
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back, not tied",lead_6h,241,0.3525,0.3657,-0.0594
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),observed,241,-0.06,0.1153,-0.58
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_1h,241,-0.0576,0.112,-0.5607
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_2h,241,-0.0544,0.1102,-0.523
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_3h,241,-0.0506,0.1112,-0.5118
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_4h,241,-0.0478,0.1124,-0.5134
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_5h,241,-0.0451,0.1115,-0.5136
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,level added back and tied (the product),lead_6h,241,-0.0437,0.1069,-0.4557
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.3854,0.3978,-0.9054
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.383,0.3949,-0.8861
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.3798,0.3917,-0.8484
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.376,0.3889,-0.8372
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.3733,0.3869,-0.8388
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.3706,0.3844,-0.839
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.3692,0.3818,-0.7811
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",observed,241,1.4657,1.4837,1.4956
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,1.4656,1.4838,1.523
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,1.4662,1.4847,1.6193
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,1.4665,1.4852,1.7007
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,1.4669,1.486,1.7618
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,1.4667,1.4861,1.8065
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,1.4661,1.4858,1.8368
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",observed,241,1.4657,1.4837,1.4956
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_1h,241,1.4656,1.4838,1.523
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_2h,241,1.4662,1.4847,1.6193
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_3h,241,1.4665,1.4852,1.7007
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_4h,241,1.4669,1.486,1.7618
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_5h,241,1.4667,1.4861,1.8065
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",lead_6h,241,1.4661,1.4858,1.8368
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),observed,241,1.2613,1.2821,1.2911
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_1h,241,1.2611,1.2823,1.3185
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_2h,241,1.2617,1.2832,1.4148
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_3h,241,1.262,1.2837,1.4962
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_4h,241,1.2625,1.2846,1.5574
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_5h,241,1.2622,1.2848,1.6021
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),lead_6h,241,1.2616,1.2845,1.6324
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,1.2613,1.2821,1.2911
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,1.2611,1.2823,1.3185
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,1.2617,1.2832,1.4148
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,1.262,1.2837,1.4962
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,1.2625,1.2846,1.5574
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,1.2622,1.2848,1.6021
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,1.2616,1.2845,1.6324
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",observed,241,5.62,5.6909,5.1491
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,5.6086,5.6785,5.2064
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,5.5975,5.667,5.246
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,5.5862,5.6558,5.2785
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,5.5771,5.6473,5.2949
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,5.5699,5.6408,5.2989
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,5.5656,5.6374,5.2952
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",observed,241,5.62,5.6909,5.1491
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_1h,241,5.6086,5.6785,5.2064
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_2h,241,5.5975,5.667,5.246
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_3h,241,5.5862,5.6558,5.2785
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_4h,241,5.5771,5.6473,5.2949
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_5h,241,5.5699,5.6408,5.2989
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",lead_6h,241,5.5656,5.6374,5.2952
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),observed,241,5.5655,5.6372,5.0947
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_1h,241,5.5541,5.6247,5.1519
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_2h,241,5.5431,5.6132,5.1916
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_3h,241,5.5318,5.6021,5.2241
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_4h,241,5.5226,5.5935,5.2404
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_5h,241,5.5154,5.5871,5.2445
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),lead_6h,241,5.5112,5.5837,5.2407
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,5.5655,5.6372,5.0947
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,5.5541,5.6247,5.1519
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,5.5431,5.6132,5.1916
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,5.5318,5.6021,5.2241
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,5.5226,5.5935,5.2404
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,5.5154,5.5871,5.2445
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,5.5112,5.5837,5.2407
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",observed,241,6.6873,6.7255,8.862
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,6.6809,6.7186,8.9781
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,6.6726,6.7096,9.0951
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,6.6657,6.7026,9.1319
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,6.658,6.695,9.1088
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,6.6509,6.688,9.0461
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,6.6438,6.681,9.0505
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",observed,241,6.6873,6.7255,8.862
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_1h,241,6.6809,6.7186,8.9781
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_2h,241,6.6726,6.7096,9.0951
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_3h,241,6.6657,6.7026,9.1319
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_4h,241,6.658,6.695,9.1088
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_5h,241,6.6509,6.688,9.0461
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",lead_6h,241,6.6438,6.681,9.0505
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),observed,241,6.454,6.4935,8.6287
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_1h,241,6.4475,6.4866,8.7447
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_2h,241,6.4392,6.4776,8.8618
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_3h,241,6.4323,6.4706,8.8985
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_4h,241,6.4246,6.463,8.8754
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_5h,241,6.4175,6.4559,8.8127
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),lead_6h,241,6.4104,6.4489,8.8171
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,6.454,6.4935,8.6287
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,6.4475,6.4866,8.7447
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,6.4392,6.4776,8.8618
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,6.4323,6.4706,8.8985
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,6.4246,6.463,8.8754
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,6.4175,6.4559,8.8127
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,6.4104,6.4489,8.8171
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",observed,241,2.5698,2.6445,2.0222
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_1h,240,2.5546,2.628,2.0208
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_2h,240,2.5452,2.6185,2.0849
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_3h,239,2.5332,2.607,2.1941
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_4h,239,2.5268,2.6015,2.218
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_5h,239,2.5227,2.5985,2.3135
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",lead_6h,240,2.5249,2.6022,2.4001
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",observed,241,2.5698,2.6445,2.0222
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_1h,240,2.5546,2.628,2.0208
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_2h,240,2.5452,2.6185,2.0849
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_3h,239,2.5332,2.607,2.1941
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_4h,239,2.5268,2.6015,2.218
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_5h,239,2.5227,2.5985,2.3135
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",lead_6h,240,2.5249,2.6022,2.4001
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),observed,241,2.3112,2.394,1.7636
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_1h,240,2.296,2.3774,1.7622
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_2h,240,2.2866,2.368,1.8263
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_3h,239,2.2747,2.3566,1.9356
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_4h,239,2.2682,2.3511,1.9594
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_5h,239,2.2641,2.3483,2.055
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),lead_6h,240,2.2664,2.3522,2.1415
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,2.3112,2.394,1.7636
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,240,2.296,2.3774,1.7622
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,240,2.2866,2.368,1.8263
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,239,2.2747,2.3566,1.9356
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,239,2.2682,2.3511,1.9594
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,239,2.2641,2.3483,2.055
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,240,2.2664,2.3522,2.1415
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",observed,241,0.0587,0.5147,-0.2299
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,0.0552,0.5176,-0.2649
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,0.0502,0.5238,-0.2582
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,0.0466,0.5357,-0.2637
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,0.0448,0.5516,-0.2439
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,0.0445,0.5715,-0.2381
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,0.046,0.592,-0.2393
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",observed,241,0.0587,0.5147,-0.2299
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_1h,241,0.0552,0.5176,-0.2649
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_2h,241,0.0502,0.5238,-0.2582
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_3h,241,0.0466,0.5357,-0.2637
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_4h,241,0.0448,0.5516,-0.2439
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_5h,241,0.0445,0.5715,-0.2381
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",lead_6h,241,0.046,0.592,-0.2393
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),observed,241,-0.6618,0.8363,-0.9504
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_1h,241,-0.6652,0.8411,-0.9853
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_2h,241,-0.6703,0.8492,-0.9786
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_3h,241,-0.6739,0.8596,-0.9842
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_4h,241,-0.6757,0.8711,-0.9643
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_5h,241,-0.676,0.8841,-0.9586
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),lead_6h,241,-0.6744,0.8962,-0.9597
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,-0.6618,0.8363,-0.9504
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.6652,0.8411,-0.9853
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.6703,0.8492,-0.9786
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.6739,0.8596,-0.9842
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.6757,0.8711,-0.9643
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.676,0.8841,-0.9586
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.6744,0.8962,-0.9597
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",observed,241,0.5054,0.5143,0.4187
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,0.5082,0.5175,0.3951
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,0.5116,0.5221,0.3782
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,0.5163,0.53,0.372
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,0.5215,0.5403,0.3753
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,0.5265,0.5522,0.3624
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,0.5313,0.5641,0.3688
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",observed,241,0.5054,0.5143,0.4187
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_1h,241,0.5082,0.5175,0.3951
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_2h,241,0.5116,0.5221,0.3782
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_3h,241,0.5163,0.53,0.372
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_4h,241,0.5215,0.5403,0.3753
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_5h,241,0.5265,0.5522,0.3624
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back, not tied",lead_6h,241,0.5313,0.5641,0.3688
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),observed,241,-0.2008,0.2223,-0.2875
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_1h,241,-0.198,0.2208,-0.3111
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_2h,241,-0.1946,0.2208,-0.328
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_3h,241,-0.1899,0.2245,-0.3342
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_4h,241,-0.1847,0.2325,-0.3309
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_5h,241,-0.1796,0.2448,-0.3438
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,level added back and tied (the product),lead_6h,241,-0.1749,0.2578,-0.3374
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.8974,0.9024,-0.9841
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.8945,0.8998,-1.0076
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.8911,0.8972,-1.0245
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.8865,0.8945,-1.0308
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.8812,0.8925,-1.0274
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.8762,0.8918,-1.0404
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.8714,0.8918,-1.034
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",observed,241,2.2122,2.2173,2.2331
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,2.2111,2.2161,2.2145
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,2.211,2.2157,2.2038
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,2.2114,2.2158,2.1954
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,2.2126,2.2166,2.1886
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,2.2141,2.2178,2.1823
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,2.2159,2.2193,2.1772
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",observed,241,2.2122,2.2173,2.2331
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_1h,241,2.2111,2.2161,2.2145
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_2h,241,2.211,2.2157,2.2038
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_3h,241,2.2114,2.2158,2.1954
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_4h,241,2.2126,2.2166,2.1886
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_5h,241,2.2141,2.2178,2.1823
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back, not tied",lead_6h,241,2.2159,2.2193,2.1772
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),observed,241,0.1624,0.2211,0.1833
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_1h,241,0.1613,0.219,0.1647
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_2h,241,0.1612,0.2164,0.154
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_3h,241,0.1616,0.2135,0.1456
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_4h,241,0.1628,0.2106,0.1388
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_5h,241,0.1643,0.2081,0.1325
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,level added back and tied (the product),lead_6h,241,0.1661,0.2059,0.1274
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,1.7155,1.7221,1.7364
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,1.7144,1.7208,1.7178
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,1.7142,1.7203,1.7071
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,1.7147,1.7204,1.6987
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,1.7159,1.7211,1.6919
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,1.7174,1.7222,1.6855
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,1.7192,1.7235,1.6804
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",observed,241,1.8004,1.9482,1.9067
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,1.7844,1.9338,1.9259
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,1.7627,1.9135,1.9671
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,1.7409,1.8957,2.0226
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_4h,240,1.7256,1.887,2.064
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_5h,239,1.7227,1.8865,2.0874
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_6h,239,1.7182,1.8844,2.1226
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",observed,241,1.8004,1.9482,1.9067
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_1h,241,1.7844,1.9338,1.9259
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_2h,241,1.7627,1.9135,1.9671
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_3h,241,1.7409,1.8957,2.0226
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_4h,240,1.7256,1.887,2.064
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_5h,239,1.7227,1.8865,2.0874
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",lead_6h,239,1.7182,1.8844,2.1226
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),observed,241,1.7968,1.9448,1.9031
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_1h,241,1.7808,1.9305,1.9222
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_2h,241,1.7591,1.9102,1.9635
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_3h,241,1.7373,1.8923,2.019
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_4h,240,1.722,1.8837,2.0604
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_5h,239,1.719,1.8831,2.0838
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),lead_6h,239,1.7146,1.8811,2.119
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,1.7968,1.9448,1.9031
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,1.7808,1.9305,1.9222
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,1.7591,1.9102,1.9635
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,1.7373,1.8923,2.019
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,240,1.722,1.8837,2.0604
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,239,1.719,1.8831,2.0838
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,239,1.7146,1.8811,2.119
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",observed,241,-0.9364,1.5185,-1.8897
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,-0.9427,1.5195,-1.8787
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,-0.9512,1.5193,-1.8404
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,-0.9594,1.5198,-1.8222
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,-0.967,1.521,-1.8167
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,-0.9735,1.5225,-1.818
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,-0.9791,1.5235,-1.8189
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",observed,241,-0.9364,1.5185,-1.8897
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_1h,241,-0.9427,1.5195,-1.8787
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_2h,241,-0.9512,1.5193,-1.8404
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_3h,241,-0.9594,1.5198,-1.8222
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_4h,241,-0.967,1.521,-1.8167
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_5h,241,-0.9735,1.5225,-1.818
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",lead_6h,241,-0.9791,1.5235,-1.8189
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),observed,241,-0.9345,1.5174,-1.8879
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_1h,241,-0.9409,1.5183,-1.8768
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_2h,241,-0.9493,1.5182,-1.8385
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_3h,241,-0.9575,1.5186,-1.8204
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_4h,241,-0.9651,1.5198,-1.8148
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_5h,241,-0.9716,1.5213,-1.8161
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),lead_6h,241,-0.9772,1.5223,-1.817
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,-0.9345,1.5174,-1.8879
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.9409,1.5183,-1.8768
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.9493,1.5182,-1.8385
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.9575,1.5186,-1.8204
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.9651,1.5198,-1.8148
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.9716,1.5213,-1.8161
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.9772,1.5223,-1.817
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",observed,241,-0.4567,0.8296,0.0842
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,-0.4749,0.8192,0.0509
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,-0.4966,0.8055,0.0087
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,-0.5185,0.7968,-0.0384
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,-0.5393,0.7937,-0.0862
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,-0.557,0.7952,-0.1276
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,-0.5719,0.7984,-0.156
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",observed,241,-0.4567,0.8296,0.0842
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_1h,241,-0.4749,0.8192,0.0509
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_2h,241,-0.4966,0.8055,0.0087
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_3h,241,-0.5185,0.7968,-0.0384
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_4h,241,-0.5393,0.7937,-0.0862
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_5h,241,-0.557,0.7952,-0.1276
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",lead_6h,241,-0.5719,0.7984,-0.156
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),observed,241,-0.449,0.8254,0.092
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_1h,241,-0.4671,0.8148,0.0586
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_2h,241,-0.4889,0.8008,0.0164
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_3h,241,-0.5107,0.7918,-0.0307
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_4h,241,-0.5315,0.7884,-0.0784
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_5h,241,-0.5493,0.7898,-0.1199
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),lead_6h,241,-0.5641,0.7929,-0.1483
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,-0.449,0.8254,0.092
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.4671,0.8148,0.0586
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.4889,0.8008,0.0164
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.5107,0.7918,-0.0307
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.5315,0.7884,-0.0784
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.5493,0.7898,-0.1199
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.5641,0.7929,-0.1483
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",observed,241,-0.2069,0.6773,-1.1274
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,-0.217,0.6745,-0.9849
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,-0.2292,0.6721,-0.8615
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,-0.2417,0.6711,-0.7669
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,-0.254,0.6708,-0.6998
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,-0.2654,0.6711,-0.6491
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,-0.2759,0.6716,-0.6091
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",observed,241,-0.2069,0.6773,-1.1274
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_1h,241,-0.217,0.6745,-0.9849
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_2h,241,-0.2292,0.6721,-0.8615
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_3h,241,-0.2417,0.6711,-0.7669
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_4h,241,-0.254,0.6708,-0.6998
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_5h,241,-0.2654,0.6711,-0.6491
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",lead_6h,241,-0.2759,0.6716,-0.6091
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),observed,241,-0.1772,0.6688,-1.0977
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_1h,241,-0.1873,0.6656,-0.9552
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_2h,241,-0.1995,0.6626,-0.8318
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_3h,241,-0.212,0.661,-0.7372
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_4h,241,-0.2243,0.6601,-0.6701
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_5h,241,-0.2357,0.6599,-0.6194
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),lead_6h,241,-0.2462,0.66,-0.5794
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,-0.1772,0.6688,-1.0977
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.1873,0.6656,-0.9552
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.1995,0.6626,-0.8318
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.212,0.661,-0.7372
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.2243,0.6601,-0.6701
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.2357,0.6599,-0.6194
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.2462,0.66,-0.5794
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",observed,141,1.6947,1.7584,1.8957
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_1h,141,1.6901,1.7524,1.9974
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_2h,139,1.6738,1.7343,2.053
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_3h,138,1.6648,1.7241,2.0644
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_4h,136,1.6522,1.7099,2.1238
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_5h,137,1.6459,1.7012,2.2882
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"first version (nothing added, not tied)",lead_6h,139,1.6492,1.706,2.3994
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",observed,141,1.6947,1.7584,1.8957
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_1h,141,1.6901,1.7524,1.9974
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_2h,139,1.6738,1.7343,2.053
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_3h,138,1.6648,1.7241,2.0644
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_4h,136,1.6522,1.7099,2.1238
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_5h,137,1.6459,1.7012,2.2882
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back, not tied",lead_6h,139,1.6492,1.706,2.3994
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),observed,141,1.7075,1.7708,1.9085
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_1h,141,1.7029,1.7647,2.0102
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_2h,139,1.6866,1.7466,2.0658
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_3h,138,1.6776,1.7365,2.0772
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_4h,136,1.665,1.7222,2.1366
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_5h,137,1.6587,1.7136,2.301
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,level added back and tied (the product),lead_6h,139,1.662,1.7184,2.4122
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",observed,141,1.7075,1.7708,1.9085
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_1h,141,1.7029,1.7647,2.0102
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_2h,139,1.6866,1.7466,2.0658
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_3h,138,1.6776,1.7365,2.0772
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_4h,136,1.665,1.7222,2.1366
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_5h,137,1.6587,1.7136,2.301
+USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",True,False,"level added back and tied, difference from the other gauges only",lead_6h,139,1.662,1.7184,2.4122
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",observed,153,2.2578,2.2787,2.4068
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_1h,153,2.2559,2.2763,2.563
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_2h,153,2.2559,2.2767,2.6668
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_3h,153,2.2553,2.277,2.7125
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_4h,153,2.2543,2.2768,2.8759
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_5h,153,2.2485,2.2709,3.1317
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",lead_6h,152,2.2407,2.2635,3.314
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",observed,153,2.2578,2.2787,2.4068
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_1h,153,2.2559,2.2763,2.563
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_2h,153,2.2559,2.2767,2.6668
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_3h,153,2.2553,2.277,2.7125
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_4h,153,2.2543,2.2768,2.8759
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_5h,153,2.2485,2.2709,3.1317
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back, not tied",lead_6h,152,2.2407,2.2635,3.314
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),observed,153,2.2709,2.2916,2.4199
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_1h,153,2.269,2.2892,2.5761
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_2h,153,2.2689,2.2896,2.6799
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_3h,153,2.2683,2.2899,2.7256
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_4h,153,2.2673,2.2897,2.889
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_5h,153,2.2616,2.2839,3.1447
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,level added back and tied (the product),lead_6h,152,2.2538,2.2764,3.327
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",observed,153,2.2709,2.2916,2.4199
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,153,2.269,2.2892,2.5761
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,153,2.2689,2.2896,2.6799
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,153,2.2683,2.2899,2.7256
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,153,2.2673,2.2897,2.889
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,153,2.2616,2.2839,3.1447
+USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,152,2.2538,2.2764,3.327
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",observed,241,4.3497,4.366,2.8555
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,4.3542,4.3697,2.8852
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,4.3591,4.3738,3.0008
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,4.3642,4.3779,3.1219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,4.3678,4.3804,3.2007
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,4.3695,4.381,3.4141
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,4.3691,4.3797,3.6208
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",observed,241,4.3497,4.366,2.8555
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_1h,241,4.3542,4.3697,2.8852
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_2h,241,4.3591,4.3738,3.0008
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_3h,241,4.3642,4.3779,3.1219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_4h,241,4.3678,4.3804,3.2007
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_5h,241,4.3695,4.381,3.4141
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",lead_6h,241,4.3691,4.3797,3.6208
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),observed,241,4.3708,4.3871,2.8766
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_1h,241,4.3753,4.3908,2.9063
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_2h,241,4.3802,4.3948,3.0219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_3h,241,4.3854,4.399,3.1431
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_4h,241,4.389,4.4015,3.2219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_5h,241,4.3907,4.402,3.4353
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),lead_6h,241,4.3903,4.4008,3.6419
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,4.3708,4.3871,2.8766
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,4.3753,4.3908,2.9063
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,4.3802,4.3948,3.0219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,4.3854,4.399,3.1431
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,4.389,4.4015,3.2219
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,4.3907,4.402,3.4353
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,4.3903,4.4008,3.6419
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",observed,228,-0.3679,0.7597,-0.0015
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_1h,229,-0.376,0.7501,0.1485
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_2h,228,-0.3866,0.7416,0.3024
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_3h,230,-0.393,0.7355,0.3766
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_4h,232,-0.4001,0.728,0.3918
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_5h,231,-0.4094,0.7204,0.5187
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",lead_6h,232,-0.4179,0.7097,0.8074
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",observed,228,-0.3679,0.7597,-0.0015
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_1h,229,-0.376,0.7501,0.1485
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_2h,228,-0.3866,0.7416,0.3024
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_3h,230,-0.393,0.7355,0.3766
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_4h,232,-0.4001,0.728,0.3918
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_5h,231,-0.4094,0.7204,0.5187
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",lead_6h,232,-0.4179,0.7097,0.8074
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),observed,228,-0.3397,0.7464,0.0266
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_1h,229,-0.3478,0.7364,0.1767
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_2h,228,-0.3584,0.7273,0.3305
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_3h,230,-0.3649,0.7208,0.4047
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_4h,232,-0.372,0.7129,0.4199
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_5h,231,-0.3813,0.7048,0.5469
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),lead_6h,232,-0.3898,0.6935,0.8356
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",observed,228,-0.3397,0.7464,0.0266
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,229,-0.3478,0.7364,0.1767
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,228,-0.3584,0.7273,0.3305
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,230,-0.3649,0.7208,0.4047
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,232,-0.372,0.7129,0.4199
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,231,-0.3813,0.7048,0.5469
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,232,-0.3898,0.6935,0.8356
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",observed,239,-0.6477,1.035,-2.5763
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_1h,239,-0.6581,1.0389,-2.5153
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,-0.6702,1.0457,-2.4874
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,-0.6845,1.0637,-2.4733
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,-0.6985,1.0843,-2.5021
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,-0.711,1.1026,-2.5587
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,-0.7219,1.1202,-2.6256
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",observed,239,-0.6477,1.035,-2.5763
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_1h,239,-0.6581,1.0389,-2.5153
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_2h,241,-0.6702,1.0457,-2.4874
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_3h,241,-0.6845,1.0637,-2.4733
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_4h,241,-0.6985,1.0843,-2.5021
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_5h,241,-0.711,1.1026,-2.5587
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",lead_6h,241,-0.7219,1.1202,-2.6256
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),observed,239,-0.614,1.0142,-2.5425
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_1h,239,-0.6244,1.0178,-2.4816
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_2h,241,-0.6364,1.0244,-2.4536
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_3h,241,-0.6507,1.0423,-2.4396
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_4h,241,-0.6647,1.0629,-2.4683
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_5h,241,-0.6772,1.0812,-2.5249
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),lead_6h,241,-0.6881,1.0987,-2.5918
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",observed,239,-0.614,1.0142,-2.5425
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,239,-0.6244,1.0178,-2.4816
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.6364,1.0244,-2.4536
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.6507,1.0423,-2.4396
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.6647,1.0629,-2.4683
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.6772,1.0812,-2.5249
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.6881,1.0987,-2.5918
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",observed,241,3.0372,3.1604,2.2581
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,3.0518,3.1753,2.2632
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,3.0697,3.1954,2.2701
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,3.0897,3.2208,2.3156
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,3.1071,3.2458,3.1083
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,3.1199,3.2671,3.9063
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,3.1271,3.2817,4.5668
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",observed,241,3.0372,3.1604,2.2581
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_1h,241,3.0518,3.1753,2.2632
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_2h,241,3.0697,3.1954,2.2701
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_3h,241,3.0897,3.2208,2.3156
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_4h,241,3.1071,3.2458,3.1083
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_5h,241,3.1199,3.2671,3.9063
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",lead_6h,241,3.1271,3.2817,4.5668
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),observed,241,3.0494,3.1721,2.2702
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_1h,241,3.0639,3.187,2.2754
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_2h,241,3.0819,3.2071,2.2822
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_3h,241,3.1019,3.2325,2.3277
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_4h,241,3.1193,3.2575,3.1205
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_5h,241,3.1321,3.2787,3.9185
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),lead_6h,241,3.1393,3.2933,4.579
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,3.0494,3.1721,2.2702
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,3.0639,3.187,2.2754
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,3.0819,3.2071,2.2822
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,3.1019,3.2325,2.3277
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,3.1193,3.2575,3.1205
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,3.1321,3.2787,3.9185
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,3.1393,3.2933,4.579
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",observed,174,-0.7335,1.527,-2.1624
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_1h,172,-0.7716,1.5553,-1.9733
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_2h,171,-0.7973,1.5659,-1.8384
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_3h,172,-0.8102,1.5729,-1.7485
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_4h,173,-0.807,1.5646,-1.7022
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_5h,174,-0.8448,1.5933,-1.6878
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"first version (nothing added, not tied)",lead_6h,173,-0.8568,1.5971,-1.6609
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",observed,174,-0.7335,1.527,-2.1624
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_1h,172,-0.7716,1.5553,-1.9733
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_2h,171,-0.7973,1.5659,-1.8384
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_3h,172,-0.8102,1.5729,-1.7485
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_4h,173,-0.807,1.5646,-1.7022
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_5h,174,-0.8448,1.5933,-1.6878
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back, not tied",lead_6h,173,-0.8568,1.5971,-1.6609
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),observed,174,-0.696,1.5093,-2.1248
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_1h,172,-0.7341,1.537,-1.9357
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_2h,171,-0.7597,1.5471,-1.8008
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_3h,172,-0.7726,1.5539,-1.711
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_4h,173,-0.7695,1.5456,-1.6646
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_5h,174,-0.8072,1.5737,-1.6502
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,level added back and tied (the product),lead_6h,173,-0.8192,1.5773,-1.6234
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",observed,174,-0.696,1.5093,-2.1248
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,172,-0.7341,1.537,-1.9357
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,171,-0.7597,1.5471,-1.8008
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,172,-0.7726,1.5539,-1.711
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,173,-0.7695,1.5456,-1.6646
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,174,-0.8072,1.5737,-1.6502
+USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,173,-0.8192,1.5773,-1.6234
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",observed,197,2.8315,2.9126,2.7408
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_1h,198,2.8284,2.9087,2.8414
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_2h,198,2.8243,2.9037,2.8872
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_3h,201,2.8248,2.9038,2.937
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_4h,199,2.8229,2.9036,3.1735
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_5h,196,2.8202,2.9028,3.3549
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",lead_6h,195,2.817,2.8999,3.4762
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",observed,197,2.8315,2.9126,2.7408
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_1h,198,2.8284,2.9087,2.8414
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_2h,198,2.8243,2.9037,2.8872
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_3h,201,2.8248,2.9038,2.937
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_4h,199,2.8229,2.9036,3.1735
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_5h,196,2.8202,2.9028,3.3549
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",lead_6h,195,2.817,2.8999,3.4762
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),observed,197,2.8603,2.9406,2.7696
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_1h,198,2.8572,2.9368,2.8702
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_2h,198,2.8531,2.9317,2.916
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_3h,201,2.8537,2.9318,2.9659
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_4h,199,2.8517,2.9316,3.2023
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_5h,196,2.8491,2.9309,3.3837
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),lead_6h,195,2.8458,2.928,3.505
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",observed,197,2.8603,2.9406,2.7696
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,198,2.8572,2.9368,2.8702
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,198,2.8531,2.9317,2.916
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,201,2.8537,2.9318,2.9659
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,199,2.8517,2.9316,3.2023
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,196,2.8491,2.9309,3.3837
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,195,2.8458,2.928,3.505
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",observed,241,0.1391,0.1472,0.1981
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,0.1365,0.1488,0.4172
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,0.1345,0.1593,0.5589
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,0.1335,0.1746,0.6407
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,0.1318,0.1892,0.6683
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,0.1301,0.2043,0.6679
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,0.1272,0.2215,0.6609
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",observed,241,0.1391,0.1472,0.1981
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_1h,241,0.1365,0.1488,0.4172
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_2h,241,0.1345,0.1593,0.5589
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_3h,241,0.1335,0.1746,0.6407
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_4h,241,0.1318,0.1892,0.6683
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_5h,241,0.1301,0.2043,0.6679
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back, not tied",lead_6h,241,0.1272,0.2215,0.6609
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),observed,241,0.0921,0.1038,0.1511
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_1h,241,0.0894,0.1073,0.3701
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_2h,241,0.0875,0.1222,0.5118
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_3h,241,0.0865,0.1419,0.5937
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_4h,241,0.0848,0.1601,0.6213
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_5h,241,0.0831,0.178,0.6209
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,level added back and tied (the product),lead_6h,241,0.0802,0.1982,0.6139
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,0.1029,0.1135,0.1618
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,0.1002,0.1164,0.3809
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,0.0982,0.1301,0.5226
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,0.0972,0.1487,0.6044
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,0.0956,0.166,0.6321
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,0.0938,0.1833,0.6316
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,0.0909,0.2028,0.6246
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",observed,109,-2.0847,2.1078,-2.6797
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_1h,109,-2.0792,2.1038,-2.5371
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_2h,104,-2.0941,2.1189,-2.5085
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_3h,103,-2.1023,2.1254,-2.5353
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_4h,102,-2.1168,2.1375,-2.5994
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_5h,101,-2.1266,2.148,-2.4407
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"first version (nothing added, not tied)",lead_6h,99,-2.1474,2.1719,-2.2893
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",observed,109,-2.0847,2.1078,-2.6797
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_1h,109,-2.0792,2.1038,-2.5371
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_2h,104,-2.0941,2.1189,-2.5085
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_3h,103,-2.1023,2.1254,-2.5353
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_4h,102,-2.1168,2.1375,-2.5994
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_5h,101,-2.1266,2.148,-2.4407
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back, not tied",lead_6h,99,-2.1474,2.1719,-2.2893
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),observed,109,-2.0033,2.0274,-2.5983
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_1h,109,-1.9978,2.0234,-2.4557
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_2h,104,-2.0127,2.0385,-2.4271
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_3h,103,-2.0209,2.0449,-2.4539
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_4h,102,-2.0354,2.0569,-2.518
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_5h,101,-2.0452,2.0675,-2.3593
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,level added back and tied (the product),lead_6h,99,-2.066,2.0915,-2.2079
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",observed,109,-2.0033,2.0274,-2.5983
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,109,-1.9978,2.0234,-2.4557
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,104,-2.0127,2.0385,-2.4271
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,103,-2.0209,2.0449,-2.4539
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,102,-2.0354,2.0569,-2.518
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,101,-2.0452,2.0675,-2.3593
+USGS,08072300,"Buffalo Bayou nr Katy, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,99,-2.066,2.0915,-2.2079
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",observed,240,3.9047,3.9477,1.8208
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,3.9003,3.9434,1.8355
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,3.9007,3.943,1.883
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,3.9014,3.9428,1.9358
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,3.9015,3.9422,1.9765
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,3.9016,3.9421,2.0051
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,3.9008,3.9419,2.023
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",observed,240,3.9047,3.9477,1.8208
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_1h,241,3.9003,3.9434,1.8355
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_2h,241,3.9007,3.943,1.883
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_3h,241,3.9014,3.9428,1.9358
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_4h,241,3.9015,3.9422,1.9765
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_5h,241,3.9016,3.9421,2.0051
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",lead_6h,241,3.9008,3.9419,2.023
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),observed,240,4.2733,4.3127,2.1894
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_1h,241,4.2689,4.3083,2.2041
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_2h,241,4.2693,4.308,2.2516
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_3h,241,4.27,4.3078,2.3044
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_4h,241,4.2701,4.3074,2.3451
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_5h,241,4.2702,4.3072,2.3737
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),lead_6h,241,4.2694,4.307,2.3916
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",observed,240,4.2733,4.3127,2.1894
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,4.2689,4.3083,2.2041
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,4.2693,4.308,2.2516
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,4.27,4.3078,2.3044
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,4.2701,4.3074,2.3451
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,4.2702,4.3072,2.3737
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,4.2694,4.307,2.3916
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",observed,241,0.2456,1.5033,-3.6545
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_1h,241,0.2495,1.5016,-3.6475
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_2h,241,0.251,1.4965,-3.6367
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_3h,241,0.255,1.4823,-3.5056
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_4h,241,0.2604,1.4663,-3.4306
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_5h,241,0.2646,1.4548,-3.4045
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_6h,241,0.2679,1.4485,-3.0054
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",observed,241,0.2456,1.5033,-3.6545
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_1h,241,0.2495,1.5016,-3.6475
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_2h,241,0.251,1.4965,-3.6367
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_3h,241,0.255,1.4823,-3.5056
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_4h,241,0.2604,1.4663,-3.4306
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_5h,241,0.2646,1.4548,-3.4045
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",lead_6h,241,0.2679,1.4485,-3.0054
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),observed,241,0.9852,1.7805,-2.915
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_1h,241,0.989,1.7807,-2.9079
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_2h,241,0.9905,1.777,-2.8971
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_3h,241,0.9946,1.7668,-2.766
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_4h,241,1.0,1.7556,-2.691
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_5h,241,1.0041,1.7478,-2.6649
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),lead_6h,241,1.0074,1.7439,-2.2659
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",observed,241,0.9852,1.7805,-2.915
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,241,0.989,1.7807,-2.9079
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,241,0.9905,1.777,-2.8971
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,241,0.9946,1.7668,-2.766
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,241,1.0,1.7556,-2.691
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,241,1.0041,1.7478,-2.6649
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,241,1.0074,1.7439,-2.2659
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",observed,241,-0.4588,0.6469,-1.3613
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_1h,241,-0.4908,0.6768,-1.5497
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_2h,241,-0.5351,0.7483,-1.7714
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_3h,241,-0.577,0.843,-2.0743
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_4h,241,-0.6156,0.9411,-2.3985
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_5h,241,-0.6473,1.0258,-2.7176
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"first version (nothing added, not tied)",lead_6h,241,-0.672,1.1008,-3.0071
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",observed,241,-0.4588,0.6469,-1.3613
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_1h,241,-0.4908,0.6768,-1.5497
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_2h,241,-0.5351,0.7483,-1.7714
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_3h,241,-0.577,0.843,-2.0743
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_4h,241,-0.6156,0.9411,-2.3985
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_5h,241,-0.6473,1.0258,-2.7176
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back, not tied",lead_6h,241,-0.672,1.1008,-3.0071
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),observed,241,-0.2153,0.5044,-1.1178
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_1h,241,-0.2473,0.5276,-1.3062
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_2h,241,-0.2916,0.5988,-1.528
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_3h,241,-0.3335,0.6993,-1.8308
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_4h,241,-0.3721,0.8033,-2.155
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_5h,241,-0.4038,0.8924,-2.4741
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,level added back and tied (the product),lead_6h,241,-0.4285,0.9715,-2.7636
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",observed,241,-0.2153,0.5044,-1.1178
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.2473,0.5276,-1.3062
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.2916,0.5988,-1.528
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.3335,0.6993,-1.8308
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.3721,0.8033,-2.155
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.4038,0.8924,-2.4741
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.4285,0.9715,-2.7636
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",observed,234,-0.4046,0.4148,0.296
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_1h,234,-0.4119,0.4215,0.3171
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_2h,234,-0.4183,0.4306,0.2541
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_3h,234,-0.4216,0.4363,0.1519
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_4h,234,-0.4261,0.4442,0.0267
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_5h,234,-0.4284,0.4516,-0.1155
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"first version (nothing added, not tied)",lead_6h,234,-0.4305,0.4615,-0.0093
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",observed,234,-0.4046,0.4148,0.296
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_1h,234,-0.4119,0.4215,0.3171
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_2h,234,-0.4183,0.4306,0.2541
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_3h,234,-0.4216,0.4363,0.1519
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_4h,234,-0.4261,0.4442,0.0267
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_5h,234,-0.4284,0.4516,-0.1155
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back, not tied",lead_6h,234,-0.4305,0.4615,-0.0093
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),observed,234,0.0195,0.0934,0.7202
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_1h,234,0.0122,0.09,0.7413
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_2h,234,0.0058,0.1023,0.6782
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_3h,234,0.0025,0.1124,0.5761
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_4h,234,-0.0019,0.1256,0.4508
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_5h,234,-0.0042,0.143,0.3086
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,level added back and tied (the product),lead_6h,234,-0.0063,0.1664,0.4149
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",observed,234,-0.2992,0.3128,0.4015
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,234,-0.3065,0.3192,0.4225
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,234,-0.3129,0.3291,0.3595
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,234,-0.3162,0.3356,0.2574
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,234,-0.3206,0.3444,0.1321
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,234,-0.3229,0.3532,-0.0101
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,234,-0.325,0.3651,0.0961
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",observed,162,-0.7525,0.7818,-0.4141
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_1h,165,-0.7636,0.7947,-0.4219
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_2h,165,-0.7857,0.8244,-0.5383
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_3h,165,-0.806,0.8527,-0.6858
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_4h,164,-0.828,0.8851,-0.8409
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_5h,164,-0.846,0.915,-0.9888
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"first version (nothing added, not tied)",lead_6h,164,-0.8625,0.9439,-0.9606
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",observed,162,-0.7525,0.7818,-0.4141
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_1h,165,-0.7636,0.7947,-0.4219
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_2h,165,-0.7857,0.8244,-0.5383
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_3h,165,-0.806,0.8527,-0.6858
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_4h,164,-0.828,0.8851,-0.8409
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_5h,164,-0.846,0.915,-0.9888
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back, not tied",lead_6h,164,-0.8625,0.9439,-0.9606
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),observed,162,0.1991,0.2907,0.5375
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_1h,165,0.1879,0.2893,0.5296
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_2h,165,0.1659,0.2996,0.4133
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_3h,165,0.1456,0.3141,0.2657
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_4h,164,0.1236,0.3362,0.1107
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_5h,164,0.1055,0.3641,-0.0372
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,level added back and tied (the product),lead_6h,164,0.089,0.3936,-0.0091
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",observed,162,-0.616,0.6514,-0.2776
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,165,-0.6271,0.6646,-0.2854
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,165,-0.6492,0.6955,-0.4017
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,165,-0.6695,0.7251,-0.5493
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,164,-0.6915,0.7589,-0.7044
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,164,-0.7095,0.7905,-0.8523
+USGS,08074760,"Brays Bayou at Alief, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,164,-0.726,0.821,-0.8241
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",observed,135,-0.6753,0.7508,-1.0377
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_1h,132,-0.7139,0.8053,-1.0683
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_2h,136,-0.753,0.8814,-1.2512
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_3h,135,-0.7918,0.959,-1.483
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_4h,130,-0.8258,1.039,-1.7265
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_5h,124,-0.8738,1.1292,-1.8652
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"first version (nothing added, not tied)",lead_6h,122,-0.9089,1.2076,-1.7846
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",observed,135,-0.6753,0.7508,-1.0377
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_1h,132,-0.7139,0.8053,-1.0683
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_2h,136,-0.753,0.8814,-1.2512
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_3h,135,-0.7918,0.959,-1.483
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_4h,130,-0.8258,1.039,-1.7265
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_5h,124,-0.8738,1.1292,-1.8652
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back, not tied",lead_6h,122,-0.9089,1.2076,-1.7846
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),observed,135,0.0693,0.3353,-0.2932
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_1h,132,0.0306,0.3738,-0.3237
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_2h,136,-0.0084,0.4582,-0.5066
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_3h,135,-0.0473,0.5431,-0.7384
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_4h,130,-0.0812,0.6357,-0.982
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_5h,124,-0.1292,0.7268,-1.1206
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,level added back and tied (the product),lead_6h,122,-0.1643,0.812,-1.04
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",observed,135,0.0693,0.3353,-0.2932
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,132,0.0306,0.3738,-0.3237
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,136,-0.0084,0.4582,-0.5066
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,135,-0.0473,0.5431,-0.7384
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,130,-0.0812,0.6357,-0.982
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,124,-0.1292,0.7268,-1.1206
+USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,122,-0.1643,0.812,-1.04
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",observed,150,-0.7581,0.8503,-0.811
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_1h,150,-0.7793,0.9012,-0.7865
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_2h,151,-0.8329,1.0316,-0.9613
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_3h,151,-0.8831,1.1469,-1.2195
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_4h,148,-0.9207,1.2423,-1.5107
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_5h,146,-0.9571,1.3407,-1.5305
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",lead_6h,145,-0.9953,1.4453,-1.354
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",observed,150,-0.7581,0.8503,-0.811
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_1h,150,-0.7793,0.9012,-0.7865
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_2h,151,-0.8329,1.0316,-0.9613
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_3h,151,-0.8831,1.1469,-1.2195
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_4h,148,-0.9207,1.2423,-1.5107
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_5h,146,-0.9571,1.3407,-1.5305
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back, not tied",lead_6h,145,-0.9953,1.4453,-1.354
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),observed,150,-0.559,0.6788,-0.6119
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_1h,150,-0.5801,0.7358,-0.5873
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_2h,151,-0.6338,0.8787,-0.7622
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_3h,151,-0.6839,1.0016,-1.0204
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_4h,148,-0.7215,1.1028,-1.3116
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_5h,146,-0.758,1.2066,-1.3313
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,level added back and tied (the product),lead_6h,145,-0.7962,1.3161,-1.1549
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",observed,150,-0.559,0.6788,-0.6119
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,150,-0.5801,0.7358,-0.5873
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,151,-0.6338,0.8787,-0.7622
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,151,-0.6839,1.0016,-1.0204
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,148,-0.7215,1.1028,-1.3116
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,146,-0.758,1.2066,-1.3313
+USGS,08075000,"Brays Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,145,-0.7962,1.3161,-1.1549
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",observed,240,-0.1968,0.2475,-0.4622
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_1h,240,-0.2278,0.3493,-0.4962
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_2h,240,-0.2598,0.4963,-0.7353
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_3h,240,-0.2939,0.623,-1.0551
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_4h,240,-0.3285,0.7403,-1.4043
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_5h,240,-0.3573,0.8364,-1.6493
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"first version (nothing added, not tied)",lead_6h,240,-0.3807,0.9255,-1.4562
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",observed,240,-0.1968,0.2475,-0.4622
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_1h,240,-0.2278,0.3493,-0.4962
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_2h,240,-0.2598,0.4963,-0.7353
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_3h,240,-0.2939,0.623,-1.0551
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_4h,240,-0.3285,0.7403,-1.4043
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_5h,240,-0.3573,0.8364,-1.6493
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back, not tied",lead_6h,240,-0.3807,0.9255,-1.4562
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),observed,240,-0.0225,0.1519,-0.2879
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_1h,240,-0.0536,0.2701,-0.3219
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_2h,240,-0.0856,0.4315,-0.5611
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_3h,240,-0.1196,0.5622,-0.8809
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_4h,240,-0.1543,0.6811,-1.2301
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_5h,240,-0.183,0.778,-1.4751
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,level added back and tied (the product),lead_6h,240,-0.2064,0.8685,-1.2819
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",observed,240,0.0402,0.1555,-0.2252
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,240,0.0092,0.2649,-0.2592
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,240,-0.0229,0.4235,-0.4983
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,240,-0.0569,0.5523,-0.8181
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,240,-0.0916,0.6696,-1.1674
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,240,-0.1203,0.7657,-1.4123
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,240,-0.1437,0.8558,-1.2192
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",observed,241,-0.3125,0.3467,-0.825
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_1h,241,-0.3305,0.3726,-0.8939
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_2h,241,-0.3519,0.4315,-1.0959
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_3h,241,-0.3726,0.4987,-1.3409
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_4h,241,-0.3926,0.5666,-1.5983
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_5h,241,-0.4088,0.6246,-1.8554
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"first version (nothing added, not tied)",lead_6h,241,-0.4218,0.6761,-1.9248
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",observed,241,-0.3125,0.3467,-0.825
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_1h,241,-0.3305,0.3726,-0.8939
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_2h,241,-0.3519,0.4315,-1.0959
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_3h,241,-0.3726,0.4987,-1.3409
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_4h,241,-0.3926,0.5666,-1.5983
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_5h,241,-0.4088,0.6246,-1.8554
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back, not tied",lead_6h,241,-0.4218,0.6761,-1.9248
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),observed,241,-0.1043,0.1827,-0.6168
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_1h,241,-0.1222,0.2112,-0.6857
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_2h,241,-0.1437,0.288,-0.8876
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_3h,241,-0.1644,0.37,-1.1327
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_4h,241,-0.1843,0.4483,-1.39
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_5h,241,-0.2006,0.513,-1.6472
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,level added back and tied (the product),lead_6h,241,-0.2135,0.57,-1.7166
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",observed,241,-0.1043,0.1827,-0.6168
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.1222,0.2112,-0.6857
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.1437,0.288,-0.8876
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.1644,0.37,-1.1327
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.1843,0.4483,-1.39
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.2006,0.513,-1.6472
+USGS,08075500,"Sims Bayou at Houston, TX",True,False,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.2135,0.57,-1.7166
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",observed,173,-0.0604,0.1099,-0.286
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_1h,173,-0.0746,0.1527,-0.0976
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_2h,173,-0.0961,0.2427,-0.1884
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_3h,171,-0.1163,0.309,-0.3679
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_4h,175,-0.1541,0.3985,-0.5905
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_5h,176,-0.1772,0.4557,-0.8266
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_6h,175,-0.2027,0.5215,-1.0483
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",observed,173,-0.0604,0.1099,-0.286
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_1h,173,-0.0746,0.1527,-0.0976
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_2h,173,-0.0961,0.2427,-0.1884
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_3h,171,-0.1163,0.309,-0.3679
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_4h,175,-0.1541,0.3985,-0.5905
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_5h,176,-0.1772,0.4557,-0.8266
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back, not tied",lead_6h,175,-0.2027,0.5215,-1.0483
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),observed,173,-0.0555,0.1073,-0.2811
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_1h,173,-0.0697,0.1504,-0.0927
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_2h,173,-0.0912,0.2408,-0.1835
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_3h,171,-0.1114,0.3072,-0.363
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_4h,175,-0.1492,0.3967,-0.5856
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_5h,176,-0.1723,0.4538,-0.8217
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,level added back and tied (the product),lead_6h,175,-0.1978,0.5196,-1.0434
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",observed,173,0.0986,0.1348,-0.127
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,173,0.0844,0.1577,0.0614
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,173,0.0629,0.2316,-0.0294
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,171,0.0428,0.2895,-0.2089
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,175,0.005,0.3676,-0.4315
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,176,-0.0182,0.4202,-0.6676
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,175,-0.0437,0.4824,-0.8893
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",observed,241,-0.3647,0.3686,-0.349
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,-0.3688,0.3761,-0.3107
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,-0.3828,0.4075,-0.1888
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,-0.3971,0.4417,-0.1887
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,-0.4149,0.4748,-0.2788
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,-0.4345,0.5127,-0.4175
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,-0.4556,0.5633,-0.574
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",observed,241,-0.3647,0.3686,-0.349
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_1h,241,-0.3688,0.3761,-0.3107
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_2h,241,-0.3828,0.4075,-0.1888
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_3h,241,-0.3971,0.4417,-0.1887
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_4h,241,-0.4149,0.4748,-0.2788
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_5h,241,-0.4345,0.5127,-0.4175
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back, not tied",lead_6h,241,-0.4556,0.5633,-0.574
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),observed,241,-0.0691,0.0871,-0.0534
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_1h,241,-0.0732,0.1037,-0.015
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_2h,241,-0.0871,0.1646,0.1069
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_3h,241,-0.1015,0.2184,0.107
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_4h,241,-0.1192,0.2598,0.0169
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_5h,241,-0.1389,0.3056,-0.1218
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,level added back and tied (the product),lead_6h,241,-0.16,0.3678,-0.2784
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,-0.4042,0.4077,-0.3885
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,-0.4083,0.4149,-0.3502
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,-0.4223,0.4448,-0.2282
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,-0.4366,0.4775,-0.2282
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,-0.4544,0.5097,-0.3183
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,-0.474,0.5466,-0.457
+USGS,08076000,"Greens Bayou nr Houston, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,-0.4951,0.5957,-0.6135
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",observed,241,4.3737,4.3755,4.5256
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,4.3756,4.3774,4.5282
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,4.3779,4.3797,4.5526
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,4.3804,4.3823,4.578
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,4.3826,4.3845,4.6052
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,4.3842,4.3862,4.6564
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,4.3854,4.3875,4.7068
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",observed,241,4.3737,4.3755,4.5256
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_1h,241,4.3756,4.3774,4.5282
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_2h,241,4.3779,4.3797,4.5526
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_3h,241,4.3804,4.3823,4.578
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_4h,241,4.3826,4.3845,4.6052
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_5h,241,4.3842,4.3862,4.6564
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back, not tied",lead_6h,241,4.3854,4.3875,4.7068
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),observed,241,0.2062,0.2416,0.3582
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_1h,241,0.2081,0.2434,0.3607
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_2h,241,0.2104,0.2458,0.3851
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_3h,241,0.2129,0.2489,0.4105
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_4h,241,0.2151,0.2519,0.4377
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_5h,241,0.2167,0.2547,0.4889
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,level added back and tied (the product),lead_6h,241,0.2179,0.2569,0.5393
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,3.6089,3.6111,3.7609
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,3.6108,3.613,3.7635
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,3.6131,3.6153,3.7878
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,3.6156,3.6179,3.8132
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,3.6178,3.6202,3.8404
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,3.6194,3.6219,3.8916
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,3.6206,3.6231,3.942
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",observed,241,3.2777,3.2782,3.2036
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,3.2777,3.2783,3.2035
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,3.2789,3.2795,3.205
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,3.281,3.2816,3.2075
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,3.2838,3.2843,3.2099
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,3.2867,3.2872,3.2127
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,3.2882,3.2888,3.2143
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",observed,241,3.2777,3.2782,3.2036
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_1h,241,3.2777,3.2783,3.2035
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_2h,241,3.2789,3.2795,3.205
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_3h,241,3.281,3.2816,3.2075
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_4h,241,3.2838,3.2843,3.2099
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_5h,241,3.2867,3.2872,3.2127
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back, not tied",lead_6h,241,3.2882,3.2888,3.2143
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),observed,241,-0.0957,0.113,-0.1697
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_1h,241,-0.0956,0.1127,-0.1699
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_2h,241,-0.0944,0.1115,-0.1684
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_3h,241,-0.0923,0.1095,-0.1659
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_4h,241,-0.0896,0.1076,-0.1635
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_5h,241,-0.0867,0.106,-0.1606
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,level added back and tied (the product),lead_6h,241,-0.0852,0.1056,-0.159
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,2.3541,2.3548,2.28
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,2.3541,2.3549,2.2799
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,2.3553,2.3561,2.2814
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,2.3574,2.3582,2.2839
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,2.3602,2.3609,2.2863
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,2.3631,2.3638,2.2891
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,2.3646,2.3654,2.2907
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",observed,241,2.5179,2.5212,2.2225
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_1h,241,2.5164,2.5198,2.2392
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_2h,241,2.5153,2.5194,2.2939
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_3h,241,2.5147,2.5198,2.3482
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_4h,241,2.5138,2.5199,2.4275
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_5h,241,2.5134,2.5209,2.4746
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"first version (nothing added, not tied)",lead_6h,241,2.5124,2.5212,2.4954
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",observed,241,2.5179,2.5212,2.2225
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_1h,241,2.5164,2.5198,2.2392
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_2h,241,2.5153,2.5194,2.2939
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_3h,241,2.5147,2.5198,2.3482
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_4h,241,2.5138,2.5199,2.4275
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_5h,241,2.5134,2.5209,2.4746
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back, not tied",lead_6h,241,2.5124,2.5212,2.4954
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),observed,241,0.1225,0.1777,-0.1729
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_1h,241,0.121,0.179,-0.1562
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_2h,241,0.1199,0.1868,-0.1015
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_3h,241,0.1193,0.1988,-0.0472
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_4h,241,0.1184,0.2123,0.0321
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_5h,241,0.118,0.2269,0.0792
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,level added back and tied (the product),lead_6h,241,0.117,0.2405,0.1
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",observed,241,2.5969,2.6001,2.3015
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_1h,241,2.5954,2.5987,2.3182
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_2h,241,2.5943,2.5982,2.3729
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_3h,241,2.5937,2.5986,2.4272
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_4h,241,2.5927,2.5987,2.5065
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_5h,241,2.5924,2.5996,2.5535
+USGS,08111700,"Mill Ck nr Bellville, TX",True,True,"level added back and tied, difference from the other gauges only",lead_6h,241,2.5913,2.5999,2.5744
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",observed,221,3.6924,3.701,3.4328
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_1h,220,3.7019,3.7103,3.4368
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_2h,220,3.7122,3.7203,3.4402
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_3h,222,3.7236,3.7318,3.5118
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_4h,221,3.7347,3.7433,3.9389
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_5h,216,3.7409,3.7502,4.3032
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",lead_6h,217,3.7472,3.7568,4.6516
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",observed,221,3.6924,3.701,3.4328
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_1h,220,3.7019,3.7103,3.4368
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_2h,220,3.7122,3.7203,3.4402
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_3h,222,3.7236,3.7318,3.5118
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_4h,221,3.7347,3.7433,3.9389
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_5h,216,3.7409,3.7502,4.3032
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",lead_6h,217,3.7472,3.7568,4.6516
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),observed,221,3.5775,3.5865,3.3179
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_1h,220,3.587,3.5957,3.3219
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_2h,220,3.5974,3.6057,3.3253
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_3h,222,3.6088,3.6172,3.3969
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_4h,221,3.6198,3.6287,3.8241
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_5h,216,3.6261,3.6356,4.1884
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),lead_6h,217,3.6323,3.6422,4.5368
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",observed,221,3.5775,3.5865,3.3179
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_1h,220,3.587,3.5957,3.3219
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_2h,220,3.5974,3.6057,3.3253
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_3h,222,3.6088,3.6172,3.3969
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_4h,221,3.6198,3.6287,3.8241
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_5h,216,3.6261,3.6356,4.1884
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",lead_6h,217,3.6323,3.6422,4.5368

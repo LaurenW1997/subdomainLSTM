@@ -4031,3 +4031,40 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - Galveston 还是第一版（没有加回，没有对站）。读数的合理范围检查和跳变检查两个 domain 都还没有。
 
 图表：`deliverables/35_floodmap/texas_water_level_tied_to_the_gauges_beryl_tide_gauges.png`、`…_amounts.png`、`texas_water_level_tied_to_the_gauges_summary.txt` 等；页面截图 `floodmap_three_domains_demo_page.png`。sv7（都是新建，没有改动或删除已有文件）：`three_domains_demo_v1/texas_water_tie_v1/`、`texas100m_level_added_back_and_tied/20261216T12/`、`page_data/three_domains_20261216T12_texas_level_added_back_and_tied.json.gz`，说明在 `README_4.txt`；第一版的 `texas100m/` 还在。
+
+## Galveston100m：水面水位也对到站上，demo 已更新（2026-12-16）
+
+作者的话："Galveston 也做"。没有重新拟合映射模型，没有跑数值模式。
+
+**第一步（加回固定水位）：量过，加的是 0（我定的）。** Galveston 的 Harvey 数值模式海面本来就和实测一致：9 个有基准的潮位控制点，模式减实测的中位数整个运行 +0.02 m、登陆前后 5 天 −0.03 m、登陆前 48 小时 −0.02 m（平均 +0.04 到 +0.07 m，是 High Island 一个站 +0.5 m 拉的）。Texas 是 −0.35 m，Louisiana 是 −0.35 m 左右。所以这里没有要加回的量，加了海面反而偏高。
+
+**第二步（对站）：做了**，程序、规则和设置同 Texas（`water_tie_packed.py --add 0`，差取自 Harvey 登陆前后 5 天 241 小时）。程序这次多存了每个块的经纬度（Galveston 的网格在经纬度上不规则），sv7 `code/water_tie_packed_v3.py`。
+
+- 有已知基准的 146 个站里，站在水面块里的 110 个（潮位站 8，河流渠道站 102）。差稳定、用上的 21 个：潮位站 8 个全用上（差中位数 +0.01 m，−0.53 到 +0.13 m），河流渠道站 13 个（中位数 −0.26 m，−4.18 到 +0.95 m）。没用上的 89 个河流站：差几米且不稳定，或该块在 Harvey 里没有水位。
+- 113,371 个水面块的固定量：中位数 −0.02 m，5%–95% −0.82 到 +0.05 m；76% 的块在 ±0.1 m 以内（海湾和外海几乎不动）。
+
+**检验（Beryl，不在任何拟合里）**：地图在站所在水面块的每小时水位对实测（NAVD88），RMSE 平均 / 中位数
+
+| | 不对站（第一版） | 对站（demo 里现在的） | 对站，但该站的差只用别的站的 |
+|---|---|---|---|
+| 潮位站 8 个，实测驱动 | 0.17 / 0.10 m | 0.10 / 0.08 m | 0.13 / 0.09 m |
+| 潮位站 8 个，6 h 预报驱动 | 0.22 / 0.14 m | 0.15 / 0.14 m | 0.18 / 0.14 m |
+| 用上的河流站 12 个，实测驱动 | 1.28 / 0.46 m | 0.16 / 0.13 m | 1.11 / 0.53 m |
+| 用上的河流站 12 个，6 h 预报驱动 | 1.42 / 0.74 m | 0.31 / 0.25 m | 1.24 / 0.84 m |
+| 没用上的河流站 29 个，实测驱动 | 2.17 / 1.70 m | 2.13 / 1.77 m | 同左 |
+| 全部 49 个站，实测驱动 | 1.62 / 0.85 m | 1.32 / 0.67 m | 1.55 / 0.90 m |
+| 全部 49 个站，6 h 预报驱动 | 1.71 / 1.21 m | 1.41 / 0.81 m | 1.64 / 1.10 m |
+
+今天 12 UTC 的实时预报：8 个潮位站预报时刻地图减实测 +0.05 → +0.01 m（最大 0.49 → 0.05 m，原来最大的是 High Island）；12 个用上的河流站 +1.07 → +0.03 m。
+
+**demo 里 Galveston 这张图的变化（12 UTC）**：陆地水深完全不变；水面水位变化的中位数 −0.02 m（5%–95% −0.58 到 +0.02 m）；有水位的水面 14,511 → 14,202 km²（不足 4 个水面格子的块不给水位）。页面文字改了：三个 domain 的水位现在都标 NAVD88、对到站上。私有页面已更新（同一个链接）。
+
+**要知道的**
+
+- 海湾和外海本来就准，对站的作用很小（0.17 → 0.10 m）。作用主要在 High Island 一个站（地图比实测高 0.7 m → 0.2 m）；它把附近约 289 块水面拉低了 0.5 m 以上。这个站的 0.5 m 是站的问题还是模式的问题，没有查。
+- 河流上，对站只在站自己的那一块管用（1.28 → 0.16 m）；用别的站的差带过去基本没用（1.11 m）。也就是说，河道上离对站点远的地方，对站后的水位没有依据。
+- 5 个内陆河流对站点的差很大（Little Brazos −4.18、Navasota −3.38、Mill Creek −2.40、Lake Charlotte −2.05、Trinity at Moss Bluff −0.71 m），按规则把它们周围的河道一起拉低：固定量低于 −0.5 m 的有 10,613 块（约 1,690 km²，占水面块的 9%），主要在西北角（Brazos、Navasota 上游）和 Trinity 下游。Brays Bayou at Alief（+0.95 m）把 Houston 西边约 1,900 块抬高了 0.3 m 以上。这是照 Louisiana 的规则得到的；河流站要不要当对站点仍然没有问过。
+- 89 个站在水里但没用上的河流站，地图和实测还是差几米（今天平均 +4.1 m），对站前后一样：内陆河道的水位在三个 domain 里都不可信。
+- 读数的合理范围检查和跳变检查，Galveston 和 Texas 都还没有。
+
+图表：`deliverables/35_floodmap/galveston_water_level_tied_to_the_gauges_beryl_gauges.png`（五个站：固定五站里能画的三个 Galveston Pier 21、Morgans Point、San Jacinto Rv nr Sheldon，加 High Island 和 Buffalo Bayou at Turning Basin；Brazos Rv at Richmond 在 Beryl 没有观测，Spring Ck 不在水面块里）、`…_amounts.png`、`galveston_water_level_tied_to_the_gauges_summary.txt` 等。sv7（都是新建）：`three_domains_demo_v1/galveston_water_tie_inputs_v1/`、`galveston_water_tie_v1/`、`galveston100m_tied/20261216T12/`、`page_data/three_domains_20261216T12_galveston_and_texas_tied.json.gz`，说明在 `README_5.txt`；第一版的 `galveston100m/` 还在。

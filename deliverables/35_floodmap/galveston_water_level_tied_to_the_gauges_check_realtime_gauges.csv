@@ -1,0 +1,365 @@
+source,station_id,name,tide_gauge,tie_point,version,observed_at_the_forecast_time_m,map_at_the_forecast_time_m,map_minus_observed_m,rmse_against_the_forecast_at_the_gauge_leads_1_to_6_m
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"first version (nothing added, not tied)",0.2842,0.2791,-0.0051,0.008
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back, not tied",0.2842,0.2791,-0.0051,0.008
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,level added back and tied (the product),0.2842,0.3258,0.0416,0.0506
+NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",True,True,"level added back and tied, difference from the other gauges only",0.2842,0.2771,-0.0071,0.0074
+NOAA_COOPS,8770777,Manchester,True,True,"first version (nothing added, not tied)",0.381,0.2636,-0.1174,0.1156
+NOAA_COOPS,8770777,Manchester,True,True,"level added back, not tied",0.381,0.2636,-0.1174,0.1156
+NOAA_COOPS,8770777,Manchester,True,True,level added back and tied (the product),0.381,0.3952,0.0142,0.016
+NOAA_COOPS,8770777,Manchester,True,True,"level added back and tied, difference from the other gauges only",0.381,0.2461,-0.1349,0.1331
+NOAA_COOPS,8770808,High Island,True,True,"first version (nothing added, not tied)",0.1799,0.674,0.4941,0.4933
+NOAA_COOPS,8770808,High Island,True,True,"level added back, not tied",0.1799,0.674,0.4941,0.4933
+NOAA_COOPS,8770808,High Island,True,True,level added back and tied (the product),0.1799,0.1418,-0.0381,0.0399
+NOAA_COOPS,8770808,High Island,True,True,"level added back and tied, difference from the other gauges only",0.1799,0.3344,0.1545,0.1539
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"first version (nothing added, not tied)",0.1487,0.1052,-0.0435,0.05
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back, not tied",0.1487,0.1052,-0.0435,0.05
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,level added back and tied (the product),0.1487,0.1307,-0.018,0.0246
+NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",True,True,"level added back and tied, difference from the other gauges only",0.1487,0.1208,-0.0279,0.0345
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"first version (nothing added, not tied)",0.1816,0.1439,-0.0377,0.0426
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back, not tied",0.1816,0.1439,-0.0377,0.0426
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,level added back and tied (the product),0.1816,0.1864,0.0048,0.0026
+NOAA_COOPS,8771450,Galveston Pier 21,True,True,"level added back and tied, difference from the other gauges only",0.1816,0.138,-0.0436,0.0485
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"first version (nothing added, not tied)",0.1673,0.1776,0.0103,0.0071
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back, not tied",0.1673,0.1776,0.0103,0.0071
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,level added back and tied (the product),0.1673,0.1539,-0.0134,0.0168
+NOAA_COOPS,8771486,Galveston Railroad Bridge,True,True,"level added back and tied, difference from the other gauges only",0.1673,0.2007,0.0334,0.03
+NOAA_COOPS,8771972,San Luis Pass,True,True,"first version (nothing added, not tied)",0.1642,0.255,0.0908,0.1068
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back, not tied",0.1642,0.255,0.0908,0.1068
+NOAA_COOPS,8771972,San Luis Pass,True,True,level added back and tied (the product),0.1642,0.212,0.0478,0.0653
+NOAA_COOPS,8771972,San Luis Pass,True,True,"level added back and tied, difference from the other gauges only",0.1642,0.2452,0.081,0.0972
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",0.116,0.1426,0.0266,0.0371
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",0.116,0.1426,0.0266,0.0371
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),0.116,0.1363,0.0203,0.0309
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",0.116,0.1099,-0.0061,0.0065
+USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",False,False,"first version (nothing added, not tied)",49.7114,52.5448,2.8334,2.7857
+USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",False,False,"level added back, not tied",49.7114,52.5448,2.8334,2.7857
+USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",False,False,level added back and tied (the product),49.7114,52.4545,2.7432,2.6955
+USGS,08033350,"Piney Ck at US 59 nr Corrigan, TX",False,False,"level added back and tied, difference from the other gauges only",49.7114,52.4545,2.7432,2.6955
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"first version (nothing added, not tied)",28.5994,33.3516,4.7522,4.6967
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back, not tied",28.5994,33.3516,4.7522,4.6967
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,level added back and tied (the product),28.5994,33.2621,4.6627,4.6071
+USGS,08033500,"Neches Rv nr Rockland, TX",False,False,"level added back and tied, difference from the other gauges only",28.5994,33.2621,4.6627,4.6071
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"first version (nothing added, not tied)",14.1789,20.464,6.285,6.2568
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back, not tied",14.1789,20.464,6.285,6.2568
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,level added back and tied (the product),14.1789,20.3494,6.1705,6.1422
+USGS,08040600,"Neches Rv nr Town Bluff, TX",False,False,"level added back and tied, difference from the other gauges only",14.1789,20.3494,6.1705,6.1422
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"first version (nothing added, not tied)",3.2736,6.6916,3.418,3.4149
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back, not tied",3.2736,6.6916,3.418,3.4149
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,level added back and tied (the product),3.2736,6.6686,3.3951,3.3919
+USGS,08041000,"Neches Rv at Evadale, TX",False,False,"level added back and tied, difference from the other gauges only",3.2736,6.6686,3.3951,3.3919
+USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",False,False,"first version (nothing added, not tied)",19.2039,21.1525,1.9486,1.9383
+USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",False,False,"level added back, not tied",19.2039,21.1525,1.9486,1.9383
+USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",False,False,level added back and tied (the product),19.2039,20.9348,1.7309,1.7207
+USGS,08041300,"Village Ck at US Hwy 69 nr Village Mills, TX",False,False,"level added back and tied, difference from the other gauges only",19.2039,20.9348,1.7309,1.7207
+USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",False,False,"first version (nothing added, not tied)",3.2835,7.6421,4.3586,4.3607
+USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",False,False,"level added back, not tied",3.2835,7.6421,4.3586,4.3607
+USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",False,False,level added back and tied (the product),3.2835,7.619,4.3356,4.3377
+USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",False,False,"level added back and tied, difference from the other gauges only",3.2835,7.619,4.3356,4.3377
+USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",False,False,"first version (nothing added, not tied)",1.0874,4.1581,3.0707,3.0462
+USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",False,False,"level added back, not tied",1.0874,4.1581,3.0707,3.0462
+USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",False,False,level added back and tied (the product),1.0874,4.1354,3.048,3.0234
+USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",1.0874,4.1354,3.048,3.0234
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"first version (nothing added, not tied)",1.1003,2.6475,1.5472,1.5296
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back, not tied",1.1003,2.6475,1.5472,1.5296
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,level added back and tied (the product),1.1003,2.625,1.5247,1.5071
+USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",False,False,"level added back and tied, difference from the other gauges only",1.1003,2.625,1.5247,1.5071
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",False,True,"first version (nothing added, not tied)",0.2484,0.6209,0.3725,0.3793
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",False,True,"level added back, not tied",0.2484,0.6209,0.3725,0.3793
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",False,True,level added back and tied (the product),0.2484,0.2247,-0.0238,0.0169
+USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",False,True,"level added back and tied, difference from the other gauges only",0.2484,-0.1008,-0.3492,0.3423
+USGS,08065800,"Bedias Ck nr Madisonville, TX",False,False,"first version (nothing added, not tied)",46.3688,49.864,3.4951,3.5016
+USGS,08065800,"Bedias Ck nr Madisonville, TX",False,False,"level added back, not tied",46.3688,49.864,3.4951,3.5016
+USGS,08065800,"Bedias Ck nr Madisonville, TX",False,False,level added back and tied (the product),46.3688,49.1038,2.7349,2.7414
+USGS,08065800,"Bedias Ck nr Madisonville, TX",False,False,"level added back and tied, difference from the other gauges only",46.3688,49.1038,2.7349,2.7414
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"first version (nothing added, not tied)",39.1455,40.9384,1.7929,1.7928
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back, not tied",39.1455,40.9384,1.7929,1.7928
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,level added back and tied (the product),39.1455,40.7339,1.5885,1.5883
+USGS,08066000,"Trinity Rv at Riverside, TX",False,False,"level added back and tied, difference from the other gauges only",39.1455,40.7339,1.5885,1.5883
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"first version (nothing added, not tied)",13.629,20.6175,6.9885,6.9931
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back, not tied",13.629,20.6175,6.9885,6.9931
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,level added back and tied (the product),13.629,20.5631,6.9341,6.9387
+USGS,08066250,"Trinity Rv nr Goodrich, TX",False,False,"level added back and tied, difference from the other gauges only",13.629,20.5631,6.9341,6.9387
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"first version (nothing added, not tied)",20.6906,27.0431,6.3525,6.3354
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back, not tied",20.6906,27.0431,6.3525,6.3354
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,level added back and tied (the product),20.6906,26.8097,6.1191,6.102
+USGS,08066300,"Menard Ck nr Rye, TX",False,False,"level added back and tied, difference from the other gauges only",20.6906,26.8097,6.1191,6.102
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"first version (nothing added, not tied)",11.0002,14.9371,3.9368,3.9471
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back, not tied",11.0002,14.9371,3.9368,3.9471
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,level added back and tied (the product),11.0002,14.6785,3.6782,3.6886
+USGS,08066500,"Trinity Rv at Romayor, TX",False,False,"level added back and tied, difference from the other gauges only",11.0002,14.6785,3.6782,3.6886
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"first version (nothing added, not tied)",1.207,2.724,1.517,1.5318
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back, not tied",1.207,2.724,1.517,1.5318
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,level added back and tied (the product),1.207,2.0035,0.7965,0.8113
+USGS,08067000,"Trinity Rv at Liberty, TX",False,False,"level added back and tied, difference from the other gauges only",1.207,2.0035,0.7965,0.8113
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",False,True,"first version (nothing added, not tied)",0.9708,1.6847,0.7139,0.7107
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",False,True,"level added back, not tied",0.9708,1.6847,0.7139,0.7107
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",False,True,level added back and tied (the product),0.9708,0.9785,0.0077,0.0054
+USGS,08067100,"Trinity Rv nr Moss Bluff, TX",False,True,"level added back and tied, difference from the other gauges only",0.9708,0.282,-0.6888,0.692
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",False,True,"first version (nothing added, not tied)",-0.9152,1.3352,2.2504,2.2513
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",False,True,"level added back, not tied",-0.9152,1.3352,2.2504,2.2513
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",False,True,level added back and tied (the product),-0.9152,-0.7146,0.2006,0.2015
+USGS,08067118,"Lk Charlotte nr Anahuac, TX",False,True,"level added back and tied, difference from the other gauges only",-0.9152,0.8385,1.7537,1.7545
+USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",False,False,"first version (nothing added, not tied)",0.9053,0.9682,0.0629,0.0575
+USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",False,False,"level added back, not tied",0.9053,0.9682,0.0629,0.0575
+USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",False,False,level added back and tied (the product),0.9053,0.9633,0.058,0.0527
+USGS,08067250,"Trinity Rv at IH 10 nr Wallisville, TX",False,False,"level added back and tied, difference from the other gauges only",0.9053,0.9633,0.058,0.0527
+USGS,08067500,"Cedar Bayou nr Crosby, TX",False,False,"first version (nothing added, not tied)",11.1526,17.0197,5.8671,5.8648
+USGS,08067500,"Cedar Bayou nr Crosby, TX",False,False,"level added back, not tied",11.1526,17.0197,5.8671,5.8648
+USGS,08067500,"Cedar Bayou nr Crosby, TX",False,False,level added back and tied (the product),11.1526,16.8031,5.6505,5.6482
+USGS,08067500,"Cedar Bayou nr Crosby, TX",False,False,"level added back and tied, difference from the other gauges only",11.1526,16.8031,5.6505,5.6482
+USGS,08067525,"Goose Ck at Baytown, TX",False,False,"first version (nothing added, not tied)",1.4905,6.5364,5.0459,5.0414
+USGS,08067525,"Goose Ck at Baytown, TX",False,False,"level added back, not tied",1.4905,6.5364,5.0459,5.0414
+USGS,08067525,"Goose Ck at Baytown, TX",False,False,level added back and tied (the product),1.4905,6.5174,5.0269,5.0224
+USGS,08067525,"Goose Ck at Baytown, TX",False,False,"level added back and tied, difference from the other gauges only",1.4905,6.5174,5.0269,5.0224
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"first version (nothing added, not tied)",39.7372,41.8242,2.087,2.1249
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back, not tied",39.7372,41.8242,2.087,2.1249
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,level added back and tied (the product),39.7372,41.8206,2.0834,2.1213
+USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",39.7372,41.8206,2.0834,2.1213
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"first version (nothing added, not tied)",37.0721,36.9808,-0.0913,0.0852
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back, not tied",37.0721,36.9808,-0.0913,0.0852
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,level added back and tied (the product),37.0721,36.9827,-0.0894,0.0833
+USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",37.0721,36.9827,-0.0894,0.0833
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"first version (nothing added, not tied)",28.6786,28.4756,-0.2031,0.1861
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back, not tied",28.6786,28.4756,-0.2031,0.1861
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,level added back and tied (the product),28.6786,28.4833,-0.1953,0.1784
+USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",False,False,"level added back and tied, difference from the other gauges only",28.6786,28.4833,-0.1953,0.1784
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"first version (nothing added, not tied)",17.3827,17.3168,-0.066,0.0578
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back, not tied",17.3827,17.3168,-0.066,0.0578
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,level added back and tied (the product),17.3827,17.3465,-0.0363,0.0286
+USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",False,False,"level added back and tied, difference from the other gauges only",17.3827,17.3465,-0.0363,0.0286
+USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",False,False,"first version (nothing added, not tied)",33.5417,32.5964,-0.9453,0.9293
+USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",False,False,"level added back, not tied",33.5417,32.5964,-0.9453,0.9293
+USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",False,False,level added back and tied (the product),33.5417,32.6082,-0.9335,0.9174
+USGS,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",False,False,"level added back and tied, difference from the other gauges only",33.5417,32.6082,-0.9335,0.9174
+USGS,08068325,"Willow Ck nr Tomball, TX",False,False,"first version (nothing added, not tied)",34.1749,40.0351,5.8602,5.8664
+USGS,08068325,"Willow Ck nr Tomball, TX",False,False,"level added back, not tied",34.1749,40.0351,5.8602,5.8664
+USGS,08068325,"Willow Ck nr Tomball, TX",False,False,level added back and tied (the product),34.1749,40.0524,5.8775,5.8837
+USGS,08068325,"Willow Ck nr Tomball, TX",False,False,"level added back and tied, difference from the other gauges only",34.1749,40.0524,5.8775,5.8837
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"first version (nothing added, not tied)",29.9992,33.9974,3.9983,3.9864
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back, not tied",29.9992,33.9974,3.9983,3.9864
+USGS,08068450,"Panther Br nr Spring, TX",False,False,level added back and tied (the product),29.9992,34.0186,4.0194,4.0075
+USGS,08068450,"Panther Br nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",29.9992,34.0186,4.0194,4.0075
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"first version (nothing added, not tied)",22.5537,22.2414,-0.3123,0.3047
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back, not tied",22.5537,22.2414,-0.3123,0.3047
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,level added back and tied (the product),22.5537,22.2696,-0.2841,0.2765
+USGS,08068500,"Spring Ck nr Spring, TX",False,False,"level added back and tied, difference from the other gauges only",22.5537,22.2696,-0.2841,0.2765
+USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",False,False,"first version (nothing added, not tied)",47.0535,50.8882,3.8347,3.8326
+USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",False,False,"level added back, not tied",47.0535,50.8882,3.8347,3.8326
+USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",False,False,level added back and tied (the product),47.0535,50.6391,3.5856,3.5835
+USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",False,False,"level added back and tied, difference from the other gauges only",47.0535,50.6391,3.5856,3.5835
+USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",False,False,"first version (nothing added, not tied)",44.3911,48.601,4.2099,4.2092
+USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",False,False,"level added back, not tied",44.3911,48.601,4.2099,4.2092
+USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",False,False,level added back and tied (the product),44.3911,48.4178,4.0267,4.0261
+USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",False,False,"level added back and tied, difference from the other gauges only",44.3911,48.4178,4.0267,4.0261
+USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",False,False,"first version (nothing added, not tied)",39.5455,44.3503,4.8048,4.8035
+USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",False,False,"level added back, not tied",39.5455,44.3503,4.8048,4.8035
+USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",False,False,level added back and tied (the product),39.5455,44.5658,5.0202,5.019
+USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",False,False,"level added back and tied, difference from the other gauges only",39.5455,44.5658,5.0202,5.019
+USGS,08068780,"Little Cypress Ck nr Cypress, TX",False,False,"first version (nothing added, not tied)",43.7784,48.4264,4.648,4.649
+USGS,08068780,"Little Cypress Ck nr Cypress, TX",False,False,"level added back, not tied",43.7784,48.4264,4.648,4.649
+USGS,08068780,"Little Cypress Ck nr Cypress, TX",False,False,level added back and tied (the product),43.7784,48.5981,4.8197,4.8208
+USGS,08068780,"Little Cypress Ck nr Cypress, TX",False,False,"level added back and tied, difference from the other gauges only",43.7784,48.5981,4.8197,4.8208
+USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",False,False,"first version (nothing added, not tied)",31.2946,30.7172,-0.5774,0.5652
+USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",False,False,"level added back, not tied",31.2946,30.7172,-0.5774,0.5652
+USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",False,False,level added back and tied (the product),31.2946,30.8936,-0.401,0.3889
+USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",False,False,"level added back and tied, difference from the other gauges only",31.2946,30.8936,-0.401,0.3889
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"first version (nothing added, not tied)",19.6908,19.2426,-0.4482,0.4336
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back, not tied",19.6908,19.2426,-0.4482,0.4336
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,level added back and tied (the product),19.6908,19.2764,-0.4144,0.3999
+USGS,08069000,"Cypress Ck nr Westfield, TX",False,False,"level added back and tied, difference from the other gauges only",19.6908,19.2764,-0.4144,0.3999
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"first version (nothing added, not tied)",34.0279,37.4327,3.4049,3.3832
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back, not tied",34.0279,37.4327,3.4049,3.3832
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,level added back and tied (the product),34.0279,37.4449,3.417,3.3954
+USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",False,False,"level added back and tied, difference from the other gauges only",34.0279,37.4449,3.417,3.3954
+USGS,08070500,"Caney Ck nr Splendora, TX",False,False,"first version (nothing added, not tied)",37.0286,41.1633,4.1347,4.1444
+USGS,08070500,"Caney Ck nr Splendora, TX",False,False,"level added back, not tied",37.0286,41.1633,4.1347,4.1444
+USGS,08070500,"Caney Ck nr Splendora, TX",False,False,level added back and tied (the product),37.0286,41.1933,4.1647,4.1744
+USGS,08070500,"Caney Ck nr Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",37.0286,41.1933,4.1647,4.1744
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"first version (nothing added, not tied)",25.8777,29.099,3.2213,3.2326
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back, not tied",25.8777,29.099,3.2213,3.2326
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,level added back and tied (the product),25.8777,29.1278,3.2502,3.2615
+USGS,08071000,"Peach Ck at Splendora, TX",False,False,"level added back and tied, difference from the other gauges only",25.8777,29.1278,3.2502,3.2615
+USGS,08072000,"Lk Houston nr Sheldon, TX",False,False,"first version (nothing added, not tied)",12.9144,2.3668,-10.5476,10.5544
+USGS,08072000,"Lk Houston nr Sheldon, TX",False,False,"level added back, not tied",12.9144,2.3668,-10.5476,10.5544
+USGS,08072000,"Lk Houston nr Sheldon, TX",False,False,level added back and tied (the product),12.9144,2.321,-10.5934,10.6002
+USGS,08072000,"Lk Houston nr Sheldon, TX",False,False,"level added back and tied, difference from the other gauges only",12.9144,2.321,-10.5934,10.6002
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",False,True,"first version (nothing added, not tied)",0.4077,0.5005,0.0929,0.0935
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",False,True,"level added back, not tied",0.4077,0.5005,0.0929,0.0935
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",False,True,level added back and tied (the product),0.4077,0.4535,0.0458,0.0465
+USGS,08072050,"San Jacinto Rv nr Sheldon, TX",False,True,"level added back and tied, difference from the other gauges only",0.4077,0.4642,0.0566,0.0573
+USGS,08072350,"Buffalo Bayou nr Fulshear, TX",False,False,"first version (nothing added, not tied)",27.0159,24.5914,-2.4245,2.4341
+USGS,08072350,"Buffalo Bayou nr Fulshear, TX",False,False,"level added back, not tied",27.0159,24.5914,-2.4245,2.4341
+USGS,08072350,"Buffalo Bayou nr Fulshear, TX",False,False,level added back and tied (the product),27.0159,25.0386,-1.9774,1.987
+USGS,08072350,"Buffalo Bayou nr Fulshear, TX",False,False,"level added back and tied, difference from the other gauges only",27.0159,25.0386,-1.9774,1.987
+USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",20.9199,28.0657,7.1457,7.1475
+USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",False,False,"level added back, not tied",20.9199,28.0657,7.1457,7.1475
+USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",False,False,level added back and tied (the product),20.9199,28.7852,7.8653,7.867
+USGS,08072520,"Clodine Ditch at Noble Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",20.9199,28.7852,7.8653,7.867
+USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",False,False,"first version (nothing added, not tied)",17.4826,17.2031,-0.2794,0.2686
+USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",False,False,"level added back, not tied",17.4826,17.2031,-0.2794,0.2686
+USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",False,False,level added back and tied (the product),17.4826,17.8845,0.4019,0.4131
+USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",17.4826,17.8845,0.4019,0.4131
+USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",False,False,"first version (nothing added, not tied)",29.8719,33.7102,3.8383,3.8422
+USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",False,False,"level added back, not tied",29.8719,33.7102,3.8383,3.8422
+USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",False,False,level added back and tied (the product),29.8719,34.1683,4.2964,4.3003
+USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",29.8719,34.1683,4.2964,4.3003
+USGS,08072730,"Bear Ck nr Barker, TX",False,False,"first version (nothing added, not tied)",29.5351,34.2971,4.762,4.7694
+USGS,08072730,"Bear Ck nr Barker, TX",False,False,"level added back, not tied",29.5351,34.2971,4.762,4.7694
+USGS,08072730,"Bear Ck nr Barker, TX",False,False,level added back and tied (the product),29.5351,34.7228,5.1877,5.1951
+USGS,08072730,"Bear Ck nr Barker, TX",False,False,"level added back and tied, difference from the other gauges only",29.5351,34.7228,5.1877,5.1951
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"first version (nothing added, not tied)",29.4627,33.7216,4.2589,4.2695
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back, not tied",29.4627,33.7216,4.2589,4.2695
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,level added back and tied (the product),29.4627,34.0902,4.6275,4.6381
+USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",29.4627,34.0902,4.6275,4.6381
+USGS,08072800,"Langham Ck nr Addicks, TX",False,False,"first version (nothing added, not tied)",27.1645,31.2669,4.1024,4.1029
+USGS,08072800,"Langham Ck nr Addicks, TX",False,False,"level added back, not tied",27.1645,31.2669,4.1024,4.1029
+USGS,08072800,"Langham Ck nr Addicks, TX",False,False,level added back and tied (the product),27.1645,31.7084,4.5438,4.5444
+USGS,08072800,"Langham Ck nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",27.1645,31.7084,4.5438,4.5444
+USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",False,False,"first version (nothing added, not tied)",17.254,27.1286,9.8746,9.8576
+USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",False,False,"level added back, not tied",17.254,27.1286,9.8746,9.8576
+USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",False,False,level added back and tied (the product),17.254,27.7497,10.4958,10.4787
+USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",17.254,27.7497,10.4958,10.4787
+USGS,08073500,"Buffalo Bayou nr Addicks, TX",False,False,"first version (nothing added, not tied)",14.3309,14.2436,-0.0873,0.0746
+USGS,08073500,"Buffalo Bayou nr Addicks, TX",False,False,"level added back, not tied",14.3309,14.2436,-0.0873,0.0746
+USGS,08073500,"Buffalo Bayou nr Addicks, TX",False,False,level added back and tied (the product),14.3309,15.0103,0.6793,0.694
+USGS,08073500,"Buffalo Bayou nr Addicks, TX",False,False,"level added back and tied, difference from the other gauges only",14.3309,15.0103,0.6793,0.694
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"first version (nothing added, not tied)",11.1199,11.7609,0.641,0.6714
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back, not tied",11.1199,11.7609,0.641,0.6714
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,level added back and tied (the product),11.1199,12.5005,1.3806,1.4107
+USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",11.1199,12.5005,1.3806,1.4107
+USGS,08073700,"Buffalo Bayou at Piney Point, TX",False,False,"first version (nothing added, not tied)",8.9893,8.8865,-0.1028,0.0652
+USGS,08073700,"Buffalo Bayou at Piney Point, TX",False,False,"level added back, not tied",8.9893,8.8865,-0.1028,0.0652
+USGS,08073700,"Buffalo Bayou at Piney Point, TX",False,False,level added back and tied (the product),8.9893,9.5853,0.596,0.642
+USGS,08073700,"Buffalo Bayou at Piney Point, TX",False,False,"level added back and tied, difference from the other gauges only",8.9893,9.5853,0.596,0.642
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",False,False,"first version (nothing added, not tied)",0.458,0.0838,-0.3741,0.3647
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",False,False,"level added back, not tied",0.458,0.0838,-0.3741,0.3647
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",False,False,level added back and tied (the product),0.458,0.3273,-0.1306,0.1212
+USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",0.458,0.3273,-0.1306,0.1212
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",False,True,"first version (nothing added, not tied)",0.4679,-0.0436,-0.5114,0.5155
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",False,True,"level added back, not tied",0.4679,-0.0436,-0.5114,0.5155
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",False,True,level added back and tied (the product),0.4679,0.3806,-0.0873,0.0915
+USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",False,True,"level added back and tied, difference from the other gauges only",0.4679,0.0619,-0.406,0.4101
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",False,True,"first version (nothing added, not tied)",0.4,0.2328,-0.1673,0.1721
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",False,True,"level added back, not tied",0.4,0.2328,-0.1673,0.1721
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",False,True,level added back and tied (the product),0.4,0.407,0.007,0.0031
+USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",False,True,"level added back and tied, difference from the other gauges only",0.4,0.4698,0.0697,0.0649
+USGS,08075500,"Sims Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",0.3871,0.1888,-0.1983,0.1943
+USGS,08075500,"Sims Bayou at Houston, TX",False,False,"level added back, not tied",0.3871,0.1888,-0.1983,0.1943
+USGS,08075500,"Sims Bayou at Houston, TX",False,False,level added back and tied (the product),0.3871,0.397,0.0099,0.0144
+USGS,08075500,"Sims Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",0.3871,0.397,0.0099,0.0144
+USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",False,False,"first version (nothing added, not tied)",7.7815,13.1787,5.3972,5.3955
+USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",False,False,"level added back, not tied",7.7815,13.1787,5.3972,5.3955
+USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",False,False,level added back and tied (the product),7.7815,13.3026,5.5211,5.5195
+USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",7.7815,13.3026,5.5211,5.5195
+USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",False,False,"first version (nothing added, not tied)",5.2959,10.9376,5.6417,5.6392
+USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",False,False,"level added back, not tied",5.2959,10.9376,5.6417,5.6392
+USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",False,False,level added back and tied (the product),5.2959,11.0419,5.746,5.7435
+USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",False,False,"level added back and tied, difference from the other gauges only",5.2959,11.0419,5.746,5.7435
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",False,True,"first version (nothing added, not tied)",20.0116,20.0223,0.0107,0.0095
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",False,True,"level added back, not tied",20.0116,20.0223,0.0107,0.0095
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",False,True,level added back and tied (the product),20.0116,20.0272,0.0156,0.0143
+USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",False,True,"level added back and tied, difference from the other gauges only",20.0116,20.1814,0.1697,0.1682
+USGS,08076000,"Greens Bayou nr Houston, TX",False,True,"first version (nothing added, not tied)",11.9024,11.5999,-0.3026,0.304
+USGS,08076000,"Greens Bayou nr Houston, TX",False,True,"level added back, not tied",11.9024,11.5999,-0.3026,0.304
+USGS,08076000,"Greens Bayou nr Houston, TX",False,True,level added back and tied (the product),11.9024,11.8955,-0.0069,0.0084
+USGS,08076000,"Greens Bayou nr Houston, TX",False,True,"level added back and tied, difference from the other gauges only",11.9024,11.5604,-0.3421,0.3435
+USGS,08076180,"Garners Bayou nr Humble, TX",False,False,"first version (nothing added, not tied)",10.2603,15.8062,5.5459,5.5516
+USGS,08076180,"Garners Bayou nr Humble, TX",False,False,"level added back, not tied",10.2603,15.8062,5.5459,5.5516
+USGS,08076180,"Garners Bayou nr Humble, TX",False,False,level added back and tied (the product),10.2603,15.8901,5.6297,5.6354
+USGS,08076180,"Garners Bayou nr Humble, TX",False,False,"level added back and tied, difference from the other gauges only",10.2603,15.8901,5.6297,5.6354
+USGS,08076500,"Halls Bayou at Houston, TX",False,False,"first version (nothing added, not tied)",12.0404,16.8605,4.8202,4.8188
+USGS,08076500,"Halls Bayou at Houston, TX",False,False,"level added back, not tied",12.0404,16.8605,4.8202,4.8188
+USGS,08076500,"Halls Bayou at Houston, TX",False,False,level added back and tied (the product),12.0404,16.9548,4.9144,4.9131
+USGS,08076500,"Halls Bayou at Houston, TX",False,False,"level added back and tied, difference from the other gauges only",12.0404,16.9548,4.9144,4.9131
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",False,True,"first version (nothing added, not tied)",0.4054,0.8516,0.4462,0.4549
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",False,True,"level added back, not tied",0.4054,0.8516,0.4462,0.4549
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",False,True,level added back and tied (the product),0.4054,0.5881,0.1827,0.1914
+USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",False,True,"level added back and tied, difference from the other gauges only",0.4054,1.112,0.7066,0.7152
+USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",False,False,"first version (nothing added, not tied)",9.541,13.3742,3.8332,3.8297
+USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",False,False,"level added back, not tied",9.541,13.3742,3.8332,3.8297
+USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",False,False,level added back and tied (the product),9.541,13.5606,4.0196,4.0161
+USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",False,False,"level added back and tied, difference from the other gauges only",9.541,13.5606,4.0196,4.0161
+USGS,08078000,"Chocolate Bayou nr Alvin, TX",False,False,"first version (nothing added, not tied)",3.1448,8.0208,4.876,4.8763
+USGS,08078000,"Chocolate Bayou nr Alvin, TX",False,False,"level added back, not tied",3.1448,8.0208,4.876,4.8763
+USGS,08078000,"Chocolate Bayou nr Alvin, TX",False,False,level added back and tied (the product),3.1448,8.0465,4.9018,4.902
+USGS,08078000,"Chocolate Bayou nr Alvin, TX",False,False,"level added back and tied, difference from the other gauges only",3.1448,8.0465,4.9018,4.902
+USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",False,False,"first version (nothing added, not tied)",0.3848,3.9567,3.5719,3.5606
+USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",False,False,"level added back, not tied",0.3848,3.9567,3.5719,3.5606
+USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",False,False,level added back and tied (the product),0.3848,3.9364,3.5516,3.5403
+USGS,08078080,"Bastrop Bayou at CR 288 nr Lake Jackson, TX",False,False,"level added back and tied, difference from the other gauges only",0.3848,3.9364,3.5516,3.5403
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",False,True,"first version (nothing added, not tied)",77.7476,81.933,4.1854,4.1846
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",False,True,"level added back, not tied",77.7476,81.933,4.1854,4.1846
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",False,True,level added back and tied (the product),77.7476,77.7655,0.0179,0.0172
+USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",False,True,"level added back and tied, difference from the other gauges only",77.7476,81.1682,3.4206,3.4198
+USGS,08110200,"Brazos Rv at Washington, TX",False,False,"first version (nothing added, not tied)",42.3131,54.6097,12.2966,12.2758
+USGS,08110200,"Brazos Rv at Washington, TX",False,False,"level added back, not tied",42.3131,54.6097,12.2966,12.2758
+USGS,08110200,"Brazos Rv at Washington, TX",False,False,level added back and tied (the product),42.3131,53.835,11.5219,11.5012
+USGS,08110200,"Brazos Rv at Washington, TX",False,False,"level added back and tied, difference from the other gauges only",42.3131,53.835,11.5219,11.5012
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",False,True,"first version (nothing added, not tied)",74.5846,77.9831,3.3985,3.3963
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",False,True,"level added back, not tied",74.5846,77.9831,3.3985,3.3963
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",False,True,level added back and tied (the product),74.5846,74.6097,0.0251,0.023
+USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",False,True,"level added back and tied, difference from the other gauges only",74.5846,77.0594,2.4749,2.4727
+USGS,08111500,"Brazos Rv nr Hempstead, TX",False,False,"first version (nothing added, not tied)",35.8209,48.0576,12.2368,12.2151
+USGS,08111500,"Brazos Rv nr Hempstead, TX",False,False,"level added back, not tied",35.8209,48.0576,12.2368,12.2151
+USGS,08111500,"Brazos Rv nr Hempstead, TX",False,False,level added back and tied (the product),35.8209,47.7486,11.9278,11.9061
+USGS,08111500,"Brazos Rv nr Hempstead, TX",False,False,"level added back and tied, difference from the other gauges only",35.8209,47.7486,11.9278,11.9061
+USGS,08111700,"Mill Ck nr Bellville, TX",False,True,"first version (nothing added, not tied)",38.4031,40.7831,2.3801,2.3781
+USGS,08111700,"Mill Ck nr Bellville, TX",False,True,"level added back, not tied",38.4031,40.7831,2.3801,2.3781
+USGS,08111700,"Mill Ck nr Bellville, TX",False,True,level added back and tied (the product),38.4031,38.3877,-0.0153,0.0173
+USGS,08111700,"Mill Ck nr Bellville, TX",False,True,"level added back and tied, difference from the other gauges only",38.4031,40.8621,2.459,2.457
+USGS,08111850,"Brazos Rv at San Felipe, TX",False,False,"first version (nothing added, not tied)",28.3921,36.8001,8.408,8.3799
+USGS,08111850,"Brazos Rv at San Felipe, TX",False,False,"level added back, not tied",28.3921,36.8001,8.408,8.3799
+USGS,08111850,"Brazos Rv at San Felipe, TX",False,False,level added back and tied (the product),28.3921,35.5632,7.171,7.1429
+USGS,08111850,"Brazos Rv at San Felipe, TX",False,False,"level added back and tied, difference from the other gauges only",28.3921,35.5632,7.171,7.1429
+USGS,08114000,"Brazos Rv at Richmond, TX",False,False,"first version (nothing added, not tied)",10.7175,22.8461,12.1286,11.7584
+USGS,08114000,"Brazos Rv at Richmond, TX",False,False,"level added back, not tied",10.7175,22.8461,12.1286,11.7584
+USGS,08114000,"Brazos Rv at Richmond, TX",False,False,level added back and tied (the product),10.7175,23.2446,12.5271,12.1568
+USGS,08114000,"Brazos Rv at Richmond, TX",False,False,"level added back and tied, difference from the other gauges only",10.7175,23.2446,12.5271,12.1568
+USGS,08114100,"Brazos Rv nr Sugar Land, TX",False,False,"first version (nothing added, not tied)",8.4704,19.2093,10.7389,10.7169
+USGS,08114100,"Brazos Rv nr Sugar Land, TX",False,False,"level added back, not tied",8.4704,19.2093,10.7389,10.7169
+USGS,08114100,"Brazos Rv nr Sugar Land, TX",False,False,level added back and tied (the product),8.4704,19.686,11.2156,11.1935
+USGS,08114100,"Brazos Rv nr Sugar Land, TX",False,False,"level added back and tied, difference from the other gauges only",8.4704,19.686,11.2156,11.1935
+USGS,08115000,"Big Ck nr Needville, TX",False,False,"first version (nothing added, not tied)",18.5684,23.3808,4.8124,4.8121
+USGS,08115000,"Big Ck nr Needville, TX",False,False,"level added back, not tied",18.5684,23.3808,4.8124,4.8121
+USGS,08115000,"Big Ck nr Needville, TX",False,False,level added back and tied (the product),18.5684,23.6259,5.0575,5.0573
+USGS,08115000,"Big Ck nr Needville, TX",False,False,"level added back and tied, difference from the other gauges only",18.5684,23.6259,5.0575,5.0573
+USGS,08116650,"Brazos Rv nr Rosharon, TX",False,False,"first version (nothing added, not tied)",1.05,14.0182,12.9682,12.9585
+USGS,08116650,"Brazos Rv nr Rosharon, TX",False,False,"level added back, not tied",1.05,14.0182,12.9682,12.9585
+USGS,08116650,"Brazos Rv nr Rosharon, TX",False,False,level added back and tied (the product),1.05,14.1925,13.1424,13.1327
+USGS,08116650,"Brazos Rv nr Rosharon, TX",False,False,"level added back and tied, difference from the other gauges only",1.05,14.1925,13.1424,13.1327
+USGS,08116850,"Brazos Rv nr West Columbia, TX",False,False,"first version (nothing added, not tied)",0.2225,8.0888,7.8663,7.8658
+USGS,08116850,"Brazos Rv nr West Columbia, TX",False,False,"level added back, not tied",0.2225,8.0888,7.8663,7.8658
+USGS,08116850,"Brazos Rv nr West Columbia, TX",False,False,level added back and tied (the product),0.2225,8.1329,7.9104,7.9099
+USGS,08116850,"Brazos Rv nr West Columbia, TX",False,False,"level added back and tied, difference from the other gauges only",0.2225,8.1329,7.9104,7.9099
+USGS,08117370,"San Bernard Rv nr Chesterville, TX",False,False,"first version (nothing added, not tied)",47.4124,48.0993,0.6869,0.6722
+USGS,08117370,"San Bernard Rv nr Chesterville, TX",False,False,"level added back, not tied",47.4124,48.0993,0.6869,0.6722
+USGS,08117370,"San Bernard Rv nr Chesterville, TX",False,False,level added back and tied (the product),47.4124,47.2639,-0.1485,0.1634
+USGS,08117370,"San Bernard Rv nr Chesterville, TX",False,False,"level added back and tied, difference from the other gauges only",47.4124,47.2639,-0.1485,0.1634
+USGS,08117500,"San Bernard Rv nr Boling, TX",False,False,"first version (nothing added, not tied)",10.4867,21.3113,10.8247,10.8448
+USGS,08117500,"San Bernard Rv nr Boling, TX",False,False,"level added back, not tied",10.4867,21.3113,10.8247,10.8448
+USGS,08117500,"San Bernard Rv nr Boling, TX",False,False,level added back and tied (the product),10.4867,21.2535,10.7668,10.787
+USGS,08117500,"San Bernard Rv nr Boling, TX",False,False,"level added back and tied, difference from the other gauges only",10.4867,21.2535,10.7668,10.787
+USGS,08117705,"San Bernard Rv nr Sweeny, TX",False,False,"first version (nothing added, not tied)",0.2027,6.7154,6.5127,6.4901
+USGS,08117705,"San Bernard Rv nr Sweeny, TX",False,False,"level added back, not tied",0.2027,6.7154,6.5127,6.4901
+USGS,08117705,"San Bernard Rv nr Sweeny, TX",False,False,level added back and tied (the product),0.2027,6.7555,6.5528,6.5302
+USGS,08117705,"San Bernard Rv nr Sweeny, TX",False,False,"level added back and tied, difference from the other gauges only",0.2027,6.7555,6.5528,6.5302
+USGS,08161000,"Colorado Rv at Columbus, TX",False,False,"first version (nothing added, not tied)",47.3126,55.037,7.7245,7.7182
+USGS,08161000,"Colorado Rv at Columbus, TX",False,False,"level added back, not tied",47.3126,55.037,7.7245,7.7182
+USGS,08161000,"Colorado Rv at Columbus, TX",False,False,level added back and tied (the product),47.3126,54.5336,7.221,7.2148
+USGS,08161000,"Colorado Rv at Columbus, TX",False,False,"level added back and tied, difference from the other gauges only",47.3126,54.5336,7.221,7.2148
+USGS,08162500,"Colorado Rv nr Bay City, TX",False,False,"first version (nothing added, not tied)",0.9288,12.8624,11.9336,12.0179
+USGS,08162500,"Colorado Rv nr Bay City, TX",False,False,"level added back, not tied",0.9288,12.8624,11.9336,12.0179
+USGS,08162500,"Colorado Rv nr Bay City, TX",False,False,level added back and tied (the product),0.9288,12.8806,11.9518,12.0362
+USGS,08162500,"Colorado Rv nr Bay City, TX",False,False,"level added back and tied, difference from the other gauges only",0.9288,12.8806,11.9518,12.0362
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"first version (nothing added, not tied)",0.3589,5.1048,4.7459,4.7731
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"level added back, not tied",0.3589,5.1048,4.7459,4.7731
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,level added back and tied (the product),0.3589,5.1101,4.7512,4.7785
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"level added back and tied, difference from the other gauges only",0.3589,5.1101,4.7512,4.7785
+USGS,08162600,"Tres Palacios Rv nr Midfield, TX",False,False,"first version (nothing added, not tied)",2.1961,8.9652,6.7691,6.7664
+USGS,08162600,"Tres Palacios Rv nr Midfield, TX",False,False,"level added back, not tied",2.1961,8.9652,6.7691,6.7664
+USGS,08162600,"Tres Palacios Rv nr Midfield, TX",False,False,level added back and tied (the product),2.1961,8.9755,6.7794,6.7767
+USGS,08162600,"Tres Palacios Rv nr Midfield, TX",False,False,"level added back and tied, difference from the other gauges only",2.1961,8.9755,6.7794,6.7767
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",19.3274,23.3497,4.0223,4.0067
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back, not tied",19.3274,23.3497,4.0223,4.0067
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,level added back and tied (the product),19.3274,23.2348,3.9075,3.8918
+USGS,08164450,"Sandy Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",19.3274,23.2348,3.9075,3.8918

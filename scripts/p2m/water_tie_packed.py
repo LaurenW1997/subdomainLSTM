@@ -21,7 +21,7 @@ Input : --model, --land, --grid, --controls DIR (controls_used.csv in the order 
         station_id, obs_<storm> [gauge, hour] in the datum of the gauge, time_<storm>), --fit-inputs NPZ (times, observed [hour,
         control point], station_id), --check-inputs NPZ (times, series, input [series, hour, control point], station_id),
         --realtime inputs.csv of floodmap_cycle_packed.py made with nothing added, --forecast forecast.csv
-Output: --out DIR (new): added_to_the_water_blocks.npz (as that of Louisiana100m: block, added_m, rows, cols, gauge_*),
+Output: --out DIR (new): added_to_the_water_blocks.npz (as that of Louisiana100m: block, added_m, rows, cols, gauge_*; and block_lat, block_lon),
         tie_gauges.csv, check_<storm>_gauges.csv, check_<storm>_summary.csv, check_realtime_gauges.csv, gauge_levels.npz, summary.txt
 Usage : python water_tie_packed.py --domain Texas100m --add 0.35 --add-at tide --fit-storm Harvey --fit-landfall "2017-08-26 03:00"
             --check-storm Beryl ... --out DIR
@@ -57,7 +57,7 @@ jj, ii = model["jj"].astype(np.int64), model["ii"].astype(np.int64); has = model
 wsel = np.flatnonzero(has & ~land[jj, ii]); blk = (jj[wsel] // 4) * WB + ii[wsel] // 4; wb = np.flatnonzero(np.bincount(blk, minlength=HB * WB) >= a.min_cells); wpos = np.full(HB * WB, -1, np.int64); wpos[wb] = np.arange(len(wb))
 keep = wpos[blk] >= 0; wsel, wblk = wsel[keep], wpos[blk[keep]]; hw = h[jj[wsel], ii[wsel]].astype(np.float64); rr, qq = wb // WB, wb % WB
 KY = float(np.hypot((lat2[4:, :] - lat2[:-4, :]).mean() * 111.2, (lon2[4:, :] - lon2[:-4, :]).mean() * 111.2 * np.cos(np.deg2rad(float(lat2.mean()))))); KX = float(np.hypot((lat2[:, 4:] - lat2[:, :-4]).mean() * 111.2, (lon2[:, 4:] - lon2[:, :-4]).mean() * 111.2 * np.cos(np.deg2rad(float(lat2.mean())))))
-say(f"{a.domain}: {a.add} m added back at {'the tide gauges among the control points' if a.add_at == 'tide' else 'every control point'} ({int((addv > 0).sum())} of {P}); water cells with a mapping model {int((has & ~land[jj, ii]).sum()) / 100:,.0f} km2, "
+say(f"{a.domain}: " + (f"{a.add} m added back at {'the tide gauges among the control points' if a.add_at == 'tide' else 'every control point'} ({int((addv > 0).sum())} of {P})" if a.add else "nothing added back to the inputs") + f"; water cells with a mapping model {int((has & ~land[jj, ii]).sum()) / 100:,.0f} km2, "
     f"water blocks (4 x 4 cells, {KY:.3f} x {KX:.3f} km, {a.min_cells} water cells or more) {len(wb):,}")
 
 # gauges with a known datum that stand in a water block
@@ -127,7 +127,8 @@ def carried(use, cols=slice(None)):                                         # th
 
 Fall = carried(used); reach = np.isfinite(DW[used]).any(0)
 np.savez_compressed(out / "added_to_the_water_blocks.npz", block=wb.astype(np.int64), added_m=Fall.astype(np.float32), rows=HB, cols=WB, gauge_id=TG.station_id.to_numpy(str), gauge_block=wb[tb], gauge_difference_m=off, gauge_spread_m=spread, gauge_used=used,
-                    steady_m=a.steady, min_cells=a.min_cells, tie_scale_km=a.tie_scale, add_m=a.add, add_at=a.add_at, fit_storm=a.fit_storm, fit_hours=int(wf.sum()), domain=a.domain)
+                    steady_m=a.steady, min_cells=a.min_cells, tie_scale_km=a.tie_scale, add_m=a.add, add_at=a.add_at, fit_storm=a.fit_storm, fit_hours=int(wf.sum()), domain=a.domain,
+                    block_lat=np.pad(lat2, ((0, HB * 4 - NY), (0, WB * 4 - NX)), mode="edge").reshape(HB, 4, WB, 4).mean((1, 3)).astype(np.float32), block_lon=np.pad(lon2, ((0, HB * 4 - NY), (0, WB * 4 - NX)), mode="edge").reshape(HB, 4, WB, 4).mean((1, 3)).astype(np.float32))
 say(f"\nfixed amount of the {len(wb):,} water blocks: {np.nanmin(Fall):+.2f} to {np.nanmax(Fall):+.2f} m, median {np.nanmedian(Fall):+.2f} m, 5th to 95th percentile {np.nanquantile(Fall, 0.05):+.2f} to {np.nanquantile(Fall, 0.95):+.2f} m; blocks joined to a tie point by water {int(reach.sum()):,}, by the straight distance {int((~reach).sum()):,}")
 own = Fall[tb]; loo = np.array([carried(used & (np.arange(NT) != k), np.array([tb[k]]))[0] for k in range(NT)]); TG["amount_of_the_product_m"] = own; TG["amount_from_the_other_gauges_m"] = loo; TG.drop(columns=["row"]).round(4).to_csv(out / "tie_gauges.csv", index=False)
 VER = ["first version (nothing added, not tied)", "level added back, not tied", "level added back and tied (the product)", "level added back and tied, difference from the other gauges only"]
