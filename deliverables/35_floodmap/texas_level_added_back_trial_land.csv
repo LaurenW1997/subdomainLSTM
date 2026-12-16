@@ -1,0 +1,7 @@
+case,variant,peak_above_0.3m_km2,peak_above_0.5m_km2,peak_above_1.0m_km2,first_48h_mean_above_0.3m_km2,mean_peak_depth_m,peak_rmse_against_as_it_is_m,land_above_0.3m_6h_km2,land_above_0.5m_6h_km2
+"Beryl, fed with observed levels",as it is,1180.91,522.91,89.15,364.0339583333334,0.1331731230020523,0.0,,
+"Beryl, fed with observed levels",every control point,1699.4,734.53,109.34,641.99375,0.18909573554992676,0.13045351207256317,,
+"Beryl, fed with observed levels",tide gauges only,1251.92,520.14,60.32,374.7147916666666,0.14681197702884674,0.09942971915006638,,
+real time 2026-12-16 12:00:00,as it is,,,,,,,364.27,145.03
+real time 2026-12-16 12:00:00,every control point,,,,,,,543.8599999999999,179.12
+real time 2026-12-16 12:00:00,tide gauges only,,,,,,,344.87,98.02

@@ -1,0 +1,20 @@
+control_point,station_id,name,offset_in_harvey_m,mean_difference_m | as it is,mean_difference_m | every control point,mean_difference_m | tide gauges only,rmse_m | as it is,rmse_m | every control point,rmse_m | tide gauges only
+False,8772985,Sargent,-0.179,0.251,0.271,0.248,0.34,0.356,0.338
+False,8773767,Matagorda Bay Entrance Channel,-0.503,-0.52,-0.141,-0.196,0.525,0.158,0.208
+False,8774770,Rockport,4.916,4.889,4.956,4.926,4.89,4.956,4.926
+False,8775241,"Aransas, Aransas Pass",-0.39,-0.402,-0.152,-0.204,0.406,0.163,0.212
+False,8775296,"USS Lexington, Corpus Christi Bay",-0.524,-0.337,-0.389,-0.316,0.358,0.407,0.338
+False,8777812,Rincon Del San Jose,-0.592,-0.592,-0.894,-0.742,0.625,0.916,0.769
+False,8778490,Port Mansfield,-0.484,-0.183,-0.39,-0.261,0.225,0.411,0.291
+False,8779748,South Padre Island CG Station,-0.305,-0.187,-0.106,-0.164,0.217,0.154,0.198
+False,8779749,SPI Brazos Santiago,-0.236,-0.128,-0.047,-0.111,0.171,0.122,0.158
+False,8779770,Port Isabel,-0.324,-0.197,-0.129,-0.182,0.229,0.174,0.217
+True,8772471,Freeport Harbor,-0.439,-0.445,-0.077,-0.204,0.45,0.099,0.213
+True,8773037,Seadrift,-0.506,-0.496,-0.349,-0.393,0.5,0.355,0.398
+True,8773146,Matagorda City,-0.29,-0.272,-0.017,-0.049,0.285,0.085,0.097
+True,8773701,Port O'Connor,-0.556,-0.521,-0.25,-0.254,0.528,0.264,0.268
+True,8774230,Aransas Wildlife Refuge,-0.468,-0.537,-0.333,-0.383,0.542,0.341,0.39
+True,8775237,Port Aransas,-0.428,-0.47,-0.216,-0.248,0.472,0.22,0.252
+True,8775792,Packery Channel,-0.305,-0.434,-0.08,-0.133,0.437,0.09,0.14
+True,8776139,S. Bird Island,-0.321,-0.469,-0.327,-0.346,0.471,0.33,0.348
+True,8776604,Baffin Bay,-0.217,-0.401,-0.232,-0.23,0.404,0.238,0.237

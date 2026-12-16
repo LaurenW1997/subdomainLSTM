@@ -3949,3 +3949,48 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 
 - sv7 `three_domains_demo_v1/`（123 MB；`README.txt`、`README_2.txt` 说明哪些在用）；`p2m/galveston_texas_mapping_models_from_qbd_v1/`（两个映射模型，从 QBD 拷来，1.4 GB）。
 - QBD 上只读，没有新增。没有跑数值模式。
+
+## Texas100m：给输入加回固定水位的离线试验（2026-12-16）
+
+作者的话："加回，先离线试"。只是离线试验，demo 页面和 Texas 的地图程序都没有改。没有跑数值模式，没有重新拟合。
+
+**加多少**：0.35 m。来源是 Harvey 这次数值模式和实测的差（控制点里 10 个潮位站，NAVD88）：风暴前 48 小时模式低 0.35 m，最后 72 小时低 0.33 m，整个 264 小时低 0.37 m。这个数是我按这三个值取的，碰巧和 Louisiana 的 0.35 m 一样；Louisiana 的数来自公布的月平均海面，Texas 这个来自模式和潮位站的直接比较。
+
+**比了三种做法**（`scripts/p2m/texas/level_added_back_trial.py`，图 `level_added_back_trial_fig.py`）
+
+- 不加（demo 里的第一版）
+- 18 个控制点都加 0.35 m（Louisiana 产品的做法）
+- 只在控制点里的 10 个潮位站加 0.35 m，8 个河流站不动
+
+**结果**
+
+潮位站上地图水位减实测（NAVD88，每小时），Beryl，用实测水位驱动，平均 / 中位数：
+
+| | 是控制点的 9 个潮位站：平均差 | RMSE | 不是控制点的 10 个：RMSE |
+|---|---|---|---|
+| 不加 | −0.45 / −0.47 m | 0.45 / 0.47 m | 0.80 / 0.35 m |
+| 控制点都加 | −0.21 / −0.23 m | 0.22 / 0.24 m | 0.78 / 0.26 m |
+| 只加潮位站 | −0.25 / −0.25 m | 0.26 / 0.25 m | 0.77 / 0.25 m |
+
+用 6 h 预报驱动时数字几乎一样（控制点 RMSE 0.45 → 0.23 / 0.27 m）。今天 12 UTC 的实时预报：控制点潮位站上 −0.44 → −0.20（都加）/ −0.24 m（只加潮位站）。不是控制点的那 10 个里平均值被 Rockport 拉高（它在地图上对应的格子不对，差 4.9 m），所以看中位数。
+
+陆地（有映射模型的 7,882 km²）：
+
+| | Beryl 峰值水深超过 0.3 / 0.5 / 1.0 m | Beryl 风暴前 48 h 平均，超过 0.3 m | 今天 12 UTC 提前 6 h，超过 0.3 / 0.5 m |
+|---|---|---|---|
+| 不加 | 1,181 / 523 / 89 km² | 364 km² | 364 / 145 km² |
+| 控制点都加 | 1,699 / 735 / 109 km² | 642 km² | 544 / 179 km² |
+| 只加潮位站 | 1,252 / 520 / 60 km² | 375 km² | 345 / 98 km² |
+
+河流、渠道站（48 个）上地图水位的 RMSE（对实测加该站偏移）：不加 0.97 / 0.52 m，都加 1.03 / 0.54 m，只加潮位站 1.00 / 0.56 m。
+
+**看到的**
+
+1. 加回 0.35 m 把潮位站上的偏低消掉一半左右（0.45 → 0.21 m），没有消完：输入整体抬 0.35 m，控制点潮位站上地图只抬约 0.24 m。
+2. 控制点都加时陆地明显变湿：平静时段陆地水深超过 0.3 m 的面积从 364 涨到 544–642 km²。陆地上没有观测能说哪个对。
+3. 只加潮位站时海面的改善差不多（−0.25 对 −0.21 m），陆地基本不变。
+4. 南边反了：Baffin Bay 以南没有控制点，Port Mansfield、Rincon Del San Jose 加了以后地图水位反而降 0.1–0.3 m；个别河道（28.2°N、98°W 附近）水深也是降。这是映射模型只用 Harvey 训练、离控制点远的地方系数不合理，不是加多少的问题。
+
+**没有做的**：要不要用、用哪一种，没有定；剩下的约 0.2 m 偏低要靠把水面水位系到站上（Louisiana 有这一步，Texas 第一版没有）。五个固定站里四个是没有 NAVD88 基准的河流站或基准不明的站，Rockport 在地图上的格子不对，所以这次的站图换成了五个有 NAVD88 基准的潮位站（Freeport Harbor、Port O'Connor、Port Aransas、Aransas Pass、Port Mansfield）。
+
+图表：`deliverables/35_floodmap/texas_level_added_back_trial_beryl_tide_gauges.png`、`…_peak_maps.png`、`…_by_gauge.csv`、`texas_level_added_back_trial_summary.txt`、`…_land.csv`、`…_realtime_tide_gauges.csv`。sv7：`three_domains_demo_v1/texas_level_added_back_trial_v2/`（`_v1` 是没存各站时间序列的第一次，数字相同），说明在 `README_3.txt`。

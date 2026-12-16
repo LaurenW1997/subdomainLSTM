@@ -1,0 +1,32 @@
+Texas100m, amount added back 0.35 m; control points 18 (10 tide gauges); land cells with a model 7,882 km2
+
+Beryl, tide gauges: hourly level of the map at the cell of the gauge against the observed level (NAVD88); mean / median over the gauges
+  control points     ( 9)  fed with observed  as it is              mean difference -0.45 / -0.47 m   RMSE 0.45 / 0.47 m   peak -0.52 / -0.55 m
+  control points     ( 9)  fed with observed  every control point   mean difference -0.21 / -0.23 m   RMSE 0.22 / 0.24 m   peak -0.28 / -0.41 m
+  control points     ( 9)  fed with observed  tide gauges only      mean difference -0.25 / -0.25 m   RMSE 0.26 / 0.25 m   peak -0.32 / -0.43 m
+  control points     ( 9)  fed with lead_6h   as it is              mean difference -0.45 / -0.46 m   RMSE 0.45 / 0.47 m   peak -0.33 / -0.55 m
+  control points     ( 9)  fed with lead_6h   every control point   mean difference -0.20 / -0.23 m   RMSE 0.23 / 0.24 m   peak -0.09 / -0.38 m
+  control points     ( 9)  fed with lead_6h   tide gauges only      mean difference -0.24 / -0.24 m   RMSE 0.27 / 0.25 m   peak -0.13 / -0.43 m
+  not control points (10)  fed with observed  as it is              mean difference +0.26 / -0.19 m   RMSE 0.80 / 0.35 m   peak +0.16 / -0.26 m
+  not control points (10)  fed with observed  every control point   mean difference +0.30 / -0.13 m   RMSE 0.78 / 0.26 m   peak +0.20 / -0.21 m
+  not control points (10)  fed with observed  tide gauges only      mean difference +0.30 / -0.19 m   RMSE 0.77 / 0.25 m   peak +0.20 / -0.25 m
+  not control points (10)  fed with lead_6h   as it is              mean difference +0.26 / -0.19 m   RMSE 0.80 / 0.35 m   peak +0.41 / +0.05 m
+  not control points (10)  fed with lead_6h   every control point   mean difference +0.30 / -0.13 m   RMSE 0.79 / 0.28 m   peak +0.45 / +0.27 m
+  not control points (10)  fed with lead_6h   tide gauges only      mean difference +0.30 / -0.18 m   RMSE 0.77 / 0.27 m   peak +0.45 / +0.22 m
+
+Beryl, river and canal gauges: level of the map at the cell of the gauge, change against 'as it is' (map fed with observed levels); RMSE against observed + offset of the gauge, mean / median
+  as it is              change of the level: mean +0.00 m, median +0.00 m, largest +0.00 m (0 of 49 gauges move by more than 0.05 m)   RMSE 0.97 / 0.52 m (48 gauges)
+  every control point   change of the level: mean +0.20 m, median +0.17 m, largest +0.74 m (34 of 49 gauges move by more than 0.05 m)   RMSE 1.03 / 0.54 m (48 gauges)
+  tide gauges only      change of the level: mean +0.04 m, median +0.02 m, largest +0.47 m (22 of 49 gauges move by more than 0.05 m)   RMSE 1.00 / 0.56 m (48 gauges)
+
+Beryl, land (map fed with observed levels, 7,882 km2 with a model): area with a peak depth above 0.3 / 0.5 / 1.0 m; mean over the first 48 h (before the storm) of the land above 0.3 m; mean peak depth
+  as it is                 1,181 /    523 /     89 km2   first 48 h    364 km2   mean peak 0.133 m
+  every control point      1,699 /    735 /    109 km2   first 48 h    642 km2   mean peak 0.189 m
+  tide gauges only         1,252 /    520 /     60 km2   first 48 h    375 km2   mean peak 0.147 m
+
+Real time, forecast of 2026-12-16 12:00:00 UTC: level of the map at the tide gauges at the forecast time against the last observation (NAVD88); land above 0.3 / 0.5 m 6 h ahead
+  as it is              map minus observed, mean / median: control points (9) -0.44 / -0.46 m, not control points (11) +0.26 / -0.18 m   land    364 /    145 km2
+  every control point   map minus observed, mean / median: control points (9) -0.20 / -0.20 m, not control points (11) +0.30 / -0.15 m   land    544 /    179 km2
+  tide gauges only      map minus observed, mean / median: control points (9) -0.24 / -0.24 m, not control points (11) +0.29 / -0.16 m   land    345 /     98 km2
+
+34 s
