@@ -343,3 +343,10 @@ RMSE（cm，全部预报合在一起；括号里是各站 6 h RMSE 的中位数�
 - `realtime_december_2026_three_products_{summary,by_group,per_station,control_points_peak_of_14_december}.csv`、`floodmap_realtime_december_2026_area_by_time.csv`
 
 没做的：没有接进定时脚本（试运行是停的）；Galveston 和 Texas 没有图；NAM 的替代产品没有找；“实测落在范围内的比例”是我这次顺带算的，是否作为正式指标待定。
+
+**站点图的画法（2026-12-15，用户定）。** Ensemble 在站点上的图按洪水面积图（`floodmap_realtime_december_2026_area.png`）的画法：每个成员一条线（HRRR 蓝、RAP 绿、NAM 黄、GFS 橙）、成员之间的范围（灰）、成员平均（黑虚线），再加实测（黑实线）；只画 6 h；每个域固定的五个站，每站一格，格里写各成员和平均的 6 h RMSE。`scripts/report/ensemble_products_figs.py` 的 `lines_fig`（`--only-member-lines` 只出这一种）：
+
+- `four_products_{Louisiana100m,Galveston100m,Texas100m}_five_fixed_stations_member_lines_6h.png`（Louisiana 是 Francine，另两个域是 Beryl）
+- `realtime_december_2026_three_products_{Louisiana100m,Galveston100m,Texas100m}_five_fixed_stations_member_lines_6h.png`
+
+给组里的邮件附这一种，不附“每个成员一列”的那种。

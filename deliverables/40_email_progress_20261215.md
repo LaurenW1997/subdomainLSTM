@@ -61,12 +61,12 @@ Add Ziyan's West Texas domain once his data are ready (I have asked him and he i
 1. Francine: peak maps of the numerical model and of the product for lead 1 to 6 h
 2. Francine: differences of the peak, product minus numerical model
 3. Francine: table
-4. Ensemble, station forecasts of the four members: Louisiana100m (Francine)
-5. Ensemble, station forecasts of the four members: Galveston100m (Beryl)
-6. Ensemble, station forecasts of the four members: Texas100m (Beryl)
-7. Ensemble in real time, station forecasts of the three members: Louisiana100m
-8. Ensemble in real time, station forecasts of the three members: Galveston100m
-9. Ensemble in real time, station forecasts of the three members: Texas100m
+4. Ensemble at the stations, 6 h forecast of every member: Louisiana100m (Francine)
+5. Ensemble at the stations, 6 h forecast of every member: Galveston100m (Beryl)
+6. Ensemble at the stations, 6 h forecast of every member: Texas100m (Beryl)
+7. Ensemble at the stations in real time, 6 h forecast of every member: Louisiana100m
+8. Ensemble at the stations in real time, 6 h forecast of every member: Galveston100m
+9. Ensemble at the stations in real time, 6 h forecast of every member: Texas100m
 
 Comments are welcome.
 
@@ -80,9 +80,9 @@ Attachment files (paths in the repository):
 1. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_peak_maps.png`
 2. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_peak_differences.png`
 3. `deliverables/35_floodmap/as_in_the_paper_francine_flood_map_product_against_numerical_model_raised_by_0p35m_whole_grid_table.png`
-4. `deliverables/39_ensemble/four_products_Louisiana100m_five_fixed_stations_members.png`
-5. `deliverables/39_ensemble/four_products_Galveston100m_five_fixed_stations_members.png`
-6. `deliverables/39_ensemble/four_products_Texas100m_five_fixed_stations_members.png`
-7. `deliverables/39_ensemble/realtime_december_2026_three_products_Louisiana100m_five_fixed_stations_members.png`
-8. `deliverables/39_ensemble/realtime_december_2026_three_products_Galveston100m_five_fixed_stations_members.png`
-9. `deliverables/39_ensemble/realtime_december_2026_three_products_Texas100m_five_fixed_stations_members.png`
+4. `deliverables/39_ensemble/four_products_Louisiana100m_five_fixed_stations_member_lines_6h.png`
+5. `deliverables/39_ensemble/four_products_Galveston100m_five_fixed_stations_member_lines_6h.png`
+6. `deliverables/39_ensemble/four_products_Texas100m_five_fixed_stations_member_lines_6h.png`
+7. `deliverables/39_ensemble/realtime_december_2026_three_products_Louisiana100m_five_fixed_stations_member_lines_6h.png`
+8. `deliverables/39_ensemble/realtime_december_2026_three_products_Galveston100m_five_fixed_stations_member_lines_6h.png`
+9. `deliverables/39_ensemble/realtime_december_2026_three_products_Texas100m_five_fixed_stations_member_lines_6h.png`

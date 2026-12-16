@@ -2,6 +2,7 @@
 
   members   per domain, its five fixed stations (rows) x members (columns): observed level and continuous lines for 1, 3 and 6 h lead
   range     the same stations, one column per lead: observed, mean of the products and the range between them
+  member lines   the same stations, 6 h lead: one line per member, the range between the members, their mean and the observed level
   maps      per storm: mean and largest spread of the 6 h forecast between the products, 6 h RMSE of the mean of the products minus HRRR alone
 Usage : python ensemble_products_figs.py --dir data/ensemble_v1/members_four_products_v1 --out deliverables/39_ensemble/four_products
         [--storm December2026 --storm-title "11 to 15 December 2026, in real time"]   a period of ensemble_realtime.py
@@ -25,7 +26,7 @@ from rain_perturbation_figs import EXTENT, FIXED, TITLE
 
 plt.rcParams["font.family"] = "Times New Roman"; plt.rcParams["mathtext.fontset"] = "stix"
 REPO = Path(__file__).resolve().parents[2]
-LEAD_COL = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; INK = "#111111"; WORD = {2: "two", 3: "three", 4: "four", 5: "five"}
+LEAD_COL = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; INK = "#111111"; MEMBER_COL = {"HRRR": "#2a78d6", "RAP": "#1baf7a", "NAM": "#eda100", "GFS": "#eb6834"}; WORD = {2: "two", 3: "three", 4: "four", 5: "five"}
 
 
 def pick(z, st, storm, sid):
@@ -71,6 +72,27 @@ def range_fig(z, st, names, storm, ids, prods, out, head):
     fig.tight_layout(rect=(0, 0.035, 1, 0.955)); fig.savefig(out, dpi=160); plt.close(fig); print("->", out)
 
 
+def lines_fig(z, st, names, storm, ids, prods, out, head, h=6):
+    """One line per member, the range between the members, their mean and the observed level at the five fixed stations, lead h (the layout of the flooded-area figure of the ensemble flood map)."""
+    mem = list(z["members"]); K = [mem.index(p) for p in prods]; km = len(mem) - 1; fig, ax = plt.subplots(2, 3, figsize=(17, 8.2), gridspec_kw={"hspace": 0.42, "wspace": 0.16})
+    for r, sid in enumerate(ids):
+        x = ax.flat[r]; t0, f, ob = pick(z, st, storm, sid); t = t0 + pd.Timedelta(hours=h); v = f[K, :, h - 1]; o = ob[:, h - 1]
+        x.fill_between(t, v.min(0), v.max(0), color="#000000", alpha=0.10, lw=0, zorder=1); x.plot(t, o, color=INK, lw=2.0, zorder=3)
+        for k, n in zip(K, prods):
+            x.plot(t, f[k, :, h - 1], color=MEMBER_COL.get(n, "grey"), lw=1.3, zorder=4)
+        x.plot(t, f[km, :, h - 1], color="#000000", lw=1.2, ls="--", zorder=5)
+        rm = lambda y: 100 * np.sqrt(np.nanmean((y - o) ** 2)); lo, hi = x.get_ylim(); x.set_ylim(lo, hi + 0.16 * (hi - lo))
+        x.text(0.015, 0.975, "RMSE (cm):  " + "   ".join(f"{n} {rm(f[k, :, h - 1]):.1f}" for k, n in zip(K, prods)) + f"   mean {rm(f[km, :, h - 1]):.1f}", transform=x.transAxes, va="top", ha="left", fontsize=8.8, zorder=6)
+        x.set_title(f"{names.get(sid, sid)} ({sid})", fontsize=12, loc="left"); x.grid(alpha=0.3); x.set_axisbelow(True); x.xaxis.set_major_locator(mdates.DayLocator()); x.xaxis.set_major_formatter(mdates.DateFormatter("%d %b\n00 UTC")); x.tick_params(labelsize=10)
+        if r % 3 == 0:
+            x.set_ylabel("water level (m)", fontsize=11)
+    x = ax.flat[5]; x.axis("off")
+    x.legend([Line2D([], [], color=INK, lw=2.0), plt.Rectangle((0, 0), 1, 1, fc="#000000", alpha=0.10, lw=0)] + [Line2D([], [], color=MEMBER_COL.get(n, "grey"), lw=1.6) for n in prods] + [Line2D([], [], color="#000000", lw=1.2, ls="--")],
+             ["observed", "range between the members"] + [f"{n}: wind and rain of the target hours from {n}" for n in prods] + ["mean of the members"], loc="center left", frameon=False, fontsize=12, labelspacing=0.9)
+    fig.suptitle(f"{TITLE[storm]}: water level forecast {h} h ahead by the members of the ensemble, by the hour the forecast is for\n{head}", x=0.012, ha="left", fontsize=13.5, y=0.995)
+    fig.savefig(out, dpi=160, bbox_inches="tight", pad_inches=0.1); plt.close(fig); print("->", out)
+
+
 def maps(P, storm, prods, out):
     q = P[P.storm == storm]; pc = ccrs.PlateCarree(); d = q[f"rmse_6h_cm | mean of {', '.join(prods)}"] - q["rmse_6h_cm | HRRR"]; lim = float(np.ceil(np.nanpercentile(np.abs(d), 97)))
     panels = [("(a) mean spread of the 6 h forecast (cm)", q.spread_6h_mean_cm, "Oranges", 0, float(np.ceil(np.nanpercentile(q.spread_6h_mean_cm, 97)))),
@@ -90,7 +112,7 @@ def maps(P, storm, prods, out):
 
 def main() -> None:
     ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--out", required=True)
-    ap.add_argument("--storm", help="another period than the hurricanes: its name in forecasts.npz (ensemble_realtime.py); the five fixed stations of every domain are drawn for it"); ap.add_argument("--storm-title"); ap.add_argument("--extent", type=float, nargs=4, default=[-99.2, -88.3, 25.7, 31.3])
+    ap.add_argument("--storm", help="another period than the hurricanes: its name in forecasts.npz (ensemble_realtime.py); the five fixed stations of every domain are drawn for it"); ap.add_argument("--storm-title"); ap.add_argument("--only-member-lines", action="store_true", help="draw the member-lines figures only (the others exist)"); ap.add_argument("--extent", type=float, nargs=4, default=[-99.2, -88.3, 25.7, 31.3])
     a = ap.parse_args(); D = Path(a.dir)
     if a.storm:
         for dom in FIXED:
@@ -100,8 +122,12 @@ def main() -> None:
     c = pd.read_csv(REPO / "config" / "stations_census.csv", dtype={"station_id": str}); names = dict(zip(c.station_id, c.name.str.replace(", TX", "").str.replace(", LA", "").str.replace(", MS", "")))
     mem = list(z["members"]); prods = mem[1:-1]; cols = [(p, f"wind and rain from {p}") for p in prods] + [(mem[-1], f"mean of the {WORD[len(prods)]}")]
     for dom, (storm, ids) in FIXED.items():
-        members_fig(z, st, names, storm, ids, cols, f"{a.out}_{dom}_five_fixed_stations_members.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")
-        range_fig(z, st, names, storm, ids, prods, f"{a.out}_{dom}_five_fixed_stations_range.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")
+        if not a.only_member_lines:
+            members_fig(z, st, names, storm, ids, cols, f"{a.out}_{dom}_five_fixed_stations_members.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")
+            range_fig(z, st, names, storm, ids, prods, f"{a.out}_{dom}_five_fixed_stations_range.png", f"The five fixed stations of {dom}; a forecast from every hour, drawn at the hour it is for.")
+        lines_fig(z, st, names, storm, ids, prods, f"{a.out}_{dom}_five_fixed_stations_member_lines_6h.png", f"The five fixed stations of {dom}; a forecast from every hour.")
+    if a.only_member_lines:
+        return
     for storm in P.storm.unique():
         maps(P, storm, prods, f"{a.out}_{storm.lower()}_maps.png")
 
