@@ -1,0 +1,241 @@
+case,input,training,cells,group,area_km2,rmse_m,mean_difference_m,nse,averaged_flood_peak_numerical_model_m,averaged_flood_peak_mapping_model_m,land_with_a_model_km2
+Hurricane Ida (2021),fed with observed levels,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.1643318995170656,0.033905377419842585,,,,
+Hurricane Ida (2021),fed with observed levels,Ida only,cells with a model in every training,land,22407.36,0.17276926423577196,-0.05954994698284025,0.9248067554970939,0.637503641381671,0.5779536943988308,29971.36
+Hurricane Ida (2021),fed with observed levels,Ida only,cells with a model in every training,water,61665.6,0.16115664091149862,0.06786413396818881,,,,
+Hurricane Ida (2021),fed with observed levels,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.16423428306819426,-0.002889574419637996,,,,
+Hurricane Ida (2021),fed with observed levels,Ida only,"all cells, no model = dry",land,81278.08,0.16536869084976202,-0.05582085773552531,0.8711656390211914,0.2348572467970454,0.17903638906152008,29971.36
+Hurricane Ida (2021),fed with observed levels,Ida only,"all cells, no model = dry",water,62270.56,0.16274171167594945,0.06619849994249001,,,,
+Hurricane Ida (2021),fed with observed levels,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.509472812710807,0.17914188915751278,,,,
+Hurricane Ida (2021),fed with observed levels,Francine only,cells with a model in every training,land,22407.36,0.6581760093232129,0.19953424538249534,-0.09126431380072675,0.637503641381671,0.8370378867641664,27440.16
+Hurricane Ida (2021),fed with observed levels,Francine only,cells with a model in every training,water,61665.6,0.4432490015123591,0.17173194151763857,,,,
+Hurricane Ida (2021),fed with observed levels,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.43282729503515543,0.08505658747117335,,,,
+Hurricane Ida (2021),fed with observed levels,Francine only,"all cells, no model = dry",land,81278.08,0.414902592348675,0.018296185156716688,0.18900639845652856,0.2348572467970454,0.2531534319537621,27440.16
+Hurricane Ida (2021),fed with observed levels,Francine only,"all cells, no model = dry",water,63180.8,0.4548486144888516,0.17093959813496035,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.17199414122979118,0.03431917455289749,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,cells with a model in every training,land,22407.36,0.1842209373861574,-0.06064329799421346,0.9145083236987349,0.637503641381671,0.5768603433874575,37116.48
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,cells with a model in every training,water,61665.6,0.167330149723045,0.0688255818343191,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.16023051656778683,0.0003016458933008544,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,"all cells, no model = dry",land,81278.08,0.1530388484674526,-0.05068922887037203,0.8896611357035307,0.2348572467970454,0.18416801792667337,37116.48
+Hurricane Ida (2021),fed with observed levels,Ida + Francine,"all cells, no model = dry",water,62074.08,0.16918552427830352,0.06706768412232955,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.2770887058121128,0.1073898983937688,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.23052438509502066,-0.08082156937595501,0.8661311287444231,0.637503641381671,0.556682072005716,36692.96
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.29217627745691516,0.17578008862048514,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.22699287469584478,0.045739108897102046,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.15958317874274736,-0.05209848969294104,0.8800226254217473,0.2348572467970454,0.18275875710410436,36692.96
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.29218773687427335,0.17282001577466233,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.27644216776528246,0.10447892851819919,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.23084036636245547,-0.08350075745807131,0.8657638873693119,0.637503641381671,0.5540028839235998,40329.12
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.29124917761949287,0.17278489645424852,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.2262635712799657,0.04427401860816333,,,,
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.15884854329262957,-0.05237583152332072,0.8811247059724482,0.2348572467970454,0.1824814152737247,40329.12
+Hurricane Ida (2021),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.2914688879170326,0.16994809069627967,,,,
+Hurricane Francine (2024),1-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.2542031752685318,-0.1042192706721257,,,,
+Hurricane Francine (2024),1-h,Ida only,cells with a model in every training,land,22407.36,0.35894437234006227,-0.1137825380522386,0.3199410427332344,0.567281374010593,0.45349883595835433,29971.36
+Hurricane Francine (2024),1-h,Ida only,cells with a model in every training,water,61665.6,0.20318230197532192,-0.10074427691608592,,,,
+Hurricane Francine (2024),1-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.21971554674925461,-0.07882823803940621,,,,
+Hurricane Francine (2024),1-h,Ida only,"all cells, no model = dry",land,81278.08,0.23126095749651612,-0.06274315852831319,0.5592998747172069,0.20117604279038087,0.13843288426206768,29971.36
+Hurricane Francine (2024),1-h,Ida only,"all cells, no model = dry",water,62270.56,0.20366372312797543,-0.09982314123778725,,,,
+Hurricane Francine (2024),1-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.18022392173699084,-0.011757560123035157,,,,
+Hurricane Francine (2024),1-h,Francine only,cells with a model in every training,land,22407.36,0.17551389398858688,-0.05383732976770729,0.8374019731078507,0.567281374010593,0.5134440442428857,27440.16
+Hurricane Francine (2024),1-h,Francine only,cells with a model in every training,water,61665.6,0.1819051929889265,0.0035329186389527357,,,,
+Hurricane Francine (2024),1-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.17421271103466313,-0.030218234501946828,,,,
+Hurricane Francine (2024),1-h,Francine only,"all cells, no model = dry",land,81278.08,0.15031562647450641,-0.048767178941400764,0.813814096102869,0.20117604279038087,0.15240886384898011,27440.16
+Hurricane Francine (2024),1-h,Francine only,"all cells, no model = dry",water,63180.8,0.20081519988561453,-0.006356197458011139,,,,
+Hurricane Francine (2024),1-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.2328903511104588,-0.09220338598140604,,,,
+Hurricane Francine (2024),1-h,Ida + Francine,cells with a model in every training,land,22407.36,0.32839512573236374,-0.10764360001200766,0.4307727628516267,0.567281374010593,0.4596377739985853,37116.48
+Hurricane Francine (2024),1-h,Ida + Francine,cells with a model in every training,water,61665.6,0.1864386383616377,-0.08659289270378057,,,,
+Hurricane Francine (2024),1-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.2023124777637054,-0.06937881019449565,,,,
+Hurricane Francine (2024),1-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.21313935957658403,-0.05693611737873506,0.6256603343370604,0.20117604279038087,0.14423992541164582,37116.48
+Hurricane Francine (2024),1-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.1871916647316466,-0.08567092732446062,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.22341170848935107,-0.058058316502931105,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.34044315904701183,-0.12042890371341101,0.388239416554124,0.567281374010593,0.44685247029718195,36692.96
+Hurricane Francine (2024),1-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.1610420200074974,-0.035394786089919326,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.19581686008011573,-0.04739348228534642,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.2155808359493347,-0.05498391977848632,0.6170352171784648,0.20117604279038087,0.14619212301189455,36692.96
+Hurricane Francine (2024),1-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.16668264857012122,-0.03753429017386075,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.21366695366279348,-0.054623240528549166,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.32254361089063865,-0.11711307466656296,0.4508776062864762,0.567281374010593,0.45016829934402997,40329.12
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.15633232600973235,-0.03191637949304858,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.18825898744271313,-0.04493373180120928,,,,
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.2061122026222539,-0.05328399972581082,0.6499372147174212,0.20117604279038087,0.14789204306457004,40329.12
+Hurricane Francine (2024),1-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.16213044893208783,-0.03407585492210576,,,,
+Hurricane Francine (2024),2-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.2540505563389025,-0.09720906996342063,,,,
+Hurricane Francine (2024),2-h,Ida only,cells with a model in every training,land,22407.36,0.35829766127729856,-0.10940812521084266,0.32238936335856894,0.567281374010593,0.4578732487997503,29971.36
+Hurricane Francine (2024),2-h,Ida only,cells with a model in every training,water,61665.6,0.20333676633117123,-0.09277631292239816,,,,
+Hurricane Francine (2024),2-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.219621578032864,-0.07461295719892921,,,,
+Hurricane Francine (2024),2-h,Ida only,"all cells, no model = dry",land,81278.08,0.23096269312995726,-0.061399337147243604,0.5604359106543618,0.20117604279038087,0.13977670564313727,29971.36
+Hurricane Francine (2024),2-h,Ida only,"all cells, no model = dry",water,62270.56,0.2038717476970115,-0.09185991415018366,,,,
+Hurricane Francine (2024),2-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.1822409628619576,-0.005664907277988718,,,,
+Hurricane Francine (2024),2-h,Francine only,cells with a model in every training,land,22407.36,0.18068424012863135,-0.050453444639746166,0.8276811391086212,0.567281374010593,0.5168279293708468,27440.16
+Hurricane Francine (2024),2-h,Francine only,cells with a model in every training,water,61665.6,0.1828033437417113,0.010609853375249868,,,,
+Hurricane Francine (2024),2-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.17626482046364175,-0.02681247073566527,,,,
+Hurricane Francine (2024),2-h,Francine only,"all cells, no model = dry",land,81278.08,0.15226461190683277,-0.04789000412372343,0.8089546397152347,0.20117604279038087,0.15328603866665744,27440.16
+Hurricane Francine (2024),2-h,Francine only,"all cells, no model = dry",water,63180.8,0.20300873934388938,0.00030243513632846494,,,,
+Hurricane Francine (2024),2-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.23016771530375932,-0.0832849414714513,,,,
+Hurricane Francine (2024),2-h,Ida + Francine,cells with a model in every training,land,22407.36,0.3226044039713813,-0.10041461756407351,0.45067058939391635,0.567281374010593,0.4668667564465194,37116.48
+Hurricane Francine (2024),2-h,Ida + Francine,cells with a model in every training,water,61665.6,0.18550020675460005,-0.07706055025672576,,,,
+Hurricane Francine (2024),2-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.20027715579815872,-0.06398842968236557,,,,
+Hurricane Francine (2024),2-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.21032501780800772,-0.05473620935802872,0.6354808038984993,0.20117604279038087,0.14643983343235215,37116.48
+Hurricane Francine (2024),2-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.1863032365913712,-0.07610303055440551,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.22369843349237908,-0.048174550564867365,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.3393560321882739,-0.11319373367200816,0.3921402116416759,0.567281374010593,0.4540876403385848,36692.96
+Hurricane Francine (2024),2-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.1624126000828325,-0.02454860282759371,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.19594286802123734,-0.04138672876022148,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.21515965146652571,-0.052695054765135536,0.6185301669215468,0.20117604279038087,0.14848098802524534,36692.96
+Hurricane Francine (2024),2-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.16772667450656492,-0.0266983845583859,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.21259402904205763,-0.04411446428995708,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.3179756946308264,-0.10824597324455819,0.4663209958094102,0.567281374010593,0.4590354007660348,40329.12
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.15773212627950736,-0.020811069715202746,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.18735351962104607,-0.038544346923153554,,,,
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.20398949915790096,-0.05051623814919007,0.6571105220030236,0.20117604279038087,0.1506598046411908,40329.12
+Hurricane Francine (2024),2-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.1632050339131328,-0.022977263074340785,,,,
+Hurricane Francine (2024),3-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.25298963494594345,-0.08866040769044704,,,,
+Hurricane Francine (2024),3-h,Ida only,cells with a model in every training,land,22407.36,0.35507095402063704,-0.10462975593687382,0.33453907112821557,0.567281374010593,0.46265161807371913,29971.36
+Hurricane Francine (2024),3-h,Ida only,cells with a model in every training,water,61665.6,0.20358992562067624,-0.08285764350550352,,,,
+Hurricane Francine (2024),3-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.21890373238810337,-0.06951182896325163,,,,
+Hurricane Francine (2024),3-h,Ida only,"all cells, no model = dry",land,81278.08,0.22953857450008022,-0.05998664874160286,0.565839913050435,0.20117604279038087,0.141189394048778,29971.36
+Hurricane Francine (2024),3-h,Ida only,"all cells, no model = dry",water,62270.56,0.20419109352635995,-0.08194448349646262,,,,
+Hurricane Francine (2024),3-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.18275039864168083,-0.0023950343394025797,,,,
+Hurricane Francine (2024),3-h,Francine only,cells with a model in every training,land,22407.36,0.18466859562396573,-0.04683799564042736,0.8199975730252964,0.567281374010593,0.5204433783701656,27440.16
+Hurricane Francine (2024),3-h,Francine only,cells with a model in every training,water,61665.6,0.18204837916221875,0.013754154727729348,,,,
+Hurricane Francine (2024),3-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.177525083944276,-0.025038361803848254,,,,
+Hurricane Francine (2024),3-h,Francine only,"all cells, no model = dry",land,81278.08,0.15386882893386788,-0.04693459627448102,0.8049078333022368,0.20117604279038087,0.15424144651589985,27440.16
+Hurricane Francine (2024),3-h,Francine only,"all cells, no model = dry",water,63180.8,0.20396132852369195,0.003129750929812099,,,,
+Hurricane Francine (2024),3-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.22627320117488042,-0.07353838451123962,,,,
+Hurricane Francine (2024),3-h,Ida + Francine,cells with a model in every training,land,22407.36,0.3115930067657976,-0.09062710762818854,0.4875309144948662,0.567281374010593,0.4766542663824044,37116.48
+Hurricane Francine (2024),3-h,Ida + Francine,cells with a model in every training,water,61665.6,0.18580724153852393,-0.06732887433341282,,,,
+Hurricane Francine (2024),3-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.19735347068540715,-0.058124974196064584,,,,
+Hurricane Francine (2024),3-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.20513408813062223,-0.05186273027949757,0.6532518078205629,0.20117604279038087,0.1493133125108833,37116.48
+Hurricane Francine (2024),3-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.18667608279604606,-0.0663245828254675,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.2271372512512807,-0.02917961376423227,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.33937583009241556,-0.10499227508593878,0.3920692849468793,0.567281374010593,0.4622890989246542,36692.96
+Hurricane Francine (2024),3-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.16877990880233273,-0.0016316519379700842,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.19820210318836445,-0.030113134089258694,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.2153177463263138,-0.050277706786027845,0.6179693686858909,0.20117604279038087,0.15089833600435304,36692.96
+Hurricane Francine (2024),3-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.17346737105123425,-0.003921442735085336,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.21436420525208377,-0.02432005141386249,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.31306757142058445,-0.09813202059779638,0.48266907982407203,0.567281374010593,0.46914935341279657,40329.12
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.16442410392188098,0.002500921151284248,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.18796894786134077,-0.026618439795009562,,,,
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.20117544797719672,-0.047252412478495896,0.6665056433182982,0.20117604279038087,0.15392363031188497,40329.12
+Hurricane Francine (2024),3-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.16926240860525943,0.00021197294707863632,,,,
+Hurricane Francine (2024),4-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.2541125121110099,-0.07870687749630438,,,,
+Hurricane Francine (2024),4-h,Ida only,cells with a model in every training,land,22407.36,0.35222267276185215,-0.09533761357102136,0.3451725380620151,0.567281374010593,0.4719437604395716,29971.36
+Hurricane Francine (2024),4-h,Ida only,cells with a model in every training,water,61665.6,0.20726121399418085,-0.07266378555701944,,,,
+Hurricane Francine (2024),4-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.21979729483562394,-0.06351046449391623,,,,
+Hurricane Francine (2024),4-h,Ida only,"all cells, no model = dry",land,81278.08,0.22846300807082062,-0.057203808882840365,0.5698991345701062,0.20117604279038087,0.14397223390754052,29971.36
+Hurricane Francine (2024),4-h,Ida only,"all cells, no model = dry",water,62270.56,0.20794385988829106,-0.07174216915964386,,,,
+Hurricane Francine (2024),4-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.1810642267257148,0.007607333658477535,,,,
+Hurricane Francine (2024),4-h,Francine only,cells with a model in every training,land,22407.36,0.18002422146018457,-0.03814416055700312,0.8289377615684346,0.567281374010593,0.5291372134535898,27440.16
+Hurricane Francine (2024),4-h,Francine only,cells with a model in every training,water,61665.6,0.18144065566410625,0.024232002865039907,,,,
+Hurricane Francine (2024),4-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.17524259539174478,-0.018685726762028725,,,,
+Hurricane Francine (2024),4-h,Francine only,"all cells, no model = dry",land,81278.08,0.15200659088813662,-0.04426492007471314,0.8096015655157939,0.20117604279038087,0.15691112271566773,27440.16
+Hurricane Francine (2024),4-h,Francine only,"all cells, no model = dry",water,63180.8,0.2012261977154519,0.014220278233220284,,,,
+Hurricane Francine (2024),4-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.22442911084881445,-0.06162238716726382,,,,
+Hurricane Francine (2024),4-h,Ida + Francine,cells with a model in every training,land,22407.36,0.30031053726672524,-0.07674040620899149,0.5239710014389631,0.567281374010593,0.49054096780160145,37116.48
+Hurricane Francine (2024),4-h,Ida + Francine,cells with a model in every training,water,61665.6,0.1894724420105005,-0.056128969521852985,,,,
+Hurricane Francine (2024),4-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.1958153180910589,-0.050809494221137175,,,,
+Hurricane Francine (2024),4-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.199842916908079,-0.047559115646331813,0.6709089622323221,0.20117604279038087,0.15361692714404906,37116.48
+Hurricane Francine (2024),4-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.19041293322096395,-0.055065449844375024,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.23393516096404368,-0.007549556650958726,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.3401686162596794,-0.09365076225894106,0.3892257000480742,0.567281374010593,0.4736306117516519,36692.96
+Hurricane Francine (2024),4-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.18045538163836838,0.023736941988348748,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.20303812989800743,-0.017219012950421865,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.2162744258586915,-0.046822719058361426,0.6145670219021744,0.20117604279038087,0.15435332373201946,36692.96
+Hurricane Francine (2024),4-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.18443269392539996,0.021233135031024957,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.21967323258369814,-0.001827557224506718,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.3084055542105987,-0.08512755132193453,0.4979619321000691,0.567281374010593,0.4821538226886584,40329.12
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.17671931095537619,0.028441068325863992,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.19130027543228878,-0.013170658756211756,,,,
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.19897400942495996,-0.043259244067798935,0.67376448518001,0.20117604279038087,0.15791679872258194,40329.12
+Hurricane Francine (2024),4-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.18083575181616088,0.02595361339044577,,,,
+Hurricane Francine (2024),5-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.26627651247378037,-0.06418741936217609,,,,
+Hurricane Francine (2024),5-h,Ida only,cells with a model in every training,land,22407.36,0.3587079055296016,-0.0788576639348651,0.3208367715143947,0.567281374010593,0.4884237100757279,29971.36
+Hurricane Francine (2024),5-h,Ida only,cells with a model in every training,water,61665.6,0.22340998655347497,-0.05885670902402501,,,,
+Hurricane Francine (2024),5-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.22877282154349363,-0.054557560873038737,,,,
+Hurricane Francine (2024),5-h,Ida only,"all cells, no model = dry",land,81278.08,0.23200131060953105,-0.05209856248213962,0.556473665092448,0.20117604279038087,0.14907748030824125,29971.36
+Hurricane Francine (2024),5-h,Ida only,"all cells, no model = dry",water,62270.56,0.22448902425843334,-0.05776714607566691,,,,
+Hurricane Francine (2024),5-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.1787460173262814,0.023629041739092704,,,,
+Hurricane Francine (2024),5-h,Francine only,cells with a model in every training,land,22407.36,0.1708247153480641,-0.024609733995085252,0.8459741269120773,0.567281374010593,0.5426716400155077,27440.16
+Hurricane Francine (2024),5-h,Francine only,cells with a model in every training,water,61665.6,0.1815387761496398,0.04115751164508551,,,,
+Hurricane Francine (2024),5-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.17232824809588268,-0.008525456898480175,,,,
+Hurricane Francine (2024),5-h,Francine only,"all cells, no model = dry",land,81278.08,0.14846410373639948,-0.04005121121242248,0.8183725620594846,0.20117604279038087,0.1611248315779584,27440.16
+Hurricane Francine (2024),5-h,Francine only,"all cells, no model = dry",water,63180.8,0.19885988840421895,0.03203042053879424,,,,
+Hurricane Francine (2024),5-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.2355118086299298,-0.04469566379360786,,,,
+Hurricane Francine (2024),5-h,Ida + Francine,cells with a model in every training,land,22407.36,0.3013951864784205,-0.054997580332693426,0.5205261879304686,0.567281374010593,0.5122837936778996,37116.48
+Hurricane Francine (2024),5-h,Ida + Francine,cells with a model in every training,water,61665.6,0.20642740872107707,-0.040952267920037436,,,,
+Hurricane Francine (2024),5-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.1993793461680381,-0.03838093305951712,,,,
+Hurricane Francine (2024),5-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.19267684063557539,-0.037457082861751534,0.6940872570879617,0.20117604279038087,0.16371895992862934,37116.48
+Hurricane Francine (2024),5-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.2078288675163918,-0.03959059690442641,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.2509297349240074,0.018317722691935278,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.35157453825363505,-0.07418581585082876,0.3475802523736857,0.567281374010593,0.4930955581597642,36692.96
+Hurricane Francine (2024),5-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.20231518467079826,0.05193062987846373,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.21547811561593547,-0.0014449371648679312,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.2228920453505301,-0.04047611910252781,0.5906190079267506,0.20117604279038087,0.16069992368785307,36692.96
+Hurricane Francine (2024),5-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.2054491317609107,0.04925252545300195,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.23500624983990576,0.025497722697360403,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.3135679373961279,-0.06409383657533668,0.4810140911001983,0.567281374010593,0.5031875374352562,40329.12
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.1989167165761233,0.05805250723824968,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.2019069833380586,0.0035875527920426926,,,,
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.20171157529959238,-0.036267636042946486,0.6647257672860121,0.20117604279038087,0.1649084067474344,40329.12
+Hurricane Francine (2024),5-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.20216079048070207,0.05541136698233801,,,,
+Hurricane Francine (2024),6-h,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.2858781366286738,-0.047399801250809996,,,,
+Hurricane Francine (2024),6-h,Ida only,cells with a model in every training,land,22407.36,0.3712251855933016,-0.05901817450994371,0.2726103220118913,0.567281374010593,0.5082631995006492,29971.36
+Hurricane Francine (2024),6-h,Ida only,cells with a model in every training,water,61665.6,0.2476851175682452,-0.043178045973446565,,,,
+Hurricane Francine (2024),6-h,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.24326698686693962,-0.04414273093291464,,,,
+Hurricane Francine (2024),6-h,Ida only,"all cells, no model = dry",land,81278.08,0.2385712483834765,-0.04586100892562832,0.5309979496408551,0.20117604279038087,0.15531503386475257,29971.36
+Hurricane Francine (2024),6-h,Ida only,"all cells, no model = dry",water,62270.56,0.24926300782663433,-0.041899964268313876,,,,
+Hurricane Francine (2024),6-h,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.18220514799005175,0.04202793204022666,,,,
+Hurricane Francine (2024),6-h,Francine only,cells with a model in every training,land,22407.36,0.1650436701310794,-0.008440747804345066,0.8562228028430497,0.567281374010593,0.5588406262062479,27440.16
+Hurricane Francine (2024),6-h,Francine only,cells with a model in every training,water,61665.6,0.18805355932595003,0.06036667970508459,,,,
+Hurricane Francine (2024),6-h,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.1733158621458577,0.002993892027887639,,,,
+Hurricane Francine (2024),6-h,Francine only,"all cells, no model = dry",land,81278.08,0.1461337373257588,-0.03503039697823915,0.8240296418821395,0.20117604279038087,0.16614564581214172,27440.16
+Hurricane Francine (2024),6-h,Francine only,"all cells, no model = dry",water,63180.8,0.20299981634475503,0.05190972094716522,,,,
+Hurricane Francine (2024),6-h,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.2554364480397585,-0.027183617962230955,,,,
+Hurricane Francine (2024),6-h,Ida + Francine,cells with a model in every training,land,22407.36,0.3101431731343291,-0.031112194936301962,0.4922888283875104,0.567281374010593,0.536169179074291,37116.48
+Hurricane Francine (2024),6-h,Ida + Francine,cells with a model in every training,water,61665.6,0.23238928386837246,-0.025756095347584867,,,,
+Hurricane Francine (2024),6-h,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.2140090153175986,-0.027045584553650196,,,,
+Hurricane Francine (2024),6-h,Ida + Francine,"all cells, no model = dry",land,81278.08,0.1970867169659637,-0.029332516399065388,0.6799239009321679,0.20117604279038087,0.17184352639131548,37116.48
+Hurricane Francine (2024),6-h,Ida + Francine,"all cells, no model = dry",water,62074.08,0.23432615879229599,-0.024051139376432853,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.27060227026147876,0.04249437425041779,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.36498893406681443,-0.05465553969314745,0.29684403909949897,0.567281374010593,0.5126258343174455,36692.96
+Hurricane Francine (2024),6-h,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.22677434836995447,0.07779562966190307,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.2301182727013626,0.013427260910035831,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.2307791834674186,-0.033996160703035135,0.5611341378097436,0.20117604279038087,0.16717988208734574,36692.96
+Hurricane Francine (2024),6-h,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.2292569734506921,0.075025373626176,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.253784018171629,0.05135291133134428,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.32213954068122413,-0.0427591078165965,0.45225258324631035,0.567281374010593,0.5245222661939964,40329.12
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.22383338273680725,0.08555029031370726,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.21356268622157087,0.020520372780515397,,,,
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.20317447597707747,-0.02740637364410742,0.659845021462808,0.20117604279038087,0.17376966914627345,40329.12
+Hurricane Francine (2024),6-h,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.22635863382873883,0.08283965601709495,,,,
+Hurricane Francine (2024),fed with observed levels,Ida only,cells with a model in every training,entire area (land and water),84072.96,0.26016015452838165,-0.11989702978893274,,,,
+Hurricane Francine (2024),fed with observed levels,Ida only,cells with a model in every training,land,22407.36,0.3595362666444935,-0.11969597300236949,0.3176963779217711,0.567281374010593,0.44758540100822347,29971.36
+Hurricane Francine (2024),fed with observed levels,Ida only,cells with a model in every training,water,61665.6,0.21285195003249088,-0.11997008756826134,,,,
+Hurricane Francine (2024),fed with observed levels,Ida only,"all cells, no model = dry",entire area (land and water),143548.64,0.2238151546460278,-0.08825687919024551,,,,
+Hurricane Francine (2024),fed with observed levels,Ida only,"all cells, no model = dry",land,81278.08,0.2315626175847789,-0.06468737088323348,0.5581494138213063,0.20117604279038087,0.1364886719071474,29971.36
+Hurricane Francine (2024),fed with observed levels,Ida only,"all cells, no model = dry",water,62270.56,0.2132798734052327,-0.11902076475250783,,,,
+Hurricane Francine (2024),fed with observed levels,Francine only,cells with a model in every training,entire area (land and water),84072.96,0.1821761606682377,-0.029760358242491815,,,,
+Hurricane Francine (2024),fed with observed levels,Francine only,cells with a model in every training,land,22407.36,0.17219848758190712,-0.0598501372189581,0.8434868135672035,0.567281374010593,0.5074312367916348,27440.16
+Hurricane Francine (2024),fed with observed levels,Francine only,cells with a model in every training,water,61665.6,0.18566896805261376,-0.018826668959551058,,,,
+Hurricane Francine (2024),fed with observed levels,Francine only,"all cells, no model = dry",entire area (land and water),144458.88,0.17499533192615963,-0.040757527947818645,,,,
+Hurricane Francine (2024),fed with observed levels,Francine only,"all cells, no model = dry",land,81278.08,0.14915866001775843,-0.050475805571703364,0.8166691797848489,0.20117604279038087,0.1507002372186775,27440.16
+Hurricane Francine (2024),fed with observed levels,Francine only,"all cells, no model = dry",water,63180.8,0.2034633837992743,-0.028255582005755352,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,cells with a model in every training,entire area (land and water),84072.96,0.24139475805517271,-0.10864051164627478,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,cells with a model in every training,land,22407.36,0.33341171277365117,-0.1131210020881726,0.4132488183042293,0.567281374010593,0.45416037192242037,37116.48
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,cells with a model in every training,water,61665.6,0.19761615283319525,-0.10701244085302598,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,"all cells, no model = dry",entire area (land and water),143352.16,0.2082840005734297,-0.07928008119249959,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,"all cells, no model = dry",land,81278.08,0.21555263434440555,-0.05877792346102225,0.6171354071144941,0.20117604279038087,0.1423981193293586,37116.48
+Hurricane Francine (2024),fed with observed levels,Ida + Francine,"all cells, no model = dry",water,62074.08,0.19836437258026135,-0.10612503831907535,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,cells with a model in every training,entire area (land and water),84072.96,0.22775222817060742,-0.0774680882096269,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,cells with a model in every training,land,22407.36,0.34494467501731835,-0.1298006378441303,0.37195442812505397,0.567281374010593,0.43748073616646266,36692.96
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,cells with a model in every training,water,61665.6,0.165780885605808,-0.058452068266932986,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",entire area (land and water),143852.8,0.19890294772612935,-0.05934660368849137,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",land,81278.08,0.21746609200755304,-0.05837127770926122,0.6103078699798199,0.20117604279038087,0.14280476508111967,36692.96
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts,"all cells, no model = dry",water,62574.72,0.1718227521673523,-0.060613451114511774,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,entire area (land and water),84072.96,0.21906171625914955,-0.07426272686793356,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,land,22407.36,0.3292757914319176,-0.12706497869949399,0.42771564636730797,0.567281374010593,0.44021639531109896,40329.12
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,cells with a model in every training,water,61665.6,0.16133200195566244,-0.055076031764011206,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",entire area (land and water),143785.12,0.19217803939476058,-0.056931792322215104,,,,
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",land,81278.08,0.20915147306676177,-0.05665890059609007,0.6395372509640471,0.20117604279038087,0.1445171421942908,40329.12
+Hurricane Francine (2024),fed with observed levels,Ida + operational forecasts + Francine,"all cells, no model = dry",water,62507.04,0.1675554065290122,-0.05728663420158307,,,,
