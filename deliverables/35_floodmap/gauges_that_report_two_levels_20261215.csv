@@ -1,0 +1,9 @@
+station_id,name,domain,lower_level_m,upper_level_m,input_of_the_marsh_level,level_in_the_scheduled_forecasts_median_m,median_of_the_training_dataset_m,scheduled_times_with_6h_error_over_0p5m,largest_6h_error_m
+02481130,"Biloxi River nr Lyman, MS",Louisiana100m,1.07,2.08,True,1.77,1.71,2,0.6
+02490200,Pearl River Navigation Canal Lock and Dam No. 3,Louisiana100m,13.62,17.29,True,17.27,17.68,0,0.07
+02492100,Pearl River Navigation Canal Lock and Dam No. 2,Louisiana100m,9.06,13.61,True,13.6,13.75,3,4.55
+02492519,Pearl River Navigation Canal Lock and Dam No. 1,Louisiana100m,2.34,9.04,False,9.01,9.04,1,1.7
+073802225,"Bayou Conway near Sorrento, LA",Louisiana100m,-0.6,0.57,True,-0.6,-0.3,0,0.21
+08033350,"Piney Ck at US 59 nr Corrigan, TX",Galveston100m,49.25,50.59,False,49.27,49.26,0,0.31
+08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",Galveston100m,77.72,80.02,False,77.7,77.78,0,0.1
+08117855,"Caney Ck at SH 35 nr Van Vleck, TX",Texas100m;Galveston100m,6.9,8.54,False,8.53,6.98,4,1.91
