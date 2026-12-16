@@ -7,17 +7,17 @@
                                     gauge; observation in black, continuous lines of the 1, 3 and 6 h forecasts
   <out>_peak_maps.png               peak depth on land: map of observed levels, map of the 6 h forecasts, difference
 Usage : python forecast_map_fig.py --dir DIR --gauges controls_used.csv --groups config/station_groups.csv --blocks fields.npz
-            --stations ID ... --storm "..." --model-note "..." --out PREFIX
+            --stations ID ... --storm "..." --model-note "..." --out PREFIX [--domain Texas100m]
 """
 import argparse, numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg"); import matplotlib.pyplot as plt, matplotlib.dates as mdates
 from matplotlib.colors import BoundaryNorm, ListedColormap
 plt.rcParams["font.family"] = "Times New Roman"; plt.rcParams["mathtext.fontset"] = "stix"
 ap = argparse.ArgumentParser(); ap.add_argument("--dir", required=True); ap.add_argument("--gauges", required=True); ap.add_argument("--groups", required=True); ap.add_argument("--blocks", required=True)
-ap.add_argument("--stations", nargs="+", required=True); ap.add_argument("--storm", required=True); ap.add_argument("--model-note", required=True); ap.add_argument("--out", required=True); a = ap.parse_args()
+ap.add_argument("--stations", nargs="+", required=True); ap.add_argument("--storm", required=True); ap.add_argument("--model-note", required=True); ap.add_argument("--domain", default="Galveston100m", help="domain of the gauges in --groups"); ap.add_argument("--out", required=True); a = ap.parse_args()
 LEAD = {1: "#f6cdb8", 3: "#ee9468", 6: "#d6450c"}; TYPES = ["tide gauge", "estuary / tidal channel", "river / canal", "urban creek (Houston)"]
 G = pd.read_csv(f"{a.dir}/gauges.csv", dtype={"station_id": str}); U = pd.read_csv(a.gauges, dtype={"station_id": str}); name = dict(zip(U.station_id, U.name))
-S = pd.read_csv(a.groups, dtype={"station_id": str}); S = S[S.domains.str.contains("Galveston100m")]; typ = dict(zip(S.station_id, S.type)); G["type"] = G.station_id.map(typ); assert G.type.notna().all()
+S = pd.read_csv(a.groups, dtype={"station_id": str}); S = S[S.domains.str.contains(a.domain)]; typ = dict(zip(S.station_id, S.type)); G["type"] = G.station_id.map(typ); assert G.type.notna().all()
 G["lead_h"] = [0 if s == "observed" else int(s.split("_")[1][:-1]) for s in G.series]; C = G[(~G.control_point) & G.cell_has_a_mapping_model]
 
 # 1. by lead and station type
