@@ -1,0 +1,48 @@
+river,station_id,name,domain,km_to_the_upstream_gauge,km_to_the_downstream_gauge,lake_between_km2,hours_scored,fall_between_the_neighbours_m,range_of_the_gauge_m,rmse_nearest_flat_m,rmse_straight_line_m,fixed_difference_m,rmse_straight_line_less_fixed_m,rmse_fitted_own_record_m,high_water_rmse_nearest_flat_m,high_water_rmse_straight_line_less_fixed_m,high_water_rmse_fitted_own_record_m,harvey_peak_observed_m,harvey_peak_straight_line_less_fixed_m,harvey_peak_fitted_own_record_m
+Brazos River,08108700,"Brazos Rv at SH 21 nr Bryan, TX",Galveston100m,43.804,93.784,0.0,32608,25.716,9.311,8.655,0.539,0.458,0.284,0.25,8.066,0.518,0.322,,,
+Brazos River,08110200,"Brazos Rv at Washington, TX",Galveston100m,93.784,54.864,0.0,32598,23.668,11.47,6.606,2.174,2.139,0.389,0.233,7.369,1.405,0.641,,,
+Brazos River,08111500,"Brazos Rv nr Hempstead, TX",Galveston100m,54.864,77.065,0.0,33110,14.635,10.425,6.606,0.617,0.511,0.347,0.219,7.287,0.655,0.447,,,
+Brazos River,08111850,"Brazos Rv at San Felipe, TX",Galveston100m,77.065,94.245,0.0,33734,24.987,7.272,8.075,3.326,-3.212,0.863,0.221,10.312,2.49,0.427,39.309,1.395,-2.415
+Brazos River,08114000,"Brazos Rv at Richmond, TX",Galveston100m,94.245,7.805,0.0,33711,18.999,11.222,2.049,0.597,-0.588,0.103,0.112,1.604,0.222,0.094,,,
+Brazos River,08114100,"Brazos Rv nr Sugar Land, TX",Galveston100m,7.805,43.902,0.0,33641,9.364,11.851,2.049,0.638,0.627,0.113,0.116,1.595,0.285,0.126,,,
+Brazos River,08116650,"Brazos Rv nr Rosharon, TX",Galveston100m,43.902,39.891,0.0,33633,9.086,12.834,2.202,2.693,2.562,0.83,0.266,5.369,2.323,0.809,,,
+San Bernard River,08117500,"San Bernard Rv nr Boling, TX",Galveston100m,72.991,47.221,0.0,33650,46.904,6.331,10.343,8.182,8.127,0.947,0.735,13.255,3.196,1.895,,,
+Colorado River,08162000,"Colorado Rv at Wharton, TX",Galveston100m,109.106,53.145,0.0,33549,46.507,4.433,17.619,2.398,-2.383,0.265,0.24,17.81,0.707,0.472,31.357,-1.164,0.337
+Colorado River,08162500,"Colorado Rv nr Bay City, TX",Galveston100m,53.145,24.363,0.0,33632,18.132,4.405,0.782,5.201,5.184,0.43,0.265,2.796,1.698,0.79,13.907,-5.351,1.178
+Trinity River,08066250,"Trinity Rv nr Goodrich, TX",Galveston100m,75.972,44.415,337.06,33229,27.542,11.694,2.963,7.313,7.244,0.999,0.189,4.496,3.18,0.434,26.972,-5.688,-1.051
+Trinity River,08066500,"Trinity Rv at Romayor, TX",Galveston100m,44.415,71.185,0.0,33149,12.508,8.989,2.963,1.936,-1.889,0.425,0.129,4.469,0.631,0.296,20.727,0.976,0.744
+Trinity River,08067000,"Trinity Rv at Liberty, TX",Galveston100m,71.185,25.62,0.0,31746,10.939,7.574,1.673,1.723,1.523,0.805,0.519,3.418,1.341,1.309,8.989,-1.04,2.386
+Trinity River,08067100,"Trinity Rv nr Moss Bluff, TX",Galveston100m,25.62,22.811,0.0,31452,2.202,4.918,1.198,0.291,0.247,0.155,0.128,2.575,0.091,0.311,,,
+Neches River,08033500,"Neches Rv nr Rockland, TX",Galveston100m,69.335,68.185,40.45,33466,26.236,8.154,12.753,0.861,0.307,0.805,0.775,13.43,1.798,2.166,36.749,-2.155,-2.947
+Neches River,08040600,"Neches Rv nr Town Bluff, TX",Galveston100m,68.185,83.599,40.45,33523,24.287,8.525,12.753,2.009,1.791,0.911,0.529,12.692,1.345,0.646,24.586,-1.864,-0.158
+Neches River,08041000,"Neches Rv at Evadale, TX",Galveston100m,83.599,45.966,0.0,33523,15.789,4.61,4.394,1.539,1.398,0.643,0.357,5.518,0.568,0.457,9.674,1.625,-1.356
+Guadalupe River,08176500,"Guadalupe Rv at Victoria, TX",Texas100m,100.706,29.655,0.0,33423,38.761,7.249,7.713,1.194,1.122,0.409,0.204,7.692,1.263,0.753,18.313,-1.209,4.0
+Guadalupe River,08177520,"Guadalupe Rv nr Bloomington, TX",Texas100m,29.655,17.461,0.0,33397,9.818,5.978,2.231,1.61,1.516,0.543,0.359,4.488,1.796,0.717,8.601,-1.352,1.997
+Guadalupe River,08188800,"Guadalupe Rv nr Tivoli, TX",Texas100m,17.461,9.5,0.0,33662,2.25,2.126,0.193,0.693,0.666,0.189,0.076,0.59,0.538,0.084,2.175,0.668,0.438
+Nueces River,08210000,"Nueces Rv nr Three Rivers, TX",Texas100m,62.151,82.435,76.16,33603,48.389,8.071,5.211,15.652,-15.634,0.746,0.671,4.522,3.12,2.621,51.203,0.352,0.227
+Nueces River,08211000,"Nueces Rv nr Mathis, TX",Texas100m,82.435,27.182,76.16,33605,49.383,1.308,6.163,6.092,6.085,0.3,0.167,6.13,0.42,0.341,8.792,-0.41,-0.089
+Nueces River,08211200,"Nueces Rv at Bluntzer, TX",Texas100m,27.182,25.528,0.0,33461,6.79,1.483,0.682,2.664,2.659,0.178,0.175,1.262,0.589,0.422,2.369,0.062,0.222
+Nueces River,08211500,"Nueces Rv at Calallen, TX",Texas100m,25.528,0.97,0.0,33426,1.64,0.948,1.039,0.979,-0.95,0.238,0.19,1.193,0.243,0.08,,,
+San Antonio River,08183500,"San Antonio Rv nr Falls City, TX",Texas100m,38.397,64.575,0.0,33172,46.377,1.446,13.957,3.388,-3.348,0.52,0.062,15.669,1.932,0.17,87.849,1.389,0.117
+San Antonio River,08188060,"San Antonio Rv at SH 72 nr Runge, TX",Texas100m,64.575,72.586,0.0,33099,58.661,5.941,32.44,4.839,4.816,0.468,0.396,30.097,1.951,1.699,56.684,-0.844,-0.565
+San Antonio River,08188500,"San Antonio Rv at Goliad, TX",Texas100m,72.586,89.663,0.0,33091,50.197,6.502,26.233,3.796,3.771,0.439,0.276,25.413,1.657,0.992,30.58,0.482,0.208
+Buffalo Bayou,08072350,"Buffalo Bayou nr Fulshear, TX",Galveston100m,9.626,10.999,0.0,33404,12.298,1.865,2.668,3.095,-3.086,0.244,0.557,2.254,0.626,0.286,31.542,2.136,0.497
+Buffalo Bayou,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",Galveston100m,10.999,9.703,0.0,33727,12.619,2.414,2.991,2.949,2.943,0.198,0.186,2.286,0.266,0.183,25.506,-1.266,-1.762
+Buffalo Bayou,08073500,"Buffalo Bayou nr Addicks, TX",Galveston100m,9.703,3.681,0.0,33726,6.151,3.554,3.188,1.493,-1.488,0.13,0.121,2.918,0.16,0.235,23.502,0.692,0.794
+Buffalo Bayou,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",Galveston100m,3.681,4.965,0.0,33726,5.395,4.048,3.188,0.894,0.883,0.14,0.214,2.827,0.322,0.204,21.699,-0.908,0.377
+Buffalo Bayou,08073700,"Buffalo Bayou at Piney Point, TX",Galveston100m,4.965,23.934,0.0,33742,10.373,3.773,2.219,0.444,0.433,0.096,0.183,2.3,0.148,0.172,19.48,-0.064,0.447
+Buffalo Bayou,08074000,"Buffalo Bayou at Houston, TX",Galveston100m,23.934,12.238,0.0,33737,8.698,3.496,0.87,2.442,2.403,0.434,0.288,2.541,1.422,1.034,12.771,-6.145,-2.887
+West Fork San Jacinto River,08068000,"W Fk San Jacinto Rv nr Conroe, TX",Galveston100m,19.879,22.44,0.0,33699,22.436,6.051,11.073,0.574,0.526,0.229,0.157,12.059,0.681,0.356,38.688,0.39,0.799
+West Fork San Jacinto River,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",Galveston100m,22.44,20.846,46.67,33620,15.967,6.014,4.633,3.111,3.094,0.323,0.165,6.602,1.165,0.355,28.915,-2.613,-0.188
+West Fork San Jacinto River,08069500,"W Fk San Jacinto Rv nr Humble, TX",Galveston100m,20.846,24.779,46.67,33644,4.78,3.182,4.633,2.422,2.411,0.236,0.125,6.346,0.629,0.367,21.214,-0.574,-1.418
+West Fork San Jacinto River,08072000,"Lk Houston nr Sheldon, TX",Galveston100m,24.779,10.786,46.67,33645,12.599,1.168,12.42,8.6,-8.593,0.336,0.107,11.668,1.14,0.234,16.081,4.863,-0.319
+Coleto Creek,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",Texas100m,22.309,23.436,11.29,33623,35.318,3.319,10.451,6.785,-6.778,0.297,0.313,9.686,0.692,0.608,44.789,-0.831,-0.217
+Spring Creek,08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",Galveston100m,24.155,8.812,0.0,33563,19.939,4.079,11.152,5.826,-5.819,0.294,0.23,11.713,0.794,0.562,,,
+Cypress Creek,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",Galveston100m,2.786,9.966,0.0,30894,7.274,3.468,2.4,0.823,0.803,0.181,0.325,2.688,0.46,0.518,49.636,0.003,0.144
+Cypress Creek,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",Galveston100m,9.966,18.43,0.0,31009,13.122,4.246,4.887,0.346,0.275,0.209,0.311,4.258,0.689,0.75,45.503,0.251,0.199
+Cypress Creek,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",Galveston100m,18.43,13.5,0.0,33661,14.91,3.964,6.677,0.407,-0.368,0.174,0.219,6.373,0.408,0.805,39.615,-0.037,-3.483
+Cypress Creek,08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",Galveston100m,13.5,11.216,0.0,33649,11.687,4.418,5.024,0.387,0.289,0.258,0.35,6.082,0.829,0.309,34.599,-0.815,0.103
+Greens Bayou,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",Galveston100m,13.269,12.692,0.0,32539,18.424,2.089,8.065,0.952,0.945,0.115,0.117,7.636,0.381,0.372,26.146,-0.705,-1.196
+Greens Bayou,08076000,"Greens Bayou nr Houston, TX",Galveston100m,12.692,16.713,0.0,31968,19.496,2.986,8.064,0.39,-0.354,0.165,0.157,7.382,0.497,0.469,19.106,1.128,1.37
+Brays Bayou,08074810,"Brays Bayou at Gessner Dr, Houston, TX",Galveston100m,9.737,21.715,0.0,33713,10.818,2.023,4.137,0.791,0.786,0.096,0.063,3.632,0.376,0.215,18.288,-0.003,1.165
+Whiteoak Bayou,08074500,"Whiteoak Bayou at Houston, TX",Galveston100m,17.34,2.057,0.0,33232,17.663,3.002,2.059,0.365,-0.155,0.331,0.281,2.776,0.832,0.697,13.506,-0.458,-0.817
