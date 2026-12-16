@@ -1,0 +1,186 @@
+domain,source,station_id,name,kind,observed_hours,observed_low_m,observed_median_m,observed_peak_m,bed_of_the_cell_m,lowest_bed_within_300m_m,lowest_bed_within_1km_m,in_a_water_block,tie_point,observed_minus_map_m,bed_above_low_water_m,bed_1km_above_low_water_m,bed_above_median,bed_above_peak
+Galveston100m,NOAA_COOPS,8770613,"Morgans Point, Barbours Cut",tide gauge,1440,0.127,0.465,1.495,-0.056,-15.34,-16.192,True,True,0.047,-15.467,-16.319,False,False
+Galveston100m,NOAA_COOPS,8770777,Manchester,tide gauge,1440,0.134,0.515,3.716,-4.768,-9.649,-12.502,True,True,0.132,-9.783,-12.636,False,False
+Galveston100m,NOAA_COOPS,8770808,High Island,tide gauge,1440,0.041,0.395,1.524,-1.402,-1.482,-1.617,True,True,-0.533,-1.523,-1.658,False,False
+Galveston100m,NOAA_COOPS,8770971,Rollover Pass,tide gauge,1440,0.017,0.334,1.132,0.426,-3.129,-3.343,False,False,,-3.146,-3.36,False,False
+Galveston100m,NOAA_COOPS,8771341,"Galveston Bay Entrance, North Jetty",tide gauge,1440,-0.002,0.399,1.131,-2.659,-10.385,-13.005,True,True,0.026,-10.383,-13.003,False,False
+Galveston100m,NOAA_COOPS,8771450,Galveston Pier 21,tide gauge,1440,0.068,0.442,1.141,-8.261,-14.655,-14.725,True,True,0.043,-14.723,-14.793,False,False
+Galveston100m,NOAA_COOPS,8771486,Galveston Railroad Bridge,tide gauge,1440,0.035,0.375,1.12,-0.298,-0.871,-1.715,True,True,-0.024,-0.906,-1.75,False,False
+Galveston100m,NOAA_COOPS,8771972,San Luis Pass,tide gauge,1440,0.047,0.367,1.291,2.374,-0.549,-1.999,True,True,-0.043,-0.596,-2.046,False,False
+Galveston100m,NOAA_COOPS,8772471,Freeport Harbor,tide gauge,1440,-0.049,0.333,1.192,-0.618,-3.176,-7.517,True,True,-0.006,-3.127,-7.468,False,False
+Galveston100m,NOAA_COOPS,8772985,Sargent,tide gauge,1440,0.224,0.466,1.254,1.429,1.103,-2.097,False,False,,0.879,-2.321,True,False
+Galveston100m,USGS,08033000,"Neches Rv nr Diboll, TX",river or canal gauge,1440,41.57,42.09,45.391,45.478,43.624,43.286,False,False,,2.054,1.716,True,False
+Galveston100m,USGS,08033500,"Neches Rv nr Rockland, TX",river or canal gauge,1440,28.138,28.421,36.749,32.533,31.827,31.827,True,False,-5.107,3.689,3.689,True,False
+Galveston100m,USGS,08040600,"Neches Rv nr Town Bluff, TX",river or canal gauge,1440,15.288,16.795,24.586,20.245,19.073,18.649,True,False,-4.039,3.785,3.361,True,False
+Galveston100m,USGS,08041000,"Neches Rv at Evadale, TX",river or canal gauge,1440,4.095,5.376,9.674,6.565,5.83,5.608,True,False,-1.806,1.735,1.513,True,False
+Galveston100m,USGS,08041500,"Village Ck nr Kountze, TX",river or canal gauge,1359,8.217,9.05,18.12,15.019,12.418,12.305,False,False,,4.201,4.088,True,False
+Galveston100m,USGS,08041700,"Pine Island Bayou nr Sour Lake, TX",river or canal gauge,1440,3.584,5.137,11.637,6.942,6.124,6.044,True,False,-1.602,2.54,2.46,True,False
+Galveston100m,USGS,08041749,"Pine Island Bayou abv BI Pump Plant, Beaumont, TX",river or canal gauge,1030,0.476,0.886,8.574,3.21,2.678,2.494,True,False,-3.361,2.203,2.018,True,False
+Galveston100m,USGS,08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",river or canal gauge,1426,0.353,0.717,6.592,1.071,0.988,0.972,True,False,-2.264,0.635,0.619,True,False
+Galveston100m,USGS,08042558,"W Fk Double Bayou at Eagle Ferry Rd nr Anahuac, TX",river or canal gauge,1440,0.063,0.399,2.284,-0.033,-0.063,-0.141,True,True,-0.397,-0.126,-0.204,False,False
+Galveston100m,USGS,08065800,"Bedias Ck nr Madisonville, TX",river or canal gauge,1440,46.265,46.399,53.675,51.565,48.962,48.639,True,False,-3.616,2.697,2.373,True,False
+Galveston100m,USGS,08066000,"Trinity Rv at Riverside, TX",river or canal gauge,1440,39.736,39.851,41.943,37.176,37.143,37.143,True,False,-1.11,-2.593,-2.593,False,False
+Galveston100m,USGS,08066175,"Kickapoo Ck at Onalaska, TX",river or canal gauge,1440,40.288,40.309,45.271,47.633,45.172,44.547,False,False,,4.884,4.259,True,False
+Galveston100m,USGS,08066200,"Long King Ck at Livingston, TX",river or canal gauge,1440,31.205,31.41,38.884,31.618,29.89,29.275,False,False,,-1.315,-1.93,False,False
+Galveston100m,USGS,08066250,"Trinity Rv nr Goodrich, TX",river or canal gauge,1440,13.779,13.948,26.972,27.729,16.323,14.852,True,False,-5.52,2.544,1.073,True,False
+Galveston100m,USGS,08066300,"Menard Ck nr Rye, TX",river or canal gauge,1339,20.455,20.83,28.939,26.82,25.861,23.944,True,False,-6.602,5.406,3.489,True,False
+Galveston100m,USGS,08066500,"Trinity Rv at Romayor, TX",river or canal gauge,1438,11.232,11.343,20.727,17.594,13.959,11.16,True,False,-2.766,2.727,-0.072,True,False
+Galveston100m,USGS,08067000,"Trinity Rv at Liberty, TX",river or canal gauge,1440,1.157,1.612,8.989,1.19,1.164,1.086,True,False,-0.511,0.007,-0.071,False,False
+Galveston100m,USGS,08067100,"Trinity Rv nr Moss Bluff, TX",river or canal gauge,1440,0.394,0.749,5.706,2.469,-0.468,-0.501,True,True,-0.708,-0.862,-0.895,False,False
+Galveston100m,USGS,08067118,"Lk Charlotte nr Anahuac, TX",river or canal gauge,1440,-1.282,-1.043,1.812,1.101,1.101,1.101,True,True,-2.054,2.383,2.383,True,False
+Galveston100m,USGS,08067500,"Cedar Bayou nr Crosby, TX",river or canal gauge,1440,11.262,11.404,17.998,16.561,16.14,15.263,True,False,-5.638,4.878,4.001,True,False
+Galveston100m,USGS,08067525,"Goose Ck at Baytown, TX",river or canal gauge,1440,1.478,1.554,7.266,6.213,6.133,5.806,True,False,-5.001,4.655,4.328,True,False
+Galveston100m,USGS,08067548,"W Fk San Jacinto Rv nr Huntsville, TX",river or canal gauge,1440,66.498,66.739,70.83,68.508,67.799,67.233,True,False,-1.726,1.301,0.735,True,False
+Galveston100m,USGS,08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",river or canal gauge,1440,39.626,39.752,49.42,39.552,38.63,37.96,True,False,-2.188,-0.996,-1.666,False,False
+Galveston100m,USGS,08067920,"Lake Ck at Sendera Ranch Rd nr Conroe, TX",river or canal gauge,1440,36.948,37.14,46.021,36.44,36.295,35.789,True,False,0.221,-0.653,-1.159,False,False
+Galveston100m,USGS,08068000,"W Fk San Jacinto Rv nr Conroe, TX",river or canal gauge,1440,28.663,28.968,38.688,28.19,28.041,27.294,True,False,0.264,-0.622,-1.369,False,False
+Galveston100m,USGS,08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",river or canal gauge,1440,17.208,17.613,28.915,16.72,16.634,16.446,True,False,0.033,-0.574,-0.762,False,False
+Galveston100m,USGS,08068275,"Spring Ck nr Tomball, TX",river or canal gauge,1417,42.295,42.482,50.465,46.981,44.049,43.866,False,False,,1.754,1.571,True,False
+Galveston100m,USGS,08068325,"Willow Ck nr Tomball, TX",river or canal gauge,1440,34.174,34.582,40.808,40.256,38.847,37.738,True,False,-5.686,4.673,3.563,True,False
+Galveston100m,USGS,08068390,"Bear Br at Research Blvd, The Woodlands, TX",river or canal gauge,1440,39.682,39.769,42.751,42.565,41.316,40.635,True,False,-2.237,1.634,0.953,True,False
+Galveston100m,USGS,08068400,"Panther Br at Gosling Rd, The Woodlands, TX",river or canal gauge,1440,38.848,38.925,41.904,40.723,40.635,39.708,True,False,-3.081,1.787,0.86,True,False
+Galveston100m,USGS,08068450,"Panther Br nr Spring, TX",river or canal gauge,1435,30.504,30.559,35.696,34.208,33.357,32.333,True,False,-3.417,2.852,1.829,True,False
+Galveston100m,USGS,08068500,"Spring Ck nr Spring, TX",river or canal gauge,1440,22.499,22.679,33.987,21.967,21.898,21.555,True,False,0.425,-0.601,-0.944,False,False
+Galveston100m,USGS,08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",river or canal gauge,1402,46.692,46.896,51.83,50.369,50.264,50.264,True,False,-3.97,3.572,3.572,True,False
+Galveston100m,USGS,08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",river or canal gauge,1390,44.425,44.665,49.636,48.225,48.116,48.046,True,False,-4.024,3.691,3.621,True,False
+Galveston100m,USGS,08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",river or canal gauge,1440,39.236,39.421,45.503,43.841,43.613,43.427,True,False,-4.91,4.377,4.191,True,False
+Galveston100m,USGS,08068780,"Little Cypress Ck nr Cypress, TX",river or canal gauge,1440,43.705,43.855,49.13,48.332,47.971,46.882,True,False,-4.249,4.266,3.177,True,False
+Galveston100m,USGS,08068800,"Cypress Ck at Grant Rd nr Cypress, TX",river or canal gauge,1329,31.142,31.328,39.615,30.63,30.452,30.037,True,False,0.499,-0.69,-1.105,False,False
+Galveston100m,USGS,08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",river or canal gauge,622,24.917,26.417,34.679,33.302,24.488,23.984,False,False,,-0.428,-0.933,False,False
+Galveston100m,USGS,08069000,"Cypress Ck nr Westfield, TX",river or canal gauge,1440,19.513,19.796,29.59,27.434,18.92,18.618,True,False,0.482,-0.593,-0.895,False,False
+Galveston100m,USGS,08069500,"W Fk San Jacinto Rv nr Humble, TX",river or canal gauge,1429,12.934,13.068,21.214,11.88,11.591,10.58,False,False,,-1.343,-2.354,False,False
+Galveston100m,USGS,08070000,"E Fk San Jacinto Rv nr Cleveland, TX",river or canal gauge,1440,33.88,34.31,40.903,36.701,36.397,36.12,True,False,-3.269,2.517,2.24,True,False
+Galveston100m,USGS,08070200,"E Fk San Jacinto Rv nr New Caney, TX",river or canal gauge,1403,13.969,14.35,24.735,13.49,12.773,12.194,True,False,1.527,-1.196,-1.775,False,False
+Galveston100m,USGS,08070500,"Caney Ck nr Splendora, TX",river or canal gauge,1416,36.722,36.912,44.104,41.556,40.345,39.554,True,False,-3.633,3.623,2.832,True,False
+Galveston100m,USGS,08071000,"Peach Ck at Splendora, TX",river or canal gauge,1440,26.41,26.583,32.576,29.096,28.331,15.579,True,False,-1.272,1.921,-10.831,True,False
+Galveston100m,USGS,08072000,"Lk Houston nr Sheldon, TX",river or canal gauge,1440,12.876,12.966,16.161,11.347,1.609,0.641,True,False,8.219,-11.267,-12.235,False,False
+Galveston100m,USGS,08072050,"San Jacinto Rv nr Sheldon, TX",river or canal gauge,1392,0.129,0.559,8.754,-1.43,-3.071,-3.071,True,True,-0.047,-3.2,-3.2,False,False
+Galveston100m,USGS,08072300,"Buffalo Bayou nr Katy, TX",river or canal gauge,1440,29.55,29.698,36.024,35.808,27.692,26.768,True,False,3.898,-1.858,-2.782,False,False
+Galveston100m,USGS,08072350,"Buffalo Bayou nr Fulshear, TX",river or canal gauge,1031,27.772,29.175,31.542,31.389,23.222,22.808,True,False,4.769,-4.55,-4.963,False,False
+Galveston100m,USGS,08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",river or canal gauge,1288,17.272,19.762,25.506,16.62,16.387,16.387,True,False,0.211,-0.885,-0.885,False,False
+Galveston100m,USGS,08072680,"S Mayde Ck at Heathergold Dr nr Addicks, TX",river or canal gauge,1430,29.86,31.0,34.346,33.768,33.325,32.129,True,False,-1.358,3.465,2.268,True,False
+Galveston100m,USGS,08072730,"Bear Ck nr Barker, TX",river or canal gauge,1179,29.78,29.934,34.964,34.139,33.737,32.758,True,False,-1.705,3.956,2.978,True,False
+Galveston100m,USGS,08072760,"Langham Ck at W Little York Rd nr Addicks, TX",river or canal gauge,1440,29.386,29.852,34.064,33.833,33.074,31.591,True,False,-3.782,3.688,2.205,True,False
+Galveston100m,USGS,08072800,"Langham Ck nr Addicks, TX",river or canal gauge,1027,27.008,28.417,33.357,29.624,28.679,28.136,True,False,-4.458,1.67,1.128,True,False
+Galveston100m,USGS,08073100,"Langham Ck at Addicks Res Outflow nr Addicks, TX",river or canal gauge,1434,17.142,19.799,25.205,26.78,20.415,17.72,True,False,-8.227,3.273,0.578,True,False
+Galveston100m,USGS,08073500,"Buffalo Bayou nr Addicks, TX",river or canal gauge,1439,14.288,17.961,23.596,13.357,13.093,12.698,True,False,2.373,-1.195,-1.59,False,False
+Galveston100m,USGS,08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",river or canal gauge,1388,11.344,15.179,21.699,10.16,10.036,9.565,True,False,1.927,-1.308,-1.779,False,False
+Galveston100m,USGS,08073700,"Buffalo Bayou at Piney Point, TX",river or canal gauge,1393,8.729,12.553,19.48,17.638,7.868,7.31,True,False,2.758,-0.861,-1.419,False,False
+Galveston100m,USGS,08074000,"Buffalo Bayou at Houston, TX",river or canal gauge,1413,0.679,2.972,12.771,10.493,-0.386,-0.758,False,False,,-1.065,-1.437,False,False
+Galveston100m,USGS,08074020,"Whiteoak Bayou at Alabonson Rd, Houston, TX",river or canal gauge,1440,18.245,18.304,23.71,17.73,17.429,16.647,False,False,,-0.816,-1.598,False,False
+Galveston100m,USGS,08074150,"Cole Ck at Deihl Rd, Houston, TX",river or canal gauge,919,18.86,18.98,22.664,24.385,23.867,23.098,True,False,-4.68,5.007,4.238,True,True
+Galveston100m,USGS,08074250,"Brickhouse Gully at Costa Rica St, Houston, TX",river or canal gauge,896,14.461,14.489,20.404,19.968,19.771,19.066,False,False,,5.31,4.604,True,False
+Galveston100m,USGS,08074500,"Whiteoak Bayou at Houston, TX",river or canal gauge,1314,2.368,2.554,13.506,1.84,1.455,0.74,True,False,0.731,-0.913,-1.628,False,False
+Galveston100m,USGS,08074540,"Little Whiteoak Bayou at Trimble St, Houston, TX",river or canal gauge,1438,5.87,5.925,13.438,12.894,11.687,10.516,False,False,,5.818,4.646,True,False
+Galveston100m,USGS,08074598,"Whiteoak Bayou at Main St, Houston, TX",river or canal gauge,1424,0.36,0.861,11.61,-2.725,-2.89,-3.574,True,False,0.548,-3.25,-3.934,False,False
+Galveston100m,USGS,08074710,"Buffalo Bayou at Turning Basin, Houston, TX",river or canal gauge,1440,0.117,0.503,3.806,-5.0,-7.293,-7.878,True,True,0.425,-7.41,-7.995,False,False
+Galveston100m,USGS,08074760,"Brays Bayou at Alief, TX",river or canal gauge,1439,15.924,16.093,21.472,22.225,15.182,14.822,True,True,0.954,-0.742,-1.102,False,False
+Galveston100m,USGS,08074800,"Keegans Bayou at Roark Rd nr Houston, TX",river or canal gauge,928,18.383,18.439,22.618,22.643,17.419,16.245,False,False,,-0.964,-2.138,False,False
+Galveston100m,USGS,08074810,"Brays Bayou at Gessner Dr, Houston, TX",river or canal gauge,1397,11.775,11.934,18.288,11.16,11.042,10.571,True,False,0.632,-0.733,-1.204,False,False
+Galveston100m,USGS,08075000,"Brays Bayou at Houston, TX",river or canal gauge,1439,5.063,5.192,13.916,4.39,4.246,3.743,True,False,0.018,-0.817,-1.32,False,False
+Galveston100m,USGS,08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",river or canal gauge,1439,0.135,0.538,9.832,-1.36,-1.462,-1.701,True,True,0.175,-1.597,-1.836,False,False
+Galveston100m,USGS,08075400,"Sims Bayou at Hiram Clarke St, Houston, TX",river or canal gauge,1440,7.949,8.004,14.217,7.44,7.342,6.952,False,False,,-0.607,-0.997,False,False
+Galveston100m,USGS,08075500,"Sims Bayou at Houston, TX",river or canal gauge,1440,0.129,0.514,8.066,7.367,-1.007,-1.674,True,False,0.206,-1.136,-1.803,False,False
+Galveston100m,USGS,08075605,"Berry Bayou at Nevada St, Houston, TX",river or canal gauge,1438,4.706,4.73,9.545,8.483,8.392,8.273,False,False,,3.686,3.567,True,False
+Galveston100m,USGS,08075730,"Vince Bayou at Pasadena, TX",river or canal gauge,1439,1.445,1.498,6.736,5.74,5.587,3.906,True,False,-3.683,4.142,2.461,True,False
+Galveston100m,USGS,08075763,"Hunting Bayou at Hoffman St, Houston, TX",river or canal gauge,1416,8.692,8.748,13.509,12.808,12.765,12.564,True,False,-4.074,4.073,3.872,True,False
+Galveston100m,USGS,08075770,"Hunting Bayou at IH 610, Houston, TX",river or canal gauge,1376,5.188,5.277,11.307,11.242,10.455,10.285,True,False,-4.622,5.267,5.098,True,False
+Galveston100m,USGS,08075780,"Greens Bayou at Cutten Rd nr Houston, TX",river or canal gauge,1440,30.509,30.539,34.028,34.661,27.695,26.794,False,False,,-2.814,-3.715,False,False
+Galveston100m,USGS,08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",river or canal gauge,1440,20.044,20.097,26.146,20.387,19.363,18.787,True,True,0.005,-0.681,-1.257,False,False
+Galveston100m,USGS,08076000,"Greens Bayou nr Houston, TX",river or canal gauge,1440,11.856,11.934,19.153,11.34,11.175,10.516,True,True,0.296,-0.681,-1.34,False,False
+Galveston100m,USGS,08076180,"Garners Bayou nr Humble, TX",river or canal gauge,1440,10.23,10.359,17.644,15.495,15.253,15.13,True,False,-5.278,5.023,4.9,True,False
+Galveston100m,USGS,08076500,"Halls Bayou at Houston, TX",river or canal gauge,1370,12.025,12.069,17.536,16.857,16.297,15.825,True,False,-1.275,4.272,3.8,True,False
+Galveston100m,USGS,08076700,"Greens Bayou at Ley Rd, Houston, TX",river or canal gauge,1329,0.206,0.603,13.67,-0.9,-0.952,-1.148,True,True,-0.264,-1.158,-1.354,False,False
+Galveston100m,USGS,08076997,"Clear Ck at Mykawa St nr Pearland, TX",river or canal gauge,1440,9.492,9.681,14.437,13.153,13.14,13.14,True,False,-3.614,3.648,3.648,True,False
+Galveston100m,USGS,08077600,"Clear Ck nr Friendswood, TX",river or canal gauge,1440,0.083,0.452,7.388,1.252,1.227,1.112,True,False,1.046,1.144,1.029,True,False
+Galveston100m,USGS,08078000,"Chocolate Bayou nr Alvin, TX",river or canal gauge,1440,2.607,2.873,9.924,8.109,7.173,6.575,True,False,-3.722,4.566,3.968,True,False
+Galveston100m,USGS,08098450,"Brazos Rv at FM 485 near Hearne, TX",river or canal gauge,1440,68.874,68.987,71.911,78.816,75.803,75.086,False,False,,6.929,6.212,True,True
+Galveston100m,USGS,08108700,"Brazos Rv at SH 21 nr Bryan, TX",river or canal gauge,1440,60.074,60.289,65.073,73.523,68.368,67.073,False,False,,8.294,6.999,True,True
+Galveston100m,USGS,08108780,"Little Brazos Rv at FM 485 nr Hearne, TX",river or canal gauge,1440,77.541,77.612,80.282,81.172,80.567,80.567,True,True,-4.177,3.026,3.026,True,True
+Galveston100m,USGS,08110000,"Yegua Ck nr Somerville, TX",river or canal gauge,1440,58.692,58.872,61.865,62.61,61.837,61.744,False,False,,3.145,3.052,True,False
+Galveston100m,USGS,08110100,"Davidson Ck nr Lyons, TX",river or canal gauge,1440,67.863,68.044,73.106,71.692,70.403,70.081,False,False,,2.54,2.218,True,False
+Galveston100m,USGS,08110800,"Navasota Rv at Old San Antonio Rd nr Bryan, TX",river or canal gauge,1440,74.38,74.452,76.227,77.51,76.696,76.388,True,True,-3.381,2.316,2.008,True,True
+Galveston100m,USGS,08111500,"Brazos Rv nr Hempstead, TX",river or canal gauge,1311,36.209,37.263,48.412,43.791,43.578,42.713,True,False,-11.344,7.369,6.504,True,False
+Galveston100m,USGS,08111700,"Mill Ck nr Bellville, TX",river or canal gauge,1440,38.203,38.389,44.3,40.618,39.838,39.742,True,True,-2.401,1.635,1.539,True,False
+Galveston100m,USGS,08111850,"Brazos Rv at San Felipe, TX",river or canal gauge,1440,28.535,28.963,39.309,34.215,33.519,33.281,True,False,-7.948,4.984,4.746,True,False
+Galveston100m,USGS,08114000,"Brazos Rv at Richmond, TX",river or canal gauge,1440,11.102,12.419,24.962,19.508,17.974,17.574,True,False,-11.177,6.872,6.473,True,False
+Galveston100m,USGS,08115000,"Big Ck nr Needville, TX",river or canal gauge,1440,18.687,18.978,24.555,23.073,22.942,22.362,True,False,-2.443,4.254,3.675,True,False
+Galveston100m,USGS,08116400,"Dry Ck nr Rosenberg, TX",river or canal gauge,1440,20.013,20.394,25.139,25.089,24.628,24.585,False,False,,4.615,4.571,True,False
+Galveston100m,USGS,08116650,"Brazos Rv nr Rosharon, TX",river or canal gauge,1440,1.348,3.45,15.682,10.28,10.01,9.61,True,False,-9.984,8.662,8.262,True,False
+Galveston100m,USGS,08116850,"Brazos Rv nr West Columbia, TX",river or canal gauge,1435,0.201,0.863,9.267,5.08,4.761,4.457,True,False,-7.821,4.56,4.256,True,False
+Galveston100m,USGS,08117500,"San Bernard Rv nr Boling, TX",river or canal gauge,1440,10.228,10.675,22.724,20.319,19.66,19.633,True,False,-1.476,9.433,9.405,True,False
+Galveston100m,USGS,08117705,"San Bernard Rv nr Sweeny, TX",river or canal gauge,1440,0.145,0.475,9.189,4.365,3.97,3.97,True,False,-5.681,3.825,3.825,True,False
+Galveston100m,USGS,08160800,"Redgate Ck nr Columbus, TX",river or canal gauge,1439,64.171,64.429,69.315,71.297,69.853,67.168,False,False,,5.682,2.997,True,True
+Galveston100m,USGS,08161000,"Colorado Rv at Columbus, TX",river or canal gauge,1438,47.542,47.968,59.032,55.745,52.846,51.843,True,False,-7.161,5.304,4.301,True,False
+Galveston100m,USGS,08162000,"Colorado Rv at Wharton, TX",river or canal gauge,1440,18.212,19.29,31.357,28.764,26.087,25.125,False,False,,7.875,6.913,True,False
+Galveston100m,USGS,08162500,"Colorado Rv nr Bay City, TX",river or canal gauge,1440,0.555,2.139,13.907,10.075,9.876,8.592,True,False,-11.039,9.322,8.037,True,False
+Galveston100m,USGS,08162501,"Colorado Rv nr Wadsworth, TX",river or canal gauge,1434,0.244,0.5,5.965,4.705,4.292,3.036,True,False,-4.63,4.048,2.792,True,False
+Galveston100m,USGS,08162600,"Tres Palacios Rv nr Midfield, TX",river or canal gauge,1439,2.009,2.19,10.316,8.137,7.583,7.465,True,False,-3.3,5.574,5.456,True,False
+Galveston100m,USGS,08164450,"Sandy Ck nr Ganado, TX",river or canal gauge,1440,19.489,19.631,25.755,23.149,22.591,21.776,True,False,-3.529,3.102,2.287,True,False
+Galveston100m,USGS,08164503,"W Mustang Ck nr Ganado, TX",river or canal gauge,1440,13.372,13.608,18.294,17.728,16.608,15.437,False,False,,3.235,2.065,True,False
+Galveston100m,USGS,08164504,"E Mustang Ck nr Louise, TX",river or canal gauge,1396,14.215,14.371,19.141,18.891,17.877,17.149,True,False,-1.21,3.662,2.933,True,False
+Texas100m,NOAA_COOPS,8772471,Freeport Harbor,tide gauge,264,-0.091,0.375,1.192,-6.415,-14.433,-15.064,True,True,0.211,-14.342,-14.973,False,False
+Texas100m,NOAA_COOPS,8772985,Sargent,tide gauge,264,0.289,0.942,1.254,0.688,-3.76,-3.84,False,False,,-4.049,-4.129,False,False
+Texas100m,NOAA_COOPS,8773037,Seadrift,tide gauge,261,0.397,0.518,2.093,-0.298,-0.671,-1.566,True,True,0.313,-1.068,-1.963,False,False
+Texas100m,NOAA_COOPS,8773146,Matagorda City,tide gauge,264,0.318,0.912,1.254,-2.539,-3.733,-3.912,True,True,0.643,-4.051,-4.23,False,False
+Texas100m,NOAA_COOPS,8773701,Port O'Connor,tide gauge,264,0.283,0.477,1.195,-3.692,-3.87,-4.648,True,True,0.268,-4.154,-4.931,False,False
+Texas100m,NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,tide gauge,255,0.096,0.345,0.966,-14.701,-27.893,-31.449,True,True,0.718,-27.989,-31.544,False,False
+Texas100m,NOAA_COOPS,8774230,Aransas Wildlife Refuge,tide gauge,264,0.409,0.552,1.857,-1.519,-2.262,-2.278,True,True,0.264,-2.671,-2.687,False,False
+Texas100m,NOAA_COOPS,8774513,Copano Bay,tide gauge,264,0.195,0.369,1.403,-2.228,-2.92,-3.192,True,True,0.459,-3.114,-3.386,False,False
+Texas100m,NOAA_COOPS,8775237,Port Aransas,tide gauge,263,0.042,0.284,1.667,-8.584,-15.412,-17.217,True,True,0.292,-15.453,-17.258,False,False
+Texas100m,NOAA_COOPS,8775241,"Aransas, Aransas Pass",tide gauge,245,-0.106,0.197,0.544,-9.209,-19.297,-22.207,True,True,0.211,-19.191,-22.1,False,False
+Texas100m,NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",tide gauge,264,0.033,0.258,0.621,-3.212,-8.517,-16.165,True,False,0.468,-8.55,-16.198,False,False
+Texas100m,NOAA_COOPS,8775792,Packery Channel,tide gauge,264,0.145,0.308,1.649,-0.372,-1.552,-2.328,True,True,-0.018,-1.697,-2.473,False,False
+Texas100m,NOAA_COOPS,8776139,S. Bird Island,tide gauge,264,0.178,0.257,0.842,-0.674,-1.943,-2.151,True,True,0.333,-2.121,-2.329,False,False
+Texas100m,NOAA_COOPS,8776604,Baffin Bay,tide gauge,264,0.16,0.239,0.619,-0.676,-1.707,-1.817,True,True,0.149,-1.867,-1.977,False,False
+Texas100m,NOAA_COOPS,8777812,Rincon Del San Jose,tide gauge,264,-0.065,0.146,0.313,-0.711,-1.49,-1.732,True,False,0.459,-1.425,-1.667,False,False
+Texas100m,NOAA_COOPS,8778490,Port Mansfield,tide gauge,264,0.096,0.154,0.225,-0.634,-2.65,-3.413,True,False,0.473,-2.746,-3.509,False,False
+Texas100m,NOAA_COOPS,8779748,South Padre Island CG Station,tide gauge,264,-0.178,0.111,0.533,-1.19,-2.622,-15.428,True,True,0.243,-2.444,-15.25,False,False
+Texas100m,NOAA_COOPS,8779749,SPI Brazos Santiago,tide gauge,264,-0.248,0.045,0.494,-6.36,-13.282,-15.428,True,True,0.174,-13.034,-15.18,False,False
+Texas100m,NOAA_COOPS,8779770,Port Isabel,tide gauge,264,-0.133,0.129,0.557,-5.532,-11.243,-11.358,True,True,0.263,-11.11,-11.225,False,False
+Texas100m,USGS,08117705,"San Bernard Rv nr Sweeny, TX",river or canal gauge,264,0.244,7.49,9.189,4.29,2.211,2.184,False,False,,1.967,1.94,False,False
+Texas100m,USGS,08162501,"Colorado Rv nr Wadsworth, TX",river or canal gauge,261,0.299,3.335,5.965,-2.111,-2.385,-2.757,True,False,-0.926,-2.685,-3.057,False,False
+Texas100m,USGS,08162500,"Colorado Rv nr Bay City, TX",river or canal gauge,264,0.545,9.204,13.907,9.572,6.671,5.533,False,False,,6.126,4.989,False,False
+Texas100m,USGS,08162600,"Tres Palacios Rv nr Midfield, TX",river or canal gauge,264,1.997,9.03,10.316,7.898,6.513,6.076,False,False,,4.516,4.079,False,False
+Texas100m,USGS,08164000,"Lavaca Rv nr Edna, TX",river or canal gauge,264,5.679,10.604,14.128,10.274,9.034,8.977,False,False,,3.355,3.298,False,False
+Texas100m,USGS,08164390,"Navidad Rv at Strane Pk nr Edna, TX",river or canal gauge,260,14.554,20.269,22.385,21.92,20.734,20.064,False,False,,6.18,5.51,True,False
+Texas100m,USGS,08164503,"W Mustang Ck nr Ganado, TX",river or canal gauge,264,13.312,16.647,18.294,19.523,19.222,19.209,True,False,-4.248,5.91,5.896,True,True
+Texas100m,USGS,08164504,"E Mustang Ck nr Louise, TX",river or canal gauge,220,14.219,16.36,19.141,20.698,20.385,19.732,False,False,,6.166,5.513,True,True
+Texas100m,USGS,08164600,"Garcitas Ck nr Inez, TX",river or canal gauge,264,10.243,11.332,16.309,14.293,13.212,12.324,False,False,,2.969,2.081,True,False
+Texas100m,USGS,08164800,"Placedo Ck nr Placedo, TX",river or canal gauge,264,2.735,3.936,10.558,7.985,7.079,6.366,False,False,,4.344,3.631,True,False
+Texas100m,USGS,08175800,"Guadalupe Rv at Cuero, TX",river or canal gauge,264,41.678,46.401,52.781,50.814,49.231,49.056,True,False,-6.873,7.553,7.378,True,False
+Texas100m,USGS,08176500,"Guadalupe Rv at Victoria, TX",river or canal gauge,264,10.591,17.423,18.313,18.662,18.191,16.709,False,False,,7.6,6.119,True,False
+Texas100m,USGS,08176550,"Fifteenmile Ck nr Weser, TX",river or canal gauge,264,50.134,50.194,52.724,56.849,55.709,55.242,False,False,,5.575,5.108,True,True
+Texas100m,USGS,08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",river or canal gauge,264,39.584,40.657,44.789,42.744,41.836,38.752,True,True,-1.475,2.251,-0.832,True,False
+Texas100m,USGS,08177300,"Perdido Ck at FM 622 nr Fannin, TX",river or canal gauge,262,41.566,41.919,44.559,48.157,46.811,45.867,False,False,,5.245,4.302,True,True
+Texas100m,USGS,08177500,"Coleto Ck nr Victoria, TX",river or canal gauge,264,14.669,14.735,20.86,20.616,17.188,15.712,False,False,,2.52,1.043,True,False
+Texas100m,USGS,08177520,"Guadalupe Rv nr Bloomington, TX",river or canal gauge,264,2.71,7.983,8.601,8.14,-1.505,-1.505,False,False,,-4.215,-4.215,False,False
+Texas100m,USGS,08183200,"San Antonio Rv nr Floresville, TX",river or canal gauge,264,101.226,101.351,103.406,112.568,111.913,111.221,True,False,-11.464,10.686,9.994,True,True
+Texas100m,USGS,08183500,"San Antonio Rv nr Falls City, TX",river or canal gauge,264,87.237,87.309,87.849,97.219,95.734,94.014,False,False,,8.497,6.777,True,True
+Texas100m,USGS,08186500,"Ecleto Ck nr Runge, TX",river or canal gauge,264,63.414,63.969,66.781,75.511,75.009,73.102,False,False,,11.595,9.689,True,True
+Texas100m,USGS,08186000,"Cibolo Ck nr Falls City, TX",river or canal gauge,264,80.717,80.848,82.611,90.774,89.746,87.273,False,False,,9.029,6.556,True,True
+Texas100m,USGS,08187500,"Escondido Ck at Kenedy, TX",river or canal gauge,264,76.523,76.584,77.137,82.611,82.248,80.558,False,False,,5.725,4.035,True,True
+Texas100m,USGS,08188570,"San Antonio Rv nr McFaddin, TX",river or canal gauge,264,3.668,6.521,7.893,11.98,9.324,9.282,False,False,,5.656,5.614,True,True
+Texas100m,USGS,08188060,"San Antonio Rv at SH 72 nr Runge, TX",river or canal gauge,264,54.544,55.012,57.79,65.499,64.009,62.957,False,False,,9.464,8.413,True,True
+Texas100m,USGS,08188590,"North end of GBRA Calhoun Canal nr Long Mott,TX",river or canal gauge,263,7.772,7.778,9.464,8.836,2.689,0.844,False,False,,-5.084,-6.928,False,False
+Texas100m,USGS,08189200,"Copano Ck nr Refugio, TX",river or canal gauge,264,5.617,9.405,9.988,9.64,8.384,7.602,False,False,,2.766,1.985,False,False
+Texas100m,USGS,08189300,"Medio Ck nr Beeville, TX",river or canal gauge,264,51.075,51.078,51.143,60.396,59.338,58.029,False,False,,8.262,6.954,True,True
+Texas100m,USGS,08188800,"Guadalupe Rv nr Tivoli, TX",river or canal gauge,264,0.451,2.323,3.28,1.897,1.497,1.065,False,False,,1.046,0.615,False,False
+Texas100m,USGS,08189500,"Mission Rv at Refugio, TX",river or canal gauge,264,0.64,3.246,7.859,7.917,5.748,5.13,False,False,,5.108,4.49,True,False
+Texas100m,USGS,08189700,"Aransas Rv nr Skidmore, TX",river or canal gauge,264,22.183,22.296,23.363,34.716,31.877,30.9,False,False,,9.694,8.717,True,True
+Texas100m,USGS,08194200,"San Casimiro Ck nr Freer, TX",river or canal gauge,264,91.693,91.749,91.8,96.871,96.463,95.328,False,False,,4.77,3.635,True,True
+Texas100m,USGS,08194500,"Nueces Rv nr Tilden, TX",river or canal gauge,264,56.361,56.376,56.394,62.989,61.882,61.315,False,False,,5.522,4.955,True,True
+Texas100m,USGS,08206600,"Frio Rv at Tilden, TX",river or canal gauge,264,65.3,65.341,65.415,74.516,74.307,72.613,False,False,,9.007,7.313,True,True
+Texas100m,USGS,08206700,"San Miguel Ck nr Tilden, TX",river or canal gauge,264,74.316,74.389,74.438,84.667,82.733,82.349,False,False,,8.417,8.033,True,True
+Texas100m,USGS,08206910,"Choke Canyon Res OWC nr Three Rivers, TX",river or canal gauge,264,38.151,38.154,38.274,51.682,47.976,47.901,False,False,,9.825,9.75,True,True
+Texas100m,USGS,08207500,"Atascosa Rv nr McCoy, TX",river or canal gauge,264,76.96,77.095,77.742,84.196,83.433,82.976,False,False,,6.473,6.016,True,True
+Texas100m,USGS,08208000,"Atascosa Rv at Whitsett, TX",river or canal gauge,264,48.802,48.878,49.161,60.253,58.573,57.536,True,False,-10.996,9.771,8.734,True,True
+Texas100m,USGS,08210000,"Nueces Rv nr Three Rivers, TX",river or canal gauge,264,51.113,51.147,51.203,43.295,41.464,39.685,True,False,8.453,-9.649,-11.428,False,False
+Texas100m,USGS,08210400,"Lagarto Ck nr George West, TX",river or canal gauge,262,41.139,41.148,41.166,67.747,66.938,65.667,False,False,,25.799,24.529,True,True
+Texas100m,USGS,08211000,"Nueces Rv nr Mathis, TX",river or canal gauge,264,7.983,8.076,8.792,17.756,17.527,16.781,True,False,-10.659,9.544,8.798,True,True
+Texas100m,USGS,08211200,"Nueces Rv at Bluntzer, TX",river or canal gauge,264,1.853,1.975,2.369,6.633,6.179,5.58,True,False,-5.704,4.326,3.727,True,True
+Texas100m,USGS,08211500,"Nueces Rv at Calallen, TX",river or canal gauge,264,1.285,1.561,1.661,2.932,1.668,1.32,False,False,,0.383,0.035,True,True
+Texas100m,USGS,08211520,"Oso Ck at Corpus Christi, TX",river or canal gauge,264,1.307,1.52,3.076,7.553,4.07,4.07,False,False,,2.763,2.763,True,True
+Texas100m,USGS,08211900,"San Fernando Ck at Alice, TX",river or canal gauge,264,49.206,49.283,49.32,53.212,53.112,52.578,True,True,-4.292,3.906,3.372,True,True
+Texas100m,USGS,08212300,"Tranquitas Ck at Kingsville, TX",river or canal gauge,264,14.46,14.469,14.829,17.792,16.79,15.711,False,False,,2.33,1.252,True,True
+Texas100m,USGS,08212400,"Los Olmos Ck nr Falfurrias, TX",river or canal gauge,264,35.214,35.214,35.229,38.918,38.33,37.603,False,False,,3.117,2.39,True,True

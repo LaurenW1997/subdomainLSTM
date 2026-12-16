@@ -4093,3 +4093,33 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 这只是一个时次、平静天气，说明的是海面水位的基准对了；不说明风暴时的表现，也不说明陆地水深。河流站的数字再次说明 Galveston 和 Texas 的内陆河道水位不能用。
 
 表：`deliverables/35_floodmap/three_domains_demo_map_of_12utc_against_observed_to_18utc.csv`。sv7（都是新建）：`three_domains_demo_v1/louisiana_18utc_third_try/`（预报和 Louisiana 地图）、`galveston100m_tied/20261216T18/`、`texas100m_level_added_back_and_tied/20261216T18/`、`louisiana_two_forecast_times/`（只有指向两个时次的链接）、`page_data/three_domains_20261216T18_and_T12_galveston_and_texas_tied.json.gz`，说明在 `README_6.txt`。没有定时任务，没有进组里的系统，没有跑数值模式。
+
+## Galveston100m 和 Texas100m：网格里有没有河道（核对，2026-12-16）
+
+作者问过组里：Texas 的很多小河数值模式本身分辨不了，也没有挖过 bathymetry；让我核对。
+
+**做法**（`scripts/p2m/river_bed_check.py`，只读，没有跑任何模式）：取每个站所在格子周围的网格河床（−h，Harvey 运行用的网格），和该站在 Harvey 那几周实测的水位（NAVD88）比。网格里有河道的话，河床应该低于低水位（实测的 5% 分位）。站旁 300 m 内最低的河床都高于低水位，就是网格里没有这条河。
+
+**结果：和组里说的一致，而且不只是小河。**
+
+| | 站数 | 300 m 内最低河床高于实测低水位 | 1 km 内也高于 | 高于 Harvey 的实测最高水位 | 河床减低水位（中位数） |
+|---|---|---|---|---|---|
+| Galveston100m 河流渠道站 | 110 | 72（65%） | 69 | 6 | +2.5 m |
+| Texas100m 河流渠道站 | 46 | 42（91%） | 41 | 28 | +5.5 m |
+| Galveston100m 潮位站 | 10 | 1 | 0 | 0 | −3.1 m |
+| Texas100m 潮位站 | 19 | 0 | 0 | 0 | −4.0 m |
+
+- 大河也一样：Brazos 5–9 m、Colorado 4–9 m、Guadalupe 7.6 m、San Antonio 6–11 m、Nueces 4–10 m、Trinity 上游 2.5–2.7 m。
+- 网格里有河道的（河床低于低水位）主要是 Houston 市区的 bayou（Buffalo、Brays、Greens、Whiteoak、Sims）、San Jacinto、Trinity 下游（Liberty、Moss Bluff）。
+- 这直接解释了地图在河流站上的误差：站在水面块里的 97 个河流站，"地图减实测"和"河床减低水位"的相关系数 0.88。河床高于低水位的 65 个站，地图比实测高 4.0 m（中位数）；河床低于低水位的 32 个，−0.4 m。也就是模式的水摊在比真实河面高的地面上。
+- 15 个河流对站点里有 6 个网格里没有河道，正好是差最大的那 6 个：Lake Charlotte −2.05、Mill Creek −2.40、Navasota −3.38、Little Brazos −4.18、Coleto Creek −1.47、San Fernando Creek −4.29 m。其余 9 个网格里有河道，差在 −0.71 到 +0.95 m。
+
+**局限**：实测只取了 Harvey 那几周（Texas 只有 264 小时，含洪水期，所以"低水位"偏高，结论只会更保守）；河床是 100 m 格子的值，窄于 100 m 的河道本来就放不进去；Louisiana 这次没有查。河边陆地水深受不受影响，这次没有检验。
+
+**怎么解决（给作者的三条路，没有动手）**
+
+1. 产品这边，不用跑模式：河流站当对站点加一条"站旁 300 m 内网格河床低于实测低水位"，去掉上面那 6 个；网格里没有河道的内陆水面不显示水位，这些地方看站上的 LSTM 预报。规则里"哪些水面块算没有河道"要先定，定之前先数面积。
+2. 扩展（超出 Bao et al. 的框架，要先问）：有站的河段直接用站的预报水位，像 Louisiana 的 Atchafalaya 洪泛道那样。
+3. 根本解决：把河道挖进网格（像 Louisiana 的 Mississippi），重跑训练风暴，重新训练映射模型。要跑数值模式，是组里的事。
+
+图表：`deliverables/35_floodmap/river_bed_of_the_grid_against_observed_low_water.png`、`.csv`。
