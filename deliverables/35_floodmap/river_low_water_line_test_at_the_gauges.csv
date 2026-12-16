@@ -1,0 +1,84 @@
+station_id,name,river,ordinary_level_m,low_level_m,lowest_level_m,river_network_elevation_m,fine_terrain_lowest_within_150m_m,fine_terrain_lowest_within_75m_m,fine_terrain_resolution_m,river_network_minus_ordinary_m,fine_terrain_minus_ordinary_m
+08033000,"Neches Rv nr Diboll, TX",Neches River,42.369,41.258,41.078,42.64,42.9,42.9,1.0,0.271,0.531
+08033500,"Neches Rv nr Rockland, TX",Neches River,28.571,27.849,27.715,32.76,28.165,28.165,1.0,4.189,-0.406
+08040600,"Neches Rv nr Town Bluff, TX",Neches River,15.567,14.401,14.108,15.18,15.185,15.185,1.0,-0.387,-0.382
+08041000,"Neches Rv at Evadale, TX",Neches River,4.456,3.514,3.299,5.0,4.95,4.95,1.0,0.544,0.494
+08041780,"Neches Rv Saltwater Barrier at Beaumont, TX",Neches River,0.788,0.34,-0.109,0.63,-0.45,-0.45,1.0,-0.158,-1.238
+08066000,"Trinity Rv at Riverside, TX",Trinity River,39.842,39.188,38.938,39.92,39.737,39.737,1.0,0.078,-0.105
+08066250,"Trinity Rv nr Goodrich, TX",Trinity River,14.129,13.608,13.526,17.1,14.66,26.055,1.0,2.971,0.531
+08066500,"Trinity Rv at Romayor, TX",Trinity River,11.438,10.978,10.932,12.12,12.3,12.3,1.0,0.682,0.862
+08067000,"Trinity Rv at Liberty, TX",Trinity River,1.652,0.997,0.8,1.43,1.4,1.4,1.0,-0.222,-0.252
+08067100,"Trinity Rv nr Moss Bluff, TX",Trinity River,0.862,0.354,-0.188,0.08,0.35,0.35,1.0,-0.782,-0.512
+08067250,"Trinity Rv at IH 10 nr Wallisville, TX",Trinity River,0.646,0.163,-0.309,0.0,0.23,0.23,1.0,-0.646,-0.416
+08067650,"W Fk San Jacinto Rv bl Lk Conroe nr Conroe, TX",West Fork San Jacinto River,39.713,39.611,39.571,40.64,37.82,38.078,1.0,0.927,-1.893
+08068000,"W Fk San Jacinto Rv nr Conroe, TX",West Fork San Jacinto River,28.755,28.567,28.512,30.93,28.61,28.63,1.0,2.175,-0.145
+08068275,"Spring Ck nr Tomball, TX",Spring Creek,42.395,42.267,41.828,40.66,42.111,42.227,1.0,-1.735,-0.284
+08068090,"W Fk San Jacinto Rv abv Lk Houston nr Porter, TX",West Fork San Jacinto River,17.394,17.19,17.147,18.27,16.75,16.79,1.0,0.876,-0.644
+08068310,"Spring Ck at Kuykendahl Rd, The Woodlands, TX",Spring Creek,33.485,33.171,33.101,28.77,33.412,33.447,1.0,-4.715,-0.073
+08068500,"Spring Ck nr Spring, TX",Spring Creek,22.421,22.211,22.151,23.68,21.838,22.04,1.0,1.259,-0.583
+08068700,"Cypress Ck at Sharp Rd nr Hockley, TX",Cypress Creek,46.834,46.586,46.531,48.06,46.65,46.65,1.0,1.226,-0.184
+08068720,"Cypress Ck at Katy-Hockley Rd nr Hockley, TX",Cypress Creek,44.42,44.248,44.193,45.52,44.278,44.278,1.0,1.1,-0.142
+08068740,"Cypress Ck at House-Hahl Rd nr Cypress, TX",Cypress Creek,39.486,39.352,39.171,41.23,39.286,39.293,1.0,1.744,-0.2
+08068900,"Cypress Ck at Stuebner-Airline Rd nr Westfield, TX",Cypress Creek,24.494,24.34,24.309,24.65,24.663,24.663,1.0,0.156,0.169
+08068800,"Cypress Ck at Grant Rd nr Cypress, TX",Cypress Creek,31.266,31.164,31.122,31.52,30.786,30.786,1.0,0.254,-0.48
+08069000,"Cypress Ck nr Westfield, TX",Cypress Creek,19.607,19.493,19.468,20.64,18.48,18.493,1.0,1.033,-1.127
+08069500,"W Fk San Jacinto Rv nr Humble, TX",West Fork San Jacinto River,13.05,12.776,12.536,12.81,12.67,12.678,1.0,-0.24,-0.38
+08072000,"Lk Houston nr Sheldon, TX",West Fork San Jacinto River,12.938,12.641,12.438,2.63,5.39,5.87,1.0,-10.308,-7.548
+08072350,"Buffalo Bayou nr Fulshear, TX",Buffalo Bayou,27.002,26.857,26.812,26.92,27.03,27.07,1.0,-0.082,0.028
+08072050,"San Jacinto Rv nr Sheldon, TX",San Jacinto River,0.487,-0.024,-0.763,0.12,0.26,0.26,1.0,-0.367,-0.227
+08072300,"Buffalo Bayou nr Katy, TX",Buffalo Bayou,29.655,29.498,29.406,34.02,28.9,29.124,1.0,4.365,-0.755
+08072600,"Buffalo Bayou at State Hwy 6 nr Addicks, TX",Buffalo Bayou,17.323,17.217,17.114,19.48,17.916,17.916,1.0,2.157,0.593
+08073500,"Buffalo Bayou nr Addicks, TX",Buffalo Bayou,14.188,14.041,13.871,14.09,15.316,15.349,1.0,-0.098,1.128
+08073600,"Buffalo Bayou at W Belt Dr, Houston, TX",Buffalo Bayou,10.934,10.646,10.404,12.3,12.743,12.743,1.0,1.366,1.809
+08073700,"Buffalo Bayou at Piney Point, TX",Buffalo Bayou,8.707,8.491,8.309,9.27,10.159,10.292,1.0,0.563,1.452
+08074000,"Buffalo Bayou at Houston, TX",Buffalo Bayou,0.709,0.274,0.038,0.09,0.337,0.337,1.0,-0.619,-0.372
+08074020,"Whiteoak Bayou at Alabonson Rd, Houston, TX",Whiteoak Bayou,18.113,18.029,17.811,17.68,17.696,18.006,1.0,-0.433,-0.417
+08074500,"Whiteoak Bayou at Houston, TX",Whiteoak Bayou,2.421,2.336,2.246,1.15,2.522,2.564,1.0,-1.271,0.101
+08074598,"Whiteoak Bayou at Main St, Houston, TX",Whiteoak Bayou,0.521,0.024,-0.59,0.09,0.1,0.1,1.0,-0.431,-0.421
+08074710,"Buffalo Bayou at Turning Basin, Houston, TX",Buffalo Bayou,0.44,-0.057,-0.774,-0.07,0.1,0.1,1.0,-0.51,-0.34
+08074760,"Brays Bayou at Alief, TX",Brays Bayou,15.994,15.938,15.857,17.08,16.152,16.152,1.0,1.086,0.158
+08074810,"Brays Bayou at Gessner Dr, Houston, TX",Brays Bayou,11.819,11.748,11.659,12.04,11.837,11.865,1.0,0.221,0.018
+08075000,"Brays Bayou at Houston, TX",Brays Bayou,5.124,5.066,5.003,1.08,5.045,5.045,1.0,-4.044,-0.079
+08075110,"Brays Bayou at MLK Jr Blvd, Houston, TX",Brays Bayou,0.461,-0.027,-0.705,1.08,0.3,0.3,1.0,0.619,-0.161
+08075780,"Greens Bayou at Cutten Rd nr Houston, TX",Greens Bayou,30.45,30.417,30.394,29.84,29.477,29.549,1.0,-0.61,-0.973
+08075900,"Greens Bayou nr US Hwy 75 nr Houston, TX",Greens Bayou,20.059,20.024,19.99,19.12,20.722,20.722,1.0,-0.939,0.663
+08076000,"Greens Bayou nr Houston, TX",Greens Bayou,11.942,11.887,11.86,12.34,11.795,11.92,1.0,0.398,-0.147
+08076700,"Greens Bayou at Ley Rd, Houston, TX",Greens Bayou,0.552,0.127,0.052,2.9,0.39,0.434,1.0,2.348,-0.162
+08079005,"Oyster Ck at CR 290 nr Angleton, TX",Oyster Creek,1.784,1.102,1.003,0.98,2.601,2.601,1.0,-0.804,0.817
+08078930,"Oyster Ck at CR 42 nr Rosharon, TX",Oyster Creek,9.876,9.739,9.688,10.14,11.048,11.048,1.0,0.264,1.172
+08079010,"Oyster Ck at FM 2004 nr Lake Jackson, TX",Oyster Creek,0.541,0.172,-0.255,0.98,1.072,1.078,1.0,0.439,0.531
+08098450,"Brazos Rv at FM 485 near Hearne, TX",Brazos River,68.822,68.619,68.563,73.28,70.467,70.471,1.0,4.458,1.645
+08108700,"Brazos Rv at SH 21 nr Bryan, TX",Brazos River,60.163,59.605,59.316,64.47,60.74,68.182,1.0,4.307,0.577
+08110200,"Brazos Rv at Washington, TX",Brazos River,42.758,42.352,42.232,46.63,42.863,42.878,1.0,3.872,0.105
+08111500,"Brazos Rv nr Hempstead, TX",Brazos River,36.236,35.748,35.54,44.96,38.27,38.276,1.0,8.724,2.034
+08111850,"Brazos Rv at San Felipe, TX",Brazos River,28.605,28.382,28.292,28.51,29.1,29.1,1.0,-0.095,0.495
+08114000,"Brazos Rv at Richmond, TX",Brazos River,11.254,10.669,10.485,14.0,12.84,12.852,1.0,2.746,1.586
+08114100,"Brazos Rv nr Sugar Land, TX",Brazos River,9.148,8.518,8.339,14.0,9.9,9.9,1.0,4.852,0.752
+08116850,"Brazos Rv nr West Columbia, TX",Brazos River,0.612,0.063,-0.578,0.97,0.4,0.4,1.0,0.358,-0.212
+08116650,"Brazos Rv nr Rosharon, TX",Brazos River,1.711,0.966,0.742,0.97,2.85,2.85,1.0,-0.741,1.139
+08117370,"San Bernard Rv nr Chesterville, TX",San Bernard River,47.561,46.636,46.576,38.34,47.707,47.759,1.0,-9.221,0.146
+08117705,"San Bernard Rv nr Sweeny, TX",San Bernard River,0.434,0.005,-0.62,1.18,1.5,1.5,1.0,0.746,1.066
+08117500,"San Bernard Rv nr Boling, TX",San Bernard River,10.247,10.06,9.998,16.16,9.981,9.997,1.0,5.913,-0.266
+08162501,"Colorado Rv nr Wadsworth, TX",Colorado River,0.424,0.107,-0.288,1.83,-0.2,-0.2,1.0,1.406,-0.624
+08162500,"Colorado Rv nr Bay City, TX",Colorado River,0.786,0.464,0.158,9.59,0.3,0.3,1.0,8.804,-0.486
+08161000,"Colorado Rv at Columbus, TX",Colorado River,47.334,47.164,47.095,51.04,47.7,47.75,1.0,3.706,0.366
+08162000,"Colorado Rv at Wharton, TX",Colorado River,18.388,18.121,17.952,24.9,18.4,18.4,1.0,6.512,0.012
+08175800,"Guadalupe Rv at Cuero, TX",Guadalupe River,41.399,41.213,41.143,42.71,42.45,42.45,1.0,1.311,1.051
+08176500,"Guadalupe Rv at Victoria, TX",Guadalupe River,10.265,10.01,9.918,7.22,10.931,10.944,1.0,-3.045,0.666
+08176550,"Fifteenmile Ck nr Weser, TX",Fifteenmile Creek,50.121,50.118,50.117,52.13,49.506,49.644,1.0,2.009,-0.615
+08176900,"Coleto Ck at Arnold Rd Crsg nr Schroeder, TX",Coleto Creek,39.658,39.206,39.139,33.14,32.115,35.117,1.0,-6.518,-7.543
+08177500,"Coleto Ck nr Victoria, TX",Coleto Creek,14.777,14.737,14.723,16.34,14.7,16.457,1.0,1.563,-0.077
+08177520,"Guadalupe Rv nr Bloomington, TX",Guadalupe River,2.473,1.941,1.771,3.51,0.245,3.423,1.0,1.037,-2.228
+08183200,"San Antonio Rv nr Floresville, TX",San Antonio River,101.057,100.869,100.727,102.27,101.697,101.823,1.0,1.213,0.64
+08183500,"San Antonio Rv nr Falls City, TX",San Antonio River,87.252,87.145,87.082,89.8,87.35,87.35,1.0,2.548,0.098
+08188570,"San Antonio Rv nr McFaddin, TX",San Antonio River,4.459,4.056,3.838,6.08,5.678,5.68,1.0,1.621,1.219
+08188060,"San Antonio Rv at SH 72 nr Runge, TX",San Antonio River,54.653,54.434,54.333,60.13,55.215,55.215,1.0,5.477,0.562
+08188500,"San Antonio Rv at Goliad, TX",San Antonio River,28.388,28.124,28.036,33.66,29.447,29.447,1.0,5.272,1.059
+08188810,"Guadalupe Rv at SH 35 nr Tivoli, TX",Guadalupe River,0.452,0.133,-0.175,0.46,0.586,0.738,1.0,0.008,0.134
+08188800,"Guadalupe Rv nr Tivoli, TX",Guadalupe River,0.521,0.202,-0.089,1.06,0.918,1.08,1.0,0.539,0.397
+08194500,"Nueces Rv nr Tilden, TX",Nueces River,56.361,56.129,56.126,57.74,57.999,57.999,1.0,1.379,1.638
+08210000,"Nueces Rv nr Three Rivers, TX",Nueces River,51.115,51.075,51.002,31.5,30.664,30.664,1.0,-19.615,-20.451
+08211000,"Nueces Rv nr Mathis, TX",Nueces River,8.129,7.887,7.703,10.72,7.861,7.861,1.0,2.591,-0.268
+08211200,"Nueces Rv at Bluntzer, TX",Nueces River,1.945,1.742,1.606,4.43,1.773,1.773,1.0,2.485,-0.172
+08211502,"Nueces Rv nr Odem, TX",Nueces River,0.352,0.03,-0.052,1.35,0.11,0.118,1.0,0.998,-0.242
+08211500,"Nueces Rv at Calallen, TX",Nueces River,1.389,1.038,0.704,1.39,0.241,0.247,1.0,0.001,-1.148
