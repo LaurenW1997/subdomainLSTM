@@ -15,8 +15,13 @@ Chain (the steps of floodmap_cycle.py of Louisiana100m that these domains have):
        water_level  on the cells that are water without a storm: depth minus the depth of the bed. It is the level of the
                     numerical model the mapping model was trained on, NOT tied to the gauges and NOT moved to NAVD88
                     (step 1 moves the inputs to the level of the numerical model).
-Not in this version (Louisiana100m has them): limits of a plausible level per control point, the jump check of the readings,
-the tie of the water level to the gauges, a level added back to the inputs.
+With --add and --water-tie the two steps of Louisiana100m that bring the map to NAVD88 (water_tie_packed.py makes the file and
+checks them):
+  --add M --add-at tide|every   a fixed level added back to the inputs (after step 2), at the NOAA tide gauges among the control
+                                points or at all of them: the sea of the training run lies below the observed sea;
+  --water-tie FILE              the water level gets the fixed amount of its 400 m block (4 x 4 cells), which ties it to the gauges;
+                                a water cell in a block without an amount (fewer than four water cells) gets no level.
+Not in this version (Louisiana100m has them): limits of a plausible level per control point, the jump check of the readings.
 Input : --forecast forecast.csv of forecast.py, --controls DIR (controls_used.csv and controls.npz of the control points of the
         model, in its order), --model model.npz, --land land.npz, --grid grid.npz (h positive down, lon, lat), --domain NAME
 Output: --out/<forecast time>/ floodmap.nc (depth and water_level [lead, lat, lon], m), inputs.csv (one row per control point and
@@ -54,7 +59,9 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     for k in ("forecast", "controls", "model", "land", "grid", "domain", "out"):
         ap.add_argument(f"--{k}", required=True)
-    ap.add_argument("--min-points", type=int, default=0, help="fewest control points with a value for a map (default: half of them)"); ap.add_argument("--chunk", type=int, default=200000); a = ap.parse_args(); t00 = time.time()
+    ap.add_argument("--min-points", type=int, default=0, help="fewest control points with a value for a map (default: half of them)"); ap.add_argument("--chunk", type=int, default=200000)
+    ap.add_argument("--add", type=float, default=0.0, help="m added back to the inputs of the mapping model"); ap.add_argument("--add-at", choices=["tide", "every"], default="tide", help="control points that get --add: the NOAA tide gauges, or all")
+    ap.add_argument("--water-tie", default=None, help="added_to_the_water_blocks.npz of water_tie_packed.py: the water level tied to the gauges"); a = ap.parse_args(); t00 = time.time()
     U = pd.read_csv(Path(a.controls) / "controls_used.csv", dtype={"station_id": str}); cz = np.load(Path(a.controls) / "controls.npz"); P = len(U); keys = list(zip(U.source, U.station_id))
     assert [str(s) for s in cz["station_id"]] == list(U.station_id), "controls.npz and controls_used.csv differ"
     z = np.load(a.model, allow_pickle=True); model = {k: z[k] for k in z.files}; wet = float(model["wet"]); noise = float(model["noise"]); assert P == len(model["xmean"]) and bool(model["used"].all())
@@ -69,16 +76,16 @@ def main() -> None:
             r = row[key]; lev[0, k] = r.last_obs_m if pd.notna(r.last_obs_utc) and pd.Timestamp(r.last_obs_utc) == cycle else np.nan; lev[1:, k] = [getattr(r, f"fcst_{h}h_m") for h in range(1, 7)]; status[k] = str(r.status)
     tag = cycle.strftime("%Y%m%dT%H"); out = Path(a.out) / tag; assert not (out / "floodmap.nc").exists(), f"{out} holds a map already"; out.mkdir(parents=True, exist_ok=True)
     ok_st = np.array([s == "ok" for s in status]); x = lev + off[None, :]; x = np.where(np.isfinite(bed)[None, :], np.maximum(x, np.nan_to_num(bed, nan=-1e9)[None, :]), x); x[:, ~ok_st] = np.nan
-    X = np.full((7, P), np.nan); made = np.zeros(7, bool); rows = []
+    X = np.full((7, P), np.nan); made = np.zeros(7, bool); rows = []; addv = np.where((U.source == "NOAA_COOPS").to_numpy() | (a.add_at == "every"), a.add, 0.0)
     for L in LEADS:
         have = np.isfinite(x[L]); xf = x[L].copy()
         if have.sum() >= minp:
             for s in np.where(~have)[0]:
                 xf[s] = expectation(C, xm, lam, x[L], have, s)
-            X[L] = xf; made[L] = True
+            X[L] = xf + addv; made[L] = True
         for s in range(P):
             rows.append({"lead_h": L, "valid_utc": cycle + pd.Timedelta(hours=L), "source": keys[s][0], "station_id": keys[s][1], "name": U.name[s], "lat": U.lat[s], "lon": U.lon[s], "status_in_the_forecast": status[s],
-                         "level_station_datum_m": lev[L, s], "offset_to_the_numerical_model_m": off[s], "filled_from_the_other_control_points": bool(made[L] and not have[s]),
+                         "level_station_datum_m": lev[L, s], "offset_to_the_numerical_model_m": off[s], "added_back_m": addv[s], "filled_from_the_other_control_points": bool(made[L] and not have[s]),
                          "input_of_the_mapping_model_m": X[L, s] if made[L] else np.nan, "input_minus_training_mean_m": (X[L, s] - float(model["xmean"][s])) if made[L] else np.nan})
     I = pd.DataFrame(rows); I.to_csv(out / "inputs.csv", index=False); npts = {int(L): int(np.isfinite(x[L]).sum()) for L in LEADS}
     print(f"{a.domain}, forecast time {cycle}: control points with a value per lead {npts} of {P}; maps made for leads {[L for L in LEADS if made[L]]}", flush=True)
@@ -89,7 +96,11 @@ def main() -> None:
     for s0 in range(0, len(sel), a.chunk):
         p = predict(model, Xin, sel[s0:s0 + a.chunk]); dep[:, s0:s0 + a.chunk] = np.where(p > wet, p, 0)
     dep[~made] = np.nan; js, is_ = jj[sel], ii[sel]; ld = land[js, is_]; G = np.full((7, NY, NX), np.nan, np.float32); W = np.full((7, NY, NX), np.nan, np.float32)
-    G[:, js[ld], is_[ld]] = dep[:, ld]; wl = dep[:, ~ld] - h[js[~ld], is_[~ld]][None, :]; wl[dep[:, ~ld] <= 0] = np.nan; W[:, js[~ld], is_[~ld]] = wl
+    G[:, js[ld], is_[ld]] = dep[:, ld]; wl = dep[:, ~ld] - h[js[~ld], is_[~ld]][None, :]; wl[dep[:, ~ld] <= 0] = np.nan; tie_km2 = None
+    if a.water_tie:                                                       # the fixed amount of the 400 m block of every water cell
+        wz = np.load(a.water_tie); assert str(wz["domain"]) == a.domain and abs(float(wz["add_m"]) - a.add) < 1e-9 and str(wz["add_at"]) == a.add_at, "the tie was made for another domain or another level added back"
+        WBc = int(wz["cols"]); fld = np.full(int(wz["rows"]) * WBc, np.nan, np.float32); fld[wz["block"]] = wz["added_m"]; tied = fld[(js[~ld] // 4) * WBc + is_[~ld] // 4]; wl = wl + tied[None, :]; tie_km2 = int(np.isfinite(tied).sum()) / 100
+    W[:, js[~ld], is_[~ld]] = wl
     print(f"mapping model applied: land cells with a model {int(ld.sum()) / 100:,.0f} km2, water cells with a model {int((~ld).sum()) / 100:,.0f} km2, {time.time() - t00:.0f} s", flush=True)
 
     warn = [f"{U.name[s]} ({keys[s][1]}): no value at lead {L} h (status {status[s]}), taken from the other control points" for L in LEADS for s in range(P) if made[L] and not np.isfinite(x[L, s])]
@@ -97,7 +108,7 @@ def main() -> None:
     far = I[(I.input_minus_training_mean_m.abs() > 5 * np.repeat(model["xstd"][None, :], 7, 0).ravel() + 1.0)]
     warn += [f"{r.name} ({r.station_id}): input {r.input_of_the_mapping_model_m:.2f} m at lead {r.lead_h} h is far from the training of the mapping model (mean {r.input_of_the_mapping_model_m - r.input_minus_training_mean_m:.2f} m)" for r in far.itertuples()]
     with netCDF4.Dataset(out / "floodmap.nc", "w") as o:
-        o.title = f"Flood map of {a.domain} from the water-level forecast, first version for the demo of the three domains"; o.forecast_time_utc = str(cycle); o.mapping_model = str(a.model); o.control_points_with_a_value = json.dumps(npts)
+        o.title = f"Flood map of {a.domain} from the water-level forecast, for the demo of the three domains"; o.forecast_time_utc = str(cycle); o.mapping_model = str(a.model); o.control_points_with_a_value = json.dumps(npts)
         yx = ("lat", "lon") if regular else ("y", "x"); o.createDimension("lead", 7); o.createDimension(yx[0], NY); o.createDimension(yx[1], NX); o.grid = "regular in latitude and longitude" if regular else "not regular: latitude and longitude are given for every cell"
         v = o.createVariable("lead", "i4", ("lead",)); v.long_name = "0 = the last observation, 1 to 6 = forecast"; v.units = "h"; v[:] = LEADS
         v = o.createVariable("valid_time", "f8", ("lead",)); v.units = "hours since 1970-01-01 00:00:00"; v[:] = [(cycle + pd.Timedelta(hours=L) - pd.Timestamp("1970-01-01")) / pd.Timedelta(hours=1) for L in LEADS]
@@ -105,8 +116,9 @@ def main() -> None:
         ck = (1, min(NY, 370), min(NX, 380)); d = o.createVariable("depth", "f4", ("lead",) + yx, zlib=True, complevel=4, shuffle=True, chunksizes=ck, least_significant_digit=2, fill_value=np.float32(np.nan)); d.units = "m"
         d.long_name = "water depth above the ground of the grid, land cells with a mapping model (0 = dry); missing elsewhere and where no map could be made"; d[:] = G
         w = o.createVariable("water_level", "f4", ("lead",) + yx, zlib=True, complevel=4, shuffle=True, chunksizes=ck, least_significant_digit=2, fill_value=np.float32(np.nan)); w.units = "m"
-        w.long_name = "water level of the cells that are water without a storm and have a mapping model: depth of the mapping model minus the depth of the bed, at the level of the numerical model (not tied to the gauges, not moved to NAVD88)"; w[:] = W
-    S = {"domain": a.domain, "forecast_time_utc": str(cycle), "first_version_for_the_demo": True, "control_points": P, "control_points_with_a_value_per_lead": npts, "control_points_filled_from_the_others_per_lead": {int(L): int((~np.isfinite(x[L])).sum()) if made[L] else None for L in LEADS},
+        w.long_name = "water level of the cells that are water without a storm and have a mapping model: depth of the mapping model minus the depth of the bed" + (", tied to the gauges by a fixed amount per 400 m block (NAVD88); missing in a block without an amount" if a.water_tie else ", at the level of the numerical model (not tied to the gauges, not moved to NAVD88)"); w[:] = W
+        o.added_back_to_the_inputs_m = float(a.add); o.added_back_at = ("the NOAA tide gauges among the control points" if a.add_at == "tide" else "every control point") if a.add else "nowhere"; o.water_tie = str(a.water_tie or "none")
+    S = {"domain": a.domain, "forecast_time_utc": str(cycle), "added_back_to_the_inputs_m": a.add, "added_back_at": (a.add_at if a.add else None), "water_tie": a.water_tie, "water_cells_with_a_tied_level_km2": tie_km2, "control_points": P, "control_points_with_a_value_per_lead": npts, "control_points_filled_from_the_others_per_lead": {int(L): int((~np.isfinite(x[L])).sum()) if made[L] else None for L in LEADS},
          "land_cells_with_a_model_km2": int(ld.sum()) / 100, "water_cells_with_a_model_km2": int((~ld).sum()) / 100,
          "water_level_lowest_and_highest_per_lead_m": {int(L): [round(float(np.nanmin(wl[L])), 2), round(float(np.nanmax(wl[L])), 2)] if made[L] else None for L in LEADS},
          "flooded_land_per_lead": {int(L): {f"above_{t}_m_km2": int((dep[L][ld] > t).sum()) / 100 for t in THR} if made[L] else None for L in LEADS}, "warnings": warn, "seconds": round(time.time() - t00, 1)}

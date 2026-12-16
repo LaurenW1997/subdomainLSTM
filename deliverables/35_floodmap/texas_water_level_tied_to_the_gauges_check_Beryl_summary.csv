@@ -1,0 +1,65 @@
+gauges,n,map fed with,version,mean_difference_m | mean,mean_difference_m | median,rmse_m | mean,rmse_m | median,peak_map_minus_observed_m | mean,peak_map_minus_observed_m | median
+"tide gauges, tie points",15,observed,"first version (nothing added, not tied)",-0.456,-0.4842,0.4686,0.4881,-0.5388,-0.443
+"tide gauges, tie points",15,observed,"level added back, not tied",-0.3156,-0.2567,0.3309,0.2702,-0.3985,-0.2613
+"tide gauges, tie points",15,observed,level added back and tied (the product),-0.012,0.0053,0.1083,0.1056,-0.0949,-0.0219
+"tide gauges, tie points",15,observed,"level added back and tied, difference from the other gauges only",-0.0268,0.0164,0.1813,0.1229,-0.1097,-0.0335
+"tide gauges, tie points",15,lead_1h,"first version (nothing added, not tied)",-0.4554,-0.4843,0.4682,0.4882,-0.4875,-0.3682
+"tide gauges, tie points",15,lead_1h,"level added back, not tied",-0.3151,-0.2563,0.3309,0.2723,-0.3472,-0.1865
+"tide gauges, tie points",15,lead_1h,level added back and tied (the product),-0.0115,0.0056,0.1107,0.1052,-0.0436,0.0226
+"tide gauges, tie points",15,lead_1h,"level added back and tied, difference from the other gauges only",-0.0263,0.0171,0.1824,0.1201,-0.0584,0.0413
+"tide gauges, tie points",15,lead_3h,"first version (nothing added, not tied)",-0.4531,-0.4845,0.4667,0.4884,-0.4693,-0.3211
+"tide gauges, tie points",15,lead_3h,"level added back, not tied",-0.3128,-0.2533,0.3301,0.2741,-0.329,-0.1395
+"tide gauges, tie points",15,lead_3h,level added back and tied (the product),-0.0092,0.0097,0.1149,0.1065,-0.0254,0.0349
+"tide gauges, tie points",15,lead_3h,"level added back and tied, difference from the other gauges only",-0.024,0.0203,0.1854,0.1245,-0.0402,0.0884
+"tide gauges, tie points",15,lead_6h,"first version (nothing added, not tied)",-0.4512,-0.4836,0.4684,0.4889,-0.2748,-0.2241
+"tide gauges, tie points",15,lead_6h,"level added back, not tied",-0.3109,-0.2517,0.3341,0.2834,-0.1344,-0.0529
+"tide gauges, tie points",15,lead_6h,level added back and tied (the product),-0.0073,0.0134,0.1286,0.1357,0.1692,0.1639
+"tide gauges, tie points",15,lead_6h,"level added back and tied, difference from the other gauges only",-0.0221,0.0233,0.1943,0.1613,0.1544,0.2071
+"tide gauges, not tie points",3,observed,"first version (nothing added, not tied)",-0.309,-0.3301,0.3292,0.3527,-0.358,-0.3419
+"tide gauges, not tie points",3,observed,"level added back, not tied",-0.3281,-0.3255,0.3475,0.3484,-0.3771,-0.3875
+"tide gauges, not tie points",3,observed,level added back and tied (the product),-0.0859,-0.1122,0.151,0.1674,-0.1349,-0.1364
+"tide gauges, not tie points",3,observed,"level added back and tied, difference from the other gauges only",-0.0859,-0.1122,0.151,0.1674,-0.1349,-0.1364
+"tide gauges, not tie points",3,lead_1h,"first version (nothing added, not tied)",-0.3089,-0.3299,0.3295,0.3522,-0.3505,-0.3438
+"tide gauges, not tie points",3,lead_1h,"level added back, not tied",-0.3279,-0.3253,0.3477,0.3479,-0.3695,-0.367
+"tide gauges, not tie points",3,lead_1h,level added back and tied (the product),-0.0857,-0.1119,0.1519,0.1667,-0.1273,-0.1323
+"tide gauges, not tie points",3,lead_1h,"level added back and tied, difference from the other gauges only",-0.0857,-0.1119,0.1519,0.1667,-0.1273,-0.1323
+"tide gauges, not tie points",3,lead_3h,"first version (nothing added, not tied)",-0.3092,-0.3291,0.3302,0.3507,-0.3604,-0.3377
+"tide gauges, not tie points",3,lead_3h,"level added back, not tied",-0.3282,-0.3245,0.3483,0.3464,-0.3794,-0.3807
+"tide gauges, not tie points",3,lead_3h,level added back and tied (the product),-0.086,-0.1112,0.1528,0.1643,-0.1372,-0.125
+"tide gauges, not tie points",3,lead_3h,"level added back and tied, difference from the other gauges only",-0.086,-0.1112,0.1528,0.1643,-0.1372,-0.125
+"tide gauges, not tie points",3,lead_6h,"first version (nothing added, not tied)",-0.3096,-0.3283,0.3319,0.3493,-0.3647,-0.3351
+"tide gauges, not tie points",3,lead_6h,"level added back, not tied",-0.3286,-0.3237,0.3498,0.345,-0.3837,-0.3776
+"tide gauges, not tie points",3,lead_6h,level added back and tied (the product),-0.0864,-0.1104,0.1557,0.1625,-0.1415,-0.1218
+"tide gauges, not tie points",3,lead_6h,"level added back and tied, difference from the other gauges only",-0.0864,-0.1104,0.1557,0.1625,-0.1415,-0.1218
+"river and canal gauges, tie points",2,observed,"first version (nothing added, not tied)",3.4727,3.4727,3.473,3.473,3.4357,3.4357
+"river and canal gauges, tie points",2,observed,"level added back, not tied",3.4652,3.4652,3.4653,3.4653,3.4359,3.4359
+"river and canal gauges, tie points",2,observed,level added back and tied (the product),0.5888,0.5888,0.6845,0.6845,0.5595,0.5595
+"river and canal gauges, tie points",2,observed,"level added back and tied, difference from the other gauges only",3.727,3.727,3.7271,3.7271,3.6977,3.6977
+"river and canal gauges, tie points",2,lead_1h,"first version (nothing added, not tied)",3.4731,3.4731,3.4733,3.4733,3.4675,3.4675
+"river and canal gauges, tie points",2,lead_1h,"level added back, not tied",3.4655,3.4655,3.4657,3.4657,3.4676,3.4676
+"river and canal gauges, tie points",2,lead_1h,level added back and tied (the product),0.5891,0.5891,0.6848,0.6848,0.5912,0.5912
+"river and canal gauges, tie points",2,lead_1h,"level added back and tied, difference from the other gauges only",3.7273,3.7273,3.7275,3.7275,3.7294,3.7294
+"river and canal gauges, tie points",2,lead_3h,"first version (nothing added, not tied)",3.4765,3.4765,3.4767,3.4767,3.5078,3.5078
+"river and canal gauges, tie points",2,lead_3h,"level added back, not tied",3.4685,3.4685,3.4687,3.4687,3.508,3.508
+"river and canal gauges, tie points",2,lead_3h,level added back and tied (the product),0.5921,0.5921,0.6879,0.6879,0.6316,0.6316
+"river and canal gauges, tie points",2,lead_3h,"level added back and tied, difference from the other gauges only",3.7303,3.7303,3.7305,3.7305,3.7698,3.7698
+"river and canal gauges, tie points",2,lead_6h,"first version (nothing added, not tied)",3.4797,3.4797,3.4799,3.4799,3.5247,3.5247
+"river and canal gauges, tie points",2,lead_6h,"level added back, not tied",3.4694,3.4694,3.4698,3.4698,3.5249,3.5249
+"river and canal gauges, tie points",2,lead_6h,level added back and tied (the product),0.593,0.593,0.6896,0.6896,0.6485,0.6485
+"river and canal gauges, tie points",2,lead_6h,"level added back and tied, difference from the other gauges only",3.7312,3.7312,3.7315,3.7315,3.7867,3.7867
+"river and canal gauges, not tie points",8,observed,"first version (nothing added, not tied)",5.4448,6.9685,7.6569,8.6673,5.0784,6.7794
+"river and canal gauges, not tie points",8,observed,"level added back, not tied",5.4245,6.9846,7.6527,8.6888,5.0568,6.6957
+"river and canal gauges, not tie points",8,observed,level added back and tied (the product),5.2818,6.993,7.5327,8.5848,4.9141,6.0848
+"river and canal gauges, not tie points",8,observed,"level added back and tied, difference from the other gauges only",5.2818,6.993,7.5327,8.5848,4.9141,6.0848
+"river and canal gauges, not tie points",8,lead_1h,"first version (nothing added, not tied)",5.4446,6.9686,7.6566,8.667,5.1018,6.7957
+"river and canal gauges, not tie points",8,lead_1h,"level added back, not tied",5.4245,6.9849,7.6525,8.6887,5.0802,6.7121
+"river and canal gauges, not tie points",8,lead_1h,level added back and tied (the product),5.2818,6.9934,7.5325,8.5848,4.9375,6.1012
+"river and canal gauges, not tie points",8,lead_1h,"level added back and tied, difference from the other gauges only",5.2818,6.9934,7.5325,8.5848,4.9375,6.1012
+"river and canal gauges, not tie points",8,lead_3h,"first version (nothing added, not tied)",5.4441,6.9689,7.6565,8.6668,5.1009,6.8001
+"river and canal gauges, not tie points",8,lead_3h,"level added back, not tied",5.4243,6.9853,7.6526,8.6886,5.0793,6.7164
+"river and canal gauges, not tie points",8,lead_3h,level added back and tied (the product),5.2816,6.9938,7.5324,8.5847,4.9366,6.1055
+"river and canal gauges, not tie points",8,lead_3h,"level added back and tied, difference from the other gauges only",5.2816,6.9938,7.5324,8.5847,4.9366,6.1055
+"river and canal gauges, not tie points",8,lead_6h,"first version (nothing added, not tied)",5.4441,6.9686,7.6565,8.6656,5.0895,6.781
+"river and canal gauges, not tie points",8,lead_6h,"level added back, not tied",5.4251,6.9855,7.6533,8.688,5.0678,6.6973
+"river and canal gauges, not tie points",8,lead_6h,level added back and tied (the product),5.2825,6.994,7.533,8.584,4.9252,6.0864
+"river and canal gauges, not tie points",8,lead_6h,"level added back and tied, difference from the other gauges only",5.2825,6.994,7.533,8.584,4.9252,6.0864

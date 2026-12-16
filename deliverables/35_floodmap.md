@@ -3994,3 +3994,40 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 **没有做的**：要不要用、用哪一种，没有定；剩下的约 0.2 m 偏低要靠把水面水位系到站上（Louisiana 有这一步，Texas 第一版没有）。五个固定站里四个是没有 NAVD88 基准的河流站或基准不明的站，Rockport 在地图上的格子不对，所以这次的站图换成了五个有 NAVD88 基准的潮位站（Freeport Harbor、Port O'Connor、Port Aransas、Aransas Pass、Port Mansfield）。
 
 图表：`deliverables/35_floodmap/texas_level_added_back_trial_beryl_tide_gauges.png`、`…_peak_maps.png`、`…_by_gauge.csv`、`texas_level_added_back_trial_summary.txt`、`…_land.csv`、`…_realtime_tide_gauges.csv`。sv7：`three_domains_demo_v1/texas_level_added_back_trial_v2/`（`_v1` 是没存各站时间序列的第一次，数字相同），说明在 `README_3.txt`。
+
+## Texas100m：照 Louisiana 的两步做全，demo 已更新（2026-12-16）
+
+作者的话："直接对到站的实测上会怎样 … 为什么不能直接模仿"，然后："照做并更新 demo"。
+
+**做了什么（规则和设置照 Louisiana 的产品，没有重新拟合映射模型，没有跑数值模式）**
+
+1. 输入加回 0.35 m，只加在控制点里的 10 个潮位站（上一节试验的结果）。
+2. 水面水位对到站上（`scripts/p2m/water_tie_packed.py`，对应 Louisiana 的 `floodmap_click_data.py --tie --tie-scale 20 --save-tie`）：每个站一个固定的差（实测 NAVD88 减地图在该站所在 400 m 水面块的水位，取中位数），沿水面摊到每个水面块（沿水最近的 3 个站，权重 1/(距离+1 km)²，离站远了回到全体中位数，尺度 20 km），加到水面水位上。站要有已知基准、站在水面块里、差要稳定（中间一半的小时相差不超过 0.3 m）。
+   - 和 Louisiana 不同的一点（我定的）：Louisiana 的差取自试运行的回放时刻；Texas 没有回放，差取自 Harvey（登陆前后 5 天，195 小时，用实测水位驱动地图）。这样 Beryl 还是独立的检验。
+3. 出图程序 `scripts/p2m/floodmap_cycle_packed.py` 多了 `--add`、`--add-at`、`--water-tie`（sv7 `code/floodmap_cycle_packed_v3.py`）。
+
+**对站用到的站**：有已知基准的 68 个站里，站在水面块里的 29 个（潮位站 19，河流渠道站 10）；差稳定、用上的 18 个：潮位站 16 个（差 −0.02 到 +0.72 m，中位数 +0.27 m），河流站 2 个（Coleto Creek −1.47 m，San Fernando Creek at Alice −4.29 m）。没用上的：USS Lexington、Rincon Del San Jose、Port Mansfield（差不稳定）和 8 个河流站（差几米到十几米，网格分辨不了这些河道）。413,515 个水面块的固定量：中位数 +0.26 m，5%–95% +0.22 到 +0.34 m。
+
+**检验（Beryl，不在对站量和映射模型的任何拟合里）**：地图在潮位站所在水面块的每小时水位对实测（NAVD88），18 个潮位站，RMSE 平均 / 中位数
+
+| | 用实测水位驱动 | 用 6 h 预报驱动 |
+|---|---|---|
+| 第一版（不加、不对站） | 0.45 / 0.44 m | 0.45 / 0.44 m |
+| 只加回 0.35 m | 0.33 / 0.30 m | 0.34 / 0.30 m |
+| 加回并对站（demo 里现在的） | 0.12 / 0.11 m | 0.13 / 0.14 m |
+| 加回并对站，但该站的差只用别的站的（站与站之间的格子得到的） | 0.18 / 0.14 m | 0.19 / 0.16 m |
+
+平均差：16 个对站用到的潮位站 −0.46 → −0.01 m；没用上的 3 个潮位站 −0.31 → −0.09 m（RMSE 0.33 → 0.15 m）。
+
+今天 12 UTC 的实时预报，16 个对站潮位站：预报时刻地图减实测 −0.44 → 0.00 m（最大 0.27 m）；提前 1–6 h 地图对该站 LSTM 预报的 RMSE 0.43 / 0.45 → 0.09 / 0.08 m。
+
+**demo 里 Texas 这张图的变化（12 UTC）**：海面水位中位数 −0.28 → +0.05 m（提前 6 h），和旁边两个 domain 同一档，Texas 和 Galveston 之间的色差没有了；陆地水深超过 0.3 / 0.5 m 的面积 364 / 145 → 345 / 98 km²；有水位的水面 64,307 → 64,123 km²（不足 4 个水面格子的块没有固定量，不给水位，和 Louisiana 一样）。页面文字改了：Texas 的水位现在标 NAVD88。私有页面已更新（同一个链接）。
+
+**要知道的**
+
+- 内陆河道的水位仍不可信：站在水面里的 10 个河流站，地图比实测高或低几米到十几米（对站前后都是）。用上的 2 个河流站把附近的块拉低：固定量低于 −0.5 m 的有 740 块（约 118 km²），其中一部分是离 Alice 站 30 km 左右、和它不连通的水塘（按直线距离带过去的）。Louisiana 也有同类情况（08030730）。河流站要不要当对站点，没有问过。
+- Packery Channel 自己的差是 −0.02 m（旁边的站 +0.2 到 +0.3 m），它外面的海面有一小片比周围低一档。
+- 陆地水深没有观测可检验；最南边离控制点远，映射模型只用 Harvey 训练，这两点没有变。
+- Galveston 还是第一版（没有加回，没有对站）。读数的合理范围检查和跳变检查两个 domain 都还没有。
+
+图表：`deliverables/35_floodmap/texas_water_level_tied_to_the_gauges_beryl_tide_gauges.png`、`…_amounts.png`、`texas_water_level_tied_to_the_gauges_summary.txt` 等；页面截图 `floodmap_three_domains_demo_page.png`。sv7（都是新建，没有改动或删除已有文件）：`three_domains_demo_v1/texas_water_tie_v1/`、`texas100m_level_added_back_and_tied/20261216T12/`、`page_data/three_domains_20261216T12_texas_level_added_back_and_tied.json.gz`，说明在 `README_4.txt`；第一版的 `texas100m/` 还在。

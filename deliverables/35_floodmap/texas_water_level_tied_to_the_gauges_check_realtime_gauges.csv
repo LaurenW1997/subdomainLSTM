@@ -1,0 +1,109 @@
+source,station_id,name,tide_gauge,tie_point,version,observed_at_the_forecast_time_m,map_at_the_forecast_time_m,map_minus_observed_m,rmse_against_the_forecast_at_the_gauge_leads_1_to_6_m
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"first version (nothing added, not tied)",0.3589,0.9092,0.5503,0.548
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"level added back, not tied",0.3589,1.1394,0.7805,0.7781
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,level added back and tied (the product),0.3589,1.6867,1.3278,1.3255
+USGS,08162501,"Colorado Rv nr Wadsworth, TX",False,False,"level added back and tied, difference from the other gauges only",0.3589,1.6867,1.3278,1.3255
+USGS,08164503,"W Mustang Ck nr Ganado, TX",False,False,"first version (nothing added, not tied)",13.1735,19.7324,6.5589,6.5533
+USGS,08164503,"W Mustang Ck nr Ganado, TX",False,False,"level added back, not tied",13.1735,19.7881,6.6146,6.6089
+USGS,08164503,"W Mustang Ck nr Ganado, TX",False,False,level added back and tied (the product),13.1735,20.1085,6.9351,6.9294
+USGS,08164503,"W Mustang Ck nr Ganado, TX",False,False,"level added back and tied, difference from the other gauges only",13.1735,20.1085,6.9351,6.9294
+USGS,08183200,"San Antonio Rv nr Floresville, TX",False,False,"first version (nothing added, not tied)",101.0938,112.7431,11.6493,11.6832
+USGS,08183200,"San Antonio Rv nr Floresville, TX",False,False,"level added back, not tied",101.0938,112.7583,11.6645,11.6983
+USGS,08183200,"San Antonio Rv nr Floresville, TX",False,False,level added back and tied (the product),101.0938,112.8712,11.7775,11.8113
+USGS,08183200,"San Antonio Rv nr Floresville, TX",False,False,"level added back and tied, difference from the other gauges only",101.0938,112.8712,11.7775,11.8113
+USGS,08208000,"Atascosa Rv at Whitsett, TX",False,False,"first version (nothing added, not tied)",48.9074,59.2316,10.3241,10.3147
+USGS,08208000,"Atascosa Rv at Whitsett, TX",False,False,"level added back, not tied",48.9074,59.3914,10.4839,10.4743
+USGS,08208000,"Atascosa Rv at Whitsett, TX",False,False,level added back and tied (the product),48.9074,59.4154,10.508,10.4984
+USGS,08208000,"Atascosa Rv at Whitsett, TX",False,False,"level added back and tied, difference from the other gauges only",48.9074,59.4154,10.508,10.4984
+USGS,08210000,"Nueces Rv nr Three Rivers, TX",False,False,"first version (nothing added, not tied)",51.5882,42.6062,-8.982,8.9786
+USGS,08210000,"Nueces Rv nr Three Rivers, TX",False,False,"level added back, not tied",51.5882,42.5396,-9.0485,9.0452
+USGS,08210000,"Nueces Rv nr Three Rivers, TX",False,False,level added back and tied (the product),51.5882,42.444,-9.1441,9.1408
+USGS,08210000,"Nueces Rv nr Three Rivers, TX",False,False,"level added back and tied, difference from the other gauges only",51.5882,42.444,-9.1441,9.1408
+USGS,08211000,"Nueces Rv nr Mathis, TX",False,False,"first version (nothing added, not tied)",7.9492,18.907,10.9579,10.9641
+USGS,08211000,"Nueces Rv nr Mathis, TX",False,False,"level added back, not tied",7.9492,18.5396,10.5904,10.5967
+USGS,08211000,"Nueces Rv nr Mathis, TX",False,False,level added back and tied (the product),7.9492,17.7109,9.7617,9.768
+USGS,08211000,"Nueces Rv nr Mathis, TX",False,False,"level added back and tied, difference from the other gauges only",7.9492,17.7109,9.7617,9.768
+USGS,08211200,"Nueces Rv at Bluntzer, TX",False,False,"first version (nothing added, not tied)",1.7998,7.0702,5.2704,5.2863
+USGS,08211200,"Nueces Rv at Bluntzer, TX",False,False,"level added back, not tied",1.7998,6.9254,5.1256,5.1415
+USGS,08211200,"Nueces Rv at Bluntzer, TX",False,False,level added back and tied (the product),1.7998,6.0071,4.2073,4.2232
+USGS,08211200,"Nueces Rv at Bluntzer, TX",False,False,"level added back and tied, difference from the other gauges only",1.7998,6.0071,4.2073,4.2232
+USGS,08211900,"San Fernando Ck at Alice, TX",False,True,"first version (nothing added, not tied)",49.2816,53.397,4.1154,4.117
+USGS,08211900,"San Fernando Ck at Alice, TX",False,True,"level added back, not tied",49.2816,53.4011,4.1195,4.1211
+USGS,08211900,"San Fernando Ck at Alice, TX",False,True,level added back and tied (the product),49.2816,49.119,-0.1626,0.161
+USGS,08211900,"San Fernando Ck at Alice, TX",False,True,"level added back and tied, difference from the other gauges only",49.2816,53.6475,4.3659,4.3675
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"first version (nothing added, not tied)",0.116,-0.294,-0.41,0.4112
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back, not tied",0.116,-0.0527,-0.1687,0.1699
+NOAA_COOPS,8772471,Freeport Harbor,True,True,level added back and tied (the product),0.116,0.1582,0.0422,0.0412
+NOAA_COOPS,8772471,Freeport Harbor,True,True,"level added back and tied, difference from the other gauges only",0.116,0.2195,0.1035,0.1024
+NOAA_COOPS,8773037,Seadrift,True,True,"first version (nothing added, not tied)",0.3406,-0.1545,-0.4951,0.4995
+NOAA_COOPS,8773037,Seadrift,True,True,"level added back, not tied",0.3406,0.0149,-0.3257,0.331
+NOAA_COOPS,8773037,Seadrift,True,True,level added back and tied (the product),0.3406,0.3281,-0.0125,0.018
+NOAA_COOPS,8773037,Seadrift,True,True,"level added back and tied, difference from the other gauges only",0.3406,0.3102,-0.0304,0.0357
+NOAA_COOPS,8773146,Matagorda City,True,True,"first version (nothing added, not tied)",0.2217,-0.2111,-0.4328,0.4363
+NOAA_COOPS,8773146,Matagorda City,True,True,"level added back, not tied",0.2217,-0.2038,-0.4255,0.4291
+NOAA_COOPS,8773146,Matagorda City,True,True,level added back and tied (the product),0.2217,0.4381,0.2164,0.2128
+NOAA_COOPS,8773146,Matagorda City,True,True,"level added back and tied, difference from the other gauges only",0.2217,0.1073,-0.1144,0.1179
+NOAA_COOPS,8773701,Port O'Connor,True,True,"first version (nothing added, not tied)",0.2396,-0.2268,-0.4664,0.4563
+NOAA_COOPS,8773701,Port O'Connor,True,True,"level added back, not tied",0.2396,0.0385,-0.2011,0.1911
+NOAA_COOPS,8773701,Port O'Connor,True,True,level added back and tied (the product),0.2396,0.3121,0.0725,0.0826
+NOAA_COOPS,8773701,Port O'Connor,True,True,"level added back and tied, difference from the other gauges only",0.2396,0.6694,0.4298,0.4398
+NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,True,True,"first version (nothing added, not tied)",0.1489,-0.8932,-1.0421,1.0279
+NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,True,True,"level added back, not tied",0.1489,-0.5769,-0.7258,0.7116
+NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,True,True,level added back and tied (the product),0.1489,0.1352,-0.0137,0.0095
+NOAA_COOPS,8773767,Matagorda Bay Entrance Channel,True,True,"level added back and tied, difference from the other gauges only",0.1489,-0.3085,-0.4574,0.4432
+NOAA_COOPS,8774230,Aransas Wildlife Refuge,True,True,"first version (nothing added, not tied)",0.2925,-0.1687,-0.4612,0.4732
+NOAA_COOPS,8774230,Aransas Wildlife Refuge,True,True,"level added back, not tied",0.2925,-0.0115,-0.304,0.3161
+NOAA_COOPS,8774230,Aransas Wildlife Refuge,True,True,level added back and tied (the product),0.2925,0.253,-0.0395,0.0519
+NOAA_COOPS,8774230,Aransas Wildlife Refuge,True,True,"level added back and tied, difference from the other gauges only",0.2925,0.3176,0.0251,0.0144
+NOAA_COOPS,8774513,Copano Bay,True,True,"first version (nothing added, not tied)",0.2874,-0.0889,-0.3763,0.3508
+NOAA_COOPS,8774513,Copano Bay,True,True,"level added back, not tied",0.2874,-0.1301,-0.4175,0.392
+NOAA_COOPS,8774513,Copano Bay,True,True,level added back and tied (the product),0.2874,0.3287,0.0413,0.0694
+NOAA_COOPS,8774513,Copano Bay,True,True,"level added back and tied, difference from the other gauges only",0.2874,0.2529,-0.0345,0.0193
+NOAA_COOPS,8774770,Rockport,True,True,"first version (nothing added, not tied)",0.3821,-0.0419,-0.424,0.398
+NOAA_COOPS,8774770,Rockport,True,True,"level added back, not tied",0.3821,-0.0518,-0.4339,0.4078
+NOAA_COOPS,8774770,Rockport,True,True,level added back and tied (the product),0.3821,0.4366,0.0545,0.0819
+NOAA_COOPS,8774770,Rockport,True,True,"level added back and tied, difference from the other gauges only",0.3821,0.2934,-0.0887,0.0639
+NOAA_COOPS,8775237,Port Aransas,True,True,"first version (nothing added, not tied)",0.1692,-0.3221,-0.4913,0.4716
+NOAA_COOPS,8775237,Port Aransas,True,True,"level added back, not tied",0.1692,-0.1404,-0.3096,0.29
+NOAA_COOPS,8775237,Port Aransas,True,True,level added back and tied (the product),0.1692,0.1491,-0.0201,0.0084
+NOAA_COOPS,8775237,Port Aransas,True,True,"level added back and tied, difference from the other gauges only",0.1692,0.0874,-0.0818,0.0626
+NOAA_COOPS,8775241,"Aransas, Aransas Pass",True,True,"first version (nothing added, not tied)",0.1028,-0.3803,-0.4831,0.4501
+NOAA_COOPS,8775241,"Aransas, Aransas Pass",True,True,"level added back, not tied",0.1028,-0.1875,-0.2903,0.2576
+NOAA_COOPS,8775241,"Aransas, Aransas Pass",True,True,level added back and tied (the product),0.1028,0.0269,-0.0759,0.0456
+NOAA_COOPS,8775241,"Aransas, Aransas Pass",True,True,"level added back and tied, difference from the other gauges only",0.1028,0.1153,0.0125,0.0485
+NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",True,False,"first version (nothing added, not tied)",0.2504,0.0562,-0.1942,0.1452
+NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",True,False,"level added back, not tied",0.2504,0.0608,-0.1896,0.1407
+NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",True,False,level added back and tied (the product),0.2504,0.2742,0.0238,0.0795
+NOAA_COOPS,8775296,"USS Lexington, Corpus Christi Bay",True,False,"level added back and tied, difference from the other gauges only",0.2504,0.2742,0.0238,0.0795
+NOAA_COOPS,8775792,Packery Channel,True,True,"first version (nothing added, not tied)",0.2792,-0.2626,-0.5418,0.5324
+NOAA_COOPS,8775792,Packery Channel,True,True,"level added back, not tied",0.2792,0.0298,-0.2494,0.2401
+NOAA_COOPS,8775792,Packery Channel,True,True,level added back and tied (the product),0.2792,0.0136,-0.2656,0.2564
+NOAA_COOPS,8775792,Packery Channel,True,True,"level added back and tied, difference from the other gauges only",0.2792,0.3132,0.034,0.044
+NOAA_COOPS,8776139,S. Bird Island,True,True,"first version (nothing added, not tied)",0.2833,-0.2615,-0.5448,0.5461
+NOAA_COOPS,8776139,S. Bird Island,True,True,"level added back, not tied",0.2833,-0.196,-0.4793,0.4806
+NOAA_COOPS,8776139,S. Bird Island,True,True,level added back and tied (the product),0.2833,0.1362,-0.1471,0.1484
+NOAA_COOPS,8776139,S. Bird Island,True,True,"level added back and tied, difference from the other gauges only",0.2833,-0.0401,-0.3234,0.3247
+NOAA_COOPS,8776604,Baffin Bay,True,True,"first version (nothing added, not tied)",0.2716,-0.178,-0.4496,0.4519
+NOAA_COOPS,8776604,Baffin Bay,True,True,"level added back, not tied",0.2716,-0.0068,-0.2784,0.2807
+NOAA_COOPS,8776604,Baffin Bay,True,True,level added back and tied (the product),0.2716,0.1423,-0.1293,0.1316
+NOAA_COOPS,8776604,Baffin Bay,True,True,"level added back and tied, difference from the other gauges only",0.2716,0.2532,-0.0184,0.0207
+NOAA_COOPS,8777812,Rincon Del San Jose,True,False,"first version (nothing added, not tied)",0.1556,-0.0108,-0.1664,0.139
+NOAA_COOPS,8777812,Rincon Del San Jose,True,False,"level added back, not tied",0.1556,-0.0628,-0.2184,0.1909
+NOAA_COOPS,8777812,Rincon Del San Jose,True,False,level added back and tied (the product),0.1556,0.193,0.0374,0.0652
+NOAA_COOPS,8777812,Rincon Del San Jose,True,False,"level added back and tied, difference from the other gauges only",0.1556,0.193,0.0374,0.0652
+NOAA_COOPS,8778490,Port Mansfield,True,False,"first version (nothing added, not tied)",0.131,0.0685,-0.0625,0.058
+NOAA_COOPS,8778490,Port Mansfield,True,False,"level added back, not tied",0.131,0.0587,-0.0723,0.0677
+NOAA_COOPS,8778490,Port Mansfield,True,False,level added back and tied (the product),0.131,0.3162,0.1852,0.1901
+NOAA_COOPS,8778490,Port Mansfield,True,False,"level added back and tied, difference from the other gauges only",0.131,0.3162,0.1852,0.1901
+NOAA_COOPS,8779748,South Padre Island CG Station,True,True,"first version (nothing added, not tied)",0.023,-0.1628,-0.1858,0.1599
+NOAA_COOPS,8779748,South Padre Island CG Station,True,True,"level added back, not tied",0.023,-0.1412,-0.1642,0.1385
+NOAA_COOPS,8779748,South Padre Island CG Station,True,True,level added back and tied (the product),0.023,0.0936,0.0706,0.0987
+NOAA_COOPS,8779748,South Padre Island CG Station,True,True,"level added back and tied, difference from the other gauges only",0.023,0.0446,0.0216,0.051
+NOAA_COOPS,8779749,SPI Brazos Santiago,True,True,"first version (nothing added, not tied)",-0.0742,-0.1908,-0.1166,0.0945
+NOAA_COOPS,8779749,SPI Brazos Santiago,True,True,"level added back, not tied",-0.0742,-0.1729,-0.0987,0.0769
+NOAA_COOPS,8779749,SPI Brazos Santiago,True,True,level added back and tied (the product),-0.0742,0.0111,0.0853,0.1102
+NOAA_COOPS,8779749,SPI Brazos Santiago,True,True,"level added back and tied, difference from the other gauges only",-0.0742,0.0723,0.1465,0.1709
+NOAA_COOPS,8779770,Port Isabel,True,True,"first version (nothing added, not tied)",0.049,-0.1263,-0.1753,0.1472
+NOAA_COOPS,8779770,Port Isabel,True,True,"level added back, not tied",0.049,-0.1121,-0.1611,0.1331
+NOAA_COOPS,8779770,Port Isabel,True,True,level added back and tied (the product),0.049,0.1494,0.1004,0.1315
+NOAA_COOPS,8779770,Port Isabel,True,True,"level added back and tied, difference from the other gauges only",0.049,0.1065,0.0575,0.0894

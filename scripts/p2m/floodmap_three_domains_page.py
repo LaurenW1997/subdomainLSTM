@@ -28,9 +28,9 @@ NOTES = {  # what the map of each domain is made of; shown with a point of that 
     "Galveston100m": {"short": "first version: mapping model trained on the Harvey run and 33 operational forecast cycles, 27 control points",
                       "land": "Depth of the mapping model after Bao et al. (2025) of Galveston100m, first version: trained on the Harvey run and 33 forecast cycles of the operational model, every cell uses all 27 control points.",
                       "water": "Water level of the mapping model of Galveston100m, first version: at the level of the numerical model it was trained on, not tied to the gauges and not moved to NAVD88 (at most tide gauges the numerical model lies within 0.2 m of the observed level).", "unit": "m, level of the numerical model"},
-    "Texas100m": {"short": "first version: mapping model trained on the Harvey run only, 18 control points",
-                  "land": "Depth of the mapping model after Bao et al. (2025) of Texas100m, first version: trained on the Harvey run only (264 hours), every cell uses all 18 control points.",
-                  "water": "Water level of the mapping model of Texas100m, first version: at the level of the numerical model it was trained on, not tied to the gauges and not moved to NAVD88 (at the tide gauges the numerical model lies 0.2 to 0.6 m below the observed level).", "unit": "m, level of the numerical model"},
+    "Texas100m": {"short": "mapping model trained on the Harvey run only, 18 control points; 0.35 m added back at the tide gauges among them; water level tied to the gauges",
+                  "land": "Depth of the mapping model after Bao et al. (2025) of Texas100m: trained on the Harvey run only (264 hours), every cell uses all 18 control points; 0.35 m is added back to the inputs at the tide gauges among them, as in Louisiana100m.",
+                  "water": "Water level of the mapping model of Texas100m (m NAVD88): 0.35 m added back to the inputs at the tide gauges among the control points, and tied to the gauges standing in the water by a fixed amount per 400 m block, as in Louisiana100m (the amounts come from the Harvey run).", "unit": "m NAVD88"},
 }
 
 PAGE = r"""<!doctype html>
@@ -66,7 +66,7 @@ table { border-collapse:collapse; font-size:14.5px; margin-top:6px; } td, th { p
     <div id="mapbox"><canvas id="map"></canvas><svg id="over" role="img" aria-label="Flood map of the three domains: click a gauge or a point"></svg>
       <div class="zoom"><button id="zin" aria-label="Zoom in" title="Zoom in">+</button><button id="zout" aria-label="Zoom out" title="Zoom out">&minus;</button></div></div>
     <p class="muted" style="margin:8px 0 0">Land: water depth (m), largest of each 400 m block</p><div class="bar" id="bar" style="margin-top:2px"></div>
-    <p class="muted" style="margin:24px 0 0">Water: water level (m), mean of each 400 m block. Louisiana100m: NAVD88, tied to the gauges. Galveston100m and Texas100m: level of the numerical model, not tied to the gauges</p><div class="bar" id="bar2" style="margin-top:2px"></div>
+    <p class="muted" style="margin:24px 0 0">Water: water level (m), mean of each 400 m block. Louisiana100m and Texas100m: NAVD88, tied to the gauges. Galveston100m: level of the numerical model, not tied to the gauges</p><div class="bar" id="bar2" style="margin-top:2px"></div>
     <p class="muted" style="margin-top:24px">Dots: gauges with a forecast of the water-level model; black dots are the control points of a mapping model. Dashed lines: the edges of the three grids. Where two grids overlap, a block shows the domain in which it lies farther from the edge of the grid; the two maps are not blended. Pale land without a depth: no mapping model there (never or hardly ever flooded in the training runs). Scroll or use + and &minus; to zoom, drag to move.</p>
     <table id="domtable"></table></div>
   <div class="panel"><h2 id="charttitle">Click the map</h2><svg id="chart" viewBox="0 0 560 350" role="img" aria-label="Time series at the point"></svg>
