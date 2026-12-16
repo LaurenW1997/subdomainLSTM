@@ -3814,3 +3814,54 @@ Hurricane Francine，HRRR 成员，8 个起报时刻，提前 6 小时的图
 3. **真正独立的检验只有交叉的那两格**（只用 Ida → Francine，只用 Francine → Ida）。“只用 Francine → Francine”是在训练过的小时上看的；Ida 后报虽然不在训练里，同一场风暴的 11 组试验在。第三场风暴的数值模式运行没有。
 4. **顺带看到的：加业务预报让 Ida 变差。** Ida 整个范围 0.17 → 0.28 m，水面的平均差 +0.07 → +0.17 m（外海整片偏高，12 月 3 日记过）；陆地 0.18 → 0.23 m。业务预报的好处是让 Francine 的水面好一点（1 h 0.19 → 0.16 m），以及多出有模型的陆地（37,116 → 40,329 km²）。要不要把业务预报留在训练里，没有定，是要问模式作者的事。
 5. 和邮件里的数不是一回事：邮件里的 0.22 / 0.23 / 0.31 m 是产品（含后面的步骤）在整个网格全部格点上、对抬高 0.35 m 的数值模式；这里是抽样格点上只有映射模型、只算五种训练共有的格点。
+
+## Texas100m：第一版映射模型（2026-12-16，Ziyan 的 Harvey 模拟到了）
+
+数据：Ziyan 2026-12-16 早晨放在 QBD `/work/zlei2/share/P2M`（只读，16 GB）：Harvey 全耦合模拟（EXP1，Control terrain），逐小时，`ROMS_Harvey_Exp1_fully_coupled.nc`（`zeta`、`wetdry_mask_rho`，3548×2521，2017-08-23 01:00 到 09-03 00:00，264 小时）和 `WRFHydro_Harvey_Exp1_fully_coupled.nc`（`sfcheadsubrt`，mm，全网格 3700×3800，多一个 08-23 00:00）。两个文件都带 `lat`、`lon`、`h`、`domain_mask`（1 = 海洋模式）。他的 README 说没有质量控制，没有校正偏差。Harvey 2017-08-26 03 UTC 在 Rockport 登陆，在这个域里。
+
+### 网格和业务预报的是不是同一套（`scripts/p2m/texas/grid_check.py`、`grid_difference.py`）
+
+- 经纬度格点是同一套（逐点相同）。陆面文件都是 3700×3800。海洋模式那一块不一样大：Harvey 模拟是第 0–3547 行、第 1279–3799 列；业务预报是第 0–3591 行、第 1283–3799 列。
+- **地形不完全一样。** 和业务预报现在用的网格文件（`Texas100m_roms_grid.nc.sub`，2026-08-27 改过）比，共同的 904 万个格点里有 320,688 个（3.55%）床面差 0.01 m 以上，其中差 0.5 m 以上的 101,640 个，最大 13.3 m；两个模式的分界有 12,926 个格点不同。差的格点一半以上在海洋模式里，业务网格多数更浅（中位数浅 0.13 m），集中在 Laguna Madre、Corpus Christi Bay、Aransas 到 Matagorda Bay 一带。
+- 业务预报的归档（`/work/zlei2/output/LSU_operational_system_qbd/results/Texas100m`）93 个周期里海洋和陆面文件都在的有 70 个（2026-04-21 到 12-14）。还没有打包。
+- **要问 Ziyan 的**：业务系统以后用哪一套地形；Harvey 这场用的 Control terrain 和业务网格的差别是不是他有意改的。这决定 70 个业务周期能不能和 Harvey 一起训练，以及产品画在哪一套地形上。
+
+### 做了什么（QBD 作者自己的目录 `/work/yixuan97/subdomainLSTM/p2m_texas_v1/`，程序沿用 Galveston 的）
+
+1. `texas/pack_run_by_model.py`：把两个文件拼成每个格点的总水深（海洋模式格点 `zeta + h`，陆面模式格点 `sfcheadsubrt / 1000`），存成和 Galveston 一样的数组（264 小时，14.8 GB）。海洋模式的干格点留 0.08–0.10 m 的水，和 Galveston 一样，所以"水深 0.11 m 以上算淹"照用。
+2. 实测：`texas/observations_of_the_run.py`（sv7 `p2m/texas_v1/`，数据集 v6）。域内 80 个站（NOAA 24，USGS 56），LSTM 现在都在报。
+3. 控制点：`galveston/control_cells_packed.py`（加了只有一场模拟时也能跑），规则和 Louisiana、Galveston 一样。**一处不同（我定的）**：模拟从登陆前 74 小时才开始，登陆前后 5 天的窗口只有 195 小时（别的域 241 小时），所以"至少 200 小时实测"按比例改成 160 小时。
+   - 80 个站 → 窗口内实测够的 66 → 2 km 内有常年有水的格点 66 → 相关 0.8 以上 32 → 幅度合格 19 → **19 个控制点**（`texas_controls_used_19_points.csv`）：NOAA 11 个（Freeport、Matagorda、Port Lavaca、Seadrift、Port O'Connor、Aransas、Copano Bay、Port Aransas、Packery Channel、S. Bird Island、Baffin Bay），USGS 8 个。
+   - 11 个 NOAA 站和模式对得好（去掉平均差以后 RMSE 0.06–0.40 m）。8 个 USGS 站里 6 个差 0.5 m 以上（Colorado Rv nr Wadsworth 1.21，Guadalupe Rv nr Bloomington 1.45，Copano Ck 1.18，Coleto Ck 两个站 0.84、1.03，Perdido Ck 0.55 m），和 Galveston 的内陆站是同一个问题。
+   - 按 Galveston 定下的筛选（实测和模式差 0.5 m 以内才留）是 **13 个**（`texas/control_points_kept_13.txt`）。两套都拟合了。
+4. 拟合：`galveston/fit_packed.py`，全网格，每个格点用全部控制点，输入误差 0.12 m，只用 Harvey 的 264 小时（作业 1267869、1267870，各约 8 分钟）。**陆地的定义（我定的）**：模拟头 48 小时（2017-08-25 01:00 以前）一半以上的小时是干的。
+   - 网格 140,600 km²；一直有水 63,079；有时淹、有模型 9,647；有时淹但不到两折、没有模型 4,815；从没淹过 63,059 km²。交叉验证 RMSE 中位数 0.096 m（19 个）/ 0.106 m（13 个）。
+5. 对比：`galveston/paper_format_packed.py`，登陆前后 5 天的峰值（195 小时），按文章的格式。
+
+### 结果：Harvey（就是训练的那一场），有映射模型的格点，喂模式水位 / 喂实测
+
+| | 19 个控制点 | 13 个控制点 |
+|---|---|---|
+| 整个区域 72,726 km²：峰值 RMSE | 0.17 / 0.19 m | 0.18 / 0.19 m |
+| 陆地 7,882 km²：峰值 RMSE | 0.09 / 0.19 m | 0.11 / 0.20 m |
+| 陆地 NSE | 0.99 / 0.93 | 0.98 / 0.92 |
+| 陆地平均峰值，数值模式 0.72 m → 映射 | 0.67 / 0.68 m | 0.67 / 0.65 m |
+| 陆地水深超过 0.5 m 的面积，数值模式 3,593 km² → 映射 | 3,361 / 3,455 km² | 3,332 / 3,151 km² |
+| 水域 64,844 km²：峰值 RMSE | 0.18 / 0.20 m | 0.19 / 0.19 m |
+
+- **这是训练过的那场，不是独立检验。** Texas100m 只有这一场数值模拟，没有第二场风暴可以检验。Galveston 的经验是训练的那场能还原（Harvey 陆地 0.12 / 0.24 m），换一场（Nicholas）陆地是 0.5 m 左右。
+- 19 个和 13 个差不多；这一场上看不出该用哪套（内陆站的问题在 Galveston 是换一场才显出来的）。
+- 水域喂模式水位也低 0.14 m（平均），外海最明显，是回归里假定输入有 0.12 m 误差带来的收缩，Galveston 也有。
+- 喂实测时，Corpus Christi 外海到 Matagorda 一带低 0.3–0.5 m，几条河（Guadalupe、Lavaca 上游）偏高 0.5 m 以上（图 `texas_harvey_..._19_control_points_peak_differences.png`）。
+
+图：`texas_harvey_mapping_model_fitted_on_harvey_{19,13}_control_points_{peak_maps,peak_differences,table}.png`；数：同名 `_metrics.csv`、`_table.csv`，`texas_mapping_model_fitted_on_harvey_{19,13}_control_points_fit_summary.txt`，`texas_control_cells_all_80_gauges.csv`。
+
+### 没做的、要定的
+
+- **地形用哪一套**（上面要问 Ziyan 的）。
+- **训练数据**：只有 Harvey 一场。70 个业务预报周期可以加（Galveston 加了 33 个），但地形有 3.5% 的格点不同；另外 Louisiana 12 月 16 日的试验里加业务预报让 Ida 变差。加不加等作者定。70 个周期和 Harvey 一起有 5,000 多小时，内存上要分块拟合。
+- **独立检验**：只能像 Galveston 那样用 LSTM 预报驱动、和实测比。Beryl（2024-07-08 在 Matagorda 登陆，在域里，LSTM 没见过）的实测已经取好（`observations_harvey_beryl.npz`）。
+- 用 19 个还是 13 个控制点。
+- 没有跑数值模式。
+
+服务器上新增的（没有改动或删除任何已有文件）：QBD `/work/yixuan97/subdomainLSTM/p2m_texas_v1/`（`runs/` 14.9 GB，两套模型、对比结果、日志、程序；`logs/fit_1.out` 是第一次提交少拷一个程序文件失败留下的）；sv7 `p2m/texas_v1/`（实测文件 0.1 MB 和程序）。用了约 30 SU（`loni_zxue_lonl`）。Ziyan 的目录和业务归档只读。

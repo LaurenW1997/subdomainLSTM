@@ -11,6 +11,7 @@ Among these the best-correlated cell is found and the nearest cell whose correla
 The gauge is used if it has --min-hours observed hours in the window, correlation at least --min-r, a standard deviation of
 the model between --min-std and --max-std times the observed one, and a forecast now (status ok).
 The same scores at the chosen cell in the other run (--check-run) are written for information; they choose nothing.
+With --check-run "" there is one run only (Texas100m: the Harvey run of Ziyan Lei; scripts/p2m/texas).
 Input : --runs DIR (depth_<run>.npy, info_<run>.npz, grid.npz of pack_shared_run.py), --obs NPZ (observations_of_the_runs.py),
         --table CSV (gauges of the domain with i_xi, j_eta, to_navd88_add_m)
 Output: --out DIR (new): control_cells.csv (every gauge), controls_used.csv (the control points, by station_id),
@@ -55,8 +56,8 @@ def main() -> None:
     ap.add_argument("--min-r", type=float, default=0.8); ap.add_argument("--min-std", type=float, default=0.5); ap.add_argument("--max-std", type=float, default=2.0); ap.add_argument("--min-hours", type=int, default=200)
     a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; out.mkdir(parents=True); R = Path(a.runs)
     g = np.load(R / "grid.npz"); h = g["h"].astype(np.float64); roms = g["mask_rho"] == 1; lon, lat = g["lon"], g["lat"]; NY, NX = h.shape
-    runs = [a.run, a.check_run]; info = {r: np.load(R / f"info_{r}.npz") for r in runs}; mm = {r: np.load(R / f"depth_{r}.npy", mmap_mode="r") for r in runs}
-    times = {r: pd.DatetimeIndex(pd.to_datetime(info[r]["times"])) for r in runs}; dmin = np.minimum(info[runs[0]]["dmin"], info[runs[1]]["dmin"])
+    runs = [a.run] + ([a.check_run] if a.check_run else []); info = {r: np.load(R / f"info_{r}.npz") for r in runs}; mm = {r: np.load(R / f"depth_{r}.npy", mmap_mode="r") for r in runs}
+    times = {r: pd.DatetimeIndex(pd.to_datetime(info[r]["times"])) for r in runs}; dmin = np.minimum.reduce([info[r]["dmin"] for r in runs])
     always = np.where(roms, dmin > a.min_depth_ocean, dmin >= a.min_depth_land)
     iface = np.zeros((NY, NX), bool); iface[1:, :] |= roms[1:, :] != roms[:-1, :]; iface[:-1, :] |= roms[1:, :] != roms[:-1, :]; iface[:, 1:] |= roms[:, 1:] != roms[:, :-1]; iface[:, :-1] |= roms[:, 1:] != roms[:, :-1]
     near = grow(iface, a.interface_cells - 1); edge = np.minimum.reduce([np.arange(NY)[:, None] + 0 * np.arange(NX)[None, :], (NY - 1 - np.arange(NY))[:, None] + 0 * np.arange(NX)[None, :],
@@ -93,11 +94,11 @@ def main() -> None:
             rec.update({"best_j": bj, "best_i": bi, "best_dist_cells": float(dist[c]), "best_model": "ROMS" if roms[bj, bi] else "WRF-Hydro", "best_h_m": float(h[bj, bi]), "best_min_depth_m": float(dmin[bj, bi]),
                         "cell_lat": float(lat[bj, bi]), "cell_lon": float(lon[bj, bi]), "best_r": float(r[c]), "best_bias_m": float(bias[c]), "best_rmse_unbiased_m": float(rm[c]), "best_std_ratio": float(sr[c]), "best_r_any_valid_cell": best})
         recs.append(rec)
-    C = pd.DataFrame(recs); r1 = a.check_run; w1 = win[r1]; cj = C.best_j.fillna(0).to_numpy(int); ci = C.best_i.fillna(0).to_numpy(int); M1 = np.empty((len(w1), len(C)))
+    C = pd.DataFrame(recs); r1 = a.check_run or a.run; w1 = win[r1] if a.check_run else []; cj = C.best_j.fillna(0).to_numpy(int); ci = C.best_i.fillna(0).to_numpy(int); M1 = np.empty((len(w1), len(C)))
     for n, k_ in enumerate(w1):
         M1[n] = np.asarray(mm[r1][k_])[cj, ci] - h[cj, ci]
     for n in range(len(C)):                                                # the chosen cell in the other run, for information
-        if np.isfinite(C.best_r[n]):
+        if a.check_run and np.isfinite(C.best_r[n]):
             o1 = z[f"obs_{r1}"][okey[(C.source[n], C.station_id[n])], w1].astype(np.float64) + C.to_navd88_add_m[n]; s1 = scores(o1, M1[:, [n]])
             for c_, v_ in zip(("check_obs_hours", "check_r", "check_bias_m", "check_rmse_unbiased_m", "check_std_ratio"), (s1[4], float(s1[0][0]), float(s1[1][0]), float(s1[2][0]), float(s1[3][0]))):
                 C.loc[n, c_] = v_
@@ -117,7 +118,7 @@ def main() -> None:
         o[f"model_{r}"] = x; o[f"times_{r}"] = info[r]["times"]
         o[f"observed_{r}"] = np.stack([z[f"obs_{r}"][okey[(s, i)]] for s, i in zip(U.source, U.station_id)], 1) + U.to_navd88_add_m.to_numpy(np.float32)[None, :]
     np.savez_compressed(out / "controls.npz", **o); pd.set_option("display.width", 250)
-    print(U[["station_id", "name", "best_model", "best_h_m", "best_dist_cells", "best_r", "best_bias_m", "best_std_ratio", "check_r", "check_bias_m", "check_std_ratio"]].round(2).to_string()); print("->", out)
+    print(U[["station_id", "name", "best_model", "best_h_m", "best_dist_cells", "best_r", "best_bias_m", "best_rmse_unbiased_m", "best_std_ratio"] + (["check_r", "check_bias_m", "check_std_ratio"] if a.check_run else [])].round(2).to_string()); print("->", out)
 
 
 if __name__ == "__main__":
