@@ -133,7 +133,7 @@ def main() -> None:
     ap.add_argument("--land-note", default="Land: cells that stay dry in the run without a hurricane.", help="how 'land' is defined, for the note under the table")
     ap.add_argument("--cells", default="cells with a mapping model"); ap.add_argument("--groups", nargs="+", default=["entire area (land and water)", "land"]); ap.add_argument("--out", required=True)
     ap.add_argument("--product", help="the columns are the maps of the flood map product (floodmap_product_paper_format.py), not the mapping model alone: this text says what the product is made of")
-    ap.add_argument("--numerical-level", default="its own level zero", help="the level zero of the numerical model, for the label of the colour scale of the water level (product)"); ap.add_argument("--numerical-title", default="Numerical model", help="title of the panel of the numerical model (product)")
+    ap.add_argument("--numerical-level", default="its own level zero", help="the level zero of the numerical model, for the label of the colour scale of the water level (product); an empty text leaves it out of the label"); ap.add_argument("--numerical-title", default="Numerical model", help="title of the panel of the numerical model (product)")
     ap.add_argument("--numerical-note", default="the numerical model has its own level zero", help="what is said of the level zero of the numerical model under the table of a product (floodmap_product_paper_format.py --numerical-add)")
     ap.add_argument("--peak-note", default="peak = largest depth within five days of the landfall", help="how the peak is taken, for the note under the table")
     a = ap.parse_args(); d = Path(a.dir); global DIV, DMAX, NOMODEL
@@ -148,7 +148,7 @@ def main() -> None:
     tail = f"\nThe mapping model (P2M, after Bao et al. 2025) is fed with {a.fed}.\nArea: {a.area}.{cut}"; other = "mapping model"
     if a.product:
         tail = f"\nFlood map product: {a.product}, fed with {a.fed}.\nArea: {a.area}.{cut}"; other = "flood map product"
-        WORDS.update(nomodel=" or no map", nomodel2="\nor no map", level=f"peak water level on water (m; product: NAVD88, tied to the gauges; numerical model: {a.numerical_level})", column="Product", numerical_title=a.numerical_title)
+        WORDS.update(nomodel=" or no map", nomodel2="\nor no map", level="peak water level on water (m; product: NAVD88, tied to the gauges" + (f"; numerical model: {a.numerical_level}" if a.numerical_level else "") + ")", column="Product", numerical_title=a.numerical_title)
     if len(cols) == 1:
         single(z, G, cols[0], f"{a.storm}: peak depth of water on land and peak water level on water, numerical model and {other}{tail}", a.out + ("_peak_maps_and_difference.png" if a.difference_scale == "paper" else "_peak_maps_and_difference_darker_scale.png"), a.isobath if cut else 0, lim, a.difference_scale == "paper")
     else:
