@@ -4411,6 +4411,14 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 产品的训练加 Bertha：Bertha 0.14 → 0.13 m（陆地 0.16 → 0.14 m，NSE 0.62 → 0.71），Ida 和 Francine 不变（±0.002 m），有模型的陆地 +424 km²。两个模型的峰值差 0.25 m 以上的面积只有 94 到 320 km²（共 95,340 km²，三场风暴、各种输入）。
 - 12 月 16 日看到的"加业务预报让 Ida 变差"在这里照旧（0.17 → 0.21 m，喂实测 0.17 → 0.27 m）。
 
+**结果三：往下分析（作者 12 月 17 日："要加，不止一页，做成重点来分析"）。** 只读已有的对比结果，没有新的拟合。程序 `scripts/p2m/p2m_training_three_storms_analysis.py`。
+- **按淹没深度分（陆地，七种训练都有模型的格点）。** 得到的主要在淹得深的地方：数值模式峰值 1 m 以上的格点，Francine 用 Ida 训练是 0.67 m，加进 Francine 后 0.39 m；没见过的 Bertha 0.74 → 0.58 m，再加 Bertha 0.51 m。含 Ida 的训练里加一场风暴，原有风暴在任何一档变差不超过 0.02 m。风暴在训练里时，1 m 以上的格点仍有 0.2 到 0.6 m。
+- **文章表 1 的形式（陆地）。** 只用一场小风暴训练，不管喂什么水位，给回的都是它自己那场风暴的大小：只用 Francine，陆地 0.5 m 以上的面积在 Ida / Francine / Bertha 是 10,642 / 7,645 / 7,623 km²（数值模式 6,228 / 8,470 / 2,371 km²）；只用 Bertha 是 2,557 / 2,381 / 2,049 km²。
+- **为什么不能没有 Ida：训练见过的水位范围。** 映射模型是控制点水位的回归，超出训练见过的水位就是外推。30 个控制点里，风暴的峰值比训练里见过的最高水位还高 0.1 m 以上（括号：0.5 m 以上）的个数：只用 Francine 做 Ida 14（11），只用 Bertha 做 Ida 23（16）、做 Francine 22（11）；只用 Ida 做 Francine 10（1）、做 Bertha 5（0）；Ida + Francine 做 Bertha 只有 1 个（0.12 m）。Francine 比 Ida 的 11 组试验高的 10 个点里 7 个在西边（Morgan City 到 Sabine Pass，最多 0.6 m）。Ida 的 11 组试验（河流丰枯、有无风雨）范围最宽。各次运行在控制点上的最低最高水位用 `scripts/p2m/trials/control_point_ranges.py` 在 sv7 上读出（只打印，sv7 上放在试验文件夹里叫 `control_point_ranges_1.py`）。
+- **训练换一种，图差多少（图）。** 含 Ida 的四种之间差别很小且零散；七种全算上，差别集中在 Barataria、Pontchartrain 一带和北边的河谷。
+- 新的图和表（`35_floodmap/trial_p2m_trained_on_combinations_of_three_storms` 加后缀）：`_the_three_storms.png`（三场风暴在数值模式里的峰值水深）、`_rmse_matrix.png`、`_rmse_by_depth.png/.csv`、`_table_as_in_the_paper.csv`、`_control_point_levels.png/.csv`、`_levels_above_the_training.csv`、`_spread_maps.png`。
+- **Slides。** `42_three_domains.pptx` 里原来"只用 Ida、只用 Francine、两场一起"的一页换成这一组 11 页（第 18 到 28 页，全稿 34 页）：三场风暴；七种组合的 RMSE 矩阵；峰值差两页（文章图 4 的形式）；表 1 的形式；按深度的得失；控制点水位范围；训练之间的差；不确定性来源并列；产品的训练加不加 Bertha；小结。"能说和不能说"加一行，"问组里的问题"里 Louisiana 一条加上"要不要把 Bertha 加进产品的拟合"（加这个问题是我定的）。
+
 **没有做的、要说明的。**
 - 抽样格点上的试验，只有映射模型。产品没有改：产品的映射模型仍是 Ida + 业务预报 + Francine。把 Bertha 加进产品要在全部格点上重新拟合，等作者定。
 - Ida 的 11 组试验都是同一场风暴，Francine 和 Bertha 各只有一组；"Ida 最重要"里分不开是风暴大、还是试验多。

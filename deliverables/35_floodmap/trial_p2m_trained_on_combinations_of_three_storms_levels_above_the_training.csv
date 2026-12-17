@@ -1,0 +1,22 @@
+training,storm,in_the_training,control_points,peak_above_everything_seen_by_more_than_0.1m,by_more_than_0.5m,largest_excess_m,at
+Ida,Hurricane Ida,True,30,0,0,0.01200000000000001,Bay Waveland Yacht Club
+Ida,Hurricane Francine,False,30,10,1,0.602,"Lower Atchafalaya River at Morgan City, LA"
+Ida,Tropical Storm Bertha,False,30,5,0,0.346,"Vermilion Bay near Cypremort Point, LA"
+Francine,Hurricane Ida,False,30,14,11,3.241,"Mississippi River at Baton Rouge, LA"
+Francine,Hurricane Francine,True,30,0,0,0.0,"OLD FORT BAYOU AT OCEAN SPRINGS, MS"
+Francine,Tropical Storm Bertha,False,30,5,1,2.963,"Mississippi River at Baton Rouge, LA"
+Bertha,Hurricane Ida,False,30,23,16,1.813,"Mississippi River at Belle Chasse, LA"
+Bertha,Hurricane Francine,False,30,22,11,1.258,Bay Waveland Yacht Club
+Bertha,Tropical Storm Bertha,True,30,0,0,0.0,"OLD FORT BAYOU AT OCEAN SPRINGS, MS"
+Ida + Francine,Hurricane Ida,True,30,0,0,0.01200000000000001,Bay Waveland Yacht Club
+Ida + Francine,Hurricane Francine,True,30,0,0,0.0,"OLD FORT BAYOU AT OCEAN SPRINGS, MS"
+Ida + Francine,Tropical Storm Bertha,False,30,1,0,0.12,Freshwater Canal Locks
+Ida + Bertha,Hurricane Ida,True,30,0,0,0.01200000000000001,Bay Waveland Yacht Club
+Ida + Bertha,Hurricane Francine,False,30,8,0,0.38,"Texas Point, Sabine Pass"
+Ida + Bertha,Tropical Storm Bertha,True,30,0,0,0.0,"Lower Atchafalaya River at Morgan City, LA"
+Francine + Bertha,Hurricane Ida,False,30,14,8,1.813,"Mississippi River at Belle Chasse, LA"
+Francine + Bertha,Hurricane Francine,True,30,0,0,0.0,"OLD FORT BAYOU AT OCEAN SPRINGS, MS"
+Francine + Bertha,Tropical Storm Bertha,True,30,0,0,0.0,"Mississippi River at Baton Rouge, LA"
+Ida + Francine + Bertha,Hurricane Ida,True,30,0,0,0.01200000000000001,Bay Waveland Yacht Club
+Ida + Francine + Bertha,Hurricane Francine,True,30,0,0,0.0,"OLD FORT BAYOU AT OCEAN SPRINGS, MS"
+Ida + Francine + Bertha,Tropical Storm Bertha,True,30,0,0,0.0,"Vermilion Bay near Cypremort Point, LA"
