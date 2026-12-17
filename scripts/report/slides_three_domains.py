@@ -12,8 +12,7 @@ Same style as the other decks: white background, black Times New Roman, no title
 Input : deliverables/35_floodmap/, deliverables/39_ensemble/, deliverables/41_forecast_error_analysis.png; the numbers are
         those of deliverables/35_floodmap.md, 39_ensemble.md and 41_forecast_error_analysis.md (the tables in the form of the
         paper are read from the csv files)
-Output: deliverables/42_three_domains.pptx (24 pages; on 16 December 2026 written with --out to
-        42_three_domains_with_harris_county_gauges.pptx, because the 21-page deck was open in PowerPoint)
+Output: deliverables/42_three_domains.pptx (24 pages)
 Usage : python slides_three_domains.py [--out FILE]
 """
 from __future__ import annotations
