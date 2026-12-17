@@ -3,7 +3,8 @@
 Order: one forecast, three maps; how the map of each domain is made; the water-level forecast and its error; where the error
 comes from; the map against the numerical model in the form of Bao et al. (2025) (Fig. 3, Fig. 4, Table 1) for Louisiana100m
 (Hurricane Francine, forecasts 1 to 6 h ahead), Galveston100m (Hurricane Nicholas, not in the fit) and Texas100m (Hurricane
-Harvey, the run of the fit); the map against observations; the rivers of Galveston100m and Texas100m between gauges; the
+Harvey, the run of the fit); the map against observations; the rivers of Galveston100m and Texas100m between gauges; the map
+of Nicholas and the river level between gauges checked at the water-level gauges of Harris County; the
 mapping model of Louisiana trained on one storm or on both; the ensemble of atmospheric forecast products (test storms, flood
 map of Francine, real time, the page); what can and cannot be said; questions for the group.
 Only the product as it is shown on the page of the three domains; nothing on earlier fits or on what was tried.
@@ -11,7 +12,8 @@ Same style as the other decks: white background, black Times New Roman, no title
 Input : deliverables/35_floodmap/, deliverables/39_ensemble/, deliverables/41_forecast_error_analysis.png; the numbers are
         those of deliverables/35_floodmap.md, 39_ensemble.md and 41_forecast_error_analysis.md (the tables in the form of the
         paper are read from the csv files)
-Output: deliverables/42_three_domains.pptx
+Output: deliverables/42_three_domains.pptx (24 pages; on 16 December 2026 written with --out to
+        42_three_domains_with_harris_county_gauges.pptx, because the 21-page deck was open in PowerPoint)
 Usage : python slides_three_domains.py [--out FILE]
 """
 from __future__ import annotations
@@ -193,7 +195,47 @@ def main() -> None:
         "This step is not in the paper; it is an addition for the two domains whose grids carry no channels.",
     ]), size=BODY)
 
-    # ---- 15 training storms
+    # ---- 15 to 17 the gauges of Harris County in Hurricane Nicholas
+    sl = new("Galveston100m, Hurricane Nicholas: the map at 160 water-level gauges of Harris County")
+    yb = picture(sl, S / "galveston_nicholas_27_control_points_map_against_county_gauges.png", 0.35, 1.0, 12.6, 3.6)
+    text(sl, 0.5, yb + 0.2, 12.3, 2.8, bullets([
+        "Gauge records of the Harris County Flood Control District, September 2021 (15 minutes), forwarded by Dr. Xue: 199 gauges with a position, all inside the grid; 160 rose 0.3 m or more in Nicholas (median 1.65 m). Nicholas is not in the fit of the mapping model.",
+        "Compared is the rise, each series above its own level of the calm days before the storm (7 to 12 September), at the lowest cell of the grid within 200 m of the gauge: no datum is needed.",
+        "Highest rise, median share of the observed one: numerical model 34%, mapping model fed with model levels 35%, fed with observed levels 47%; size of its error 1.10 / 0.93, 1.10 / 1.00 and 0.97 / 0.79 m (mean / median). Too low by more than 0.5 m at 121, 115 and 94 of the 160 gauges.",
+        "The grid has no channel there: at 136 of 194 gauges the bed of the cell lies above the observed calm level (median 2.25 m). Where it lies at most 1 m above (66 gauges) the map fed with observed levels gives 84% of the rise; elsewhere (94 gauges) 33%. The main channels are met, the small ones are low, as in Daoyang's analysis of these data.",
+    ]), size=12)
+
+    sl = new("Rivers between gauges, tested in Hurricane Nicholas on the gauges of Harris County")
+    yb = picture(sl, S / "river_line_between_county_gauges_nicholas.png", 0.35, 1.0, 7.7, 4.4)
+    cols = [(8.3, 1.85, L), (10.15, 0.95, C), (11.1, 0.9, C), (12.0, 0.95, C)]
+    y = table(sl, 1.15, cols, [["RMSE over the storm (m),", "mean / median"], ["River", "line"], ["Rise", "alone"], ["Straight", "line"]], [
+        ["All hidden gauges (103)", "0.82 / 0.36", "0.36 / 0.25", "1.54 / 0.80"],
+        ["On one stream (48)", "0.47 / 0.35", "0.24 / 0.18", "0.70 / 0.44"],
+        ["Across a confluence (55)", "1.13 / 0.37", "0.48 / 0.31", "2.28 / 1.79"],
+    ], size=11, step=0.4)
+    text(sl, 8.3, y + 0.15, 4.7, 1.9, ["River line: the ordinary level of the hidden place is read from the terrain line. Rise alone: the gauge's own ordinary level is used, only the rise is carried from the two neighbours. Straight line: levels of the two neighbours joined by distance."], size=11)
+    text(sl, 0.5, yb + 0.2, 12.3, 1.9, bullets([
+        "The same method as for the USGS gauges, with the gauges of the county: 179 reaches between 193 gauges, 1,796 km; a reach is 6.6 km long (median). A gauge with one above and one below is hidden and worked out from the two, hour by hour, 13 to 18 September.",
+        "Where the three gauges are on one stream the RMSE of the level is 0.47 / 0.35 m (mean / median) and the peak is not late. The larger part of the error is the ordinary level read from the terrain (0.67 / 0.33 m), not the rise. Worst: the two reservoirs (Addicks, Barker).",
+    ]), size=12)
+
+    sl = new("The same 75 gauges three ways: numerical model, flood map, gauge above and gauge below")
+    yb = picture(sl, S / "galveston_nicholas_county_gauges_river_line_against_the_flood_map.png", 0.35, 1.0, 7.9, 3.7)
+    cols = [(8.45, 1.55, L), (10.0, 0.8, C), (10.8, 1.05, C), (11.85, 1.05, C)]
+    y = table(sl, 1.15, cols, [["75 gauges", ""], ["Share of", "the rise"], ["Error of", "the peak (m)"], ["RMSE of the", "level (m)"]], [
+        ["Numerical model", "37%", "1.30 / 1.14", "2.42 / 1.36"],
+        ["Flood map, observed levels", "63%", "1.07 / 0.77", "2.27 / 1.08"],
+        ["River line from the two neighbours", "92%", "0.61 / 0.38", "0.71 / 0.36"],
+    ], size=11, step=0.5)
+    text(sl, 8.45, y + 0.1, 4.5, 1.0, "Share of the observed highest rise: median. Error of the highest rise (its size) and RMSE of the hourly level: mean / median over the gauges. The gauge itself is not used for the river line.", size=11)
+    text(sl, 0.5, yb + 0.25, 12.3, 2.6, bullets([
+        "On the small rivers of Houston the numerical model and the mapping model fitted on it give a third to a half of the rise, because the 100 m grid has no channels there. More control points would not change this.",
+        "Where the gauges are dense, the gauge above and the gauge below give nine tenths of the rise of the gauge between them, and its level with an RMSE of 0.71 / 0.36 m: the river level between gauges holds in a real flood.",
+        "Not a forecast yet: the neighbours are observed levels. These gauges are not in the water-level model, so nothing of this is in the product. It would need their records of several years and their live data (both public) and a new training.",
+        "One storm; ordinary level from six calm days; the datum of the county's own gauges is checked against the terrain line only; the land beside the rivers is not solved.",
+    ]), size=13)
+
+    # ---- 18 training storms
     sl = new("Louisiana100m: the mapping model fitted on Ida only, on Francine only, or on both")
     yb = picture(sl, S / "trial_p2m_trained_on_ida_only_francine_only_or_both.png", 0.35, 1.0, 6.6, 3.6)
     cols = [(7.2, 2.5, L), (9.7, 1.5, C), (11.2, 1.8, C)]
@@ -211,7 +253,7 @@ def main() -> None:
         "Fitted on both storms, each storm stays close to its own best. With the operational forecasts in the fit more land gets a mapping model (40,329 against 37,116 km²), and Ida becomes worse (0.17 to 0.28 m).",
     ]), size=13)
 
-    # ---- 16 to 19 ensemble
+    # ---- 19 to 22 ensemble
     sl = new("Ensemble: the same forecast with the wind and rain of several atmospheric products")
     yb = picture(sl, E / "four_products_Louisiana100m_five_fixed_stations_member_lines_6h.png", 0.35, 1.0, 8.0, 4.1)
     cols = [(8.6, 1.5, L), (10.1, 1.4, C), (11.5, 1.4, C)]
@@ -254,27 +296,28 @@ def main() -> None:
         "Those are cells of the mapping model that first decide dry or wet and then take a linear depth: near the step, 1 cm in the inputs moves a cell from 0 to metres. It is a property of the mapping, not an uncertainty of the weather.",
     ]), size=13)
 
-    # ---- 20 what can and cannot be said
+    # ---- 23 what can and cannot be said
     sl = new("What can and cannot be said")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "One forecast now gives a map of the whole grid in all three domains, made the same way, with the ensemble of three atmospheric products on the same page.",
         "The error of the map grows little from 1 h to 6 h: the water-level forecast is not what limits the map.",
         "Coast, bays and tide gauges: 0.1 to 0.2 m from the observations in the three domains.",
         "Galveston100m and Texas100m rest on one hurricane run each. Texas100m has no independent test against a numerical run; the terrain of its Harvey run differs from the operational grid at 3.55% of the cells.",
-        "Inland rivers: the grids have no channels there. Between two gauges the level now comes from the gauges; the land beside the rivers and rivers without gauges are not solved.",
-        "Urban creeks of Houston: the numerical run does not match the gauges, the forecast is weakest there too (83.7 cm in the fastest rises).",
+        "Inland rivers: the grids have no channels there. Between two gauges the level now comes from the gauges (in Nicholas, on the dense gauges of Harris County, RMSE 0.71 / 0.36 m, mean / median); the land beside the rivers and rivers without gauges are not solved.",
+        "Urban creeks of Houston: the numerical run does not match the gauges (a third of the rise at 160 gauges of Harris County in Nicholas), the forecast is weakest there too (83.7 cm in the fastest rises).",
         "Water depth on land cannot be checked in real time: the marsh gauges are not live, the other domains have none.",
         "The range of the ensemble is smaller than the error; it shows where the atmospheric products disagree, not how wrong the map may be.",
         "Galveston100m and Texas100m have no checks of the readings yet (range, jumps) and are not scheduled.",
     ]), size=BODY)
 
-    # ---- 21 questions
+    # ---- 24 questions
     sl = new("Questions for the group")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "Texas100m (Ziyan): which terrain will the operational system use, the one of the Harvey run or the operational grid? Are the 70 operational forecast cycles to be added to the fit, as in Galveston100m?",
         "Galveston100m (Daoyang): may the other runs (Nicholas with five forcings, the Beryl cycle) be used for the fit or as a test?",
         "Louisiana100m: keep the operational forecasts in the fit of the mapping model? They add land with a model and make Ida worse.",
         "Rivers: the level between gauges comes from the gauges and the terrain, which is outside the paper. Is this acceptable for the product, or should the channels go into the grids?",
+        "Gauges of Harris County: may they be used beyond this check (water-level model, river level between gauges), and how does that fit with Daoyang's work on these data?",
         "Mapping model: cells at the step between dry and wet jump by metres for 1 cm of input. Smoothing the step would depart from the paper; should it be done?",
         "Ensemble: do the five seeds of the water-level model count as members next to the three products? Is the share of observations inside the range to be reported next to the RMSE?",
         "Water-level forecast: partner gauges as inputs lower the 6 h error by 4.6% (hurricanes 28.7 to 26.0 cm); switch the model in use?",

@@ -152,7 +152,7 @@ for i, m in enumerate(ex):
     z.plot(tt, v[:, 0], color="#111111", lw=1.7, label="observed at the hidden gauge"); z.plot(tt, v[:, 1], color="#d6450c", lw=1.4, label="river line from the gauge above and the gauge below"); z.plot(tt, v[:, 3], color="#9a9a9a", lw=1.0, ls="--", label="straight line between the two gauges")
     z.set_title(f"{G.name[m]}: RMSE {r['rmse_m | river line']:.2f} m (straight line {r['rmse_m | straight line']:.2f} m)", fontsize=9.3, loc="left"); z.set_ylabel("water level (m)", fontsize=8.8); z.tick_params(labelsize=8.3); z.grid(color="#e3e3df", lw=0.5); z.xaxis.set_major_formatter(matplotlib.dates.DateFormatter("%d %b")); z.xaxis.set_major_locator(matplotlib.dates.DayLocator(interval=2))
     if i == 0:
-        hh, ll = z.get_legend_handles_labels(); fig.legend(hh, ll, fontsize=8.5, frameon=False, loc="lower right", bbox_to_anchor=(0.985, 0.005), ncol=1); z.text(0.0, 1.2, "(c) level at three hidden gauges" + ("\n(one stream; error of the river line at its lower quartile, median, upper quartile)" if auto else ""), transform=z.transAxes, fontsize=10.5)
+        hh, ll = z.get_legend_handles_labels(); fig.legend(hh, ll, fontsize=8.5, frameon=False, loc="lower right", bbox_to_anchor=(0.985, 0.005), ncol=1); z.text(0.0, 1.2, "(c) level at three hidden gauges" + (" on one stream\n(lower quartile, median, upper quartile of the error)" if auto else ""), transform=z.transAxes, fontsize=10.5)
 for z in fig.axes:
     for sp in ("top", "right"):
         z.spines[sp].set_visible(False)
