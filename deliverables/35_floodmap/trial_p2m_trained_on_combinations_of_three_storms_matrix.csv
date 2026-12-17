@@ -1,0 +1,337 @@
+cells,case,input,group,training,in_the_fit,area_km2,rmse_m,mean_difference_m,nse,land_with_a_model_km2
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida,True,76056.96,0.1589583289347312,-0.0654926027367759,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Ida,True,14152.8,0.1637141365351808,-0.0641208175525341,0.9239161092986184,29971.36
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida,True,143548.64,0.1645489363993493,-0.0654005963870963,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Ida,True,81278.08,0.1694625331123077,-0.0649842136273337,0.864707874768578,29971.36
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Francine,False,76056.96,0.4626826302300669,0.0482097674704492,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Francine,False,14152.8,0.5974142144026718,0.2497061772896031,-0.0131446432607038,27440.16
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Francine,False,144458.88,0.4176441310841786,0.0053121541940097,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Francine,False,81278.08,0.407644986650031,0.0072184507391979,0.2171305564548822,27440.16
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Bertha,False,76056.96,0.4728930168966496,-0.0579517166416595,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Bertha,False,14152.8,0.6121266597818908,-0.3086402466338624,-0.0636602718960503,15496.64
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Bertha,False,144688.8,0.4419087062630987,-0.098159778882891,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Bertha,False,81278.08,0.4451079500806078,-0.1739750832914044,0.066625710634475,15496.64
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Francine,True,76056.96,0.1637980109146416,-0.061413176529851,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Ida + Francine,True,14152.8,0.1692744308432207,-0.0547337528162551,0.9186602049647996,37116.48
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Francine,True,143352.16,0.1592093307450509,-0.0609048271515489,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Ida + Francine,True,81278.08,0.1563024527403464,-0.0590631331753018,0.8849049310646127,37116.48
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Bertha,True,76056.96,0.1631355245995339,-0.0626022408750024,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Ida + Bertha,True,14152.8,0.1707108430787021,-0.0661244684188158,0.9172738975326332,31811.2
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Bertha,True,143664.8,0.1646675785612109,-0.0632889836841763,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Ida + Bertha,True,81278.08,0.1670785986563139,-0.0642309030487135,0.8684875770493533,31811.2
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Francine + Bertha,False,76056.96,0.3947893888509472,-0.0321903778013208,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Francine + Bertha,False,14152.8,0.4261343111156604,-0.0791411373648249,0.4845181757721186,29625.6
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Francine + Bertha,False,144413.44,0.3635020487868776,-0.0572990847542827,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Francine + Bertha,False,81278.08,0.3413945899020116,-0.0830444374496324,0.4509164913223173,29625.6
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.167499063550695,-0.0592126929313166,,
+cells with a model in every training,Hurricane Ida,fed with the levels of the run,land,Ida + Francine + Bertha,True,14152.8,0.1737520645440533,-0.0573716283560499,0.9143001036787008,37760.16
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1606773603221143,-0.0594031760367048,,
+"all cells, no model = dry",Hurricane Ida,fed with the levels of the run,land,Ida + Francine + Bertha,True,81278.08,0.1561025793857741,-0.0588763084408353,0.8851991008430175,37760.16
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Ida,True,76056.96,0.1619864493037054,0.0469752710918408,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Ida,True,14152.8,0.1578650375027911,-0.038410122808612,0.9292555680916742,29971.36
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Ida,True,143548.64,0.1642342830681942,-0.0028895744196379,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Ida,True,81278.08,0.165368690849762,-0.0558208577355253,0.8711656390211914,29971.36
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Francine,False,76056.96,0.4836402401371057,0.1897943116940741,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Francine,False,14152.8,0.6174450625785886,0.2848801279491587,-0.0822235829574971,27440.16
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Francine,False,144458.88,0.4328272950351554,0.0850565874711733,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Francine,False,81278.08,0.414902592348675,0.0182961851567166,0.1890063984565285,27440.16
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Bertha,False,76056.96,0.5053112266524387,0.0703574452870341,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Bertha,False,14152.8,0.612976861026097,-0.3083496949054415,-0.0666170237201957,15496.64
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Bertha,False,144688.8,0.460519309933786,-0.0293093229921454,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Bertha,False,81278.08,0.4453302244767121,-0.1738791135953369,0.0656932761200337,15496.64
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Francine,True,76056.96,0.1690845201108903,0.0484774391268658,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Ida + Francine,True,14152.8,0.1689991984988352,-0.0341740151636795,0.9189244993650776,37116.48
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Francine,True,143352.16,0.1602305165677868,0.0003016458933008,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Ida + Francine,True,81278.08,0.1530388484674526,-0.050689228870372,0.8896611357035307,37116.48
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Bertha,True,76056.96,0.1709892211806616,0.0527057267065542,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Ida + Bertha,True,14152.8,0.167114576266432,-0.039893390830002,0.9207226702876722,31811.2
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Bertha,True,143664.8,0.1678440332756058,0.0007027847213891,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Ida + Bertha,True,81278.08,0.1648789268009539,-0.0550044432824798,0.8719276333287673,31811.2
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Francine + Bertha,False,76056.96,0.4167788224304441,0.1140954033928179,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Francine + Bertha,False,14152.8,0.4242528140397858,-0.0414203109486785,0.4890601072016752,29625.6
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Francine + Bertha,False,144413.44,0.3747881521029723,0.0258812705782425,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Francine + Bertha,False,81278.08,0.3374810216144325,-0.0699437851755888,0.4634331455290966,29625.6
+cells with a model in every training,Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1773366462855532,0.0536056938932611,,
+cells with a model in every training,Hurricane Ida,fed with observed levels,land,Ida + Francine + Bertha,True,14152.8,0.175053832039042,-0.0392800456261134,0.913011149168808,37760.16
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1652073523787392,0.0030926562019519,,
+"all cells, no model = dry",Hurricane Ida,fed with observed levels,land,Ida + Francine + Bertha,True,81278.08,0.1547760353476559,-0.0513777201050782,0.8871419435939331,37760.16
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida,False,76056.96,0.2205177060293454,-0.0866155988741246,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Ida,False,14152.8,0.3486098354268775,-0.1799339892593376,0.437925668435149,29971.36
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida,False,143548.64,0.2061261919559651,-0.0702047352050286,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Ida,False,81278.08,0.2249119895405648,-0.0740032684356435,0.5831654109243382,29971.36
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Francine,True,76056.96,0.1044436993226532,-0.0171587273773032,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Francine,True,14152.8,0.1196780640214059,-0.0527892228322273,0.9337564510491634,27440.16
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Francine,True,144458.88,0.1257581077362225,-0.0343162640163878,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Francine,True,81278.08,0.1314938724624003,-0.0488571604291157,0.8575214239883631,27440.16
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Bertha,False,76056.96,0.2727662033992951,-0.0980219259872441,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Bertha,False,14152.8,0.4975884551098677,-0.3844094773132332,-0.1451307369482639,15496.64
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Bertha,False,144688.8,0.2553902936483964,-0.0999296338474951,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Bertha,False,81278.08,0.2950189591213787,-0.1486851859742245,0.2828031260625353,15496.64
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Francine,True,76056.96,0.1672272945492224,-0.0545064925121759,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Ida + Francine,True,14152.8,0.2218648968338118,-0.0991592934699114,0.7723374115170621,37116.48
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Francine,True,143352.16,0.1537447038056757,-0.0471751859399329,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Ida + Francine,True,81278.08,0.1549055587649533,-0.0494367789712776,0.8022700118279842,37116.48
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Bertha,False,76056.96,0.213552213374917,-0.0820747744340844,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Ida + Bertha,False,14152.8,0.3335700318425095,-0.1737077633904131,0.4853777801064023,31811.2
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Bertha,False,143664.8,0.2022759035109961,-0.0680540783257663,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Ida + Bertha,False,81278.08,0.2201800724732216,-0.0729656550031571,0.6005204465104408,31811.2
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Francine + Bertha,True,76056.96,0.1194699234618177,-0.0238230919209565,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Francine + Bertha,True,14152.8,0.1525318543279751,-0.0756557485288647,0.8923942246720232,29625.6
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Francine + Bertha,True,144413.44,0.1279352472673049,-0.0364166934479315,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Francine + Bertha,True,81278.08,0.1283334739236132,-0.0500404752436547,0.8642879420488985,29625.6
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1674867815347193,-0.0538637702124141,,
+cells with a model in every training,Hurricane Francine,fed with the levels of the run,land,Ida + Francine + Bertha,True,14152.8,0.2284337511369066,-0.1064132128525522,0.7586568238528011,37760.16
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1555976328305574,-0.0477412902725568,,
+"all cells, no model = dry",Hurricane Francine,fed with the levels of the run,land,Ida + Francine + Bertha,True,81278.08,0.1583505151731055,-0.05180855214526,0.7933775549779001,37760.16
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Ida,False,76056.96,0.2269539920084816,-0.0930053453142812,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Ida,False,14152.8,0.3633704847927151,-0.1878047349708981,0.3893198864722558,29971.36
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Ida,False,143548.64,0.2116160688166111,-0.0728938267454407,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Ida,False,81278.08,0.2319182590413495,-0.0742413510373305,0.5567911543718953,29971.36
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Francine,True,76056.96,0.1095951350347594,-0.0072384004906935,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Francine,True,14152.8,0.1200091996152787,-0.0365711901075163,0.9333893671770632,27440.16
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Francine,True,144458.88,0.1253517662524774,-0.0272749372155925,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Francine,True,81278.08,0.1306039445686708,-0.0436507599649604,0.8594434389246969,27440.16
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Bertha,False,76056.96,0.2740942170859807,-0.1072012068439151,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Bertha,False,14152.8,0.4960884892736574,-0.3816030653662439,-0.1382372166004777,15496.64
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Bertha,False,144688.8,0.256378972231912,-0.1046870101634837,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Bertha,False,81278.08,0.2946318525766486,-0.1479846334869002,0.2846840184543203,15496.64
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Francine,True,76056.96,0.1717041686779485,-0.0561946646555501,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Ida + Francine,True,14152.8,0.232740263915062,-0.0981908857892329,0.7494712762936957,37116.48
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Francine,True,143352.16,0.1601748273869522,-0.046138532449287,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Ida + Francine,True,81278.08,0.1642830626903719,-0.0457597946154805,0.7776054621374597,37116.48
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Bertha,False,76056.96,0.2231734749883814,-0.091096061847194,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Ida + Bertha,False,14152.8,0.3534405082079152,-0.1859434896387375,0.4222404577106715,31811.2
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Bertha,False,143664.8,0.2090751202494763,-0.0723918609395548,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Ida + Bertha,False,81278.08,0.2277423233502904,-0.0744361754839866,0.5726083541520368,31811.2
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Francine + Bertha,True,76056.96,0.1169483923374764,-0.0142759609449564,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Francine + Bertha,True,14152.8,0.1339132029901104,-0.0515532483068853,0.9170605260230486,29625.6
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Francine + Bertha,True,144413.44,0.1234103327233925,-0.0287619174783355,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Francine + Bertha,True,81278.08,0.1212034848407163,-0.0416543489821824,0.8789488976248377,29625.6
+cells with a model in every training,Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1740154448737954,-0.0568666637425877,,
+cells with a model in every training,Hurricane Francine,fed with observed levels,land,Ida + Francine + Bertha,True,14152.8,0.2419877165376167,-0.109144144298014,0.7291672846604975,37760.16
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1624056976857185,-0.0476314787044033,,
+"all cells, no model = dry",Hurricane Francine,fed with observed levels,land,Ida + Francine + Bertha,True,81278.08,0.167106071606383,-0.049240473158851,0.7698966218249174,37760.16
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Ida,False,76056.96,0.2222790419489902,-0.0766295365831248,,
+cells with a model in every training,Hurricane Francine,1-h,land,Ida,False,14152.8,0.3614247215382654,-0.1838739721677584,0.3958424721257788,29971.36
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Ida,False,143548.64,0.2089747694289285,-0.0634787972200749,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Ida,False,81278.08,0.2314155321333137,-0.0723187530537747,0.5587105506170974,29971.36
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Francine,True,76056.96,0.1132411574335691,0.011792323941759,,
+cells with a model in every training,Hurricane Francine,1-h,land,Francine,True,14152.8,0.1224177537086758,-0.0321387352298587,0.9306888198721466,27440.16
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Francine,True,144458.88,0.1272995633167054,-0.0167983770349027,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Francine,True,81278.08,0.1310144121588049,-0.0420536305401905,0.8585585563964487,27440.16
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Bertha,False,76056.96,0.2726059902473047,-0.0779145323987076,,
+cells with a model in every training,Hurricane Francine,1-h,land,Bertha,False,14152.8,0.4944205307035907,-0.3801540102296495,-0.1305960762825386,15496.64
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Bertha,False,144688.8,0.2548126422599586,-0.0888140455008345,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Bertha,False,81278.08,0.2941088071957746,-0.1476891517066904,0.2872214944141985,15496.64
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Ida + Francine,True,76056.96,0.1652604897398715,-0.0386624805646447,,
+cells with a model in every training,Hurricane Francine,1-h,land,Ida + Francine,True,14152.8,0.2279917673934153,-0.0932305612342174,0.7595898432970797,37116.48
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Ida + Francine,True,143352.16,0.1556987283550638,-0.0362959946419817,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Ida + Francine,True,81278.08,0.1617429539408159,-0.0440223502786027,0.7844295263281393,37116.48
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2178637546043279,-0.074189631916677,,
+cells with a model in every training,Hurricane Francine,1-h,land,Ida + Bertha,False,14152.8,0.3507726444760402,-0.1822731978533886,0.4309297069851797,31811.2
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Ida + Bertha,False,143664.8,0.2060754287619667,-0.0626457284668469,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Ida + Bertha,False,81278.08,0.2270698068096805,-0.0724711599562158,0.5751287777929868,31811.2
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Francine + Bertha,True,76056.96,0.1206899377874103,0.0066872885196681,,
+cells with a model in every training,Hurricane Francine,1-h,land,Francine + Bertha,True,14152.8,0.1323361239089687,-0.0446181363085595,0.919002558420846,29625.6
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Francine + Bertha,True,144413.44,0.1255197161976568,-0.0172189737704636,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Francine + Bertha,True,81278.08,0.1206131111862396,-0.0394960484020643,0.8801252883920856,29625.6
+cells with a model in every training,Hurricane Francine,1-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1671517258950286,-0.0388118967169455,,
+cells with a model in every training,Hurricane Francine,1-h,land,Ida + Francine + Bertha,True,14152.8,0.2361247845359878,-0.1030510372735088,0.7421318940818667,37760.16
+"all cells, no model = dry",Hurricane Francine,1-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1578550055100062,-0.037441429389693,,
+"all cells, no model = dry",Hurricane Francine,1-h,land,Ida + Francine + Bertha,True,81278.08,0.16456181744053,-0.0471666863553748,0.7768501057666352,37760.16
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Ida,False,76056.96,0.2233003793502196,-0.0694724414568067,,
+cells with a model in every training,Hurricane Francine,2-h,land,Ida,False,14152.8,0.360321771768619,-0.1803325564697234,0.399524227232281,29971.36
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Ida,False,143548.64,0.2094419513371478,-0.0592847952399295,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Ida,False,81278.08,0.2309358457062183,-0.0710120572483169,0.560538095793575,29971.36
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Francine,True,76056.96,0.1187288979526077,0.0180458189881629,,
+cells with a model in every training,Hurricane Francine,2-h,land,Francine,True,14152.8,0.1269152101612359,-0.0294717394432082,0.9255024779230931,27440.16
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Francine,True,144458.88,0.1308120302701189,-0.0134489695374591,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Francine,True,81278.08,0.1323904022778475,-0.0412766159901411,0.855571952970358,27440.16
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Bertha,False,76056.96,0.2729540102906602,-0.067433894493112,,
+cells with a model in every training,Hurricane Francine,2-h,land,Bertha,False,14152.8,0.4933696809597787,-0.3791585860782659,-0.125795207654487,15496.64
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Bertha,False,144688.8,0.2547796232211522,-0.0831482821708469,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Bertha,False,81278.08,0.2937806455347562,-0.1474914376435818,0.2888112195641998,15496.64
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Ida + Francine,True,76056.96,0.1654775420064432,-0.0294502028912564,,
+cells with a model in every training,Hurricane Francine,2-h,land,Ida + Francine,True,14152.8,0.2229680398135727,-0.0854526496318127,0.7700678433955683,37116.48
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Ida + Francine,True,143352.16,0.1552524635265069,-0.0309859765396327,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Ida + Francine,True,81278.08,0.1595382195628802,-0.0419616509444826,0.7902663972127743,37116.48
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2182763053405559,-0.0661096690709335,,
+cells with a model in every training,Hurricane Francine,2-h,land,Ida + Bertha,False,14152.8,0.3490817413330423,-0.1784542117566232,0.4364029017261573,31811.2
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Ida + Bertha,False,143664.8,0.2060567851924719,-0.057932227596593,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Ida + Bertha,False,81278.08,0.2262293842469381,-0.0710620415567072,0.5782679936720252,31811.2
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Francine + Bertha,True,76056.96,0.126297503967719,0.0146227364676353,,
+cells with a model in every training,Hurricane Francine,2-h,land,Francine + Bertha,True,14152.8,0.1329377369677225,-0.0398566319742124,0.9182644397450942,29625.6
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Francine + Bertha,True,144413.44,0.1288331801082389,-0.0128217921278574,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Francine + Bertha,True,81278.08,0.1210464455510375,-0.0382493328699044,0.8792623781157695,29625.6
+cells with a model in every training,Hurricane Francine,2-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1668365153456375,-0.0294128825361339,,
+cells with a model in every training,Hurricane Francine,2-h,land,Ida + Francine + Bertha,True,14152.8,0.2303779836069984,-0.0953382849012297,0.7545311281762667,37760.16
+"all cells, no model = dry",Hurricane Francine,2-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1569832269316984,-0.031998168627086,,
+"all cells, no model = dry",Hurricane Francine,2-h,land,Ida + Francine + Bertha,True,81278.08,0.1619664705702035,-0.0450478936014061,0.7838333102019182,37760.16
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Ida,False,76056.96,0.2233618486565877,-0.0604291975610956,,
+cells with a model in every training,Hurricane Francine,3-h,land,Ida,False,14152.8,0.3564221247752268,-0.1752322746308,0.4124514067466419,29971.36
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Ida,False,143548.64,0.2090516349517095,-0.0541909347555455,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Ida,False,81278.08,0.229183112637037,-0.0696174381402228,0.5671835465426369,29971.36
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Francine,True,76056.96,0.1217536057659634,0.0213173413884306,,
+cells with a model in every training,Hurricane Francine,3-h,land,Francine,True,14152.8,0.1294700202091144,-0.0257491590512556,0.9224730118049695,27440.16
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Francine,True,144458.88,0.1333023818253878,-0.0117286688890029,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Francine,True,81278.08,0.1334106901281388,-0.0404168326644085,0.8533372592342461,27440.16
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Bertha,False,76056.96,0.2729205963864296,-0.06165245643776,,
+cells with a model in every training,Hurricane Francine,3-h,land,Bertha,False,14152.8,0.4925627832421435,-0.3784376666313696,-0.1221157811273061,15496.64
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Bertha,False,144688.8,0.2547339260399777,-0.0801030786945476,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Bertha,False,81278.08,0.293522301685879,-0.1473521701651874,0.2900614752574897,15496.64
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Ida + Francine,True,76056.96,0.1654248400223705,-0.0192650692109739,,
+cells with a model in every training,Hurricane Francine,3-h,land,Ida + Francine,True,14152.8,0.2138222964868255,-0.0733661154644841,0.7885437820332932,37116.48
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Ida + Francine,True,143352.16,0.1541433495848696,-0.0251653996832379,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Ida + Francine,True,81278.08,0.1554338797671423,-0.0391662014723984,0.8009189557343692,37116.48
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2188554395531176,-0.0572611088904904,,
+cells with a model in every training,Hurricane Francine,3-h,land,Ida + Bertha,False,14152.8,0.3453389483980095,-0.1729626262791382,0.4484236896137941,31811.2
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Ida + Bertha,False,143664.8,0.2058770718564621,-0.0529070875148011,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Ida + Bertha,False,81278.08,0.2244106673670668,-0.0695266000936996,0.5850215639057265,31811.2
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Francine + Bertha,True,76056.96,0.130051307886865,0.0196816739676267,,
+cells with a model in every training,Hurricane Francine,3-h,land,Francine + Bertha,True,14152.8,0.1332729600688204,-0.032458890220493,0.917851702251088,29625.6
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Francine + Bertha,True,144413.44,0.1310833323284305,-0.0099571580503621,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Francine + Bertha,True,81278.08,0.1213329170506466,-0.0366015757062199,0.8786902206151317,29625.6
+cells with a model in every training,Hurricane Francine,3-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.166971706255819,-0.0195492370517863,,
+cells with a model in every training,Hurricane Francine,3-h,land,Ida + Francine + Bertha,True,14152.8,0.2219323788819182,-0.0848489628496275,0.7721988995272864,37760.16
+"all cells, no model = dry",Hurricane Francine,3-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1559430226091682,-0.0263039507048508,,
+"all cells, no model = dry",Hurricane Francine,3-h,land,Ida + Francine + Bertha,True,81278.08,0.1579579697322651,-0.042435148759775,0.7944007049923235,37760.16
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Ida,False,76056.96,0.2253468082686555,-0.0501423234267876,,
+cells with a model in every training,Hurricane Francine,4-h,land,Ida,False,14152.8,0.3506758379349632,-0.1646605293622716,0.4312437686756131,29971.36
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Ida,False,143548.64,0.2099939593026304,-0.0482330699899111,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Ida,False,81278.08,0.2273137658785938,-0.0669065829490101,0.5742153417922,29971.36
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Francine,True,76056.96,0.1277481911940453,0.0316822831247205,,
+cells with a model in every training,Hurricane Francine,4-h,land,Francine,True,14152.8,0.1255932172378083,-0.0162401537053305,0.9270463790655912,27440.16
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Francine,True,144458.88,0.1350350067974843,-0.0053846862384868,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Francine,True,81278.08,0.1320509294502137,-0.0377625575416819,0.8563116823853449,27440.16
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Bertha,False,76056.96,0.2771319411837153,-0.0456754212117158,,
+cells with a model in every training,Hurricane Francine,4-h,land,Bertha,False,14152.8,0.4918250123958205,-0.3774219159878124,-0.1187568415508144,15496.64
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Bertha,False,144688.8,0.2570220587706263,-0.0716270617532534,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Bertha,False,81278.08,0.2932946792370108,-0.1471653746228586,0.2911621431532111,15496.64
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Ida + Francine,True,76056.96,0.1687626032744856,-0.0070373075526651,,
+cells with a model in every training,Hurricane Francine,4-h,land,Ida + Francine,True,14152.8,0.2053022585833402,-0.0567432441764103,0.8050595629497055,37116.48
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Ida + Francine,True,143352.16,0.1550441557853479,-0.0178381193188126,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Ida + Francine,True,81278.08,0.1515697440335403,-0.0348426621304661,0.810694352872203,37116.48
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2216892152078392,-0.0466627483581586,,
+cells with a model in every training,Hurricane Francine,4-h,land,Ida + Bertha,False,14152.8,0.3411149747643986,-0.1630747337775532,0.4618342544778602,31811.2
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Ida + Bertha,False,143664.8,0.2073028710423719,-0.0467020880286369,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Ida + Bertha,False,81278.08,0.22299996517953,-0.0667750434719724,0.5902224839305529,31811.2
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Francine + Bertha,True,76056.96,0.1387309863592534,0.0320878238376339,,
+cells with a model in every training,Hurricane Francine,4-h,land,Francine + Bertha,True,14152.8,0.131239727311213,-0.019270283860953,0.9203391163231648,29625.6
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Francine + Bertha,True,144413.44,0.1345153863203217,-0.0025789625489357,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Francine + Bertha,True,81278.08,0.1197205134653811,-0.0330934436804133,0.8818929895447799,29625.6
+cells with a model in every training,Hurricane Francine,4-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1703008412143987,-0.007547156459036,,
+cells with a model in every training,Hurricane Francine,4-h,land,Ida + Francine + Bertha,True,14152.8,0.2125035237772365,-0.0694351710730784,0.7911440976769311,37760.16
+"all cells, no model = dry",Hurricane Francine,4-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.156908201388792,-0.0190076031919462,,
+"all cells, no model = dry",Hurricane Francine,4-h,land,Ida + Francine + Bertha,True,81278.08,0.1540046006973033,-0.0381440192611671,0.8045633880495171,37760.16
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Ida,False,76056.96,0.2384167892316098,-0.0359528429915258,,
+cells with a model in every training,Hurricane Francine,5-h,land,Ida,False,14152.8,0.3493371061959316,-0.1496438740111382,0.4355780202106718,29971.36
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Ida,False,143548.64,0.2189484134479811,-0.0393281327299379,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Ida,False,81278.08,0.2293038312802031,-0.0618873569770642,0.5667274677759395,29971.36
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Francine,True,76056.96,0.1386540105999412,0.0480807671064771,,
+cells with a model in every training,Hurricane Francine,5-h,land,Francine,True,14152.8,0.1220842287293077,-0.0027702492289108,0.9310659795288598,27440.16
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Francine,True,144458.88,0.1393879895512246,0.0047838497431179,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Francine,True,81278.08,0.130565955370035,-0.0335341718806529,0.8595251953304144,27440.16
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Bertha,False,76056.96,0.2816756859284257,-0.0289720875301348,,
+cells with a model in every training,Hurricane Francine,5-h,land,Bertha,False,14152.8,0.490536108760353,-0.3752064642034036,-0.1129007737567222,15496.64
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Bertha,False,144688.8,0.2594568192779637,-0.06269557314199,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Bertha,False,81278.08,0.2929068479816703,-0.1467456331669834,0.2930355335369666,15496.64
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Ida + Francine,True,76056.96,0.1866369505281019,0.0094334815513209,,
+cells with a model in every training,Hurricane Francine,5-h,land,Ida + Francine,True,14152.8,0.2058176217377255,-0.0355178099332198,0.8040796300809232,37116.48
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Ida + Francine,True,143352.16,0.1666200340250035,-0.0071334974912209,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Ida + Francine,True,81278.08,0.153575252664623,-0.0277840946039687,0.8056515809743722,37116.48
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2354964369702882,-0.031346981739103,,
+cells with a model in every training,Hurricane Francine,5-h,land,Ida + Bertha,False,14152.8,0.3405909131740762,-0.1481988524268342,0.4634865733244366,31811.2
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Ida + Bertha,False,143664.8,0.216518313345677,-0.0371497887003414,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Ida + Bertha,False,81278.08,0.2250220714993384,-0.0616868078478071,0.582757276191606,31811.2
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Francine + Bertha,True,76056.96,0.1497464049583468,0.0497622634113786,,
+cells with a model in every training,Hurricane Francine,5-h,land,Francine + Bertha,True,14152.8,0.1295119836557506,-0.0017349751755156,0.922422748016461,29625.6
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Francine + Bertha,True,144413.44,0.13912614654322,0.0084489248346621,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Francine + Bertha,True,81278.08,0.1180140743210774,-0.0275861884135165,0.8852358766611187,29625.6
+cells with a model in every training,Hurricane Francine,5-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1876342546259304,0.00904841170283,,
+cells with a model in every training,Hurricane Francine,5-h,land,Ida + Francine + Bertha,True,14152.8,0.2104753058969383,-0.049835054971268,0.795111878913286,37760.16
+"all cells, no model = dry",Hurricane Francine,5-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1677079223619711,-0.0082704612625851,,
+"all cells, no model = dry",Hurricane Francine,5-h,land,Ida + Francine + Bertha,True,81278.08,0.1546643877039008,-0.0314018419400952,0.802885220602852,37760.16
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Ida,False,76056.96,0.2591820047008867,-0.0199137896552319,,
+cells with a model in every training,Hurricane Francine,6-h,land,Ida,False,14152.8,0.3507761405714322,-0.132974740092435,0.4309183632616875,29971.36
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Ida,False,143548.64,0.2337337009506058,-0.0289447229829753,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Ida,False,81278.08,0.2341565311088069,-0.0557069246703297,0.5481949442475555,29971.36
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Francine,True,76056.96,0.1566416216601972,0.0667260395403677,,
+cells with a model in every training,Hurricane Francine,6-h,land,Francine,True,14152.8,0.1240740858820765,0.0129056840011394,0.9288005482563636,27440.16
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Francine,True,144458.88,0.1487434149127293,0.0162974689203803,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Francine,True,81278.08,0.1309419453055668,-0.0285236507451743,0.8587149816548769,27440.16
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Bertha,False,76056.96,0.2846464631530633,-0.0152131907530933,,
+cells with a model in every training,Hurricane Francine,6-h,land,Bertha,False,14152.8,0.4889735005458533,-0.3727440624301733,-0.1058217513823378,15496.64
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Bertha,False,144688.8,0.2609006940132774,-0.0552703852400485,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Bertha,False,81278.08,0.2924410676440606,-0.1462806032635293,0.2952821749631549,15496.64
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Ida + Francine,True,76056.96,0.2137201962381069,0.0260810479266191,,
+cells with a model in every training,Hurricane Francine,6-h,land,Ida + Francine,True,14152.8,0.2132860796432816,-0.0134681140833294,0.7896030187377615,37116.48
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Ida + Francine,True,143352.16,0.185349765201206,0.0040914871387673,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Ida + Francine,True,81278.08,0.159742928637456,-0.019855311441323,0.7897278188439116,37116.48
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Ida + Bertha,False,76056.96,0.2560740236208477,-0.0143022412513576,,
+cells with a model in every training,Hurricane Francine,6-h,land,Ida + Bertha,False,14152.8,0.3424636448692832,-0.1322105438023389,0.45757033806268,31811.2
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Ida + Bertha,False,143664.8,0.2310728757398916,-0.026198139985115,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Ida + Bertha,False,81278.08,0.2298746988576879,-0.0555538057222248,0.5645674591450306,31811.2
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Francine + Bertha,True,76056.96,0.1667026402003769,0.0688013109277037,,
+cells with a model in every training,Hurricane Francine,6-h,land,Francine + Bertha,True,14152.8,0.13279832046109,0.0155004315665764,0.9184357877944638,29625.6
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Francine + Bertha,True,144413.44,0.1483761910587447,0.0203822813613374,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Francine + Bertha,True,81278.08,0.1185627752662809,-0.021746923224304,0.8841662148583792,29625.6
+cells with a model in every training,Hurricane Francine,6-h,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.2133955305919802,0.0263091877409915,,
+cells with a model in every training,Hurricane Francine,6-h,land,Ida + Francine + Bertha,True,14152.8,0.2146630911376761,-0.0296590373991865,0.7868775309793987,37760.16
+"all cells, no model = dry",Hurricane Francine,6-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1850799883338842,0.0031786454617493,,
+"all cells, no model = dry",Hurricane Francine,6-h,land,Ida + Francine + Bertha,True,81278.08,0.1591196422116161,-0.0239446738842598,0.7913655014906966,37760.16
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida,False,76056.96,0.1605391785055353,-0.0738001050734478,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Ida,False,14152.8,0.2194807886566094,-0.0361915173372175,0.4700314547918174,29971.36
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida,False,143548.64,0.134543931376569,-0.0396044051463938,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Ida,False,81278.08,0.1249190485933099,-0.0057453353998532,0.5659526464264403,29971.36
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Francine,False,76056.96,0.3186920969973225,0.0451966344519458,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Francine,False,14152.8,0.5289922516332359,0.2969215340484453,-2.078617200476473,27440.16
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Francine,False,144458.88,0.2708613444059827,0.0455256633727123,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Francine,False,81278.08,0.2892253195816526,0.0901876818362813,-1.3267643233516329,27440.16
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Bertha,True,76056.96,0.080450360992531,-0.0382376216867697,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Bertha,True,14152.8,0.0804959715826793,-0.0340268730036996,0.9287138166593996,15496.64
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Bertha,True,144688.8,0.0747279599213179,-0.0293584045246518,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Bertha,True,81278.08,0.0676031632571073,-0.0198376731844117,0.8728800210489105,15496.64
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Francine,False,76056.96,0.147780603732855,-0.0618041499646045,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Ida + Francine,False,14152.8,0.1869499754282148,-0.0048877060078545,0.6154897736286107,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Francine,False,143352.16,0.1235257618749477,-0.0331236803331932,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Ida + Francine,False,81278.08,0.1115919845182914,-0.0011811100668591,0.6536256060948764,37116.48
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Bertha,True,76056.96,0.1441606801605927,-0.0688409141240773,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Ida + Bertha,True,14152.8,0.1754897291639515,-0.0294299710205253,0.6611866787303751,31811.2
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Bertha,True,143664.8,0.1190303738529234,-0.039311815550732,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Ida + Bertha,True,81278.08,0.1009466315326983,-0.0083273182628126,0.7165584984058004,31811.2
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Francine + Bertha,True,76056.96,0.095338402380086,-0.0462828091418053,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Francine + Bertha,True,14152.8,0.0981477467832171,-0.020895804298673,0.8940215075257452,29625.6
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Francine + Bertha,True,144413.44,0.080890169879234,-0.0315660156920239,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Francine + Bertha,True,81278.08,0.0636981098029984,-0.0134690947319625,0.8871418655447058,29625.6
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1387465927632752,-0.0603197177274016,,
+cells with a model in every training,Tropical Storm Bertha,fed with the levels of the run,land,Ida + Francine + Bertha,True,14152.8,0.1661132025887459,-0.0094938236805425,0.6964254411822712,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1138499638662841,-0.0341375507597649,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with the levels of the run,land,Ida + Francine + Bertha,True,81278.08,0.0971337187815797,-0.0048279899879214,0.7375661758177183,37760.16
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida,False,76056.96,0.1790662037449655,-0.0415966501676324,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Ida,False,14152.8,0.2400206678292578,-0.0199824831792312,0.3661969139679327,29971.36
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida,False,143548.64,0.1536812978334297,-0.0194347636210004,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Ida,False,81278.08,0.1454268615071343,0.0022625640311204,0.4117403773310735,29971.36
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Francine,False,76056.96,0.338209951747764,0.0891287122055709,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Francine,False,14152.8,0.5780361943039276,0.3246613162934786,-2.6759291822280726,27440.16
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Francine,False,144458.88,0.2893792022237372,0.07217874510866,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Francine,False,81278.08,0.3150674430564719,0.1002550646083005,-1.761129866738553,27440.16
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Bertha,True,76056.96,0.074842908912669,-0.0077659364706873,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Bertha,True,14152.8,0.0799027407025879,-0.0276412188698522,0.9297606600056292,15496.64
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Bertha,True,144688.8,0.070785225205029,-0.0127644219170676,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Bertha,True,81278.08,0.067366897802158,-0.0185424075785291,0.8737670084437197,15496.64
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Francine,False,76056.96,0.1674697573545716,-0.0287903682130606,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Ida + Francine,False,14152.8,0.2181031889896,-0.0036443392094998,0.4766634088758835,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Francine,False,143352.16,0.1433347965327479,-0.0124267926132819,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Ida + Francine,False,81278.08,0.1345835743509919,0.004382996132757,0.4961933524404998,37116.48
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Bertha,True,76056.96,0.1632499468041589,-0.0358867607498474,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Ida + Bertha,True,14152.8,0.1968970916655482,-0.0117464462702532,0.5734836612964296,31811.2
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Bertha,True,143664.8,0.1409178874245909,-0.0174810481233751,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Ida + Bertha,True,81278.08,0.1272860142367899,0.0021677783722652,0.5493481567891432,31811.2
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Francine + Bertha,True,76056.96,0.098360266625261,0.0007985820826229,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Francine + Bertha,True,14152.8,0.122378934918412,0.0263231109839759,0.8352329340421419,29625.6
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Francine + Bertha,True,144413.44,0.0921730284317065,0.0002021412606795,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Francine + Bertha,True,81278.08,0.0894870083955912,0.0067493043202891,0.7772592098083133,29625.6
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,76056.96,0.1564525100072568,-0.0260293868176259,,
+cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Ida + Francine + Bertha,True,14152.8,0.1889923471567754,-0.0010288075522303,0.6070425677284178,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1345632914874426,-0.0118472381380669,,
+"all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Ida + Francine + Bertha,True,81278.08,0.1225518004804731,0.0036604866713909,0.5822473927673422,37760.16

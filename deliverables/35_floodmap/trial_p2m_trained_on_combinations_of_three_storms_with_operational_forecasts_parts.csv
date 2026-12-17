@@ -1,0 +1,7 @@
+case,group,training,mapping_model_alone_rmse_m,with_observed_levels_rmse_m,with_the_forecast_1h_rmse_m,with_the_forecast_3h_rmse_m,with_the_forecast_6h_rmse_m,share_of_the_squared_error_with_observed_levels_that_the_mapping_model_alone_has,of_the_squared_error_6h_mapping_model,of_the_squared_error_6h_observed_inputs,of_the_squared_error_6h_forecast
+Hurricane Ida,entire area (land and water),Ida + operational forecasts + Francine (the product),0.2079142941044843,0.2675848135810043,,,,0.6037341916416492,,,
+Hurricane Ida,land,Ida + operational forecasts + Francine (the product),0.2333391026853491,0.2176066603473628,,,,1.1498221730330973,,,
+Hurricane Francine,entire area (land and water),Ida + operational forecasts + Francine (the product),0.1792683284022069,0.1930236629397202,0.1880717898281456,0.1893842698774726,0.2336433834145796,0.8625534809646439,0.5887083076094061,0.09380972820098707,0.3174819641896069
+Hurricane Francine,land,Ida + operational forecasts + Francine (the product),0.2293679796150827,0.2505985265516758,0.2443971358452636,0.2373827496017255,0.2522444126272378,0.8377386488616927,0.8268418842624213,0.1601507600257731,0.01300735571180561
+Tropical Storm Bertha,entire area (land and water),Ida + operational forecasts + Francine (the product),0.1369731749526709,0.1584752396304429,,,,0.7470474898593317,,,
+Tropical Storm Bertha,land,Ida + operational forecasts + Francine (the product),0.1610986921091886,0.1925138854734876,,,,0.7002609528525335,,,

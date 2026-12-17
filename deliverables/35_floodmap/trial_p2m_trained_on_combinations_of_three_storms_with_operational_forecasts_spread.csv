@@ -1,0 +1,25 @@
+case,input,set,trainings,group,area_km2,mean_m,median_m,above_0.25m_km2,above_0.5m_km2,above_1m_km2
+Hurricane Ida,fed with the levels of the run,the product and the product with Bertha,2,entire area (land and water),95340.32,0.0046727162518950685,0.0010528564453125,149.76,29.44,4.0
+Hurricane Ida,fed with the levels of the run,the product and the product with Bertha,2,land,33678.72,0.009269252310027225,0.0016213655471801758,148.96,28.96,3.68
+Hurricane Ida,fed with observed levels,the product and the product with Bertha,2,entire area (land and water),95340.32,0.005925508805162804,0.0019855499267578125,147.68,28.32,3.04
+Hurricane Ida,fed with observed levels,the product and the product with Bertha,2,land,33678.72,0.011833617010214022,0.0023987293243408203,147.36,28.0,2.88
+Hurricane Francine,fed with the levels of the run,the product and the product with Bertha,2,entire area (land and water),95340.32,0.004501995468302115,0.0015163421630859375,93.92,15.84,0.64
+Hurricane Francine,fed with the levels of the run,the product and the product with Bertha,2,land,33678.72,0.008378619431285237,0.0017908960580825806,93.12,15.52,0.48
+Hurricane Francine,fed with observed levels,the product and the product with Bertha,2,entire area (land and water),95340.32,0.004002041146496893,0.001344442367553711,120.96,24.48,0.96
+Hurricane Francine,fed with observed levels,the product and the product with Bertha,2,land,33678.72,0.007999402542970718,0.001464691013097763,120.48,24.16,0.96
+Hurricane Francine,1-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.003941400014212452,0.0013103485107421875,108.0,18.24,1.12
+Hurricane Francine,1-h,the product and the product with Bertha,2,land,33678.72,0.00770721880058682,0.001382097601890564,107.68,18.08,1.12
+Hurricane Francine,2-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.003827274432676985,0.00135040283203125,105.6,15.68,0.96
+Hurricane Francine,2-h,the product and the product with Bertha,2,land,33678.72,0.007615025361976756,0.0014300793409347534,105.28,15.52,0.96
+Hurricane Francine,3-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.0038824908086408,0.001247406005859375,104.16,16.48,1.12
+Hurricane Francine,3-h,the product and the product with Bertha,2,land,33678.72,0.00782995958214218,0.0015533417463302612,103.84,16.32,1.12
+Hurricane Francine,4-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.004163095071060645,0.001361846923828125,112.16,17.76,0.96
+Hurricane Francine,4-h,the product and the product with Bertha,2,land,33678.72,0.008415980506759502,0.0016393959522247314,111.84,17.6,0.96
+Hurricane Francine,5-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.004609597099056187,0.0016307830810546875,122.72,23.84,0.96
+Hurricane Francine,5-h,the product and the product with Bertha,2,land,33678.72,0.009284883263221924,0.0018755346536636353,122.4,23.68,0.96
+Hurricane Francine,6-h,the product and the product with Bertha,2,entire area (land and water),95340.32,0.004992109641114196,0.001663506031036377,138.4,27.52,1.6
+Hurricane Francine,6-h,the product and the product with Bertha,2,land,33678.72,0.01019262697782633,0.0020841509103775024,138.08,27.36,1.6
+Tropical Storm Bertha,fed with the levels of the run,the product and the product with Bertha,2,entire area (land and water),95340.32,0.008210207387654767,0.001605987548828125,263.52,38.56,1.44
+Tropical Storm Bertha,fed with the levels of the run,the product and the product with Bertha,2,land,33678.72,0.01850204128386416,0.002704910933971405,262.72,38.4,1.44
+Tropical Storm Bertha,fed with observed levels,the product and the product with Bertha,2,entire area (land and water),95340.32,0.008370192885610875,0.0015411376953125,319.68,46.4,2.72
+Tropical Storm Bertha,fed with observed levels,the product and the product with Bertha,2,land,33678.72,0.018599821105894605,0.0023852363228797913,318.56,46.24,2.72

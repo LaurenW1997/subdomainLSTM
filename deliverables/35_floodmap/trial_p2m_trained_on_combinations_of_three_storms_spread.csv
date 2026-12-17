@@ -1,0 +1,49 @@
+case,input,set,trainings,group,area_km2,mean_m,median_m,above_0.25m_km2,above_0.5m_km2,above_1m_km2
+Hurricane Ida,fed with the levels of the run,all seven,7,entire area (land and water),76056.96,0.37999443630112784,0.22727203369140625,33744.32,15330.56,5348.8
+Hurricane Ida,fed with the levels of the run,all seven,7,land,14152.8,0.6779552448357936,0.4935305714607239,11038.24,6972.48,2632.48
+Hurricane Ida,fed with observed levels,all seven,7,entire area (land and water),76056.96,0.40963797227256427,0.27783203125,42191.84,18304.96,5588.0
+Hurricane Ida,fed with observed levels,all seven,7,land,14152.8,0.7142719078295008,0.5219322443008423,11840.8,7377.44,2763.36
+Hurricane Ida,fed with the levels of the run,the four with Ida,4,entire area (land and water),76056.96,0.01842963057545199,0.013351842761039734,126.56,12.8,0.96
+Hurricane Ida,fed with the levels of the run,the four with Ida,4,land,14152.8,0.03512295809599747,0.021766453981399536,119.52,12.8,0.96
+Hurricane Ida,fed with observed levels,the four with Ida,4,entire area (land and water),76056.96,0.02841028704565202,0.022186279296875,168.8,24.96,4.64
+Hurricane Ida,fed with observed levels,the four with Ida,4,land,14152.8,0.04255850331923184,0.025907739996910095,164.8,24.32,4.64
+Hurricane Francine,fed with the levels of the run,all seven,7,entire area (land and water),76056.96,0.22897030343456176,0.1571817398071289,22835.84,5486.08,1082.4
+Hurricane Francine,fed with the levels of the run,all seven,7,land,14152.8,0.4128495051524428,0.3066115081310272,10502.08,3397.28,683.2
+Hurricane Francine,fed with observed levels,all seven,7,entire area (land and water),76056.96,0.22821770586468657,0.154998779296875,21834.72,5960.8,1068.64
+Hurricane Francine,fed with observed levels,all seven,7,land,14152.8,0.4417929298380606,0.3322238624095917,11011.52,3613.28,764.16
+Hurricane Francine,1-h,all seven,7,entire area (land and water),76056.96,0.24465664028938958,0.18180537223815918,25256.48,6350.72,1134.56
+Hurricane Francine,1-h,all seven,7,land,14152.8,0.4456726539852452,0.3321543037891388,11005.44,3694.4,823.04
+Hurricane Francine,2-h,all seven,7,entire area (land and water),76056.96,0.25135261032109724,0.18815172463655472,26370.56,6451.04,1196.0
+Hurricane Francine,2-h,all seven,7,land,14152.8,0.44984038804897447,0.3338644504547119,11027.36,3737.92,871.04
+Hurricane Francine,3-h,all seven,7,entire area (land and water),76056.96,0.25329115783316114,0.1868283748626709,26975.36,6522.56,1289.6
+Hurricane Francine,3-h,all seven,7,land,14152.8,0.4554228618212491,0.34111058712005615,11046.4,3779.84,923.84
+Hurricane Francine,4-h,all seven,7,entire area (land and water),76056.96,0.2657578139756939,0.20039330422878265,29312.8,6701.44,1400.0
+Hurricane Francine,4-h,all seven,7,land,14152.8,0.46719863311203397,0.35436442494392395,11216.48,3933.28,973.44
+Hurricane Francine,5-h,all seven,7,entire area (land and water),76056.96,0.28377192693439784,0.21584796905517578,32135.52,7362.56,1639.52
+Hurricane Francine,5-h,all seven,7,land,14152.8,0.4850338394008987,0.37096577882766724,11409.12,4190.88,1097.76
+Hurricane Francine,6-h,all seven,7,entire area (land and water),76056.96,0.3014601204486752,0.22922515869140625,34230.24,8086.72,1852.96
+Hurricane Francine,6-h,all seven,7,land,14152.8,0.5042023658029746,0.38865774869918823,11601.44,4412.32,1197.44
+Hurricane Francine,fed with the levels of the run,the four with Ida,4,entire area (land and water),76056.96,0.05187612697280859,0.03588294982910156,1634.4,650.08,69.6
+Hurricane Francine,fed with the levels of the run,the four with Ida,4,land,14152.8,0.12544519970512844,0.07917845249176025,1347.2,509.12,64.8
+Hurricane Francine,fed with observed levels,the four with Ida,4,entire area (land and water),76056.96,0.055000980012209724,0.03571319580078125,1651.36,669.44,78.72
+Hurricane Francine,fed with observed levels,the four with Ida,4,land,14152.8,0.12933393541440688,0.08023157715797424,1359.52,505.12,74.08
+Hurricane Francine,1-h,the four with Ida,4,entire area (land and water),76056.96,0.05723402064712048,0.03691387176513672,1691.84,675.52,83.84
+Hurricane Francine,1-h,the four with Ida,4,land,14152.8,0.1321600694156904,0.0833459347486496,1391.36,508.8,79.2
+Hurricane Francine,2-h,the four with Ida,4,entire area (land and water),76056.96,0.05961135728541373,0.037853240966796875,1769.12,711.68,90.08
+Hurricane Francine,2-h,the four with Ida,4,land,14152.8,0.13717456011945064,0.08536684513092041,1464.8,540.8,85.44
+Hurricane Francine,3-h,the four with Ida,4,entire area (land and water),76056.96,0.060710886268070856,0.03638744354248047,2023.36,757.76,141.44
+Hurricane Francine,3-h,the four with Ida,4,land,14152.8,0.14489632192237895,0.08791287243366241,1713.28,583.2,136.32
+Hurricane Francine,4-h,the four with Ida,4,entire area (land and water),76056.96,0.06330275234386978,0.03834724426269531,2358.72,821.44,166.72
+Hurricane Francine,4-h,the four with Ida,4,land,14152.8,0.15383969634151412,0.09509792923927307,2042.88,645.44,160.0
+Hurricane Francine,5-h,the four with Ida,4,entire area (land and water),76056.96,0.06548444465999773,0.039163827896118164,2917.76,884.64,189.28
+Hurricane Francine,5-h,the four with Ida,4,land,14152.8,0.16293677478897303,0.1012500524520874,2591.52,702.72,182.08
+Hurricane Francine,6-h,the four with Ida,4,entire area (land and water),76056.96,0.06710605482625144,0.03916752338409424,3052.32,946.56,199.2
+Hurricane Francine,6-h,the four with Ida,4,land,14152.8,0.1716652855761385,0.10922062397003174,2717.76,765.44,192.0
+Tropical Storm Bertha,fed with the levels of the run,all seven,7,entire area (land and water),76056.96,0.20520282100754855,0.11869454383850098,16278.56,6206.4,1527.84
+Tropical Storm Bertha,fed with the levels of the run,all seven,7,land,14152.8,0.4469130149611374,0.3312455117702484,9042.88,4152.48,1122.4
+Tropical Storm Bertha,fed with observed levels,all seven,7,entire area (land and water),76056.96,0.23244184612283691,0.12944364547729492,18034.72,7694.08,1744.8
+Tropical Storm Bertha,fed with observed levels,all seven,7,land,14152.8,0.48575365758459876,0.35945358872413635,9262.72,4831.04,1313.6
+Tropical Storm Bertha,fed with the levels of the run,the four with Ida,4,entire area (land and water),76056.96,0.026307120630306713,0.012887954711914062,656.64,70.24,9.12
+Tropical Storm Bertha,fed with the levels of the run,the four with Ida,4,land,14152.8,0.07229465939621309,0.04885244369506836,624.8,67.2,8.96
+Tropical Storm Bertha,fed with observed levels,the four with Ida,4,entire area (land and water),76056.96,0.030808940557017148,0.023057937622070312,460.16,99.36,5.76
+Tropical Storm Bertha,fed with observed levels,the four with Ida,4,land,14152.8,0.06543959509719255,0.04446646571159363,443.2,96.8,5.6
