@@ -4454,3 +4454,14 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 本地：`data/bertha_run/packed/`、`data/p2m_training_storm_combinations_three_storms_v1/`（不进 git）。
 - 程序：`scripts/bertha_case/pack_run.py`、`pack_run.sbatch`、`forecasts_every_hour.sh`、`forecast_station_figs.py`（Bertha 的预报 RMSE 和站点图）；`scripts/p2m/storm_inputs_for_the_mapping_model.py`；`scripts/p2m/trials/run_training_three_storms_fits_1.sh`、`run_training_three_storms_compare_2.sh`；`scripts/p2m/p2m_training_combinations_trial.py`（昨天的，没有改）、`p2m_training_three_storms_summary.py`。
 - 表和图（`35_floodmap/`）：`trial_p2m_trained_on_combinations_of_three_storms.csv`（每种训练、风暴、输入、格点组一行）、`_matrix.csv`、`_parts.csv`、`_spread.csv`，图 `.png`（Ida、Francine、Bertha、三场）和 `_pairs.png`（两两组合）；`..._with_operational_forecasts` 同样一套，图是产品的训练和加 Bertha 的训练。图是峰值差，文章图 4 的色标。
+
+## 三个 domain 的 demo：换成 12 月 17 日 12 和 18 UTC 的预报（2026-12-17）
+
+用户："跑一两轮预测实时 更新到产品demo里 三个domain时间全部更新"。
+
+- 做法和 12 月 16 日完全一样（映射模型、设置都没有变），只是预报时次换成 2026-12-17 12 UTC 和 18 UTC。手动做，20:21 到 20:40 UTC，没有排程，没有跑数值模式，没有进业务系统。
+- 两个时次都是 403 个站有水位预报，三个 domain 的图都做出来了，路易斯安那的图没有警告；HRRR、RAP、GFS 三个成员也都做了。
+- 12 UTC 的预报对之后实测的水位（402 个站，6 小时内每个站的 RMSE，平均 / 中位数）：1.4 / 0.7 cm。平静的一天，三个成员在站上 6 h 的差（最大减最小）平均 0.5 cm（12 UTC）、0.3 cm（18 UTC）。
+- 页面（私有 Artifact，同一个地址）现在是这两个时次；`35_floodmap/floodmap_three_domains_demo.html` 是同一份。
+- sv7：新文件夹 `three_domains_demo_v1/forecast_times_20261217/`（0.7 GB），`README_9.txt`；一条命令做完整条链的新脚本 `code/three_domains_forecast_times_v1.sh`（仓库 `scripts/p2m/three_domains_forecast_times.sh`）。本地 `data/p2m_three_domains_v1/forecast_times_20261217/`（不进 git）。
+- 同时在 sv7 上开始的（还没有进页面）：路易斯安那全网格、训练里加 Bertha 的映射模型，`p2m/all_control_points_with_bertha_v1/`（`scripts/p2m/trials/whole_grid_with_bertha_fit.sh`、`whole_grid_with_bertha_model.sh`；产品的映射模型 `all_control_points_v1` 不动）。
