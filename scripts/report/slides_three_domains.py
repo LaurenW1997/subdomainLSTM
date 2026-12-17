@@ -81,7 +81,7 @@ def main() -> None:
     sl = new("How the map of each domain is made")
     cols = [(0.5, 2.6, L), (3.2, 3.3, L), (6.6, 3.2, L), (9.9, 3.0, L)]
     table(sl, 1.15, cols, ["", "Louisiana100m", "Galveston100m", "Texas100m"], [
-        ["Numerical runs the mapping model is fitted on", ["Ida, 11 experiments (2,915 h); operational", "forecasts (2,790 h); Francine hindcast (241 h)"], ["Harvey run of Daoyang (1,440 h) and 33", "operational forecast cycles; 3,849 h in all"], ["Harvey run of Ziyan (264 h)", ""]],
+        ["Numerical runs the mapping model is fitted on", ["Ida, 11 experiments (2,915 h); operational", "forecasts (2,790 h); Francine hindcast (241 h)"], ["Harvey run (1,440 h) and 33", "operational forecast cycles; 3,849 h in all"], ["Harvey run (264 h)", ""]],
         ["Control points", "30", ["27: 18 by the rule of Louisiana and 9 inland", "gauges where run and observations agree"], "18"],
         ["Land with a mapping model", "40,376 km²", "13,161 km²", "7,882 km²"],
         ["Level added back to the inputs", ["0.35 m (the sea of the numerical model", "lies that much below the observed one)"], ["none (the run agrees with the tide", "gauges: median +0.02 m)"], ["0.35 m at the tide gauges", "(the run lies 0.35 m below them)"]],
@@ -127,7 +127,7 @@ def main() -> None:
     picture(sl, S / f"{FR}_peak_maps.png", 0.4, 0.95, 12.5, 6.35)
     sl = new("Louisiana100m against the numerical model, Hurricane Francine: differences (as Fig. 4 of the paper)")
     picture(sl, S / f"{FR}_peak_differences.png", 0.4, 0.95, 12.5, 5.2)
-    text(sl, 0.5, 6.25, 12.3, 1.0, "Product (water-level forecast 1 to 6 h ahead, then the map) minus numerical model; peak over the 91 hours from 10 September 06 UTC to 14 September 00 UTC. The water level of the numerical model is raised by the 0.35 m the product adds to its inputs.", size=13)
+    text(sl, 0.5, 6.25, 12.3, 1.0, "Product (water-level forecast 1 to 6 h ahead, then the map) minus numerical model; peak over the 91 hours from 10 September 06 UTC to 14 September 00 UTC.", size=13)
     sl = new("Louisiana100m against the numerical model, Hurricane Francine: table (as Table 1 of the paper)")
     picture(sl, S / f"{FR}_table.png", 0.4, 1.0, 8.3, 6.2)
     text(sl, 8.9, 1.2, 4.1, 5.8, bullets([
