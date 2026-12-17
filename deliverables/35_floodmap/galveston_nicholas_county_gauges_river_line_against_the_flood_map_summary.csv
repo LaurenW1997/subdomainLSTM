@@ -1,0 +1,13 @@
+sites,series,n,observed_rise_median_m,share_of_the_rise_median,rmse_of_the_rise_mean_m,rmse_of_the_rise_median_m,peak_error_mean_m,size_of_the_peak_error_mean_m,size_of_the_peak_error_median_m,rmse_of_the_level_mean_m,rmse_of_the_level_median_m
+all sites,river line from the gauge above and the gauge below,75,1.889,0.921,0.324,0.239,-0.248,0.608,0.379,0.713,0.363
+all sites,numerical model,75,1.889,0.367,0.535,0.409,-1.223,1.301,1.143,2.421,1.36
+all sites,flood map fed with observed levels,75,1.889,0.629,0.505,0.367,-0.658,1.069,0.767,2.271,1.082
+the three gauges on one stream,river line from the gauge above and the gauge below,48,2.224,0.909,0.251,0.194,-0.258,0.446,0.325,0.493,0.369
+the three gauges on one stream,numerical model,48,2.224,0.386,0.537,0.444,-1.244,1.323,1.301,1.962,1.081
+the three gauges on one stream,flood map fed with observed levels,48,2.224,0.638,0.495,0.413,-0.723,1.008,0.758,1.786,0.788
+across a confluence only,river line from the gauge above and the gauge below,27,1.697,0.971,0.455,0.307,-0.23,0.896,0.776,1.104,0.363
+across a confluence only,numerical model,27,1.697,0.338,0.532,0.389,-1.184,1.261,0.924,3.238,3.17
+across a confluence only,flood map fed with observed levels,27,1.697,0.432,0.523,0.296,-0.543,1.18,0.79,3.134,3.408
+not a control point of the mapping model,river line from the gauge above and the gauge below,71,1.86,0.922,0.322,0.221,-0.212,0.584,0.379,0.722,0.363
+not a control point of the mapping model,numerical model,71,1.86,0.338,0.543,0.409,-1.234,1.315,1.143,2.452,1.372
+not a control point of the mapping model,flood map fed with observed levels,71,1.86,0.557,0.524,0.369,-0.678,1.105,0.79,2.303,1.143

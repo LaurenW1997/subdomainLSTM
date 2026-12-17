@@ -6,6 +6,7 @@ river segment of each gauge. The first other gauge whose segment lies on that pa
 --step m along the line; the two gauges are put on the line at the point nearest to them.
 Responses are cached in data/nldi/ (not in git).
 Input : data/p2m_three_domains_v1/river_bed_check_v1/river_gauges_with_network.csv, config/station_river_network.csv (comid)
+        (--gauges FILE with a column comid: other gauges, e.g. those of a county, river_line_county_gauges.py)
 Output: <out>/reaches.csv   one row per reach (upstream gauge, downstream gauge, length, where the gauges lie on the line)
         <out>/points.csv    reach, km from the upstream gauge, lat, lon
 Usage : python scripts/p2m/river_line_reaches.py --out data/p2m_three_domains_v1/river_line_v1
@@ -24,7 +25,10 @@ ap = argparse.ArgumentParser(); ap.add_argument("--gauges", default="data/p2m_th
 ap.add_argument("--off-line-m", type=float, default=1500.0, help="a gauge farther than this from the line is not taken as lying on it"); ap.add_argument("--out", required=True); a = ap.parse_args(); O = Path(a.out); O.mkdir(parents=True, exist_ok=True)
 for f in ("reaches.csv", "points.csv"):
     assert not (O / f).exists(), f"{O / f} exists"
-G = pd.read_csv(a.gauges, dtype={"station_id": str}); N = pd.read_csv("config/station_river_network.csv", dtype={"station_id": str}).drop_duplicates("station_id").set_index("station_id"); G["comid"] = G.station_id.map(N.comid); G = G[G.comid.notna()].copy(); G["comid"] = G.comid.astype(np.int64)
+G = pd.read_csv(a.gauges, dtype={"station_id": str})
+if "comid" not in G.columns:                                                # a table of other gauges brings its own river segments (river_line_county_gauges.py)
+    N = pd.read_csv("config/station_river_network.csv", dtype={"station_id": str}).drop_duplicates("station_id").set_index("station_id"); G["comid"] = G.station_id.map(N.comid)
+G = G[G.comid.notna()].copy(); G["comid"] = G.comid.astype(np.int64)
 C = Path("data/nldi"); C.mkdir(parents=True, exist_ok=True); S = requests.Session()
 
 
