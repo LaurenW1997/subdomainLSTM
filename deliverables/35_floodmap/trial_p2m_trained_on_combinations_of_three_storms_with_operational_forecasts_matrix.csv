@@ -239,3 +239,123 @@ cells with a model in every training,Tropical Storm Bertha,fed with observed lev
 cells with a model in every training,Tropical Storm Bertha,fed with observed levels,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1734723886103615,0.0170714801269836,0.5548530190635688,40752.64
 "all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.12376800329056,-0.0019174673138512,,
 "all cells, no model = dry",Tropical Storm Bertha,fed with observed levels,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1140689234937359,0.0051323433197729,0.6380784336696803,40752.64
+cells with a model in every training,Tropical Storm Bertha,1-h,entire area (land and water),Ida + Francine,False,95340.32,0.1768301250668256,-0.0169031294517284,,
+cells with a model in every training,Tropical Storm Bertha,1-h,land,Ida + Francine,False,33678.72,0.2068650150786853,0.0203579905168804,0.3669809007310864,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,1-h,entire area (land and water),Ida + Francine,False,143352.16,0.1468812807389709,-0.0126829902699456,,
+"all cells, no model = dry",Tropical Storm Bertha,1-h,land,Ida + Francine,False,81278.08,0.1368349300421425,0.0053373677731295,0.4791967019316728,37116.48
+cells with a model in every training,Tropical Storm Bertha,1-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1667040303714302,-0.0157646577242576,,
+cells with a model in every training,Tropical Storm Bertha,1-h,land,Ida + Francine + Bertha,True,33678.72,0.189308102539244,0.0183810826771205,0.4698715396420583,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,1-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1384200702735771,-0.0121353849992556,,
+"all cells, no model = dry",Tropical Storm Bertha,1-h,land,Ida + Francine + Bertha,True,81278.08,0.1249913582498177,0.0045793183447976,0.5654500025259077,37760.16
+cells with a model in every training,Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1695664886423275,-0.0024896065330544,,
+cells with a model in every training,Tropical Storm Bertha,1-h,land,Ida + operational forecasts,False,33678.72,0.204113393135127,0.0197672903987952,0.3837091497633806,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.1408552978393558,-0.0036701262245373,,
+"all cells, no model = dry",Tropical Storm Bertha,1-h,land,Ida + operational forecasts,False,81278.08,0.1342735670070236,0.0058170567499134,0.4985116721942173,36692.96
+cells with a model in every training,Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1646808870645934,-0.0008288057782531,,
+cells with a model in every training,Tropical Storm Bertha,1-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.1950142199050747,0.0203683355916887,0.4374316755853107,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1366823480854972,-0.0024133731406053,,
+"all cells, no model = dry",Tropical Storm Bertha,1-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.1283868412157385,0.0060726679577947,0.5415195683286417,40329.12
+cells with a model in every training,Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1555901133196058,-0.0012373754448909,,
+cells with a model in every training,Tropical Storm Bertha,1-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1759093624669749,0.0192728481869185,0.5422581457755908,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,1-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1290222615541163,-0.0024137643765,,
+"all cells, no model = dry",Tropical Storm Bertha,1-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.115639030476398,0.0060985339103528,0.6280464906817678,40752.64
+cells with a model in every training,Tropical Storm Bertha,2-h,entire area (land and water),Ida + Francine,False,95340.32,0.1814150643632817,-0.0155830981574549,,
+cells with a model in every training,Tropical Storm Bertha,2-h,land,Ida + Francine,False,33678.72,0.2105832904556142,0.0230420987442395,0.344020103227699,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,2-h,entire area (land and water),Ida + Francine,False,143352.16,0.1506083527590039,-0.0117606599513704,,
+"all cells, no model = dry",Tropical Storm Bertha,2-h,land,Ida + Francine,False,81278.08,0.1391802410292837,0.0064650368440013,0.4611908709776489,37116.48
+cells with a model in every training,Tropical Storm Bertha,2-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1717172675310982,-0.0144795701901552,,
+cells with a model in every training,Tropical Storm Bertha,2-h,land,Ida + Francine + Bertha,True,33678.72,0.1934726934923032,0.0207528050473652,0.446290377315402,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,2-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1424866012319541,-0.0112391389890897,,
+"all cells, no model = dry",Tropical Storm Bertha,2-h,land,Ida + Francine + Bertha,True,81278.08,0.1276112063844301,0.0055791332563323,0.5470425516737953,37760.16
+cells with a model in every training,Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1758716486878063,0.0026212717733846,,
+cells with a model in every training,Tropical Storm Bertha,2-h,land,Ida + operational forecasts,False,33678.72,0.206924751309925,0.0228499414987477,0.3666152551910517,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.145938542521734,-0.0001960113469995,,
+"all cells, no model = dry",Tropical Storm Bertha,2-h,land,Ida + operational forecasts,False,81278.08,0.1360977645775197,0.007162045718164,0.4847929933364643,36692.96
+cells with a model in every training,Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1708053320618518,0.004147908963004,,
+cells with a model in every training,Tropical Storm Bertha,2-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.1975769718882017,0.0233202495537005,0.422548697405625,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1415959644259248,0.0010104890725909,,
+"all cells, no model = dry",Tropical Storm Bertha,2-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.1300154329410053,0.0074236941666096,0.5298141124539963,40329.12
+cells with a model in every training,Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1620242338965555,0.0034994825925882,,
+cells with a model in every training,Tropical Storm Bertha,2-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1784312593070035,0.0219704293607743,0.5290393779213616,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,2-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1342038753088419,0.0008341326217309,,
+"all cells, no model = dry",Tropical Storm Bertha,2-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1172747505398038,0.0073173509616075,0.6174494660677117,40752.64
+cells with a model in every training,Tropical Storm Bertha,3-h,entire area (land and water),Ida + Francine,False,95340.32,0.1860739750556918,-0.013491824583609,,
+cells with a model in every training,Tropical Storm Bertha,3-h,land,Ida + Francine,False,33678.72,0.2148005862472783,0.0263704941520672,0.3174827379359731,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,3-h,entire area (land and water),Ida + Francine,False,143352.16,0.1544173069230942,-0.0103195982942566,,
+"all cells, no model = dry",Tropical Storm Bertha,3-h,land,Ida + Francine,False,81278.08,0.1418798004589117,0.0078771449415389,0.4400865309463369,37116.48
+cells with a model in every training,Tropical Storm Bertha,3-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1767151566603296,-0.0121249352246489,,
+cells with a model in every training,Tropical Storm Bertha,3-h,land,Ida + Francine + Bertha,True,33678.72,0.1980693047960462,0.0237150915988093,0.4196672634906981,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,3-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1465337193962725,-0.009627083037398,,
+"all cells, no model = dry",Tropical Storm Bertha,3-h,land,Ida + Francine + Bertha,True,81278.08,0.1304997124878042,0.0068342363831031,0.5263049063116474,37760.16
+cells with a model in every training,Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1807697764310078,0.0104341533666475,,
+cells with a model in every training,Tropical Storm Bertha,3-h,land,Ida + operational forecasts,False,33678.72,0.2106459960336353,0.026857754616989,0.3436293816020385,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.1498781017806835,0.0051426014113115,,
+"all cells, no model = dry",Tropical Storm Bertha,3-h,land,Ida + operational forecasts,False,81278.08,0.138540887131963,0.008938388403112,0.4661297684934923,36692.96
+cells with a model in every training,Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1757047041090329,0.0117504053821181,,
+cells with a model in every training,Tropical Storm Bertha,3-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.2008294045288985,0.0272354440033514,0.4033806750704499,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1455203246739766,0.0062505033492903,,
+"all cells, no model = dry",Tropical Storm Bertha,3-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.1321383739690791,0.0092263857915214,0.5143340083881948,40329.12
+cells with a model in every training,Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1671662429894037,0.0110344574779087,,
+cells with a model in every training,Tropical Storm Bertha,3-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1819344015761568,0.0257817759780789,0.5103650968603981,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,3-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1383433399919512,0.0059935252562433,,
+"all cells, no model = dry",Tropical Storm Bertha,3-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1196025615690273,0.0090178394356866,0.6021120935917,40752.64
+cells with a model in every training,Tropical Storm Bertha,4-h,entire area (land and water),Ida + Francine,False,95340.32,0.1887719741015464,-0.0090853628097575,,
+cells with a model in every training,Tropical Storm Bertha,4-h,land,Ida + Francine,False,33678.72,0.2186793989692475,0.0298311188539342,0.2926107455257244,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,4-h,entire area (land and water),Ida + Francine,False,143352.16,0.1566446973770544,-0.0073436348453457,,
+"all cells, no model = dry",Tropical Storm Bertha,4-h,land,Ida + Francine,False,81278.08,0.1443925230254421,0.0093593101187099,0.4200785308937492,37116.48
+cells with a model in every training,Tropical Storm Bertha,4-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1798643924854341,-0.0083637687717554,,
+cells with a model in every training,Tropical Storm Bertha,4-h,land,Ida + Francine + Bertha,True,33678.72,0.2023990055991313,0.0265512733624302,0.3940183627485321,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,4-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1490776802815485,-0.0070905326730532,,
+"all cells, no model = dry",Tropical Storm Bertha,4-h,land,Ida + Francine + Bertha,True,81278.08,0.1332202234329405,0.0080400763696602,0.5063489191502102,37760.16
+cells with a model in every training,Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1843961341540958,0.0160904974507937,,
+cells with a model in every training,Tropical Storm Bertha,4-h,land,Ida + operational forecasts,False,33678.72,0.2146388134961765,0.0309997161433474,0.3185103991685047,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.1528730790535424,0.009069812876213,,
+"all cells, no model = dry",Tropical Storm Bertha,4-h,land,Ida + operational forecasts,False,81278.08,0.1412507471943423,0.0108006786997931,0.4450405072666235,36692.96
+cells with a model in every training,Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1791078247305097,0.017103096416212,,
+cells with a model in every training,Tropical Storm Bertha,4-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.2040150977209884,0.0311342279094013,0.3843025843923945,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1483390861669553,0.0099947131606807,,
+"all cells, no model = dry",Tropical Storm Bertha,4-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.134337423678323,0.0110193234366778,0.4980345717384208,40329.12
+cells with a model in every training,Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1707464482469119,0.0162467729781128,,
+cells with a model in every training,Tropical Storm Bertha,4-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1855549231876303,0.0293840533044726,0.4906835790663415,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,4-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1413102042171128,0.0096243575243287,,
+"all cells, no model = dry",Tropical Storm Bertha,4-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1220963924548048,0.0106571913008459,0.5853463991378247,40752.64
+cells with a model in every training,Tropical Storm Bertha,5-h,entire area (land and water),Ida + Francine,False,95340.32,0.1904344139907336,-0.0066873201566903,,
+cells with a model in every training,Tropical Storm Bertha,5-h,land,Ida + Francine,False,33678.72,0.2221294897466917,0.0330713758835657,0.2701137987547011,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,5-h,entire area (land and water),Ida + Francine,False,143352.16,0.1579976511526371,-0.0057166927080072,,
+"all cells, no model = dry",Tropical Storm Bertha,5-h,land,Ida + Francine,False,81278.08,0.1465953776871933,0.0107324338650473,0.4022489738899236,37116.48
+cells with a model in every training,Tropical Storm Bertha,5-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1816680023186386,-0.0062870103463716,,
+cells with a model in every training,Tropical Storm Bertha,5-h,land,Ida + Francine + Bertha,True,33678.72,0.2061200202761621,0.0295707751612007,0.3715321463437823,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,5-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1505294170896488,-0.0056724190779663,,
+"all cells, no model = dry",Tropical Storm Bertha,5-h,land,Ida + Francine + Bertha,True,81278.08,0.1355643183656651,0.009328168749331,0.4888238693381738,37760.16
+cells with a model in every training,Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1871719022929537,0.0170157506644552,,
+cells with a model in every training,Tropical Storm Bertha,5-h,land,Ida + operational forecasts,False,33678.72,0.218705366416826,0.0346734447790842,0.2924427353326839,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.1552124595955428,0.009789097328363,,
+"all cells, no model = dry",Tropical Storm Bertha,5-h,land,Ida + operational forecasts,False,81278.08,0.1439854013640664,0.0124226691819551,0.4233441535363055,36692.96
+cells with a model in every training,Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1814624631835266,0.0177682904761936,,
+cells with a model in every training,Tropical Storm Bertha,5-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.2070460566935849,0.0345817854177163,0.3658724199346159,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1503538200661559,0.0105621094391131,,
+"all cells, no model = dry",Tropical Storm Bertha,5-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.1364383456229989,0.0125793166018689,0.4822111831840489,40329.12
+cells with a model in every training,Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1732248984214574,0.0167147464291492,,
+cells with a model in every training,Tropical Storm Bertha,5-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1889037445605773,0.0325938463608203,0.4721338066434468,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,5-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1434329076147443,0.0100634043831506,,
+"all cells, no model = dry",Tropical Storm Bertha,5-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1244234302120601,0.0121279438675953,0.5693899940439214,40752.64
+cells with a model in every training,Tropical Storm Bertha,6-h,entire area (land and water),Ida + Francine,False,95340.32,0.1916261087460738,-0.0077786503337084,,
+cells with a model in every training,Tropical Storm Bertha,6-h,land,Ida + Francine,False,33678.72,0.2244186373039659,0.0354481474460762,0.2549926503625789,37116.48
+"all cells, no model = dry",Tropical Storm Bertha,6-h,entire area (land and water),Ida + Francine,False,143352.16,0.1589416350314471,-0.00642288018242,,
+"all cells, no model = dry",Tropical Storm Bertha,6-h,land,Ida + Francine,False,81278.08,0.1480549545346617,0.0117583169568497,0.3902867017676755,37116.48
+cells with a model in every training,Tropical Storm Bertha,6-h,entire area (land and water),Ida + Francine + Bertha,True,95340.32,0.1829292756288244,-0.0075207420926032,,
+cells with a model in every training,Tropical Storm Bertha,6-h,land,Ida + Francine + Bertha,True,33678.72,0.2087772041137264,0.0315969546308673,0.3552239907296165,37760.16
+"all cells, no model = dry",Tropical Storm Bertha,6-h,entire area (land and water),Ida + Francine + Bertha,True,143428.48,0.1515396509603281,-0.0064781481705817,,
+"all cells, no model = dry",Tropical Storm Bertha,6-h,land,Ida + Francine + Bertha,True,81278.08,0.1372395431450579,0.0101953662355189,0.4761121768389117,37760.16
+cells with a model in every training,Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts,False,95340.32,0.1878721062795239,0.0179273980139453,,
+cells with a model in every training,Tropical Storm Bertha,6-h,land,Ida + operational forecasts,False,33678.72,0.2215323091619647,0.0368867724701851,0.2740330258664767,36692.96
+"all cells, no model = dry",Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts,False,143852.8,0.1559226300974527,0.0103987829367498,,
+"all cells, no model = dry",Tropical Storm Bertha,6-h,land,Ida + operational forecasts,False,81278.08,0.1458926693334464,0.0133900691294863,0.4079659057501658,36692.96
+cells with a model in every training,Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,95340.32,0.1821066448056005,0.018583885464227,,
+cells with a model in every training,Tropical Storm Bertha,6-h,land,Ida + operational forecasts + Francine (the product),False,33678.72,0.209743310063625,0.037045793162018,0.3492428472284608,40329.12
+"all cells, no model = dry",Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts + Francine (the product),False,143785.12,0.1510037415836287,0.0111269005266091,,
+"all cells, no model = dry",Tropical Storm Bertha,6-h,land,Ida + operational forecasts + Francine (the product),False,81278.08,0.1382624532485155,0.0136611116740654,0.4682735138087471,40329.12
+cells with a model in every training,Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,95340.32,0.1737825770038942,0.0173490282822808,,
+cells with a model in every training,Tropical Storm Bertha,6-h,land,Ida + operational forecasts + Francine + Bertha,True,33678.72,0.1916186014351953,0.0348156560137157,0.4568521717393063,40752.64
+"all cells, no model = dry",Tropical Storm Bertha,6-h,entire area (land and water),Ida + operational forecasts + Francine + Bertha,True,143785.76,0.1440216511224454,0.0105081136282086,,
+"all cells, no model = dry",Tropical Storm Bertha,6-h,land,Ida + operational forecasts + Francine + Bertha,True,81278.08,0.1262764475271205,0.0131115137285032,0.5564684808168576,40752.64

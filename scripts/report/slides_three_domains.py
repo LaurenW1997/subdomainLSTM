@@ -7,14 +7,15 @@ Harvey, the run of the fit); the map against observations; the rivers of Galvest
 of Nicholas and the river level between gauges checked at the water-level gauges of Harris County; the
 mapping model of Louisiana trained on combinations of three storms (Ida, Francine, Bertha: the storms, the seven combinations, the
 differences as Fig. 4, the table as Table 1, by depth, the levels a training has seen, the change of the map with the training,
-the sources of uncertainty, the fit of the product with and without Bertha, summary); the ensemble of atmospheric forecast products (test storms, flood
+the sources of uncertainty, the fit of the product with and without Bertha, Bertha fed with the forecasts of the water-level
+model, the water-level forecast in Bertha at the five fixed stations, summary); the ensemble of atmospheric forecast products (test storms, flood
 map of Francine, real time, the page); what can and cannot be said; questions for the group.
 Only the product as it is shown on the page of the three domains; nothing on earlier fits or on what was tried.
 Same style as the other decks: white background, black Times New Roman, no title page, no page numbers.
 Input : deliverables/35_floodmap/, deliverables/39_ensemble/, deliverables/41_forecast_error_analysis.png; the numbers are
         those of deliverables/35_floodmap.md, 39_ensemble.md and 41_forecast_error_analysis.md (the tables in the form of the
         paper are read from the csv files)
-Output: deliverables/42_three_domains.pptx (34 pages)
+Output: deliverables/42_three_domains.pptx (36 pages)
 Usage : python slides_three_domains.py [--out FILE]
 """
 from __future__ import annotations
@@ -236,7 +237,7 @@ def main() -> None:
         "One storm; ordinary level from six calm days; the datum of the county's own gauges is checked against the terrain line only; the land beside the rivers is not solved.",
     ]), size=13)
 
-    # ---- 18 to 28 the mapping model of Louisiana trained on combinations of three storms
+    # ---- 18 to 30 the mapping model of Louisiana trained on combinations of three storms
     ts = lambda n: S / ("trial_p2m_trained_on_combinations_of_three_storms" + n)
     sl = new("Louisiana100m: three storms to train the mapping model on")
     yb = picture(sl, ts("_the_three_storms.png"), 0.35, 0.95, 12.6, 3.4)
@@ -319,12 +320,12 @@ def main() -> None:
         ["A storm the training has not seen", ["the same for the fits that lack the storm", "(Ida: the fits without Ida; others: the fits with Ida)"], "0.39 to 0.47", "0.21 to 0.22", "0.15 to 0.16"],
         ["Which runs are in the training", "largest minus smallest peak among the four fits with Ida, mean", "0.02", "0.05", "0.03"],
         ["Observed levels as inputs", "RMSE fed with observed levels, fit on all three storms", "0.18", "0.17", "0.16"],
-        ["Forecast 6 h ahead as inputs", "RMSE fed with the forecasts, fit on all three storms", "-", "0.21", "being made"],
+        ["Forecast 6 h ahead as inputs", "RMSE fed with the forecasts, fit on all three storms", "-", "0.21", "0.18"],
         ["Datum difference between run and gauges", ["at Baton Rouge, against that of the Ida hindcast;", "removed for each run before the observed levels are used"], "-", "-0.26", "-1.70"],
     ], size=12, step=0.36)
     text(sl, 0.5, y + 0.2, 12.3, 3.0, bullets([
         "The largest source is a storm beyond the levels the training has seen: 0.39 to 0.47 m without Ida.",
-        "Next is the mapping model itself. Fed with observed levels, 79% to 93% of the squared error is already there with the levels of the run. Francine 6 h ahead: mapping model 62%, forecast 33%, observed inputs 5%.",
+        "Next is the mapping model itself. Fed with observed levels, 79% to 93% of the squared error is already there with the levels of the run. Of the squared error 6 h ahead: Francine, mapping model 62%, forecast 33%, observed inputs 5%; Bertha, 62%, 21%, 17%.",
         "The choice among the trainings that contain Ida is small (0.02 to 0.05 m).",
         "The three runs are not set up the same way (river inflow, boundary), so the datum difference between run and gauges differs by run. It is taken from the calm days of each run, per station. How much of the error in a new storm comes from the differences between the set-ups is not separated here.",
     ]), size=13)
@@ -341,22 +342,40 @@ def main() -> None:
     ], size=12, step=0.3)
     text(sl, 6.85, y + 0.05, 6.2, 0.6, "RMSE of the peak (m), fed with the levels of the run, entire area; cells with a model in all five fits (95,340 km², land 33,679 km²).", size=11)
     text(sl, 6.85, y + 0.75, 6.2, 3.3, bullets([
-        "Bertha is the first test of the fit in use on a storm it has not seen: 0.14 m, land 0.16 m (NSE 0.62); fed with observed levels 0.16 m, land 0.19 m.",
+        "Bertha is the first test of the fit in use on a storm it has not seen: 0.14 m, land 0.16 m (NSE 0.62); fed with observed levels 0.16 m, land 0.19 m; with the forecasts 6 h ahead 0.18 m, land 0.21 m.",
         "With Bertha in the fit: Bertha 0.13 m, land 0.14 m (NSE 0.71). Ida and Francine do not change. 424 km² more land with a model. The two maps differ by more than 0.25 m on 94 to 320 km².",
         "The operational forecasts in the fit give 3,213 km² more land a model and cost Ida 0.04 m.",
         "This is a fit on the sample of cells. The product is not changed.",
     ]), size=12)
 
+    sl = new("Bertha with the forecasts of the water-level model: differences of the peak (as Fig. 4 of the paper)")
+    picture(sl, ts("_bertha_fed_with_forecasts.png"), 0.25, 0.95, 9.0, 6.4)
+    M = pd.read_csv(ts("_with_operational_forecasts_matrix.csv")); M = M[(M.cells == "cells with a model in every training") & (M.case == "Tropical Storm Bertha")].set_index(["training", "input", "group"]).rmse_m
+    pair = lambda t, i: f"{M[t, i, 'entire area (land and water)']:.2f} / {M[t, i, 'land']:.2f}"
+    cols = [(9.4, 1.5, L), (10.9, 1.15, C), (12.05, 1.15, C)]
+    y = table(sl, 1.05, cols, [["Inputs", ""], ["The fit", "in use"], ["The fit in use", "+ Bertha"]],
+              [[lab, pair("Ida + operational forecasts + Francine (the product)", i), pair("Ida + operational forecasts + Francine + Bertha", i)] for lab, i in
+               [("Levels of the run", "fed with the levels of the run"), ("Observed levels", "fed with observed levels")] + [(f"Forecast, {h} h ahead", f"{h}-h") for h in range(1, 7)]], size=11.5, step=0.3)
+    text(sl, 9.4, y + 0.05, 3.8, 0.6, "RMSE of the peak against the numerical model (m), entire area / land; cells with a model in all five fits.", size=10.5)
+    text(sl, 9.4, y + 0.8, 3.8, 3.2, bullets([
+        "The forecasts were made afterwards from every hour of landfall plus and minus five days (247 forecast times). July 2026 is in no training of the water-level model.",
+        "6 h ahead the map lies 0.18 m from the numerical model (land 0.21 m): 0.02 m more than with observed levels, 0.04 to 0.05 m more than with the levels of the run.",
+        "Fed with gauge levels, the map lies above the numerical model around Lakes Maurepas and Pontchartrain and east of the Mississippi River.",
+    ]), size=11.5)
+
+    sl = new("The water-level forecast in Bertha at the five fixed stations of Louisiana100m")
+    picture(sl, S / "bertha_water_level_forecast_stations_slide.png", 0.35, 0.9, 12.6, 6.45)
+
     sl = new("Three storms: gains, losses, uncertainties")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "Gains. A storm added to the training improves the map of that storm (Francine, land: 0.35 to 0.22 m; Bertha, land: 0.19 to 0.17 m), most where the flood is deep, and gives a model to the land it floods (7,145 km² with Francine, 644 km² with Bertha). The stronger storm adds more.",
         "Losses. With Ida in the training, the storms already there lose 0.01 m at most. A training without Ida gives back the size of its own small storm whatever the inputs: Ida is mapped with 0.39 to 0.47 m.",
-        "Uncertainties, in order of size: a storm beyond the levels the training has seen; the mapping model itself (0.14 to 0.17 m with perfect inputs, 0.2 to 0.6 m at the cells deeper than 1 m); the forecast 6 h ahead; the observed inputs and the choice among trainings with Ida are small.",
-        "For the product: on Bertha, a storm it had not seen, the fit in use lies 0.14 m from the numerical model (land 0.16 m). Adding Bertha helps Bertha a little and changes nothing else.",
-        "Limits: a sample of cells, the mapping model alone; the 11 experiments of Ida are one storm; Bertha is weak, so the test is mild; Bertha fed with forecasts is being made.",
+        "Uncertainties, in order of size: a storm beyond the levels the training has seen; the mapping model itself (0.14 to 0.17 m with perfect inputs, 0.2 to 0.6 m at the cells deeper than 1 m); the forecast 6 h ahead (entire area: 0.02 to 0.04 m more than with observed levels); the observed inputs and the choice among trainings with Ida are small.",
+        "For the product: on Bertha, a storm it had not seen, the fit in use lies 0.14 m from the numerical model (land 0.16 m), 0.18 m when it is fed with the forecasts 6 h ahead (land 0.21 m). Adding Bertha helps Bertha a little and changes nothing else.",
+        "Limits: a sample of cells, the mapping model alone; the 11 experiments of Ida are one storm; Bertha is weak, so the test is mild.",
     ]), size=16)
 
-    # ---- 29 to 32 ensemble
+    # ---- 31 to 34 ensemble
     sl = new("Ensemble: the same forecast with the wind and rain of several atmospheric products")
     yb = picture(sl, E / "four_products_Louisiana100m_five_fixed_stations_member_lines_6h.png", 0.35, 1.0, 8.0, 4.1)
     cols = [(8.6, 1.5, L), (10.1, 1.4, C), (11.5, 1.4, C)]
@@ -399,13 +418,13 @@ def main() -> None:
         "Those are cells of the mapping model that first decide dry or wet and then take a linear depth: near the step, 1 cm in the inputs moves a cell from 0 to metres. It is a property of the mapping, not an uncertainty of the weather.",
     ]), size=13)
 
-    # ---- 33 what can and cannot be said
+    # ---- 35 what can and cannot be said
     sl = new("What can and cannot be said")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "One forecast now gives a map of the whole grid in all three domains, made the same way, with the ensemble of three atmospheric products on the same page.",
         "The error of the map grows little from 1 h to 6 h: the water-level forecast is not what limits the map.",
         "Coast, bays and tide gauges: 0.1 to 0.2 m from the observations in the three domains.",
-        "Louisiana100m has three storms: on Bertha, which no fit had seen, the fit in use lies 0.14 m from the numerical model. The experiments of Ida carry the fit; the two smaller storms cannot replace them.",
+        "Louisiana100m has three storms: on Bertha, which no fit had seen, the fit in use lies 0.14 m from the numerical model (0.18 m fed with the forecasts 6 h ahead). The experiments of Ida carry the fit; the two smaller storms cannot replace them.",
         "Galveston100m and Texas100m rest on one hurricane run each. Texas100m has no independent test against a numerical run; the terrain of its Harvey run differs from the operational grid at 3.55% of the cells.",
         "Inland rivers: the grids have no channels there. Between two gauges the level now comes from the gauges (in Nicholas, on the dense gauges of Harris County, RMSE 0.71 / 0.36 m, mean / median); the land beside the rivers and rivers without gauges are not solved.",
         "Urban creeks of Houston: the numerical run does not match the gauges (a third of the rise at 160 gauges of Harris County in Nicholas), the forecast is weakest there too (83.7 cm in the fastest rises).",
@@ -414,7 +433,7 @@ def main() -> None:
         "Galveston100m and Texas100m have no checks of the readings yet (range, jumps) and are not scheduled.",
     ]), size=BODY)
 
-    # ---- 34 questions
+    # ---- 36 questions
     sl = new("Questions for the group")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "Texas100m (Ziyan): which terrain will the operational system use, the one of the Harvey run or the operational grid? Are the 70 operational forecast cycles to be added to the fit, as in Galveston100m?",

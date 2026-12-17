@@ -4370,7 +4370,7 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 
 **整理。** 照 Francine 的办法打成 Ida 归档的格式（`scripts/bertha_case/pack_run.py`，是 Francine 的程序加了三个选项：陆面文件的子文件夹、输入说明、只打一段时间）。QBD 作业 1271003，18 分钟，只读输出，写在新文件夹 `/work/yixuan97/Bertha_case/packed/`：整个运行 `water_level_Bertha_hindcast.nc`（5.1 GB），登陆前后各 5 天 `water_level_Bertha_landfall_10_days.nc`（241 小时，1.5 GB）。核对：88 个站的格点上和直接从原始输出读的序列比，31 个时刻 2,728 个值最大差 0.0005 m，缺测位置完全一致。10 天的文件经本机转到 sv7 `bertha_case/packed/`（新文件夹，两头校验码相同）。和 Ida 网格水深不同的海洋格点是 46,394 个，和 Francine 的是同一批，所以已有的抽样格点原样可用。
 
-**做法。** 和 12 月 16 日的试验同一批抽样格点（整个网格每 400 m 取一个，919,549 个）、同一个程序和设置（每个格点用全部 30 个控制点，输入误差 0.12 m），只换训练用的运行。Ida = 后报以外的 11 组（2,915 小时），Francine、Bertha = 各自登陆前后 5 天（各 241 小时）。新拟合五种：只用 Bertha、Ida + Bertha、Francine + Bertha、三场都用、产品的训练（Ida + 业务预报 + Francine）加 Bertha；另外五种用已有的模型。sv7 上拟合 34 分钟，30 组对比 5 分钟。每种训练对三场各比一次，只有映射模型，不含产品后面的步骤，数值模式用它自己的零点。输入三种：数值模式自己在控制点上的水位（只看映射模型本身）、实测水位、LSTM 提前 1 到 6 h 的预报（目前只有 Francine；Bertha 的预报在补，见后）。
+**做法。** 和 12 月 16 日的试验同一批抽样格点（整个网格每 400 m 取一个，919,549 个）、同一个程序和设置（每个格点用全部 30 个控制点，输入误差 0.12 m），只换训练用的运行。Ida = 后报以外的 11 组（2,915 小时），Francine、Bertha = 各自登陆前后 5 天（各 241 小时）。新拟合五种：只用 Bertha、Ida + Bertha、Francine + Bertha、三场都用、产品的训练（Ida + 业务预报 + Francine）加 Bertha；另外五种用已有的模型。sv7 上拟合 34 分钟，30 组对比 5 分钟。每种训练对三场各比一次，只有映射模型，不含产品后面的步骤，数值模式用它自己的零点。输入三种：数值模式自己在控制点上的水位（只看映射模型本身）、实测水位、LSTM 提前 1 到 6 h 的预报（Francine；Bertha 的是之后补的，见结果四）。
 
 **实测水位先去掉这场运行自己的基准差（作者 12 月 17 日纠正）。** 我先给 Bertha 用了 Ida 后报平静期的每站差值（Francine 以前也是这样做的），报出"Baton Rouge 实测比模式高 1.5 m"。作者："你要去掉 datum difference 再用啊。"基准差每次运行不同（入流、边界）。改为每个站用这场运行自己的"模式 − 实测"，取窗口内头 72 小时（登陆前 5 天到前 2 天，不用 spin-up）的中位数；这一小时数不足 24 的站仍用 Ida 的（Bertha 1 个站没有数据，Francine 1 个站）。和 Ida 的差值比：Baton Rouge Bertha −1.70 m、Francine −0.26 m；Atchafalaya 河口 −0.85 / −0.88 m；Amerada Pass −0.78 / −0.70 m；Morgan City −0.23 / +0.55 m；其余多数站 ±0.1 m。改后 30 个控制点上实测对模式水位的 RMSE（平均 / 中位数）：Bertha 0.26 / 0.15 → 0.14 / 0.12 m，Francine 0.22 / 0.12 → 0.14 / 0.11 m。程序 `scripts/p2m/storm_inputs_for_the_mapping_model.py`；换回 Ida 的差值时它算出的 Francine 输入和原来的 `fcmap_v3/inputs.npz` 逐值相同。Francine 也照此重做是我定的（三场一个口径），所以下面 Francine 喂实测和喂预报的数和 12 月 16 日那张表略有不同；那张表没有动。实时产品目前仍用 Ida 的差值，要不要改没有定。
 
@@ -4417,17 +4417,40 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - **为什么不能没有 Ida：训练见过的水位范围。** 映射模型是控制点水位的回归，超出训练见过的水位就是外推。30 个控制点里，风暴的峰值比训练里见过的最高水位还高 0.1 m 以上（括号：0.5 m 以上）的个数：只用 Francine 做 Ida 14（11），只用 Bertha 做 Ida 23（16）、做 Francine 22（11）；只用 Ida 做 Francine 10（1）、做 Bertha 5（0）；Ida + Francine 做 Bertha 只有 1 个（0.12 m）。Francine 比 Ida 的 11 组试验高的 10 个点里 7 个在西边（Morgan City 到 Sabine Pass，最多 0.6 m）。Ida 的 11 组试验（河流丰枯、有无风雨）范围最宽。各次运行在控制点上的最低最高水位用 `scripts/p2m/trials/control_point_ranges.py` 在 sv7 上读出（只打印，sv7 上放在试验文件夹里叫 `control_point_ranges_1.py`）。
 - **训练换一种，图差多少（图）。** 含 Ida 的四种之间差别很小且零散；七种全算上，差别集中在 Barataria、Pontchartrain 一带和北边的河谷。
 - 新的图和表（`35_floodmap/trial_p2m_trained_on_combinations_of_three_storms` 加后缀）：`_the_three_storms.png`（三场风暴在数值模式里的峰值水深）、`_rmse_matrix.png`、`_rmse_by_depth.png/.csv`、`_table_as_in_the_paper.csv`、`_control_point_levels.png/.csv`、`_levels_above_the_training.csv`、`_spread_maps.png`。
-- **Slides。** `42_three_domains.pptx` 里原来"只用 Ida、只用 Francine、两场一起"的一页换成这一组 11 页（第 18 到 28 页，全稿 34 页）：三场风暴；七种组合的 RMSE 矩阵；峰值差两页（文章图 4 的形式）；表 1 的形式；按深度的得失；控制点水位范围；训练之间的差；不确定性来源并列；产品的训练加不加 Bertha；小结。"能说和不能说"加一行，"问组里的问题"里 Louisiana 一条加上"要不要把 Bertha 加进产品的拟合"（加这个问题是我定的）。
+- **Slides。** `42_three_domains.pptx` 里原来"只用 Ida、只用 Francine、两场一起"的一页换成这一组 11 页（第 18 到 28 页，当时全稿 34 页；补了结果四以后是第 18 到 30 页，全稿 36 页）：三场风暴；七种组合的 RMSE 矩阵；峰值差两页（文章图 4 的形式）；表 1 的形式；按深度的得失；控制点水位范围；训练之间的差；不确定性来源并列；产品的训练加不加 Bertha；小结。"能说和不能说"加一行，"问组里的问题"里 Louisiana 一条加上"要不要把 Bertha 加进产品的拟合"（加这个问题是我定的）。
+
+**结果四：Bertha 喂 LSTM 的预报（12 月 17 日下午补）。** sv7 上用实时预报的程序（在用的版本：scaling + gap filling + HRRR 降雨，5 个模型平均）从登陆前后 5 天的每个小时各做一次预报，247 个预报时刻（2026-07-17 13:00 到 07-27 19:00 UTC）全部做成，约 3 小时；2026 年 7 月不在水位模型的任何训练里。没有跑数值模式，没有新的拟合，产品没有改。
+
+- **水位预报本身（对实测，RMSE，只算登陆前后 5 天的有效时刻）。** Louisiana100m 有预报的 208 个站，各站 RMSE 的平均 / 中位数：1 h 1.0 / 0.6 cm，3 h 2.3 / 1.4 cm，6 h 4.0 / 2.9 cm。五个固定站 1 / 3 / 6 h：Grand Isle 1.3 / 2.8 / 5.3 cm，New Canal 1.4 / 2.4 / 4.6 cm，Wax Lake Outlet 1.3 / 4.4 / 8.4 cm，Baton Rouge 0.4 / 0.6 / 1.4 cm；Vermilion Bay 的固定站（USGS 07387050）这十天 USGS 没有读数，图上换成同一海湾的相邻站 07387040（2.0 / 5.6 / 10.9 cm）并注明，换站是我定的。Bertha 弱，十天里大半是平静的日子，所以数小；峰值附近 6 h 的线在 Wax Lake Outlet 和 Vermilion Bay 晚了几个小时、高 0.25 到 0.5 m。站点图 `35_floodmap/bertha_water_level_forecast_stations.png`（slides 用的宽版 `_stations_slide.png`），每站每个时效的表 `bertha_water_level_forecast_per_station.csv`，汇总 `_summary.csv`（另两个 domain 的站也在表里，那里这十天没有这场风暴）。
+- **控制点上的输入。** 30 个控制点上，去掉 Bertha 这次运行自己的基准差以后，对数值模式水位的 RMSE（平均 / 中位数）：实测 0.14 / 0.12 m，1 h 预报 0.14 / 0.12 m，3 h 0.14 / 0.12 m，6 h 0.15 / 0.13 m。输入的误差主要是实测和数值模式之间的差，预报只加了一点。带预报的输入文件和原来只有实测的那个在实测和模式水位上逐值相同。
+- **喂预报的图对数值模式（峰值 RMSE，m，整个范围 / 陆地）。** 七种组合都有模型的格点（76,057 km²，陆地 14,153 km²）：
+
+| 训练 | 喂模式自己的水位 | 喂实测 | 1 h | 3 h | 6 h |
+|---|---|---|---|---|---|
+| Ida | 0.16 / 0.22 | 0.18 / 0.24 | 0.18 / 0.24 | 0.19 / 0.25 | 0.20 / 0.26 |
+| Ida + Francine | 0.15 / 0.19 | 0.17 / 0.22 | 0.17 / 0.22 | 0.18 / 0.23 | 0.19 / 0.23 |
+| Ida + Bertha | 0.14 / 0.18 | 0.16 / 0.20 | 0.17 / 0.20 | 0.18 / 0.20 | 0.18 / 0.22 |
+| Ida + Francine + Bertha | 0.14 / 0.17 | 0.16 / 0.19 | 0.16 / 0.19 | 0.17 / 0.20 | 0.18 / 0.21 |
+| Francine | 0.32 / 0.53 | 0.34 / 0.58 | 0.34 / 0.58 | 0.34 / 0.58 | 0.35 / 0.59 |
+| Bertha | 0.08 / 0.08 | 0.08 / 0.08 | 0.08 / 0.08 | 0.10 / 0.08 | 0.10 / 0.08 |
+| Francine + Bertha | 0.10 / 0.10 | 0.10 / 0.12 | 0.10 / 0.12 | 0.12 / 0.12 | 0.12 / 0.13 |
+
+  带业务预报的五种都有模型的格点（95,340 km²，陆地 33,679 km²）：产品的训练（Ida + 业务预报 + Francine）喂模式水位 0.14 / 0.16，喂实测 0.16 / 0.19，1 h 0.16 / 0.20，3 h 0.18 / 0.20，6 h 0.18 / 0.21 m（陆地 NSE 0.62 / 0.45 / 0.35，模式水位 / 实测 / 6 h）；加上 Bertha 的训练 0.13 / 0.14，0.15 / 0.17，0.16 / 0.18，0.17 / 0.18，0.17 / 0.19 m（NSE 0.71 / 0.55 / 0.46）。
+- **误差从哪来（6 h，整个范围的误差平方）。** 三场都用的训练：映射模型本身 62%、实测输入 17%、预报 21%（Francine 是 62% / 5% / 33%）。产品的训练：57% / 19% / 24%。也就是提前 6 h 的预报让 Bertha 的图比喂实测多 0.02 m，比喂模式水位多 0.04 到 0.05 m。
+- **哪里偏。** 一喂站上的水位（实测或预报），图在 Maurepas 湖、Pontchartrain 湖一带和密西西比河以东比数值模式高；喂模式自己的水位时这一片只是略高。图 `trial_p2m_trained_on_combinations_of_three_storms_bertha_fed_with_forecasts.png`（文章图 4 的形式：三行 = 喂模式水位、喂实测、喂 6 h 预报，三列 = 三场都用、产品的训练、产品的训练加 Bertha）。
+- **训练换一种，图差多少（喂 6 h 预报）。** 含 Ida 的四种之间，Bertha 的峰值最大减最小平均 0.03 m（陆地 0.07 m），差 0.25 m 以上 523 km²；产品的训练和加 Bertha 的训练之间平均 0.01 m，差 0.25 m 以上 333 km²。和喂实测时差不多。
+- **做法。** 输入文件 `inputs_bertha_own_datum_with_forecasts.npz`（同一个程序加 `--forecasts`），对比 `run_training_three_storms_compare_2.sh <文件> leads _with_forecasts`，十种训练各一个新文件夹 `bertha_with_forecasts_trained_on_<训练>`（3 分钟）。预报和实测配表用 `operational/extract_hourly_test.py`，写在 `bertha_case/forecast_v1/evaluation_v1/`（新文件夹）。原来的 30 组对比和文件都没有动；本地的表重出以后，原有的行逐值相同，只多了 Bertha 的 1 到 6 h。`p2m_training_combinations_trial.py` 加了一行（同一场风暴可以给几次、每次画一种输入，表里只算一次）。
+- **Slides。** `42_three_domains.pptx` 现在 36 页：三场风暴这一组是第 18 到 30 页，新加两页（Bertha 喂预报的峰值差和各时效的表；Bertha 的水位预报站点图），"不确定性来源"那页的表填上 Bertha 6 h 的 0.18 m，产品那页、小结、"能说和不能说"各补一句。
 
 **没有做的、要说明的。**
 - 抽样格点上的试验，只有映射模型。产品没有改：产品的映射模型仍是 Ida + 业务预报 + Francine。把 Bertha 加进产品要在全部格点上重新拟合，等作者定。
 - Ida 的 11 组试验都是同一场风暴，Francine 和 Bertha 各只有一组；"Ida 最重要"里分不开是风暴大、还是试验多。
-- Bertha 喂预报的结果还没有：登陆前后 10 天每小时的水位预报要用实时预报的程序补（sv7 `bertha_case/forecast_v1/`，247 个预报时刻，17 日在跑）。
+- 喂预报的 Bertha 也只是映射模型本身，不含产品后面的步骤（沼泽水位、把水面系到站上、加回 0.35 m）；按产品的全套步骤做 Bertha 的图没有做。
 - Bertha 和实测比的验证是作者在别处做的，这里没有重做。
 
 **文件。**
 - QBD：`/work/yixuan97/Bertha_case/packed/`（新文件夹），`code/pack_run_v1.py`、`pack_run_v1.sbatch`，`logs/pack_1271003.out`。
 - sv7：`bertha_case/packed/`（1.5 GB）；`p2m/training_storm_combinations_three_storms_v1/`（新文件夹，1.5 GB：`runs_and_series/` 是只有链接的文件夹加 Bertha 的控制点序列，五种拟合，30 组对比，输入文件 `inputs_francine_own_datum.npz`、`inputs_bertha_own_datum.npz`；`inputs_bertha.npz` 是用 Ida 差值的那一版，没有用；`run_training_three_storms_compare_1.sh` 没有跑过，跑的是 `_2.sh`）；`bertha_case/forecast_v1/`（实测水位一次取回，逐小时预报）。
 - 本地：`data/bertha_run/packed/`、`data/p2m_training_storm_combinations_three_storms_v1/`（不进 git）。
-- 程序：`scripts/bertha_case/pack_run.py`、`pack_run.sbatch`、`forecasts_every_hour.sh`；`scripts/p2m/storm_inputs_for_the_mapping_model.py`；`scripts/p2m/trials/run_training_three_storms_fits_1.sh`、`run_training_three_storms_compare_2.sh`；`scripts/p2m/p2m_training_combinations_trial.py`（昨天的，没有改）、`p2m_training_three_storms_summary.py`。
+- 程序：`scripts/bertha_case/pack_run.py`、`pack_run.sbatch`、`forecasts_every_hour.sh`、`forecast_station_figs.py`（Bertha 的预报 RMSE 和站点图）；`scripts/p2m/storm_inputs_for_the_mapping_model.py`；`scripts/p2m/trials/run_training_three_storms_fits_1.sh`、`run_training_three_storms_compare_2.sh`；`scripts/p2m/p2m_training_combinations_trial.py`（昨天的，没有改）、`p2m_training_three_storms_summary.py`。
 - 表和图（`35_floodmap/`）：`trial_p2m_trained_on_combinations_of_three_storms.csv`（每种训练、风暴、输入、格点组一行）、`_matrix.csv`、`_parts.csv`、`_spread.csv`，图 `.png`（Ida、Francine、Bertha、三场）和 `_pairs.png`（两两组合）；`..._with_operational_forecasts` 同样一套，图是产品的训练和加 Bertha 的训练。图是峰值差，文章图 4 的色标。

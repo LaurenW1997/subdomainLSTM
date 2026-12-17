@@ -9,7 +9,8 @@ differ. Each was compared with the numerical model by p2m_paper_format.py (field
            less land pays for it
   table    RMSE, mean difference and NSE of the peak (depth on land, depth of water on water), land with a model (km2)
   figure   peak, mapping model minus numerical model, colour scale of the paper's Fig. 4; one row per case, one column per training
-Input : --trainings NAME ... ; --cases TITLE=SERIES ... ; --dirs DIR ... (case by case, in each the trainings in order);
+Input : --trainings NAME ... ; --cases TITLE=SERIES ... ; --dirs DIR ... (case by case, in each the trainings in order; the same
+        case may be given several times with another series, to draw one row per input series);
         --grid grid_coarse_400m.npz; --isobath M
 Output: --out PREFIX -> PREFIX.csv, PREFIX.png (--draw NAME ...: only these trainings in the figure)
 Nothing is fitted, no numerical model is run.
@@ -52,7 +53,8 @@ def main() -> None:
                             r["land_with_a_model_km2"] = int((h & land).sum()) * PER / 100
                         rows.append(r)
         F.append((title, show, [np.where(h, z[f"difference | {show}"], np.nan) for z, h in zip(Z, has)], z0["lon"], z0["lat"]))
-    T = pd.DataFrame(rows); T.to_csv(a.out + ".csv", index=False); pd.set_option("display.width", 300); pd.set_option("display.max_rows", 900)
+    T = pd.DataFrame(rows).drop_duplicates(["case", "input", "training", "cells", "group"])           # a case given more than once (one row of the figure per input series) counts once
+    T.to_csv(a.out + ".csv", index=False); pd.set_option("display.width", 300); pd.set_option("display.max_rows", 900)
     for cells in T.cells.unique():
         q = T[(T.cells == cells) & T.group.isin(["entire area (land and water)", "land"]) & T.input.isin(["fed with observed levels", "1-h", "3-h", "6-h"])]
         print(cells); print(q.pivot_table(index=["case", "group", "input"], columns="training", values="rmse_m", sort=False)[a.trainings].round(3).to_string())
