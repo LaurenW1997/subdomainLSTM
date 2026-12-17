@@ -4465,3 +4465,13 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 页面（私有 Artifact，同一个地址）现在是这两个时次；`35_floodmap/floodmap_three_domains_demo.html` 是同一份。
 - sv7：新文件夹 `three_domains_demo_v1/forecast_times_20261217/`（0.7 GB），`README_9.txt`；一条命令做完整条链的新脚本 `code/three_domains_forecast_times_v1.sh`（仓库 `scripts/p2m/three_domains_forecast_times.sh`）。本地 `data/p2m_three_domains_v1/forecast_times_20261217/`（不进 git）。
 - 同时在 sv7 上开始的（还没有进页面）：路易斯安那全网格、训练里加 Bertha 的映射模型，`p2m/all_control_points_with_bertha_v1/`（`scripts/p2m/trials/whole_grid_with_bertha_fit.sh`、`whole_grid_with_bertha_model.sh`；产品的映射模型 `all_control_points_v1` 不动）。
+
+## slides 第 12 页（地图对观测）：加上 Nicholas 一行（2026-12-17）
+
+用户问这页为什么 Galveston 不和 Nicholas 比。原因：水位预报模型的训练年份包含 2021 年，Nicholas 它见过，不能用来检验“预报做的图”；所以预报那一列用 Beryl（2024，预报和映射模型都没见过，但没有数值模式结果）。Nicholas 对观测的检验（休斯顿县 160 个站，实测做图）原来只在后面的页里，第 12 页没提，看起来像漏了。用户说“加”：
+
+- 表里加一行：Galveston100m，Nicholas，休斯顿县的站 160 个，实测做图，逐时涨幅（各自减去平静期水位）的 RMSE 0.32 / 0.23 m（平均 / 中位数；来自 `galveston_nicholas_27_control_points_map_against_county_gauges_summary.csv`，不是新算的）。这一行比的是涨幅，不是 NAVD88 水位，行名里写了。
+- 第一条说明加一句：Nicholas 不在映射模型的拟合里，但在预报模型的训练年份里，所以检验的是喂实测的映射模型，不是预报。
+- 内陆河流那条加一句：这 160 个站比的是涨幅（网格里没有河道），图只报出最高涨幅的 47%（中位数）。
+
+直接在用户手改过的 deck 上改（PowerPoint 已关），没有重新生成；和改前的备份逐页比，只有第 12 页不同；第 12 页用 PowerPoint 渲染看过。用户自己在第 18 页挪了表的位置、删了表下面两句话，原样保留；`slides_three_domains.py` 跟着加了这一行和两句话，并去掉第 18 页那两句（位置的挪动程序里没有跟）。

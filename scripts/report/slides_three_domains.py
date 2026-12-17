@@ -165,6 +165,7 @@ def main() -> None:
     cols = [(0.5, 5.6, L), (6.2, 1.2, C), (7.5, 2.6, C), (10.2, 2.7, C)]
     y = table(sl, 1.1, cols, ["RMSE of the hourly water level at the gauge, mean / median (m)", "Gauges", ["Map from the", "observed levels"], ["Map from the", "forecast 6 h ahead"]], [
         ["Louisiana100m, Hurricane Francine (outside the training of the forecast)", "353", "-", "0.15 / 0.10"],
+        ["Galveston100m, Hurricane Nicholas: gauges of Harris County (RMSE of the rise)", "160", "0.32 / 0.23", "-"],
         ["Galveston100m, Hurricane Beryl: tide gauges", "8", "0.10 / 0.08", "0.15 / 0.14"],
         ["Galveston100m, Hurricane Beryl: river gauges the water level is tied to", "12", "0.16 / 0.13", "0.31 / 0.25"],
         ["Galveston100m, Hurricane Beryl: river gauges it is not tied to", "29", "2.13 / 1.77", "-"],
@@ -173,9 +174,9 @@ def main() -> None:
         ["Real time, 16 December 2026, 12 UTC, 1 to 6 h ahead: tide gauges of Louisiana, Galveston, Texas", "10 / 6 / 18", "-", "0.10 / 0.08, 0.05 / 0.05, 0.15 / 0.11"],
     ], size=12, step=0.36)
     text(sl, 0.5, y + 0.25, 12.3, 2.6, bullets([
-        "Hurricane Beryl (2024) is in no fit of a mapping model and outside the training years of the water-level model; there is no numerical run of it to compare with.",
+        "Hurricane Beryl (2024) is in no fit of a mapping model and outside the training years of the water-level model; there is no numerical run of it to compare with. Hurricane Nicholas (2021) is in no fit either, but inside those training years: it tests the mapping model fed with observed levels, not the forecast.",
         "On the sea, the bays and at the tide gauges the map lies 0.1 to 0.2 m from the observations, with observed levels and with the forecast 6 h ahead.",
-        "Inland rivers are the weak part: where the water level is not tied to a gauge, the map is metres off. The numerical runs do not match the gauges there (urban creeks of Houston in Harvey: median RMSE 0.75 m, 24 of 30 gauges above 0.5 m) and the mapping model inherits it.",
+        "Inland rivers are the weak part: where the water level is not tied to a gauge, the map is metres off. The numerical runs do not match the gauges there (urban creeks of Houston in Harvey: median RMSE 0.75 m, 24 of 30 gauges above 0.5 m) and the mapping model inherits it. In Nicholas, at the 160 gauges of Harris County, each series is taken above its own calm level, as the grid has no channel there; the map gives 47% of the highest rise (median).",
         "Water depth on land has no observation in real time. Galveston100m, 1,191 high-water marks of Harvey (a storm of the fit), median of map minus mark: +0.72 m fed with model levels, +0.75 m fed with observed levels; the numerical model itself +0.71 m.",
     ]), size=13)
 
@@ -247,10 +248,7 @@ def main() -> None:
         ["Hurricane Francine (2024)", "hindcast, landfall minus 5 days to plus 5 days", "241", "12,001 / 2,874 km²"],
         ["Tropical Storm Bertha (2026)", "hindcast, landfall minus 5 days to plus 5 days (new run)", "241", "2,621 / 485 km²"],
     ], size=12, step=0.3)
-    text(sl, 0.5, y + 0.12, 12.3, 1.5, bullets([
-        "Question of Dr. Xue: with three storms to train P2M on, what are the gains and losses of the different combinations of numerical simulations, and where do the uncertainties come from?",
-        "Bertha was run on the grid of Francine (HRRR wind and rain, cold start on 24 June 2026). It is a weak storm, and the first one that no fit of the mapping model had seen.",
-    ]), size=13)
+    # the two sentences under this table were taken off the page by the user by hand (deck saved 2026-12-17 15:10)
 
     sl = new("Seven combinations of the three storms, each tested on the three storms")
     yb = picture(sl, ts("_rmse_matrix.png"), 0.35, 1.0, 7.9, 3.7)
