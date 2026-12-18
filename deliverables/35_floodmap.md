@@ -4590,3 +4590,5 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 **更正（早上那轮 demo 的一句话）**：早上报告里说"12 UTC 的预报用 HRRR 11 UTC 的雨，是因为 12 UTC 那次还没到"，原因说错了。程序的规则就是用起报前 1 小时那次 HRRR（`hrrr_rain.py`，lag = 1，和训练一致）。sv7 `three_domains_demo_v1/README_12.txt` 记了这条更正（README_11 不改）。
 
 **文件**：`scripts/package_three_domains/`（`make_forecast_time.sh`、`build_on_sv7.sh`、`README.txt`）；给 Ziyan 的邮件草稿 `deliverables/44_email_ziyan_three_domains_package.md`（只是草稿，没有发给任何人）。
+
+**用户的决定（2026-12-18，同日稍后）**：上线用训练里有 Bertha 的 Louisiana mapping model（"含 Bertha 的"）。它本来就是脚本的默认值，包不用改；sv7 包里新增 `README_2.txt` 写明这个决定，并更正 README 里"不往文件夹写任何东西"那句（Python 会写 `__pycache__`）。邮件草稿里留给用户填的那句已改成这个决定。试运行产品 `floodmap_trial/`（排程已于 12 月 15 日结束）没有动。

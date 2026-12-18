@@ -26,7 +26,7 @@ PYTHON=/path/to/python bash make_forecast_time.sh OUT 2026-12-18T18 2026-12-18T1
 
 **Things to know**
 
-- Louisiana100m is the same chain as before, with the changes of 15 December (marsh level only on ground below 1 m; one series per USGS gauge). The folder holds two mapping models for it: with Tropical Storm Bertha in the training (default, the one of the demo) and without (the one of the trial up to 15 December). [Yixuan: say here which one should go online.]
+- Louisiana100m is the same chain as before, with the changes of 15 December (marsh level only on ground below 1 m; one series per USGS gauge). Its mapping model now has Tropical Storm Bertha in the training, next to Ida, Francine and the operational forecast cycles; this is the one to put online and the default of the script. The model without Bertha (the one of the trial up to 15 December) is in the folder too, for comparison only.
 - Galveston100m and Texas100m are new. Inland rivers are not reliable in their `floodmap.nc`: the grids have no channel at most river gauges. On the demo page the river level between gauges is drawn from the gauges; that step exists on the 400 m blocks of the page only.
 - Texas100m is trained on your Harvey run (Exp1, fully coupled) only. If the terrain of the operational Texas100m grid differs from that run, please tell me which one the system keeps.
 - The limits of the product are listed in section 7 of the README.
