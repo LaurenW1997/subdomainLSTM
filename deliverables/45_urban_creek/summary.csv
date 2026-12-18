@@ -1,0 +1,7 @@
+model,lead_h,gauges,events,share_at_peak_mean,share_at_peak_median,share_peak_mean,share_peak_median,late_h_mean,late_h_median,rmse_cm_mean,rmse_cm_median,events_with_half_the_rise_at_peak
+hrrr,1,69,1527,0.978,1.0,1.011,1.008,0.71,0.0,6.29,5.679,0.985
+hrrr,3,69,1527,0.805,0.932,1.002,1.027,1.558,1.0,18.584,18.334,0.775
+hrrr,6,69,1527,0.64,0.615,0.954,1.025,3.471,3.5,30.515,29.158,0.576
+observed,1,69,1527,0.977,0.999,1.008,1.006,0.739,0.0,5.111,5.196,0.993
+observed,3,69,1527,0.924,0.972,1.017,1.033,1.036,0.5,12.057,11.689,0.948
+observed,6,69,1527,0.9,0.948,1.022,1.063,1.833,1.0,19.683,19.567,0.912
