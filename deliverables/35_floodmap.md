@@ -4528,3 +4528,5 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 先试过用实时服务逐小时重放预报（`scripts/p2m/trials/storm_forecasts_every_hour.sh`），每个时刻 46 秒、要 3 小时，按进程号停掉了自己起的两个作业，改用上面的办法。sv7 上留下空的 `p2m/forecast_driven_checks_v1/{nicholas,harvey}_forecasts_every_hour/` 和两个 `.out`，没有删。
 
 没有跑数值模式，没有删除或覆盖服务器上的任何文件，没有排任何定时任务。
+
+**补（同一晚）。** 用户看第 5 页时问：这页的 RMSE 是不是地图在测站处对观测。不是，是地图对数值模式、全网格逐格点；"Observed levels" 那列指的是驱动映射模型的输入。表头改了：四列上面加一行 "RMSE against the numerical model (m), map driven by"，标题和说明写明比的是数值模式、不是测站；第 6–9 页图下的句子和第 10 页标题也相应写明。原文件 `43_three_domains_short.pptx` 用户在 PowerPoint 里开着，没有动；改后的存成 `43_three_domains_short_page_5_reworded.pptx`（只有这几处文字不同，数字没变）。

@@ -151,11 +151,12 @@ def main() -> None:
     ]), size=14)
 
     # ---- 5 the test, the same form for the three domains
-    sl = new("The test: the same form in the three domains")
-    text(sl, 0.5, 1.05, 12.3, 0.8, "Peak water depth of the storm: flood map against the numerical model, RMSE over the whole grid (m). The mapping model is driven by the observed levels at its control points, then by the LSTM forecast 1, 3 and 6 h ahead.", size=14)
+    sl = new("The test: flood map against the numerical model, the same form in the three domains")
+    text(sl, 0.5, 1.05, 12.3, 0.8, "What is compared: the peak water depth of the flood map and of the numerical model, at every cell of the whole grid; one RMSE (m) per test. This is not a comparison with gauges (that comes on a later page). The four columns on the right differ only in what drives the mapping model at its control points.", size=14)
+    text(sl, 8.7, 1.98, 4.4, 0.3, "RMSE against the numerical model (m), map driven by", size=13, bold=True, align=C)
     cols = [(0.5, 1.9, L), (2.45, 1.9, L), (4.35, 2.3, C), (6.6, 2.3, C), (8.9, 1.0, C), (9.9, 1.0, C), (10.9, 1.0, C), (11.9, 1.0, C)]
     row = lambda dom, st, a1, a2, v: [dom, st, a1, a2] + [f2(x) for x in v]
-    y = grid(sl, 1.95, cols, ["Domain", "Storm", ["Storm in the training", "of the mapping model"], ["Storm in the training", "years of the LSTM"], ["Observed", "levels"], ["Forecast", "1 h"], ["Forecast", "3 h"], ["Forecast", "6 h"]], [
+    y = grid(sl, 2.3, cols, ["Domain", "Storm", ["Storm in the training", "of the mapping model"], ["Storm in the training", "years of the LSTM"], ["observed", "levels"], ["forecast", "1 h"], ["forecast", "3 h"], ["forecast", "6 h"]], [
         row("Louisiana100m", "Francine 2024", "yes", "no", fr), row("Louisiana100m", "Bertha 2026", "no", "no", be),
         row("Galveston100m", "Nicholas 2021", "no", "yes", ga), row("Texas100m", "Harvey 2017", "yes", "yes", tx),
     ], size=14, line=0.25, pad=0.14)
@@ -175,10 +176,10 @@ def main() -> None:
                                   ("Texas100m", "Hurricane Harvey", "texas_harvey", tx, "The storm is in the training of the mapping model and inside the training years of the LSTM.")):
         sl = new(f"{dom}, {st}: numerical model, map from the 6 h forecast, difference")
         yb = picture(sl, S / f"{FIG}_{tag}_map_from_the_6h_forecast_peak_maps_and_difference.png", 0.3, 1.0, 12.7, 5.0)
-        text(sl, 0.5, max(yb, 5.2) + 0.15, 12.3, 1.0, f"RMSE of the peak depth, whole grid: {f2(v[3])} m with the forecast 6 h ahead ({f2(v[0])} m with observed levels). {note}", size=15)
+        text(sl, 0.5, max(yb, 5.2) + 0.15, 12.3, 1.0, f"RMSE of the peak depth against the numerical model, whole grid: {f2(v[3])} m with the map driven by the forecast 6 h ahead ({f2(v[0])} m driven by observed levels). {note}", size=15)
 
     # ---- 10 against observations
-    sl = new("The flood map against observations, in storms the LSTM has not seen")
+    sl = new("The flood map against observations at the gauges, in storms the LSTM has not seen")
     cols = [(0.5, 6.2, L), (6.8, 1.4, C), (8.3, 4.5, C)]
     y = grid(sl, 1.15, cols, ["Hourly water level of the map at the gauge", "Gauges", ["Map from the forecast 6 h ahead:", "RMSE, mean / median (m)"]], [
         ["Louisiana100m, Hurricane Francine (2024)", "353", "0.15 / 0.10"],
