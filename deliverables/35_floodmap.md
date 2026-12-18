@@ -4532,3 +4532,5 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 **补（同一晚）。** 用户看第 5 页时问：这页的 RMSE 是不是地图在测站处对观测。不是，是地图对数值模式、全网格逐格点；"Observed levels" 那列指的是驱动映射模型的输入。表头改了：四列上面加一行 "RMSE against the numerical model (m), map driven by"，标题和说明写明比的是数值模式、不是测站；第 6–9 页图下的句子和第 10 页标题也相应写明。原文件 `43_three_domains_short.pptx` 用户在 PowerPoint 里开着，没有动；改后的存成 `43_three_domains_short_page_5_reworded.pptx`（只有这几处文字不同，数字没变）。
 
 **再补（同一晚，逐页核对时发现的两处错）。** (1) 第 11、12 页"只用 Francine + Bertha 训练时 Ida 的误差"我写成 0.40，表里是 0.395，应为 0.39（共三处：第 11 页表格一格，第 12 页两处 "0.40 to 0.47"）。0.40 是我从对话摘要里抄的，没有回表核对。(2) 第 4 页说业务预报是 "daily"，不对：是业务系统的 72 小时预报，约每 3 天一次。程序 `slides_three_domains_short.py` 已改，并跟上用户自己在第 11 页的改动（去掉 "Dr. Xue's question:"）。两个 pptx 都没有重新生成：`43_three_domains_short.pptx` 用户手改过，`…_page_5_reworded.pptx` 用户正开着；这几处请用户手改，或关掉后由我写回。其余核对过的数：组合表其余各格、各训练有映射模型的陆地面积、ensemble 的 13%、对观测的 353 个站 0.15 / 0.10，都和原表一致。
+
+**改进文件（同一晚，用户："已关，你改"）。** 两个 pptx 都原地改了这几处文字，没有重新生成：第 4 页业务预报那句、第 11 页表格 0.40 → 0.39、第 12 页两处 0.40 to 0.47 → 0.39 to 0.47。`43_three_domains_short.pptx` 里用户自己的改动（第 11 页去掉 "Dr. Xue's question:"）保留；`…_page_5_reworded.pptx` 用户没有改过，把同一处也跟上。改前各留了副本比对，改后的第 4、11、12 页经 PowerPoint 渲染看过。
