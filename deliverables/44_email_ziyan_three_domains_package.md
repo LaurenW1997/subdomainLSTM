@@ -8,6 +8,8 @@ The flood map now covers the three domains (Louisiana100m, Galveston100m, Texas1
 
 `/data/ywan245/subdomainLSTM/flood_map_three_domains_package_v1/` on sv7 (6.3 GB, readable by everyone; `README.txt` inside)
 
+Please copy the whole folder from sv7 (`cp -r` or `rsync`); there is no need to pull anything from GitHub. The folder is complete by itself, and the model files (6.3 GB) are not on GitHub.
+
 **How to run it**
 
 ```
