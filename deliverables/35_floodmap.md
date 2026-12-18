@@ -4534,3 +4534,22 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 **再补（同一晚，逐页核对时发现的两处错）。** (1) 第 11、12 页"只用 Francine + Bertha 训练时 Ida 的误差"我写成 0.40，表里是 0.395，应为 0.39（共三处：第 11 页表格一格，第 12 页两处 "0.40 to 0.47"）。0.40 是我从对话摘要里抄的，没有回表核对。(2) 第 4 页说业务预报是 "daily"，不对：是业务系统的 72 小时预报，约每 3 天一次。程序 `slides_three_domains_short.py` 已改，并跟上用户自己在第 11 页的改动（去掉 "Dr. Xue's question:"）。两个 pptx 都没有重新生成：`43_three_domains_short.pptx` 用户手改过，`…_page_5_reworded.pptx` 用户正开着；这几处请用户手改，或关掉后由我写回。其余核对过的数：组合表其余各格、各训练有映射模型的陆地面积、ensemble 的 13%、对观测的 353 个站 0.15 / 0.10，都和原表一致。
 
 **改进文件（同一晚，用户："已关，你改"）。** 两个 pptx 都原地改了这几处文字，没有重新生成：第 4 页业务预报那句、第 11 页表格 0.40 → 0.39、第 12 页两处 0.40 to 0.47 → 0.39 to 0.47。`43_three_domains_short.pptx` 里用户自己的改动（第 11 页去掉 "Dr. Xue's question:"）保留；`…_page_5_reworded.pptx` 用户没有改过，把同一处也跟上。改前各留了副本比对，改后的第 4、11、12 页经 PowerPoint 渲染看过。
+
+## 全网格、训练里加 Bertha 的 Louisiana 映射模型：对数值模式的结果（2026-12-17 晚，补上一节欠的图和表）
+
+用户问加 Bertha 训练的结果。数来自 sv7 `compare_{ida,francine,bertha}_mapping_model_{in_use,with_bertha}` 的 `metrics.csv`（本地 `data/p2m_all_control_points_with_bertha_v1/`），最高水深对数值模式，全网格、有映射模型的格点，RMSE（m）：
+
+| 风暴 | 映射模型 | 喂 run 的水位 | 喂实测 | 1 h | 3 h | 6 h |
+|---|---|---|---|---|---|---|
+| Bertha | 训练里没有 Bertha（试运行产品用的） | 0.136 | 0.156 | 0.162 | 0.172 | 0.179 |
+| Bertha | 训练里加了 Bertha | 0.126 | 0.147 | 0.153 | 0.164 | 0.171 |
+| Francine | 没有 Bertha | 0.180 | 0.193 | 0.189 | 0.190 | 0.233 |
+| Francine | 加了 Bertha | 0.180 | 0.193 | 0.189 | 0.190 | 0.232 |
+| Ida | 没有 Bertha | 0.207 | 0.263 | — | — | — |
+| Ida | 加了 Bertha | 0.209 | 0.263 | — | — | — |
+
+- Bertha 各列都好 0.01 m 左右（陆地：喂 run 0.152 → 0.132，6 h 0.196 → 0.179）；Francine、Ida 不变（差在 0.002 m 以内）。
+- 有映射模型的陆地 40,376 → 40,801 km²（多 425 km²），没有格点丢掉模型。
+- 要说明的：加了 Bertha 以后，Bertha 就在训练里了，这 0.01 m 是训练过的风暴上的改善，不是独立检验；独立的数是没加 Bertha 的那一行（6 h 0.18 m）。Bertha 是弱风暴，对大风暴有没有帮助，这三场看不出来。
+- 图和表（文章的图 3、图 4、表 1，提前 1 到 6 小时）：`deliverables/35_floodmap/louisiana_bertha_whole_grid_mapping_model_{trained_with_bertha,in_use_trained_without_bertha}_{peak_maps,peak_differences,table}.png`（表另有 `.csv`）。Francine、Ida 两个模型结果相同，没有另画。
+- 现状不变：demo 页面的 Louisiana 用加了 Bertha 的模型；试运行产品 `floodmap_trial/` 和它的映射模型没有动，要不要换等用户的话。
