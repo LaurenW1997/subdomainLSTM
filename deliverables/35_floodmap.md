@@ -4553,3 +4553,10 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 要说明的：加了 Bertha 以后，Bertha 就在训练里了，这 0.01 m 是训练过的风暴上的改善，不是独立检验；独立的数是没加 Bertha 的那一行（6 h 0.18 m）。Bertha 是弱风暴，对大风暴有没有帮助，这三场看不出来。
 - 图和表（文章的图 3、图 4、表 1，提前 1 到 6 小时）：`deliverables/35_floodmap/louisiana_bertha_whole_grid_mapping_model_{trained_with_bertha,in_use_trained_without_bertha}_{peak_maps,peak_differences,table}.png`（表另有 `.csv`）。Francine、Ida 两个模型结果相同，没有另画。
 - 现状不变：demo 页面的 Louisiana 用加了 Bertha 的模型；试运行产品 `floodmap_trial/` 和它的映射模型没有动，要不要换等用户的话。
+
+## 三个 domain 的 demo：组会前再更新两轮（2026-12-17 晚到 12-18 早）
+
+用户：明天（12 月 18 日）上午 9 点（中部时间）开会，之前 demo 再跑两轮，8 点要最终版。
+
+- **第一轮（12 月 18 日 02:03–02:23 UTC，即 17 日晚 8 点多）**：预报时刻 12 月 18 日 00 UTC 和 12 月 17 日 18 UTC（后者带事后的实测）。sv7 新文件夹 `three_domains_demo_v1/forecast_times_20261218T00/`（979 MB），做法和 12 月 17 日那次完全一样（`three_domains_forecast_times_v1.sh`，带 HRRR、RAP、GFS 三个成员；再用加了 Bertha 训练的映射模型重出 Louisiana 的图）。两个时刻三张图和全部成员都成功。本地新脚本 `scripts/p2m/three_domains_demo_page_from_sv7.sh` 一步做完取数据、河段水位、并入成员、出页面。页面本地打开检查过（无报错），私人 Artifact 已更新（同一地址）。18 日 00 UTC：403 个站，成员之间 6 小时差平均 0.4 cm、最大 4 cm；17 日 18 UTC 对事后实测（401 个站）1–6 h RMSE 各站平均 / 中位数 1.3 / 0.6 cm。sv7 说明 `README_10.txt`。
+- **第二轮（计划 12 月 18 日约 13 UTC，即早上约 7 点）**：预报时刻 12 月 18 日 12 UTC 和 06 UTC，新文件夹 `forecast_times_20261218T12/`。由本机这个会话到点唤醒后手工起，sv7 上没有排定时任务。12 UTC 的预报离起报只有约 1 小时，HRRR 等数据可能还没到齐；到不齐就只放 06 UTC，如实告诉用户。
