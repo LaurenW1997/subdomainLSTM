@@ -12,6 +12,7 @@ the level above the ordinary level of the river, and a click names the two gauge
 Input : --data JSON.gz of floodmap_three_domains_data.py
 Output: --out HTML (new)
 Usage : python floodmap_three_domains_page.py --data FILE.json.gz --out FILE.html
+        [--louisiana-training "the Ida, Francine and Bertha runs and operational forecast cycles"]
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ RIVER = ["#c9b3e6", "#b294da", "#9a76cb", "#8159b8", "#683f9f", "#4f2a80", "#361
 SPREAD = ["#fde9cf", "#fbcd93", "#f5a552", "#e2711d", "#b84a0e", "#7a2b05"]; SPREAD_B = [0.05, 0.1, 0.2, 0.5, 1.0, 2.0]      # largest minus smallest of the ensemble members (m)
 MEMBER = ["#0072b2", "#e69f00", "#b0478a", "#3a7d44"]      # one colour per member, in the order of the data      # rivers between gauges: level above the ordinary level (m)
 RIVER_CHECK = "Between gauges the level is less sure than at a gauge. Check with 108 hidden gauges (each worked out from the gauge above and the gauge below): the ordinary level of the point is off by 0.6 m on average, 0.4 m in the median; in high water the rise carried from the gauges adds about 0.6 to 0.9 m. Lakes and reservoirs on the reach are not treated separately."
+LOUISIANA_TRAINING = "the Ida and Francine runs and operational forecast cycles"      # the mapping model of the trial product
 NOTES = {  # what the map of each domain is made of; shown with a point of that domain
     "Louisiana100m": {"short": "trial product: marsh level fitted on observations near the marsh gauges, mapping model elsewhere (trained on the Ida and Francine runs and operational forecast cycles, 30 control points)",
                       "land": "Depth of the trial product of Louisiana100m: near the marsh gauges (ground below 1 m) the water level fitted on observations minus the ground, in the Atchafalaya floodway the level of its gauges, elsewhere the mapping model after Bao et al. (2025) with all 30 control points.",
@@ -268,7 +270,10 @@ setCase(CASE); if (D.ensemble) $("ensintro").textContent = "Ensemble: the same f
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(); ap.add_argument("--data", required=True); ap.add_argument("--out", required=True); a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"
+    ap = argparse.ArgumentParser(); ap.add_argument("--data", required=True); ap.add_argument("--out", required=True)
+    ap.add_argument("--louisiana-training", default=LOUISIANA_TRAINING, help="what the mapping model of Louisiana100m was trained on, as the page names it (when the maps come from another mapping model)")
+    a = ap.parse_args(); out = Path(a.out); assert not out.exists(), f"{out} exists"; assert LOUISIANA_TRAINING in NOTES["Louisiana100m"]["short"]
+    NOTES["Louisiana100m"]["short"] = NOTES["Louisiana100m"]["short"].replace(LOUISIANA_TRAINING, a.louisiana_training)
     packed = Path(a.data).read_bytes(); data = json.loads(gzip.decompress(packed)); assert set(data["domains"]) <= set(NOTES), "a domain without a description"
     page = PAGE
     for k, v in (("__DATAZ__", base64.b64encode(packed).decode()), ("__NOTES__", json.dumps(NOTES)), ("__DEPTH__", json.dumps(DEPTH)), ("__DEPTH_B__", json.dumps(DEPTH_B)), ("__LEVEL__", json.dumps(LEVEL)), ("__LEVEL_B__", json.dumps(LEVEL_B)), ("__RIVER__", json.dumps(RIVER)), ("__RIVER_B__", json.dumps(RIVER_B)), ("__SPREAD__", json.dumps(SPREAD)), ("__SPREAD_B__", json.dumps(SPREAD_B)), ("__MEMBER__", json.dumps(MEMBER)), ("__RIVERCHECK__", RIVER_CHECK), ("__DEPTHMID__", DEPTH[3]), ("__LEVELMID__", LEVEL[3]), ("__RIVERMID__", RIVER[3]), ("__DRYKEY__", DRY), ("__DRY__", DRY), ("__SEA__", SEA)):

@@ -4475,3 +4475,15 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 内陆河流那条加一句：这 160 个站比的是涨幅（网格里没有河道），图只报出最高涨幅的 47%（中位数）。
 
 直接在用户手改过的 deck 上改（PowerPoint 已关），没有重新生成；和改前的备份逐页比，只有第 12 页不同；第 12 页用 PowerPoint 渲染看过。用户自己在第 18 页挪了表的位置、删了表下面两句话，原样保留；`slides_three_domains.py` 跟着加了这一行和两句话，并去掉第 18 页那两句（位置的挪动程序里没有跟）。
+
+## 路易斯安那全网格、训练里加 Bertha 的映射模型：拟合完成，demo 里的路易斯安那换成它（2026-12-17 夜，UTC 12 月 18 日 00 时）
+
+- **拟合。** sv7 `p2m/all_control_points_with_bertha_v1/`：和产品的映射模型同一个程序、同样的格点、分 12 部分、同样的设置，训练 = Ida 11 组 + 业务预报 44 个周期 + Francine + Bertha。20:18 UTC 开始，00:20 UTC 拟合完，拼成一个模型 `model_whole_grid/model.npz`（拼好后抽查每部分 5,000 个格点，系数和各部分文件里的一致）。有模型的格点 10,604,886 个。Francine 和 Bertha 的网格与 Ida 不同的 46,394 个格点，沿用原来不含 Francine 的拟合。
+- **水面系到站上。** 新文件夹 `p2m/water_tie_with_bertha_v1/`，做法和产品的 `water_tie_v3` 一样（22 个回放时次）；每个 400 m 水面格子加的量 -2.29 到 +0.52 m，中位数 +0.06 m；深于 200 m 的海面去掉。
+- **demo。** 12 月 17 日 12 和 18 UTC 两个时次，路易斯安那的图用这个模型和它的水面校正重做（产品的预报和 HRRR、RAP、GFS 三个成员，共 8 张图，3 分钟，没有警告）；其它步骤和设置都和试运行产品一样；Galveston100m 和 Texas100m 的图原样读入。页面（私有 Artifact，同一个地址）已更新，路易斯安那的说明里写了训练含 Bertha；`35_floodmap/floodmap_three_domains_demo.html` 是同一份。把这个模型放进 demo 是我定的；试运行产品和它的模型 `all_control_points_v1` 没有动。
+- **两个模型的图差多少（同一份预报，平静的一天）。** 陆地 40,518 km² 两张图都有水深的格点：水深平均都是 0.06 m，差的绝对值平均 0.005 到 0.007 m；差 0.10 m 以上 456 到 739 km²，0.25 m 以上 108 到 182 km²，0.50 m 以上 23 到 46 km²（两个时次、0 到 6 h）。水面水位差的绝对值平均 0.001 到 0.002 m，差 0.10 m 以上不到 2 km²。加 Bertha 以后多 425 km² 的陆地有了图（原来没有模型），这一天全是干的；没有格点失去图。
+- **差在哪里（18 UTC，6 h）。** 差 0.25 m 以上的 182 km² 全在映射模型管的陆地上，散在北边内陆（北纬 30.25 度以北为主）。那里原模型给的水深中位数 0.37 m，加 Bertha 的模型中位数 0 m：135 km² 变浅，46 km² 变深。平静的一天内陆不该有这些水，所以变浅看起来是对的方向，但这一点没有拿观测验证过（我的理解）。
+- 表：`data/p2m_three_domains_v1/forecast_times_20261217/louisiana_mapping_model_with_bertha/two_mapping_models_compare.csv`（不进 git），程序 `scripts/p2m/trials/floodmap_two_mapping_models_compare.py`。
+- 页面程序 `floodmap_three_domains_page.py` 加了一个选项 `--louisiana-training`（页面上路易斯安那映射模型的训练怎么写；不给就是产品的写法）。
+- sv7 新加的：`three_domains_demo_v1/forecast_times_20261217/louisiana_mapping_model_with_bertha/`（79 MB）、`ensemble_hrrr_rap_gfs_louisiana_mapping_model_with_bertha/`（242 MB）、`run_louisiana_mapping_model_with_bertha.out`、`page_data/three_domains_20261217T18_and_T12_louisiana_mapping_model_with_bertha.json.gz`、`code/floodmap_two_mapping_models_compare_v1.py`。没有删除或覆盖任何文件。
+- **还在跑。** 两个模型（加 Bertha 的、产品的）在全网格上对数值模式的对比，Ida、Francine、Bertha 三场，按文章的形式；跑完出图 3、图 4、表 1。
