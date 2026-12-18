@@ -4559,4 +4559,34 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 用户：明天（12 月 18 日）上午 9 点（中部时间）开会，之前 demo 再跑两轮，8 点要最终版。
 
 - **第一轮（12 月 18 日 02:03–02:23 UTC，即 17 日晚 8 点多）**：预报时刻 12 月 18 日 00 UTC 和 12 月 17 日 18 UTC（后者带事后的实测）。sv7 新文件夹 `three_domains_demo_v1/forecast_times_20261218T00/`（979 MB），做法和 12 月 17 日那次完全一样（`three_domains_forecast_times_v1.sh`，带 HRRR、RAP、GFS 三个成员；再用加了 Bertha 训练的映射模型重出 Louisiana 的图）。两个时刻三张图和全部成员都成功。本地新脚本 `scripts/p2m/three_domains_demo_page_from_sv7.sh` 一步做完取数据、河段水位、并入成员、出页面。页面本地打开检查过（无报错），私人 Artifact 已更新（同一地址）。18 日 00 UTC：403 个站，成员之间 6 小时差平均 0.4 cm、最大 4 cm；17 日 18 UTC 对事后实测（401 个站）1–6 h RMSE 各站平均 / 中位数 1.3 / 0.6 cm。sv7 说明 `README_10.txt`。
-- **第二轮（12 月 18 日 12:55–13:14 UTC，即早上 6:55–7:14；会上用的最终版）**：预报时刻 12 月 18 日 12 UTC 和 06 UTC（后者带事后的实测）。sv7 新文件夹 `three_domains_demo_v1/forecast_times_20261218T12/`（960 MB），做法同第一轮；由本机这个会话到点唤醒后手工起，sv7 上没有排定时任务。两个时刻三张图和全部成员都成功，没有时刻被跳过。12 UTC 是起报后 1 小时做的（13:01 UTC）：404 个站有预报；未来 6 小时的雨用的是 HRRR 11 UTC 那次预报（提前 2 到 7 小时），12 UTC 那次当时还没到（程序自带的做法，不是这次改的）。页面本地打开检查过（无报错），私人 Artifact 13:15 UTC 更新（同一地址）。18 日 12 UTC：404 个站，成员之间 6 小时差平均 / 中位数 0.2 / 0.1 cm、最大 3 cm（Freshwater Canal Locks）；18 日 06 UTC 对事后实测（402 个站）1–6 h RMSE 各站平均 / 中位数 1.4 / 0.5 cm（产品），实测落在成员范围内的小时占 18%。sv7 说明 `README_11.txt`。
+- **第二轮（12 月 18 日 12:55–13:14 UTC，即早上 6:55–7:14；会上用的最终版）**：预报时刻 12 月 18 日 12 UTC 和 06 UTC（后者带事后的实测）。sv7 新文件夹 `three_domains_demo_v1/forecast_times_20261218T12/`（960 MB），做法同第一轮；由本机这个会话到点唤醒后手工起，sv7 上没有排定时任务。两个时刻三张图和全部成员都成功，没有时刻被跳过。12 UTC 是起报后 1 小时做的（13:01 UTC）：404 个站有预报；未来 6 小时的雨用的是 HRRR 11 UTC 那次预报（提前 2 到 7 小时）。（更正，同日下午：这里原来写“12 UTC 那次当时还没到”，不对。程序的规则就是用起报前 1 小时那次 HRRR，和训练时一致，与数据到没到无关；下午重跑 12 UTC 时用的仍是 11 UTC 那次。）页面本地打开检查过（无报错），私人 Artifact 13:15 UTC 更新（同一地址）。18 日 12 UTC：404 个站，成员之间 6 小时差平均 / 中位数 0.2 / 0.1 cm、最大 3 cm（Freshwater Canal Locks）；18 日 06 UTC 对事后实测（402 个站）1–6 h RMSE 各站平均 / 中位数 1.4 / 0.5 cm（产品），实测落在成员范围内的小时占 18%。sv7 说明 `README_11.txt`。
+
+## 三个 domain 的模型整理成一个包，准备交给 Ziyan 上线（2026-12-18 下午）
+
+用户："整理一下这三个domain的model 准备发给Ziyan上线"。只做整理和准备，没有往组里的业务系统放任何东西；搬过去由 Ziyan 做。
+
+**包在哪**：sv7 `/data/ywan245/subdomainLSTM/flood_map_three_domains_package_v1/`（新文件夹，6.3 GB，154 个文件，`README.txt` 在里面）。大文件（模型、网格）用硬链接，是原文件的第二个名字，不多占磁盘；小文件是拷贝。原有文件一个没动。`PROVENANCE.txt`、`_2`、`_3` 列出每个文件来自 sv7 哪里（带 md5）。
+
+**包里有什么**
+- `make_forecast_time.sh`：一个命令做完整条链（LSTM 预报 → 跳变检查、不用的站 → 三个 domain 的 `floodmap.nc` → 可选的 HRRR / RAP / GFS 成员 → 可选的页面）。路径全部相对包自己，输出写到命令行给的文件夹。把 12 月 17–18 日 demo 用的四个脚本（`floodmap_auto_v20.sh`、`three_domains_forecast_times_v1.sh`、`three_domains_louisiana_other_mapping_model_v1.sh`、`ensemble_three_domains_members_v1.sh`）和本机的出页面脚本合成了一个；每一步的命令行和选项照抄，没有改算法。
+- `code/`：预报程序（`repo_future_products_20261215` 的那份，和产品用的 `repo_one_usgs_series_20261215` 只差"成员"这一个选项，核对过）、出图程序（Louisiana `floodmap_cycle_v18.py`，Galveston / Texas `floodmap_cycle_packed_v3.py`）、页面程序。本机 `scripts/` 里的版本和服务器上在用的逐个 md5 相同。
+- `models/`：LSTM（五个模型取平均）；Louisiana 两个 mapping model（训练里有 / 没有 Bertha）各带自己的水面对站文件，以及湿地水位模型、泄洪道、控制点范围等；Galveston、Texas 的 mapping model、网格、对站文件；河段水位的表。
+- 出图实际只需要约 4.5 GB。训练用的 37 GB run 不需要。Louisiana 出图程序从训练统计里只读控制点的均值和协方差（n、Sx、Sxx），所以另写了 12 个小文件（每个 11 KB）代替每个 350 MB 的原文件，逐个核对相等。
+
+**两项检验**（sv7 `flood_map_three_domains_package_v1_checks/`，0.8 GB）
+1. 用包从 demo 的同一份预报（12 月 18 日 12 UTC）出三张图：和 demo 的图逐格点、逐变量完全一致（三个 domain）。
+2. 只用这个包、空缓存，从头跑 12 月 18 日 18 UTC 和 12 UTC，带三个成员和页面：19 分钟（两个时刻的预报加三张图各 9 分钟和 6 分钟，成员和页面 4 分钟）；两个时刻都是 404 个站有预报，产品和每个成员的三张图都做出，页面在本机打开无报错。
+   - 12 UTC 这个时刻在 21 UTC 重做，和早上 13 UTC 做的比：预报平均差 0.001 m，最大 0.03 m（8 个站超过 0.01 m，是晚到或被修订的读数）。提前 6 小时水深差超过 0.05 m / 0.3 m 的陆地：Louisiana 31 / 6 km²（共 40,943 km²），Galveston 2 / 0.2 km²，Texas 1 / 0 km²。Louisiana 有单个格点差到 6.9 m：就是之前记过的"先判干湿再给水深"的格点，输入变 1 cm 水深就跳几米。没有处理。
+
+**我定的、要用户说话的**
+- Louisiana 默认用训练里有 Bertha 的 mapping model（和 demo 一致）；试运行产品用的是没有 Bertha 的。两个都在包里，用 `LOUISIANA_MODEL` 切换。上线用哪个要用户定，之前问过一次还没有答复。
+- 成员和页面默认都开（`MEMBERS=1`、`PAGE=1`），和 demo 一致。
+- Galveston、Texas 的"站与站之间的河流水位"只存在于页面的 400 m 格子上，不在 `floodmap.nc` 里。Ziyan 的网站如果直接读 nc，就没有这一步。
+
+**小毛病**
+- 试跑时 Python 在包的 `code/` 里写了 `__pycache__`，README 里"不往这个文件夹写任何东西"这句不完全对（文件夹只读时不会写）。服务器上的文件不覆盖，下次出 README_2 时一并更正。
+- 第一版精简统计的小程序在第 9 个文件处停了（遇到另一种格式的文件），补了第二个小程序做完剩下 4 个；多写的 `sums_Exp1_fully_coupled.npz` 出图不用，留着。
+
+**更正（早上那轮 demo 的一句话）**：早上报告里说"12 UTC 的预报用 HRRR 11 UTC 的雨，是因为 12 UTC 那次还没到"，原因说错了。程序的规则就是用起报前 1 小时那次 HRRR（`hrrr_rain.py`，lag = 1，和训练一致）。sv7 `three_domains_demo_v1/README_12.txt` 记了这条更正（README_11 不改）。
+
+**文件**：`scripts/package_three_domains/`（`make_forecast_time.sh`、`build_on_sv7.sh`、`README.txt`）；给 Ziyan 的邮件草稿 `deliverables/44_email_ziyan_three_domains_package.md`（只是草稿，没有发给任何人）。
