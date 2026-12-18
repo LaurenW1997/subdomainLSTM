@@ -4487,3 +4487,44 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 - 页面程序 `floodmap_three_domains_page.py` 加了一个选项 `--louisiana-training`（页面上路易斯安那映射模型的训练怎么写；不给就是产品的写法）。
 - sv7 新加的：`three_domains_demo_v1/forecast_times_20261217/louisiana_mapping_model_with_bertha/`（79 MB）、`ensemble_hrrr_rap_gfs_louisiana_mapping_model_with_bertha/`（242 MB）、`run_louisiana_mapping_model_with_bertha.out`、`page_data/three_domains_20261217T18_and_T12_louisiana_mapping_model_with_bertha.json.gz`、`code/floodmap_two_mapping_models_compare_v1.py`。没有删除或覆盖任何文件。
 - **还在跑。** 两个模型（加 Bertha 的、产品的）在全网格上对数值模式的对比，Ida、Francine、Bertha 三场，按文章的形式；跑完出图 3、图 4、表 1。
+
+## 三个 domain 用同一种形式检验；新做的一份短 slides（2026-12-17 晚）
+
+起因：用户说原来那份 slides（`42_three_domains.pptx`）逻辑乱，不能用。问题有三处：三个 domain 不在同一把尺子上（Louisiana 给的是预报驱动的产品，Galveston、Texas 给的是喂模式水位 / 喂实测）；"训练用什么"和"出图时喂什么"从没先讲清；每页东西太多（陆地 / 全区域各一个数，组里不关心）。用户的要求：重新做，LSTM 用什么数据、每个映射模型用什么数据，全部列清楚。
+
+### 一、把三个 domain 放到同一种形式
+
+形式：风暴的最高水深，映射模型对数值模式，全网格、有映射模型的格点，一个 RMSE；映射模型先用控制点的实测水位驱动，再用 LSTM 提前 1 到 6 小时的预报驱动。都是映射模型单独的结果，不含产品后面的步骤。
+
+| Domain | 风暴 | 在映射模型的训练里 | 在 LSTM 的训练年份里 | 实测 | 1 h | 3 h | 6 h |
+|---|---|---|---|---|---|---|---|
+| Louisiana100m | Francine 2024 | 是 | 否 | 0.19 | 0.19 | 0.19 | 0.23 |
+| Louisiana100m | Bertha 2026 | 否 | 否 | 0.16 | 0.16 | 0.17 | 0.18 |
+| Galveston100m | Nicholas 2021 | 否 | 是 | 0.68 | 0.68 | 0.66 | 0.59 |
+| Texas100m | Harvey 2017 | 是 | 是 | 0.20 | 0.19 | 0.21 | 0.19 |
+
+- **Louisiana 两行**来自上一节说"还在跑"的全网格对比（在用的映射模型，sv7 `compare_{francine,bertha}_mapping_model_in_use`），已跑完。加 Bertha 训练的那个模型：Bertha 实测 0.15、6 小时 0.17（在用的 0.16、0.18）；Francine 各列相同；Ida（234 小时）喂模式水位 0.21、喂实测 0.26，两个模型相同。
+- **Galveston、Texas 两行是这次新算的。** Nicholas、Harvey 都在 LSTM 的训练年份里，所以这两行的预报是样本内的，比新风暴里的预报好，slides 上写明了。
+  - 预报：sv7 上用 `forecast_inputs.py --any-period`（Beryl、Francine 用的同一个程序，读数据集，不走实时服务）逐小时出预报。Nicholas：Galveston 61 个测站，288 个起报时刻（2021-09-08 00 到 09-19 23），RMSE 2.8 / 6.6 / 10.5 cm（1 / 3 / 6 h）；Harvey：Texas 70 个测站，264 个起报时刻，3.6 / 8.1 / 13.8 cm。文件：sv7 `p2m/forecast_driven_checks_v1/lstm_forecasts_{galveston_gauges_nicholas,texas_gauges_harvey}.npz`。
+  - 输入：新程序 `scripts/p2m/galveston/inputs_with_forecasts_packed.py`，在原有的输入文件上加 `lead_1h` 到 `lead_6h`：某小时的值 = 实测输入 +（提前 h 小时起报的预报 − 该小时的观测）；缺预报的小时保留实测（Galveston 6,507 个里 2 个，Texas 3,510 个里 13 到 16 个）。
+  - 对比：QBD 作业 1272123（`forecast_compare_1.sbatch`，64 核，要 1.5 小时、实际约 15 分钟），用原来的 `paper_format_packed_v2.py` / `paper_format_packed.py` 和原来的两个映射模型。结果在 QBD `p2m_galveston_v1/nicholas_27_control_points_all_with_forecasts_v1/`、`p2m_texas_v1/harvey_training_storm_18_control_points_with_forecasts_v1/`，本地 `data/p2m_forecast_driven_checks_v1/`。
+  - 核对：喂模式水位、喂实测两列和以前的结果一致（Galveston 0.67 / 0.68，Texas 0.18 / 0.20）。
+- **怎么读。** 从实测到 6 小时预报，四行的变化是 +0.04、+0.02、−0.09、−0.01 m：水位预报不是地图的瓶颈。Galveston 的误差随提前量反而变小，原因没有查（不能读成"预报让地图变好"）。Galveston 是最弱的：映射模型只见过一场飓风（Harvey），最大的差在 Brazos 河沿线，映射模型给的水比模式深。Texas 只有一场，0.20 m 是训练风暴上的数，不是独立检验。
+- 图（文章图 3、图 4 合成一行：数值模式、6 小时预报的地图、差）：`deliverables/35_floodmap/same_form_three_domains_{louisiana_francine,louisiana_bertha,galveston_nicholas,texas_harvey}_map_from_the_6h_forecast_peak_maps_and_difference.png`，各带一张表（`_table.png`、`.csv`）。
+
+### 二、新的一份短 slides
+
+`deliverables/43_three_domains_short.pptx`，15 页，程序 `scripts/report/slides_three_domains_short.py`。原来那份用户正在手改，没有动。
+
+顺序：产品（1）→ 两个模型、两步：训练一次、每个预报时刻出图（2）→ LSTM 的数据（3）→ 三个映射模型的数据（4）→ 同一种形式的检验表（5）→ 四张同样版式的图（6–9）→ 对观测（10）→ 三场风暴的组合和得失（11–12）→ ensemble（13）→ 能说和不能说的（14）→ 问组里的问题（15）。
+
+固定用词：water-level model (LSTM)、mapping model (P2M)、trained on、driven by。每个结果一个数，不分陆地 / 全区域，不写同事名字。每页都经 PowerPoint 渲染后看过（没有关用户开着的 PowerPoint）。
+
+- LSTM 的数据（第 3 页，从 `runs/v14_stale25/best.pt` 的参数、程序和文档核对）：1,010 个测站一个模型；训练 2014 年 7 月到 2022 年（HRRR 降雨预报是输入，存档从 2014-07 开始）、验证 2023、检验 2024–2025；每个输入在训练里和实时里各用什么来源列成表；五个模型的平均；检验 443 个测站 6 小时 RMSE 6.8 / 5.5 cm（均值 / 中位数）。
+- 映射模型的数据（第 4 页）：Louisiana = Ida 11 个实验 2,915 h + Francine 241 h + 业务预报 44 个周期 2,790 h，留出 Bertha；Galveston = Harvey 1,440 h + 业务预报 33 个周期 2,409 h，留出 Nicholas；Texas = Harvey 264 h，没有留出的。
+
+### 三、没用上的东西
+
+先试过用实时服务逐小时重放预报（`scripts/p2m/trials/storm_forecasts_every_hour.sh`），每个时刻 46 秒、要 3 小时，按进程号停掉了自己起的两个作业，改用上面的办法。sv7 上留下空的 `p2m/forecast_driven_checks_v1/{nicholas,harvey}_forecasts_every_hour/` 和两个 `.out`，没有删。
+
+没有跑数值模式，没有删除或覆盖服务器上的任何文件，没有排任何定时任务。
