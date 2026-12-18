@@ -145,7 +145,7 @@ def main() -> None:
         ["Land with a mapping model", "40,376 km²", "13,161 km²", "7,882 km²"],
     ], size=13, line=0.235, pad=0.16)
     text(sl, 0.5, y + 0.15, 12.3, 2.8, bullets([
-        "Operational forecast cycles: the hourly output of the daily numerical forecast of the group, read from its archive. Ordinary days without a storm.",
+        "Operational forecast cycles: the 72 h numerical forecasts of the operational system of the group (one about every three days), hourly output read from its archive. Ordinary days without a storm.",
         "The same in the three domains when a map is made: the mapping model is driven by the level at its control points, the last observation and the LSTM forecast 1 to 6 h ahead. It gives the water depth on land and the water level on the water at every 100 m cell.",
         "The LSTM is not trained on any numerical run, and the mapping models are not trained on any gauge record: the two meet only at the control points.",
     ]), size=14)
@@ -198,11 +198,11 @@ def main() -> None:
     cols = [(0.5, 3.2, L), (3.9, 1.3, C), (5.3, 1.3, C), (6.7, 1.3, C), (8.2, 2.4, C)]
     y = grid(sl, 1.15, cols, ["Trained on", "Ida", "Francine", "Bertha", ["Land with a", "mapping model (km²)"]], [
         ["Ida", "0.16", "0.22 *", "0.16 *", "29,971"], ["Francine", "0.46 *", "0.10", "0.32 *", "27,440"], ["Bertha", "0.47 *", "0.27 *", "0.08", "15,497"],
-        ["Ida + Francine", "0.16", "0.17", "0.15 *", "37,116"], ["Ida + Bertha", "0.16", "0.21 *", "0.14", "31,811"], ["Francine + Bertha", "0.40 *", "0.12", "0.10", "29,626"],
+        ["Ida + Francine", "0.16", "0.17", "0.15 *", "37,116"], ["Ida + Bertha", "0.16", "0.21 *", "0.14", "31,811"], ["Francine + Bertha", "0.39 *", "0.12", "0.10", "29,626"],
         ["Ida + Francine + Bertha", "0.17", "0.17", "0.14", "37,760"],
     ], size=15, line=0.27, pad=0.1)
     text(sl, 0.5, y + 0.2, 12.3, 2.6, bullets([
-        "Dr. Xue's question: with three storms, train on different combinations; what is gained, what is lost, where does the uncertainty come from?",
+        "With three storms, train on different combinations; what is gained, what is lost, where does the uncertainty come from?",
         "RMSE of the peak depth against the numerical model (m), tested on each of the three storms. * = the storm is not in the training.",
         "Only the runs of the training change: same cells (one per 400 m of the whole grid), same program and settings. Each map is driven by the levels of the run itself at the control points, so this is the error of the mapping model alone.",
     ]), size=14)
@@ -211,8 +211,8 @@ def main() -> None:
     sl = new("Three storms: gains, losses, sources of uncertainty")
     text(sl, 0.5, 1.15, 12.3, 6.0, bullets([
         "Gains. A storm added to the training improves the map of that storm and gives a mapping model to the land it floods. Francine added to Ida: Francine 0.22 to 0.17 m, 7,145 km² more land. Bertha added to Ida + Francine: Bertha 0.15 to 0.14 m, 644 km² more land.",
-        "Losses. With Ida in the training, almost none: the storms already there change by 0.01 m at most. Without Ida, the map of Ida is off by 0.40 to 0.47 m: two small storms do not replace the large one, whose levels they have never seen.",
-        "Sources of uncertainty, in order of size: a storm beyond what the training has seen (0.40 to 0.47 m without Ida); the mapping model itself (0.14 to 0.17 m with all three storms); the LSTM forecast 6 h ahead (adds 0.02 to 0.04 m in Francine and Bertha); which of the trainings with Ida is used (0.02 to 0.05 m).",
+        "Losses. With Ida in the training, almost none: the storms already there change by 0.01 m at most. Without Ida, the map of Ida is off by 0.39 to 0.47 m: two small storms do not replace the large one, whose levels they have never seen.",
+        "Sources of uncertainty, in order of size: a storm beyond what the training has seen (0.39 to 0.47 m without Ida); the mapping model itself (0.14 to 0.17 m with all three storms); the LSTM forecast 6 h ahead (adds 0.02 to 0.04 m in Francine and Bertha); which of the trainings with Ida is used (0.02 to 0.05 m).",
         f"For the product. Bertha added to the training of the product, fitted on the whole grid: Bertha {f2(be[3])} to {f2(beb[3])} m 6 h ahead, Francine unchanged ({f2(fr[3])} and {f2(frb[3])} m), 425 km² more land with a mapping model.",
         "Limits. Bertha is a weak storm. Ida has 11 experiments, the other two storms one run each. The three runs are not set up the same way (river inflow), which is not separated here.",
     ]), size=17)
