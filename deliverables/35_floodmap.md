@@ -4618,7 +4618,8 @@ Beryl 2024-07-08 约 09 UTC 在 Matagorda 登陆，在域里；在 LSTM 的测�
 
 **放到哪了**
 - 给 Ziyan 的包（sv7 `flood_map_three_domains_package_v1/`）加了三个新文件：`models/louisiana100m/marsh_cells_whole_grid.npz`（硬链接）、`make_forecast_time_v2.sh`（和原脚本只差 `--marsh-cells` 这一行，`diff` 核对过）、`README_3.txt`（写明用 v2 代替原脚本、改了什么、核对了什么）。原脚本和原格点文件都在，没动。**"用 v2 代替原脚本"是我写进 README_3 的，用户没有单独说过**；如果不要，包里原来的命令照旧可用。
-- 三个 domain 的 demo 页面和路易斯安那的试运行页面都**没有**更新：它们显示的是已经做好的图，要重做那几个时刻才会变。
+- **整链检验 + demo 更新（同日，12 月 23 日 02:35–02:52 UTC）**：只用包和 `make_forecast_time_v2.sh`、空缓存，从头跑了 12 月 23 日 00 UTC 和 22 日 18 UTC（sv7 新文件夹 `flood_map_three_domains_package_v1_checks/whole_chain_with_the_second_script_20261223T00_and_20261222T18/`，16 分钟）：两个时刻都是 405 个站有预报，三张图和 HRRR / RAP / GFS 三个成员的图全部做出，路易斯安那的图没有警告。两个时刻 92.5°W 以西都有 3,242 km² 用湿地水位；线两侧各 0.1° 的陆地平均水深（提前 6 小时）是 0.04 | 0.06 m 和 0.03 | 0.05 m，没有台阶。做出的页面和原 demo 页面除数据外逐字相同；本机打开没有报错，两个时刻的按钮都在，路易斯安那西边看不到竖边。按作者"以后有好的结果直接往里放"，三个 domain 的 demo（私有 Artifact，同一个地址）已更新为这两个时刻；`35_floodmap/floodmap_three_domains_demo.html` 是同一份（10.5 MB）。原来 12 月 18 日 12 和 06 UTC 两个时刻不在页面上了（Artifact 的上一个版本里还在）。
+- 路易斯安那单独的试运行页面（Dr. Xue 截图的那个）**没有**更新：它的定时 12 月 15 日已停，页面不覆盖；上面的图还是旧格点文件做的，竖边还在。
 - 30.0°N 那条横边没有动（要么网格里加来水重跑，要么做成渐变来掩盖，用户还没定）。
 
 **文件**：`scripts/p2m/marsh_cells_west_check.py`、`marsh_cells_west_fig.py`（新）；`scripts/package_three_domains/make_forecast_time_v2.sh`、`README_3.txt`（和 sv7 包里的相同）。
