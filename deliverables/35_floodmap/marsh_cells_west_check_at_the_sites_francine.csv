@@ -1,0 +1,11 @@
+field,side,sites,rmse_depth_mean,rmse_depth_median,storm_obs_largest_median,storm_map_largest_median,calm_obs_mean,calm_map_mean
+"level from the nearest other sites, ground of the grid | inputs forecast 6 h before",east,177,0.182,0.1509,0.8065,0.6612,0.1926,0.1599
+"level from the nearest other sites, ground of the grid | inputs forecast 6 h before",west,55,0.145,0.118,0.2603,0.1862,0.186,0.0611
+"level from the nearest other sites, ground of the grid | inputs observed",east,177,0.1755,0.1462,0.8065,0.6633,0.1926,0.1352
+"level from the nearest other sites, ground of the grid | inputs observed",west,55,0.1446,0.1184,0.2603,0.1803,0.186,0.0501
+"level from the nearest other sites, surveyed marsh surface | inputs forecast 6 h before",east,177,0.113,0.103,0.8065,0.7532,0.1926,0.1918
+"level from the nearest other sites, surveyed marsh surface | inputs forecast 6 h before",west,55,0.069,0.0521,0.2603,0.2928,0.186,0.1849
+"the site's own fit, surveyed marsh surface | inputs forecast 6 h before",east,177,0.0986,0.0822,0.8065,0.755,0.1926,0.2062
+"the site's own fit, surveyed marsh surface | inputs forecast 6 h before",west,55,0.0593,0.0514,0.2603,0.3039,0.186,0.175
+"the site's own fit, surveyed marsh surface | inputs observed",east,177,0.0919,0.0834,0.8065,0.7818,0.1926,0.189
+"the site's own fit, surveyed marsh surface | inputs observed",west,55,0.0567,0.0479,0.2603,0.3042,0.186,0.1678

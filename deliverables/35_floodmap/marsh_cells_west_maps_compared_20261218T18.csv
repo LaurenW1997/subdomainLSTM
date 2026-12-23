@@ -1,0 +1,5 @@
+lead_h,largest difference of the depth east of 92.5 W (m),water level east of 92.5 W the same,west: land that now takes the marsh level (km2),"mean depth there, cells in use (m)","mean depth there, without the west limit (m)","deeper than 0.1 m there, in use (km2)","deeper than 0.1 m there, without the west limit (km2)","deeper than 0.3 m there, in use (km2)","deeper than 0.3 m there, without the west limit (km2)",west: land without a map before that now has one (km2),mean depth there now (m)
+0,0.0,True,3181.38,0.1252,0.0051,1518.74,29.83,423.73,0.0,61.38,0.0
+1,0.0,True,3181.38,0.1289,0.0051,1542.78,28.82,444.47,0.0,61.38,0.0
+3,0.0,True,3181.38,0.1345,0.0062,1584.41,35.16,474.96,0.0,61.38,0.0
+6,0.0,True,3181.38,0.1356,0.0069,1598.67,41.28,482.36,0.0,61.38,0.0
